@@ -1,0 +1,162 @@
+{
+  "scope": "AUDITED_COMMIT_IDENTITY_AND_SOURCE_BYTES_ONLY",
+  "candidate_sha": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "candidate_tree": "8029b85f79c883384a25687526b0fe1e749c9cfb",
+  "parent_sha": "336ef35a8386a744c6de18a7f7c6e268e89e6dac",
+  "intake_head_historical": "336ef35a8386a744c6de18a7f7c6e268e89e6dac",
+  "remote": "git@github.com:tranhatam-collab/Life-Code-OS.git",
+  "branch": "codex/complete-upgrade-plan-2026-10-20",
+  "runtime_files": [
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "git_blob": "81091624e207d89ca558eef91b86b1578da3c85c",
+      "worktree_sha256": "993a981cada9ebc34509cf57bc6f76bd6ff0b0b37d8b568d95bbdd51e05b8ced"
+    },
+    {
+      "path": ".github/workflows/deploy-worker.yml",
+      "git_blob": "72a8755cc6dfcdf0b44fc2d3b5262f8f7b425b2a",
+      "worktree_sha256": "e3a0952f8051157d9c771590fb1e1b9af008fd4f469464496ea972370dbb1657"
+    },
+    {
+      "path": "api/server.cjs",
+      "git_blob": "e73e2c93108201670175fc6070ae7b652bbc3f40",
+      "worktree_sha256": "28446c37010734e486577d0a57152876c7e5ca4361a02a02c7d22e53e9a98046"
+    },
+    {
+      "path": "engine/build-life-code-data.js",
+      "git_blob": "ba14bcd183391f74eb8bb41c8a3d1f8bebc49070",
+      "worktree_sha256": "4273f2f87258288dfe0d813135e1fafaaeb419a4aee40e6bfd75300ac544ba80"
+    },
+    {
+      "path": "engine/core/lci.js",
+      "git_blob": "ac52ecde99ac1553ae9cd0ea844337db1ff2cca5",
+      "worktree_sha256": "670d94f29ab44d37adb5eda850a6d3b685830fa0cd8073bd5d15b073a8317c34"
+    },
+    {
+      "path": "engine/core/risk-wealth-mission.js",
+      "git_blob": "59861dbd76a1c95074a5b1bffd235cfe80944694",
+      "worktree_sha256": "f2016ad51de9435d7607648ab0d4faf3501d77738bea0f3216f40f1fc7da9377"
+    },
+    {
+      "path": "engine/core/timeline.js",
+      "git_blob": "3c9b77f4a7aec283bd691680bff954d45d295512",
+      "worktree_sha256": "383f65866ee0ec0808b3187731eac0d274757f775bb52a01ddf805ef3ae3edbe"
+    },
+    {
+      "path": "engine/data/life_code_data.json",
+      "git_blob": "d40ef09de12875545250252c7e73974920f8710e",
+      "worktree_sha256": "1d69e98d6d7a849ae9fc974c0613cd6a9dda30f8914f6e4b18c1af16599d0988"
+    },
+    {
+      "path": "engine/data/sample-input.json",
+      "git_blob": "5acd7c684cd9cf1b3e53efdf7dd5ce1b6e9b8b34",
+      "worktree_sha256": "005ba1452b3cda079db82d303b76147408df0000e815dd66d5f2e4d9cc8341a2"
+    },
+    {
+      "path": "engine/tests/smoke.cjs",
+      "git_blob": "a5bf7f1586e67303549a69b38abaa0cb2b6b1140",
+      "worktree_sha256": "4b1486aee102481d7fc92aaaa131b95e010197d95c63d65a7329bb86817b3961"
+    },
+    {
+      "path": "scripts/contract-hardening-v1.cjs",
+      "git_blob": "a1a8386e4f60ffc9304cc6e132b672d88609f80a",
+      "worktree_sha256": "33cd9c93868894851455deae61980514ccfd1ac9d5611b4b17ceb1970d9a066e"
+    },
+    {
+      "path": "scripts/deploy-pages.sh",
+      "git_blob": "3783424e6bdd455ac9c7c250bb0c41055791de5f",
+      "worktree_sha256": "f3abe67f34219f06acd03819c53a80cb761edec345b11bbcb2e92ad0e2012b6a"
+    },
+    {
+      "path": "scripts/prepare-pages.sh",
+      "git_blob": "9b44f2db0caa0306afa7d80cb219a8b67f484d92",
+      "worktree_sha256": "17db06abc4b02f701faaed4a0fa28dc4da78255c604bde8348e832b39b4d99a1"
+    },
+    {
+      "path": "scripts/rate-limit-smoke-v1.cjs",
+      "git_blob": "c3cb0d1b053b252ef0545f894a6d6634bf317edb",
+      "worktree_sha256": "17290da1acc38e76278712a1b75d3f2af594bb0aaa6660aa98f33252f6358873"
+    },
+    {
+      "path": "scripts/run-engine-v1.cjs",
+      "git_blob": "7ba070d7fc49c67230f7259fda46846c7840f0e4",
+      "worktree_sha256": "4f0c014b77113a80c2dbef11ea2a62d1d3c646c8e39ccd2262ef9be4e429f14c"
+    },
+    {
+      "path": "scripts/smoke-flow-v1.cjs",
+      "git_blob": "e176da923e4ce0d553fcc46f44882b2fd63b59ca",
+      "worktree_sha256": "1c252389cd7998d67f0d710c0d52f876fef0e88923105faf842cdfb724f7c3ab"
+    },
+    {
+      "path": "scripts/test-api-v1.cjs",
+      "git_blob": "376297fac710f102974277569e09747418a1d277",
+      "worktree_sha256": "4a2639639cdf8d892940cd4d0a67b1175e49ecf4026a34bb6a66ec5622895672"
+    },
+    {
+      "path": "workers/life-code-api/migrations/001_create_tables.sql",
+      "git_blob": "f5f31c6af9f86af86e64063cc09df13f84dc5f22",
+      "worktree_sha256": "f62e48ee0a38a3efc5df498833078e2f540b8f542d0a8904020d220277fed17d"
+    },
+    {
+      "path": "workers/life-code-api/migrations/002_create_sessions.sql",
+      "git_blob": "109257bdd1ca9fb9488725b165629694bce8cd62",
+      "worktree_sha256": "300eb637ab364be7c2d4ebbd02e83894d0e4f3577da4a089eed99e9cd64f1112"
+    },
+    {
+      "path": "workers/life-code-api/migrations/003_add_profile_metadata.sql",
+      "git_blob": "334e9fddb9332ee6503f7e6a1afd8d16fecb193b",
+      "worktree_sha256": "be704dc08d9ccda4f8a22a714d9736b71c779b42841b612ce08cdce6eaf1e87c"
+    },
+    {
+      "path": "workers/life-code-api/migrations/004_profile_advanced_and_session_meta.sql",
+      "git_blob": "d9bf4def5528a2997de8b6f6599a430b4cd6f79d",
+      "worktree_sha256": "da850f6f6f4cc360832e0f76b54732a1b6b15c7a955fdc651f7f25e0179572a6"
+    },
+    {
+      "path": "workers/life-code-api/migrations/005_rate_limit_and_audit.sql",
+      "git_blob": "8e8e7a27cf71d0eeffd2289a8d750f4913919e7c",
+      "worktree_sha256": "ab6960fe3de99ec56a0e2833ece680245c409b901b3c13c5716605b99516ee50"
+    },
+    {
+      "path": "workers/life-code-api/migrations/006_alert_dispatch_logs.sql",
+      "git_blob": "a7155f6fe06288d9e61d425252fc0797a0474ad1",
+      "worktree_sha256": "8ce5dff4f4f403f4fddb52cd3fc72047d229d784d7996d85b31e1b45ea4d7777"
+    },
+    {
+      "path": "workers/life-code-api/migrations/007_session_token_hash_note.sql",
+      "git_blob": "f1e6e67483ca71ce9c0167ff85747c9059d3b815",
+      "worktree_sha256": "fa8e56a12157ffd66f18c0c134c0c0414defeeb560a556db3d1768fdda036808"
+    },
+    {
+      "path": "workers/life-code-api/src/engine.mjs",
+      "git_blob": "4f7a8b7fa3c60ec6848843f6d4c4208a9b57588e",
+      "worktree_sha256": "d45238bb32504e2989c3a941bc44212b19af9c46006d3dbbd171321f9b62670d"
+    },
+    {
+      "path": "workers/life-code-api/src/index.js",
+      "git_blob": "c55803815655c57b5f49a1670b743458d34790f0",
+      "worktree_sha256": "23439056a8fd397937fef3bb64a3a68bb13b1d50e681fe627115a37aea4a87fb"
+    },
+    {
+      "path": "workers/life-code-api/src/report.mjs",
+      "git_blob": "2db45bfe2b2246a8e087a31d581c11fd0fc28702",
+      "worktree_sha256": "a564fe3b0e1e22ae7d4b0477cf1890eb1d7f07aca8e78716d3c18544eef87d1a"
+    },
+    {
+      "path": "workers/life-code-api/tests/report-smoke.mjs",
+      "git_blob": "65c8d7e86c221d54ee7bc6f990fd5f7e88a79506",
+      "worktree_sha256": "7aae1cc875ec608e712d8aec19615411d1e4b2804afe19b307487ab79fd5ba23"
+    },
+    {
+      "path": "workers/life-code-api/wrangler.toml",
+      "git_blob": "a095a2dd3f2c293116099f4a04017e9ca843242c",
+      "worktree_sha256": "d1f5294489731e2ea8dfeede5e8de86e4d8b13bc2ccbb9432aa20262d0d9980b"
+    }
+  ],
+  "audit_findings_open": 14,
+  "new_planning_overlay": "UNCOMMITTED_SEPARATE_MANIFEST",
+  "ci": "NOT_CHECKED",
+  "deployment": "NOT_CHECKED",
+  "human_release_approval": null,
+  "release_status": "HOLD"
+}

@@ -1,0 +1,334 @@
+{
+  "version": "2026-10-30.r3",
+  "total_findings": 26,
+  "counts_by_origin": {
+    "audit_a0a3bd64": 14,
+    "v2_package_audit": 7,
+    "full_plan_and_runtime_audit": 5
+  },
+  "findings": [
+    {
+      "finding_id": "LC-AUD-01",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P1_RELEASE_BLOCKER",
+      "area": "session",
+      "summary": "Hash trong session_token có thể được dùng trực tiếp như bearer do fallback so khớp token thô.",
+      "work_packages": [
+        "AF-02"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-02",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P1_RELEASE_BLOCKER",
+      "area": "intake",
+      "summary": "POST /api/v1/life-code-data vẫn tạo và lưu hồ sơ mới khi không có session nhưng có name.",
+      "work_packages": [
+        "AF-03"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-03",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P1_RELEASE_BLOCKER",
+      "area": "engine",
+      "summary": "Endpoint vẫn trả LCI từ score/weight client và timeline Math.sin; một lớp đạt full, điểm vượt 100 vẫn được nhận.",
+      "work_packages": [
+        "AF-04"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-04",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P1_MERGE_RELEASE_BLOCKER",
+      "area": "deployment",
+      "summary": "Nhánh review không auto-deploy bởi push nhưng workflow_dispatch và merge main có thể triển khai không qua gates. Pages luôn --branch=main, commit-dirty=true.",
+      "work_packages": [
+        "AF-06"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-05",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P1_RELEASE_BLOCKER",
+      "area": "public_bundle",
+      "summary": "prepare-pages.sh dùng denylist; tools/, api/, engine/ và .env marker lọt dist trong thử nghiệm synthetic.",
+      "work_packages": [
+        "AF-05"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-06",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P1_INTEGRATION_BLOCKER",
+      "area": "reference_dispatcher",
+      "summary": "Dispatcher V3 tra property trên object thường nên constructor/toString bị coi là method; constructor trả nguyên score/probability client.",
+      "work_packages": [
+        "AF-09"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-07",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P2_INTEGRATION_BLOCKER",
+      "area": "schema_runtime",
+      "summary": "Demo nhận profile là array, birth_time 99:99 và trường ngoài schema; lifetime giữ trường tùy ý rồi gắn self_report.",
+      "work_packages": [
+        "AF-09",
+        "AF-13"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-08",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P2_PRODUCT_ACCEPTANCE_GAP",
+      "area": "reports",
+      "summary": "Bốn đoạn đọc của hai hồ sơ synthetic khác nhau giống nhau khi cùng số module; L2–L9 được code đánh NOT_GENERATED.",
+      "work_packages": [
+        "AF-16"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-09",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P2_DESIGN_BLOCKER",
+      "area": "api_contracts",
+      "summary": "81/99 API đích còn blockers:65 generic success,10 thiếu typed success,6 ReferenceResult;16 V3 operations thiếu action/resource cụ thể.",
+      "work_packages": [
+        "AF-13",
+        "AF-22"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-10",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P2_AUDIT_PORTABILITY",
+      "area": "receipts",
+      "summary": "--portable bỏ kiểm tra Git và protected runtime; non-portable lại so HEAD với intake 336ef35a, không phải commit mới a0a3bd64.",
+      "work_packages": [
+        "AF-01",
+        "AF-28"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-11",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P2_METHOD_COMPLETENESS",
+      "area": "HNH_and_methods",
+      "summary": "62 adapter là phạm vi tích hợp; source_reference_flag_count=11, production_released_count=0.",
+      "work_packages": [
+        "AF-10",
+        "AF-12",
+        "AF-23"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-12",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P2_SESSION_ROBUSTNESS",
+      "area": "session",
+      "summary": "expires_at rỗng/null/không parse được được nhận; fallback có thể cập nhật hàng trước kiểm revoked/expiry.",
+      "work_packages": [
+        "AF-02"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-13",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P2_DATA_INTEGRITY",
+      "area": "profiles",
+      "summary": "Session start hoặc life-code-data upsert profile dùng payload.birth_* || null, có thể thay dữ kiện đang có bằng null khi không gửi lại.",
+      "work_packages": [
+        "AF-03",
+        "AF-08"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "LC-AUD-14",
+      "origin_audit": "audit-a0a3bd64-2026-10-29",
+      "severity": "P2_DELIVERY_MAINTAINABILITY",
+      "area": "archive",
+      "summary": "ZIP 82,721,403 byte được commit, cùng nhiều archive/snapshot lồng nhau.",
+      "work_packages": [
+        "AF-28"
+      ],
+      "plan_status": "REMEDIATION_SPECIFIED_IN_R2_AND_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "V2-AUD-01",
+      "origin_audit": "V2_PACKAGE_AUDIT_2026-10-30",
+      "severity": "P3",
+      "area": "demo_tooling",
+      "summary": "Running npm run demo overwrites tracked 06_DEMO_LAB/receipts/demo-results.json, breaking MANIFEST hash.",
+      "work_packages": [
+        "AF-28"
+      ],
+      "plan_status": "CLOSED_IN_R3_TOOLING_POLICY",
+      "runtime_status": "NOT_APPLICABLE_REFERENCE_ONLY"
+    },
+    {
+      "finding_id": "V2-AUD-02",
+      "origin_audit": "V2_PACKAGE_AUDIT_2026-10-30",
+      "severity": "P2",
+      "area": "repo_import",
+      "summary": "V2 importer hardcodes plural docs/upgrades/2026-10-20-v2/ colliding with canonical docs/upgrade/ and duplicating V1.",
+      "work_packages": [
+        "AF-28"
+      ],
+      "plan_status": "CLOSED_BY_IMMUTABLE_SOURCE_CROSSWALK",
+      "runtime_status": "NOT_APPLICABLE_PLANNING_ONLY"
+    },
+    {
+      "finding_id": "V2-AUD-03",
+      "origin_audit": "V2_PACKAGE_AUDIT_2026-10-30",
+      "severity": "P2",
+      "area": "openapi_v2",
+      "summary": "70/83 operations in V2 openapi.target.v2.json return untyped generic Resource or empty 2xx schemas.",
+      "work_packages": [
+        "AF-13",
+        "AF-22"
+      ],
+      "plan_status": "CLOSED_FOR_25_OP_L1_SLICE_IN_R3",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "V2-AUD-04",
+      "origin_audit": "V2_PACKAGE_AUDIT_2026-10-30",
+      "severity": "P1",
+      "area": "bat_cuc_math",
+      "summary": "V2 pairAnalysis bridge5_diagnostic strips all 5s globally (5555 -> 0 pairs, 15559 -> 19), shifting indices and violating single-bridge rules.",
+      "work_packages": [
+        "AF-12"
+      ],
+      "plan_status": "BANNED_BY_LOCK_04_AND_BAT_CUC_SPEC",
+      "runtime_status": "OPEN_PENDING_NEW_ADAPTER"
+    },
+    {
+      "finding_id": "V2-AUD-05",
+      "origin_audit": "V2_PACKAGE_AUDIT_2026-10-30",
+      "severity": "P2",
+      "area": "num23_pipeline",
+      "summary": "V2 profilePipeline hardcodes y_policy='exclude' on Vietnamese names and canonical.mjs crashes on non-integers.",
+      "work_packages": [
+        "AF-11"
+      ],
+      "plan_status": "CLOSED_IN_NUM23_SPEC_AND_LOCK_03",
+      "runtime_status": "OPEN_PENDING_NEW_ADAPTER"
+    },
+    {
+      "finding_id": "V2-AUD-06",
+      "origin_audit": "V2_PACKAGE_AUDIT_2026-10-30",
+      "severity": "P3",
+      "area": "timezone_adapter",
+      "summary": "V2 localTimeCandidates scans offsets in 3-hour increments, risking missed sub-3h historical zone transitions.",
+      "work_packages": [
+        "AF-11",
+        "AF-23"
+      ],
+      "plan_status": "SPECIFIED_IN_R3_ACCEPTANCE",
+      "runtime_status": "OPEN_PENDING_NEW_ADAPTER"
+    },
+    {
+      "finding_id": "V2-AUD-07",
+      "origin_audit": "V2_PACKAGE_AUDIT_2026-10-30",
+      "severity": "P3",
+      "area": "v2_registries",
+      "summary": "V2 Q21-Q30 omit 4 governance columns, store string dependencies, map 68 tasks to 7 coarse parents, and contain spacing typos.",
+      "work_packages": [
+        "AF-01"
+      ],
+      "plan_status": "CLOSED_IN_R3_NORMALIZED_REGISTRIES",
+      "runtime_status": "NOT_APPLICABLE_PLANNING_ONLY"
+    },
+    {
+      "finding_id": "NEW-AUD-01",
+      "origin_audit": "FULL_PLAN_AUDIT_2026-10-30",
+      "severity": "P1",
+      "area": "worker_auth_cors",
+      "summary": "Worker /api/v1/session/start mints PII profiles without AuthN and silently creates orphan user on expired Bearer; sessionView leaks token_tail of SHA-256 digest; corsHeaders returns ACAO: * without Vary: Origin.",
+      "work_packages": [
+        "AF-02",
+        "AF-03"
+      ],
+      "plan_status": "SPECIFIED_IN_P0_CONTAINMENT_SPEC",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "NEW-AUD-02",
+      "origin_audit": "FULL_PLAN_AUDIT_2026-10-30",
+      "severity": "P1",
+      "area": "l1_openapi_slice",
+      "summary": "13-op OPENAPI_L1_DESIGN lacked typed Auth/PKCE, Consent/Purpose receipt, Eligible Methods, Cancel, Grant Revoke, and Deletion endpoints.",
+      "work_packages": [
+        "AF-07",
+        "AF-13"
+      ],
+      "plan_status": "CLOSED_IN_OPENAPI_L1_COMPLETE_SLICE_25_OPS",
+      "runtime_status": "OPEN_ON_CANDIDATE_A0A3BD64"
+    },
+    {
+      "finding_id": "NEW-AUD-03",
+      "origin_audit": "FULL_PLAN_AUDIT_2026-10-30",
+      "severity": "P2",
+      "area": "schema_uniformity",
+      "summary": "BACKLOG_UNIFIED mixed str/list/null dependencies and DECISION_ADDENDUM opened a separate AD-01..08 namespace.",
+      "work_packages": [
+        "AF-01"
+      ],
+      "plan_status": "CLOSED_IN_R3_UNIFIED_LEDGERS",
+      "runtime_status": "NOT_APPLICABLE_PLANNING_ONLY"
+    },
+    {
+      "finding_id": "NEW-AUD-04",
+      "origin_audit": "FULL_PLAN_AUDIT_2026-10-30",
+      "severity": "P2",
+      "area": "worktree_hygiene",
+      "summary": "Untracked tools/planning/node_modules host symlink escaped .gitignore (node_modules/) alongside 133.78 MiB nested ZIP archives.",
+      "work_packages": [
+        "AF-01",
+        "AF-28"
+      ],
+      "plan_status": "CLOSED_GITIGNORE_UPDATED_AND_ZIP_FREEZE_LOCKED",
+      "runtime_status": "CLOSED_IN_WORKTREE"
+    },
+    {
+      "finding_id": "NEW-AUD-05",
+      "origin_audit": "FULL_PLAN_AUDIT_2026-10-30",
+      "severity": "P2",
+      "area": "dev_entrypoint",
+      "summary": "Five overlapping plan generations and three task namespaces (316 tasks, 20 INT, 28 AF) risked duplicate scoping.",
+      "work_packages": [
+        "AF-01"
+      ],
+      "plan_status": "CLOSED_BY_SINGLE_AF_SPRINT_QUEUE",
+      "runtime_status": "NOT_APPLICABLE_PLANNING_ONLY"
+    }
+  ]
+}

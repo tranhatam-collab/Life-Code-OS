@@ -1,0 +1,44 @@
+{
+  "audit_commit": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "audit_date": "2026-10-29",
+  "verdict": "HOLD_FOR_MERGE_AND_RELEASE; planning consolidation acknowledged; scoped design work may continue under explicit work order",
+  "independently_observed": [
+    "GitHub commit metadata and final file pagination",
+    "selected exact commit source, workflows, canonical master/contracts/receipts",
+    "59-page uploaded r2 text and selected rendered pages",
+    "V3 local reference suite rerun:192 pass",
+    "V3 independent nine probes",
+    "session lookup synthetic function reproduction:10 cases",
+    "LCI source-function probes",
+    "rsync exclusion rules synthetic build"
+  ],
+  "not_independently_verified": [
+    "all1413 changed files at raw-byte level",
+    "full new repository cloned/extracted",
+    "portable1618 rerun on committed snapshot",
+    "new commit engine:test/report:test rerun",
+    "full Worker+D1 route E2E",
+    "live deployment SHA/provider receipt",
+    "security breach or real-user data access",
+    "country-specific legal compliance",
+    "production performance/security of IdP/PostgreSQL/R2/payment"
+  ],
+  "constraints": [
+    "No GitHub write/merge/deploy",
+    "No production requests for private objects",
+    "Synthetic test fixtures only",
+    "No modifications to original archives"
+  ],
+  "user_reported_tests": {
+    "portable": 1618,
+    "engine_test": "reported pass",
+    "report_test": "reported pass"
+  },
+  "read_receipts": {
+    "portable_in_repo": "1618 pass; PORTABLE_PLANNING_BUNDLE_ONLY; protected_runtime_files_checked=0; app_code_or_deployment_verified=false",
+    "local_precommit": "1485 pass; LOCAL_PLANNING_INTEGRATION_ONLY"
+  },
+  "network_limit": "Container direct GitHub DNS and archive download unavailable; connected GitHub read used. No assertion that the remote repo/site is down.",
+  "uploaded_pdf_sha256": "eeb3a702a3fa895f430b6c55d769f68891f72da7d2b4a19a50268b87ee8d662b",
+  "v3_zip_sha256": "d480d5615555b173f5cf76fe59cc9d1a8c3e1e436f45807bb2ab76adbc127025"
+}

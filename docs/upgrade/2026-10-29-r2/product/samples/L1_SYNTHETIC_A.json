@@ -1,0 +1,96 @@
+{
+  "fixture_id": "L1-SYN-A",
+  "synthetic": true,
+  "input": {
+    "name": "AN BINH",
+    "dob": "1990-01-02",
+    "goal": "Duy trì lịch học 20 phút mỗi ngày"
+  },
+  "policy": "ASCII_LATIN_CYCLE_1_9_ALL_DIGITS_SINGLE_DIGIT",
+  "calculations": {
+    "name_sum": 30,
+    "expression": 3,
+    "vowel_sum": 10,
+    "vowel_root": 1,
+    "consonant_sum": 20,
+    "consonant_root": 2,
+    "dob_digit_sum": 22,
+    "life_path_root": 4
+  },
+  "sections": [
+    {
+      "section_id": "cover",
+      "text": "Hồ sơ giả lập A: AN BINH. Bản đọc thiết kế r2, chưa phát hành; ngày sinh 1990-01-02.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "source_of_truth",
+      "text": "Tên/ngày và mục tiêu đều là fixture synthetic; policy ASCII Latin-cycle1–9, all_digits, single_digit. Không có hồ sơ người thật.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "input_completeness",
+      "text": "Chưa có giờ/nơi sinh và common_name/given_name. Không tự đoán; các module cần chúng chưa áp dụng.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "data_coverage",
+      "text": "Trong mẫu chỉ kiểm8 đại lượng arithmetic được liệt kê; không tính coverage toàn62method. Các phương pháp không chọn không bị tính thành điểm thiếu.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "lci_status",
+      "text": "LCI cá nhân bị vô hiệu hóa; không có điểm chung, confidence hay xác suất vận mệnh.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "identity",
+      "text": "Tên chủ thể xác nhận trong fixture là AN BINH; giữ nguyên cách viết. Không suy câu chuyện cuộc đời từ tên.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "name_code_if_applicable",
+      "text": "Tổng chữ tên là 1+5+2+9+5+8=30, rút gọn=3. Tổng nguyên âm=10→1, phụ âm=20→2. Đây là khác biệt phép biến đổi tên; không đo tính cách.",
+      "evidence_ref": "fixture:calculations"
+    },
+    {
+      "section_id": "chrono_if_applicable",
+      "text": "Ngày 1990-01-02: tổng các chữ số=22→4. Nếu chuyển sang preserve11/22/33, giá trị22 được giữ, root vẫn4.",
+      "evidence_ref": "fixture:calculations"
+    },
+    {
+      "section_id": "matrix_if_applicable",
+      "text": "Chưa chọn PSYCHO17/Bát Cực nên không tạo ma trận của hai phương pháp. Những ô chưa có dữ liệu không mang nghĩa yếu kém.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "current_context",
+      "text": "Mục tiêu tự khai: Duy trì lịch học 20 phút mỗi ngày. Chưa có dữ kiện về thu nhập, sức khỏe hay quan hệ, nên không thêm nhận định các lĩnh vực này.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "risk_boundaries",
+      "text": "Không dùng các số trên để kết luận bệnh, trí tuệ, tai họa hoặc quyết định tiền bạc. Nếu tên/ngày sai, sửa dữ kiện và tạo phiên bản mới.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "mission_options",
+      "text": "Một lựa chọn là thử mục tiêu đã nêu trong7ngày; có thể chọn mục tiêu khác hoặc chưa hành động. Lựa chọn xuất phát từ mục tiêu tự khai, không từ căn số.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "action_plan",
+      "text": "Đặt lịch20phút vào19h; ghi số buổi đã thực hiện, xem lại sau7ngày. Nếu không phù hợp có thể giảm phạm vi hoặc dừng; ghi outcome tự thuật, không suy hiệu quả nhân quả.",
+      "evidence_ref": "fixture:input"
+    },
+    {
+      "section_id": "limitations_and_sources",
+      "text": "Nguồn phép tính: NUM23_SPEC và fixture policy trong gói này; source tradition review chưa đóng. Quyền sửa/xuất/xóa/chia sẻ cần UI và quyền thật khi triển khai; mẫu không phải artifact production.",
+      "evidence_ref": "fixture:input"
+    }
+  ],
+  "actions": [
+    "Đặt lịch20phút vào19h; ghi số buổi đã thực hiện, xem lại sau7ngày"
+  ],
+  "status": "EDITORIAL_DESIGN_SAMPLE_NOT_CANONICAL_REPORTSNAPSHOT"
+}

@@ -1,0 +1,62 @@
+{
+  "commit": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "source_blob": "c55803815655c57b5f49a1670b743458d34790f0",
+  "scope": "Selected exact function reproduced offline against synthetic in-memory DB; not full Worker/D1/provider E2E",
+  "node": "v22.16.0",
+  "findings": [
+    {
+      "case": "valid_raw_token",
+      "expected_accept": true,
+      "actual_accept": true
+    },
+    {
+      "case": "stored_digest_used_as_bearer",
+      "expected_accept": false,
+      "actual_accept": true,
+      "stored_digest_replaced": true,
+      "updates": 1
+    },
+    {
+      "case": "original_token_after_digest_replay",
+      "expected_accept": true,
+      "actual_accept": false
+    },
+    {
+      "case": "same_digest_presenter_after_rehash",
+      "expected_accept": false,
+      "actual_accept": true
+    },
+    {
+      "case": "digest_replay_when_migration_update_fails",
+      "expected_accept": false,
+      "actual_accept": true
+    },
+    {
+      "case": "expiry_not-a-date",
+      "expected_accept": false,
+      "actual_accept": true
+    },
+    {
+      "case": "expiry_",
+      "expected_accept": false,
+      "actual_accept": true
+    },
+    {
+      "case": "expiry_null",
+      "expected_accept": false,
+      "actual_accept": true
+    },
+    {
+      "case": "expiry_2000-01-01T00:00:00Z",
+      "expected_accept": false,
+      "actual_accept": false
+    },
+    {
+      "case": "revoked_digest_is_rejected_but_updates_before_check",
+      "expected_accept": false,
+      "actual_accept": false,
+      "updates_before_rejection": 1
+    }
+  ],
+  "expectation_mismatches": 7
+}

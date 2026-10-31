@@ -1,5 +1,13 @@
 # Life-Code-OS
 
+## Bản điều phối hợp nhất sau đối chiếu toàn diện — `2026-10-30.r3`
+
+Điểm bắt đầu duy nhất hiện hành nằm tại [tổng kế hoạch đối chiếu toàn hệ thống](docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md), [đặc tả thực thi Chặng 1 P0 Containment](docs/upgrade/2026-10-30-r3/backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md) và [hàng đợi Sprint 28 gói AF](docs/upgrade/2026-10-30-r3/execution/SPRINT_EXECUTION_QUEUE.json). Bản `2026-10-30.r3` khóa 5 định hướng kiến trúc Chặng 1–2 (`LOCK-01..05`), đóng đủ 25 thao tác OpenAPI 3.1 cho lát cắt Level 1 khép kín, hợp nhất sổ 53 quyết định (`Q1–Q53`) và sổ 26 finding xuyên thế hệ. Trạng thái phát hành vẫn **HOLD**; thực thi code Chặng 1 phải tách nhánh sạch từ `main`.
+
+## Bổ sung sau audit — nghiên cứu cập nhật ngày 30/10/2026
+
+Bắt đầu tại [tổng kế hoạch sau audit a0a3bd64](docs/upgrade/2026-10-29-r2/MASTER_PLAN.md) và [bàn giao DEV](docs/upgrade/2026-10-29-r2/execution/DEV_HANDOFF.md). Phần bổ sung đối chiếu 14 finding, đặc tả Trust Core, dữ liệu, method core, 13 API cho luồng Level 1, 16 đề xuất quyền V3, báo cáo 14 mục và chương trình nghiên cứu toàn bộ 62 phương pháp. Các bản cũ dưới đây được giữ nguyên để truy vết. Đây là cập nhật kế hoạch; các finding runtime và quyết định phát hành vẫn HOLD cho tới khi có bằng chứng triển khai/kiểm thử đúng candidate.
+
 ## Tổng kế hoạch và bàn giao DEV ngày 29 tháng 10 năm 2026
 
 Mở [tổng kế hoạch hợp nhất V1, V2, V3 và local r2](docs/upgrade/2026-10-29/MASTER_PLAN.md), [hướng dẫn nhận việc](docs/upgrade/2026-10-29/START_HERE.md) và [báo cáo bàn giao](docs/upgrade/2026-10-29/INTEGRATION_AND_DEV_HANDOFF_REPORT.md). Bộ mới giữ nguyên nguồn cũ, bổ sung 316 bản ghi kế hoạch, 45 decision packet, hợp đồng 62 adapter/99 API/28 sản phẩm/69 màn hình/chín cấp báo cáo và truy vết 407 dòng. Đây là bản điều phối kế hoạch hiện tại; trạng thái thực thi cần receipt riêng.

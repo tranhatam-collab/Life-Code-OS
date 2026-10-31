@@ -1,0 +1,40 @@
+{
+  "commit": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "source_blob": "9b44f2db0caa0306afa7d80cb219a8b67f484d92",
+  "scope": "Exact rsync exclusions reproduced in isolated synthetic folder, NOT real repository or live bundle",
+  "exit_code": 0,
+  "markers": [
+    {
+      "path": "index.html",
+      "included_in_dist": true
+    },
+    {
+      "path": "tools/planning/audit_marker.py",
+      "included_in_dist": true
+    },
+    {
+      "path": "api/audit_marker.cjs",
+      "included_in_dist": true
+    },
+    {
+      "path": "engine/audit_marker.js",
+      "included_in_dist": true
+    },
+    {
+      "path": "docs/upgrade/audit_marker.zip",
+      "included_in_dist": false
+    },
+    {
+      "path": "workers/audit_marker.js",
+      "included_in_dist": false
+    },
+    {
+      "path": ".env.audit_marker",
+      "included_in_dist": true
+    },
+    {
+      "path": "docs/private/audit_marker.txt",
+      "included_in_dist": false
+    }
+  ]
+}

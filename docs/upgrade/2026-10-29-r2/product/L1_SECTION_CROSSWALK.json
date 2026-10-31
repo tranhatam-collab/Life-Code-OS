@@ -1,0 +1,106 @@
+[
+  {
+    "section_id": "cover",
+    "legacy_section_ids": [
+      "L1.01"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "source_of_truth",
+    "legacy_section_ids": [
+      "L1.01",
+      "L1.02"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "input_completeness",
+    "legacy_section_ids": [
+      "L1.03"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "data_coverage",
+    "legacy_section_ids": [
+      "L1.03",
+      "L1.08"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "lci_status",
+    "legacy_section_ids": [
+      "L1.08"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "identity",
+    "legacy_section_ids": [
+      "L1.02"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "name_code_if_applicable",
+    "legacy_section_ids": [
+      "L1.04",
+      "L1.05"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "chrono_if_applicable",
+    "legacy_section_ids": [
+      "L1.04"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "matrix_if_applicable",
+    "legacy_section_ids": [
+      "L1.05"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "current_context",
+    "legacy_section_ids": [
+      "L1.02",
+      "L1.06"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "risk_boundaries",
+    "legacy_section_ids": [
+      "L1.08",
+      "L1.09"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "mission_options",
+    "legacy_section_ids": [
+      "L1.06"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "action_plan",
+    "legacy_section_ids": [
+      "L1.07"
+    ],
+    "required": true
+  },
+  {
+    "section_id": "limitations_and_sources",
+    "legacy_section_ids": [
+      "L1.08",
+      "L1.09"
+    ],
+    "required": true
+  }
+]

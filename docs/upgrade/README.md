@@ -1,5 +1,9 @@
 # Life Code OS Bộ kế hoạch nâng cấp
 
+**Điểm điều phối hợp nhất mới nhất `2026-10-30-r3`:** mở [tổng kế hoạch đối chiếu toàn hệ thống](2026-10-30-r3/MASTER_PLAN_RECONCILED.md), [hướng dẫn bắt đầu theo vai trò](2026-10-30-r3/README.md), [đặc tả P0 Containment](2026-10-30-r3/backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md) và [hàng đợi Sprint 28 gói AF](2026-10-30-r3/execution/SPRINT_EXECUTION_QUEUE.json). Bản này khóa 5 định hướng kiến trúc Chặng 1–2 (`LOCK-01..05`), hoàn thiện 25 thao tác OpenAPI cho lát cắt Level 1, hợp nhất 53 quyết định (`Q1–Q53`) và chuẩn hóa 26 finding (`LC-AUD` + `V2-AUD` + `NEW-AUD`) mà không sửa đổi byte của bất kỳ bản cũ nào dưới đây.
+
+**Điểm bắt đầu cập nhật 30/10/2026:** [tổng kế hoạch bổ sung sau audit](2026-10-29-r2/MASTER_PLAN.md), [nghiên cứu và bàn giao](2026-10-29-r2/RESEARCH_AND_HANDOFF_REPORT.md), [28 gói DEV](2026-10-29-r2/execution/DEV_HANDOFF.md). Áp dụng cùng bản hợp nhất bên dưới; toàn bộ nguồn/bản cũ được giữ. Các finding chưa có patch/test runtime vẫn OPEN.
+
 **Bản điều phối hiện tại ngày 29/10/2026:** mở [tổng kế hoạch](2026-10-29/MASTER_PLAN.md), [START HERE](2026-10-29/START_HERE.md) và [báo cáo bàn giao](2026-10-29/INTEGRATION_AND_DEV_HANDOFF_REPORT.md). Nguồn V2/V3 và lời bàn giao được giữ nguyên tại [sources/2026-10-29](sources/2026-10-29/), có receipt và SHA từng tệp. Bộ local 20/10 phía dưới được giữ nguyên 216 tệp; các bổ sung UPG được đưa vào backlog mới, không bị thay bằng V3.
 
 Cập nhật ngày 20/10/2026 theo yêu cầu nâng cấp toàn bộ tài liệu và chuẩn bị phát triển.

@@ -1,0 +1,61 @@
+{
+  "version": "2026-10-30.r3",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "CROSS_GENERATION_AUDIT_LEDGER.json",
+      "bytes": 12640,
+      "sha256": "0e6b1dd9f5f246cac1976e194a1ee2653482fe03f79f8ecfe76a8792561f4d25"
+    },
+    {
+      "path": "MASTER_PLAN_RECONCILED.md",
+      "bytes": 10580,
+      "sha256": "d7f2bddecb061e34f8dca08758d94975c1e8b20c127397e4a157846b135a27d1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2233,
+      "sha256": "36c9027b2104c9e926d5ca2d2ce053cc00146c457c310db9fd7f4d6473e760a7"
+    },
+    {
+      "path": "backend/API_WORK_QUEUE_R3.json",
+      "bytes": 496627,
+      "sha256": "c68527b7820e8efe954fb42c99b5953ec6f787d0426398cbe45e1e80ac19ef6d"
+    },
+    {
+      "path": "backend/CONTRACT_EXAMPLES_R3.json",
+      "bytes": 71645,
+      "sha256": "ac6eb370634a507e8893f455b7b780605743f2c38a33c303362673bde9949742"
+    },
+    {
+      "path": "backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "bytes": 221042,
+      "sha256": "97a67fef93133633f3f54500ac49b5add8958f0b29d9c42306f1db66abc216b8"
+    },
+    {
+      "path": "backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md",
+      "bytes": 9417,
+      "sha256": "da704d203b3784ee9adc35d81149ad52c7e435dc5c0e5d5203a8a13dd5449bd0"
+    },
+    {
+      "path": "evidence/VERIFICATION_R3.json",
+      "bytes": 24196,
+      "sha256": "437fd7b9fe72546b7111302685bea2856c5dac899202587c8d244e44ea34400b"
+    },
+    {
+      "path": "execution/BACKLOG_316_NORMALIZED.json",
+      "bytes": 1074776,
+      "sha256": "894b1c32afad2c0e05d70e0f0629f26e05db133d565cadf5913810b9c71ab9fa"
+    },
+    {
+      "path": "execution/DECISION_LEDGER_UNIFIED.json",
+      "bytes": 60897,
+      "sha256": "0e7126eb0f733f9ec5f5efe5568fe1555fac735a680ee6b502262fbb2c6f5cc6"
+    },
+    {
+      "path": "execution/SPRINT_EXECUTION_QUEUE.json",
+      "bytes": 35071,
+      "sha256": "0256f9bc7d04991b8f1fc4277dee8e66f05a3987d30fc1c2f4596ee4ebde4414"
+    }
+  ]
+}

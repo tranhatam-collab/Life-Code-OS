@@ -1,0 +1,38 @@
+[
+  {
+    "earlier_observation": "r2 không được tích hợp đầy đủ vào V3 standalone",
+    "current_status": "ADDRESSED_IN_CANONICAL_PLAN",
+    "basis": "new MASTER_PLAN + DOCUMENT_AUTHORITY preserve r2, 16 UPG and stronger schemas",
+    "remaining": "not independently byte-audited all216r2 remote files"
+  },
+  {
+    "earlier_observation": "remote chưa có nhánh nâng cấp đầy đủ",
+    "current_status": "SUPERSEDED_BY_NEW_PUSH",
+    "basis": "a0a3bd64 parent336ef35a, confirmed commit exists",
+    "remaining": "deployed SHA unverified"
+  },
+  {
+    "earlier_observation": "profile read không kiểm owner",
+    "current_status": "SOURCE_FIX_PRESENT",
+    "basis": "session required; path ID must equal session.user_id",
+    "remaining": "authentication hash fallback blocks trust in session"
+  },
+  {
+    "earlier_observation": "report result_id không theo owner",
+    "current_status": "SOURCE_FIX_PRESENT",
+    "basis": "WHERE id = ? AND user_id = ?",
+    "remaining": "full grants/entitlement/method release still separate"
+  },
+  {
+    "earlier_observation": "session start tin user_id client",
+    "current_status": "SOURCE_FIX_PRESENT",
+    "basis": "existing user_id requires bearer and server session principal",
+    "remaining": "anonymous intake elsewhere, hash flaw and legacy auth design"
+  },
+  {
+    "earlier_observation": "P0 dependencies/gate/schema diluted across versions",
+    "current_status": "ADDRESSED_AT_PLAN_LAYER",
+    "basis": "new integration report records six P0 corrections, 674 decision predicates, 9 rich schemas, FPOS retained",
+    "remaining": "concrete task dispatch/provider/runtime receipts not implied"
+  }
+]

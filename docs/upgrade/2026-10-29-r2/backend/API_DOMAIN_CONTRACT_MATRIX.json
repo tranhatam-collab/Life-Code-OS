@@ -1,0 +1,1693 @@
+{
+  "status": "DESIGN_PROPOSAL_ONLY",
+  "date": "2026-10-30",
+  "scope": "86 operations outside the 13-operation typed L1 slice",
+  "wire_schemas_generated": false,
+  "runtime_tests_run": false,
+  "common_requirements": [
+    "Default authenticated with action/resource/field/purpose checks; only explicitly public DTOs are public.",
+    "All body/query/path/header fields need final JSON Schema, bounds and unknown-field policy before codegen.",
+    "Mutations require CSRF for cookie auth and actor/action-scoped idempotency; webhooks instead use provider signatures and durable inbox keys.",
+    "List endpoints require stable cursor scoping and bounded limits; even retries and cache reads recheck current access.",
+    "Use Problem errors and route-specific 401/403/404/409/412/422/429/503 semantics; do not disclose hidden resources.",
+    "Acceptance cases here are planned, not executed; add positive and negative wire fixtures, race tests and real adapter receipts."
+  ],
+  "contracts": [
+    {
+      "operation_id": "health",
+      "http_method": "get",
+      "path": "/health",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "work_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "request_proposal": "Không nhận dữ liệu người dùng",
+      "response_proposal": "200 {status:ok}; 503 {status:degraded}",
+      "business_invariant": "Public chỉ trả liveness; readiness có dependency details thuộc đường vận hành riêng",
+      "distinct_acceptance_case": "DB lỗi không lộ binding, stack hoặc secret trong response",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "catalog",
+      "http_method": "get",
+      "path": "/catalog",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "work_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "request_proposal": "locale; cursor; limit 1..100",
+      "response_proposal": "200 items {product_id,release_id,title,availability}; next_cursor",
+      "business_invariant": "Chỉ catalog đã công bố; giá phải gắn price_version và currency nếu đã duyệt, chưa duyệt để unavailable",
+      "distinct_acceptance_case": "Catalog locale chưa có bản dịch không tự ghép nội dung từ bản draft",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "methods",
+      "http_method": "get",
+      "path": "/methods",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "work_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "request_proposal": "locale; cursor; limit 1..100",
+      "response_proposal": "200 items {method_id,release_id,state,input_requirements}; next_cursor",
+      "business_invariant": "Public DTO chỉ metadata được phép; entitlement và rights quyết định chi tiết",
+      "distinct_acceptance_case": "Method frozen không còn xuất hiện như available_to_compute",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "methodDetail",
+      "http_method": "get",
+      "path": "/methods/{methodId}",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "work_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "request_proposal": "methodId; release_id tùy chọn",
+      "response_proposal": "200 {method_id,release_id,input_requirements,limitations,source_summary}",
+      "business_invariant": "Resolve một version cụ thể; không trả toàn văn có bản quyền từ metadata endpoint",
+      "distinct_acceptance_case": "release_id không thuộc methodId bị từ chối",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "getLifeDomains",
+      "http_method": "get",
+      "path": "/lifetime/domains",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "work_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "request_proposal": "locale; catalog_release_id",
+      "response_proposal": "200 {release_id,domains:[{domain_id,label,description}]}",
+      "business_invariant": "Catalog public không chứa điểm, tên hay trạng thái người dùng",
+      "distinct_acceptance_case": "So sánh hai session cho cùng catalog không phát sinh dữ liệu cá nhân",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "login",
+      "http_method": "get",
+      "path": "/auth/login",
+      "domain": "identity",
+      "owner_role": "Security + Backend",
+      "work_packages": [
+        "AF-02",
+        "AF-07",
+        "AF-22"
+      ],
+      "request_proposal": "return_path thuộc allowlist; client_kind web/mobile/desktop",
+      "response_proposal": "302 redirect đến issuer đã cấu hình; cookie giao dịch ngắn hạn",
+      "business_invariant": "Authorization code + PKCE S256; transaction gắn browser/client và issuer; không nhận issuer URL tùy ý",
+      "distinct_acceptance_case": "return_path sang domain lạ và scheme tự chọn bị từ chối trước redirect",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "authCallback",
+      "http_method": "get",
+      "path": "/auth/callback",
+      "domain": "identity",
+      "owner_role": "Security + Backend",
+      "work_packages": [
+        "AF-02",
+        "AF-07",
+        "AF-22"
+      ],
+      "request_proposal": "code; state; issuer response theo adapter",
+      "response_proposal": "303 về return_path đã lưu; tạo session mới bằng Set-Cookie",
+      "business_invariant": "Consume transaction một lần, kiểm state/PKCE/issuer và OIDC token qua thư viện; xoay session, không log code",
+      "distinct_acceptance_case": "Replay callback, sai issuer hoặc sai verifier không tạo account/session",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "logout",
+      "http_method": "post",
+      "path": "/auth/logout",
+      "domain": "identity",
+      "owner_role": "Security + Backend",
+      "work_packages": [
+        "AF-02",
+        "AF-07",
+        "AF-22"
+      ],
+      "request_proposal": "Body rỗng; CSRF header; session cookie",
+      "response_proposal": "204 và cookie hết hạn",
+      "business_invariant": "Thu hồi session hiện tại trước response; IdP global logout là năng lực riêng, không ngầm hứa đăng xuất mọi thiết bị",
+      "distinct_acceptance_case": "Tab khác dùng session đã logout nhận 401 kể cả cache hit",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "subjects",
+      "http_method": "get",
+      "path": "/subjects",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "work_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "request_proposal": "cursor; limit 1..100; filter theo quyền",
+      "response_proposal": "200 items {subject_id,display_name,subject_kind,status,head_profile_version_id}; next_cursor",
+      "business_invariant": "Account chỉ thấy subject có quyền; field projection không mở rộng qua list",
+      "distinct_acceptance_case": "Cursor của account A không đọc trang subject của B",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "subject",
+      "http_method": "get",
+      "path": "/subjects/{subjectId}",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "work_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId",
+      "response_proposal": "200 Subject cùng ETag current head",
+      "business_invariant": "Quyền subject.read; status deleting vẫn chỉ trả trạng thái tối thiểu cho chủ thể có quyền",
+      "distinct_acceptance_case": "Thu hồi grant giữa list và detail làm detail bị từ chối",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "overview",
+      "http_method": "get",
+      "path": "/subjects/{subjectId}/overview",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "work_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; product_scope",
+      "response_proposal": "200 {profile_version_id,available_sections,coverage,latest_visible_report_ids}",
+      "business_invariant": "Overview là projection có provenance; không tạo điểm LCI từ số trường đã điền",
+      "distinct_acceptance_case": "Thiếu dữ liệu không tự trở thành coverage 100 hoặc điểm tâm lý",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "observations",
+      "http_method": "get",
+      "path": "/subjects/{subjectId}/observations",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "work_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; from/to date; cursor; limit 1..100",
+      "response_proposal": "200 observation items và next_cursor",
+      "business_invariant": "Gắn source_kind, observed_at, recorded_at, field scope; không trộn self_report với verified observation",
+      "distinct_acceptance_case": "Hai quan sát mâu thuẫn vẫn được giữ cùng nguồn và thời điểm",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "observation",
+      "http_method": "post",
+      "path": "/subjects/{subjectId}/observations",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "work_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "request_proposal": "observed_at ISO; observation_type thuộc registry; value theo type; source_note tối đa 1000 ký tự",
+      "response_proposal": "201 {observation_id,subject_id,source_kind,observed_at,recorded_at,version}",
+      "business_invariant": "Source kind do server xác định từ kênh; sửa sai tạo superseding record, không sửa lịch sử im lặng",
+      "distinct_acceptance_case": "Client gửi verified_source flag không nâng cấp nguồn tự khai",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "questionnaireResponse",
+      "http_method": "post",
+      "path": "/subjects/{subjectId}/questionnaire-responses",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "work_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "request_proposal": "instrument_release_id; answers [{item_id,value}]; completed_at; purpose_id",
+      "response_proposal": "201 {response_id,instrument_release_id,missing_item_ids,scoring_state}",
+      "business_invariant": "Quyền instrument/translation; item IDs duy nhất, range theo release; thiếu item theo manual, không tự bù trung bình",
+      "distinct_acceptance_case": "Item đảo chiều và item thiếu có expected score độc lập; sai locale release bị từ chối",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "plans",
+      "http_method": "get",
+      "path": "/subjects/{subjectId}/plans",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "work_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; cursor; limit 1..100; status filter",
+      "response_proposal": "200 plan summaries {plan_id,report_id,goal_text,action_counts}; next_cursor",
+      "business_invariant": "Chỉ plan cùng subject và quyền hiện tại; không suy done từ số ngày đã trôi",
+      "distinct_acceptance_case": "Report bị withdraw không xóa nhật ký hành động nhưng đánh dấu nguồn không còn hiệu lực",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "timeline",
+      "http_method": "get",
+      "path": "/subjects/{subjectId}/timeline",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "work_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; from/to; cursor; limit 1..100",
+      "response_proposal": "200 events {event_id,event_kind,observed_at,source_ref,uncertainty}; next_cursor",
+      "business_invariant": "Timeline v2 là sự kiện có nguồn, phân biệt dự kiến với đã xảy ra; không gọi legacy score path",
+      "distinct_acceptance_case": "Ngày sinh không đầy đủ không tạo ngày sự kiện hoặc dự báo giả",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "resolveHypotheses",
+      "http_method": "post",
+      "path": "/subjects/{subjectId}/hypotheses/resolve",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "work_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; selected_hypothesis_id; base_version_id; evidence_refs; reason",
+      "response_proposal": "201 {profile_version_id,resolution_id,supersedes}",
+      "business_invariant": "Quyền sửa hồ sơ, CAS current head; giả thuyết đã chọn vẫn giữ nguồn và alternatives; không chọn bằng độ hấp dẫn report",
+      "distinct_acceptance_case": "Concurrent resolution chỉ một CAS thắng, lần thua không tạo version mồ côi",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "consents",
+      "http_method": "get",
+      "path": "/subjects/{subjectId}/consents",
+      "domain": "consent_and_policy",
+      "owner_role": "Privacy + Security + Backend",
+      "work_packages": [
+        "AF-07",
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; purpose_id tùy chọn; cursor",
+      "response_proposal": "200 consent decisions {decision_id,purpose_id,notice_version,decision,recorded_at}; next_cursor",
+      "business_invariant": "Hiển thị lịch sử và effective state riêng; mua hàng không đồng nghĩa chấp thuận mọi mục đích",
+      "distinct_acceptance_case": "Notice version mới không sửa decision lịch sử",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "consentDecision",
+      "http_method": "post",
+      "path": "/subjects/{subjectId}/consents",
+      "domain": "consent_and_policy",
+      "owner_role": "Privacy + Security + Backend",
+      "work_packages": [
+        "AF-07",
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "purpose_id; notice_version; decision grant/withdraw; locale",
+      "response_proposal": "201 {decision_id,effective_state,recorded_at}",
+      "business_invariant": "Actor đủ tư cách quyết định cho subject; withdrawal tạo event và vô hiệu hóa tác vụ liên quan",
+      "distinct_acceptance_case": "Retry withdrawal không tạo hai hiệu ứng; job đang chờ phải recheck",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "grants",
+      "http_method": "get",
+      "path": "/subjects/{subjectId}/grants",
+      "domain": "consent_and_policy",
+      "owner_role": "Privacy + Security + Backend",
+      "work_packages": [
+        "AF-07",
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; cursor; limit 1..100",
+      "response_proposal": "200 grants {grant_id,grantee_id,purpose_id,field_ids,expires_at,state}; next_cursor",
+      "business_invariant": "Danh sách grant chỉ owner hoặc người quản trị có phạm vi; không lộ grant của subject khác",
+      "distinct_acceptance_case": "Delegate không đọc được toàn bộ danh bạ người nhận nếu chỉ có quyền một trường",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "grant",
+      "http_method": "post",
+      "path": "/subjects/{subjectId}/grants",
+      "domain": "consent_and_policy",
+      "owner_role": "Privacy + Security + Backend",
+      "work_packages": [
+        "AF-07",
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "grantee_id; purpose_id; field_ids không trùng; actions; expires_at bắt buộc",
+      "response_proposal": "201 {grant_id,state,expires_at,authorization_version}",
+      "business_invariant": "Grantor chỉ cấp tập con quyền mình có; deny unknown field/action; expiry tương lai, hữu hạn theo policy",
+      "distinct_acceptance_case": "Field wildcard, ngày hết hạn sai và quyền vượt grantor đều bị từ chối",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "revokeGrant",
+      "http_method": "delete",
+      "path": "/grants/{grantId}",
+      "domain": "consent_and_policy",
+      "owner_role": "Privacy + Security + Backend",
+      "work_packages": [
+        "AF-07",
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "grantId; If-Match version",
+      "response_proposal": "204",
+      "business_invariant": "Revoke idempotent cho actor có quyền; transaction tăng authorization version và outbox invalidation",
+      "distinct_acceptance_case": "URL tải đã tạo trước revoke không còn cho tải tại proxy kiểm quyền",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "cancelAnalysis",
+      "http_method": "post",
+      "path": "/analysis-runs/{runId}/cancel",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "runId; reason_code user_cancel/superseded",
+      "response_proposal": "200 {run_id,status,cancellation_requested_at}",
+      "business_invariant": "queued chuyển cancelled; running đặt cancellation_requested; terminal giữ terminal và trả no-op; không hứa đã dừng ngay",
+      "distinct_acceptance_case": "Cancel đua worker completion không publish kết quả sau khi quyền bị thu hồi",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "methodResult",
+      "http_method": "get",
+      "path": "/results/{resultId}",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "resultId",
+      "response_proposal": "200 MethodResult với calculation theo method release",
+      "business_invariant": "Recheck subject/profile/result ownership và release state; output validate canonical schema",
+      "distinct_acceptance_case": "Result thuộc subject B không được đọc bằng run của A",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "jobStatus",
+      "http_method": "get",
+      "path": "/jobs/{jobId}",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "jobId",
+      "response_proposal": "200 {job_id,job_type,state,progress_stage,failure_code,updated_at}",
+      "business_invariant": "Ánh xạ owner từ job server; progress stage không giả phần trăm; bỏ payload riêng tư khỏi error",
+      "distinct_acceptance_case": "Worker exception chứa DOB/SQL được thay bằng failure_code",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "compareRuns",
+      "http_method": "post",
+      "path": "/analysis-runs/compare",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "run_ids đúng 2; comparison_scope; purpose_id",
+      "response_proposal": "200 {left_run_id,right_run_id,input_changes,release_changes,result_differences,limitations}",
+      "business_invariant": "Quyền cả hai run; cùng subject, không đổi unit/variant ngầm",
+      "distinct_acceptance_case": "Hai method releases không tương thích trả incomparable thay vì một điểm chênh lệch",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "runTrace",
+      "http_method": "get",
+      "path": "/analysis-runs/{runId}/trace",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "runId; cursor; limit 1..100",
+      "response_proposal": "200 steps {step_id,rule_id,input_refs,output_refs,version}; next_cursor",
+      "business_invariant": "Trace lọc theo field grants và rights; không trả raw prompt/secret",
+      "distinct_acceptance_case": "Quyền result summary không tự cho xem mọi input trong trace",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "runDependencies",
+      "http_method": "get",
+      "path": "/analysis-runs/{runId}/dependencies",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "runId",
+      "response_proposal": "200 {run_id,nodes,edges,blocked_nodes}",
+      "business_invariant": "DAG có version/hash, chỉ dependency liên quan và được phép; cycle là lỗi thiết kế",
+      "distinct_acceptance_case": "Release bị freeze khiến node phụ thuộc hiện blocked, không chạy fallback khác variant",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "claimProvenance",
+      "http_method": "get",
+      "path": "/claims/{claimId}/provenance",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "claimId",
+      "response_proposal": "200 {claim_id,source_refs,rule_refs,input_refs,review_state,limitations}",
+      "business_invariant": "Citation không là quyền xem tài liệu gốc; mọi reference phải resolve có scope",
+      "distinct_acceptance_case": "Reference bị xóa trả redacted/tombstone hợp lệ, không dereference tài nguyên khác tenant",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "createAnalysisBundle",
+      "http_method": "post",
+      "path": "/analysis-bundles",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "subject_id; profile_version_id; method_release_ids 1..20; purpose_id; configuration_by_method",
+      "response_proposal": "202 {bundle_id,state:queued,job_id,child_run_ids}",
+      "business_invariant": "Server dựng DAG từ releases đã duyệt, quota dựa tổng child jobs; bundle không vượt quyền từng method",
+      "distinct_acceptance_case": "Một method không đủ quyền làm request bị từ chối toàn bộ trước enqueue",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "getAnalysisBundle",
+      "http_method": "get",
+      "path": "/analysis-bundles/{bundle_id}",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "bundle_id",
+      "response_proposal": "200 {bundle_id,state,children:[{run_id,state}],partial_reasons}",
+      "business_invariant": "Partial không được báo succeeded; result link recheck quyền từng child",
+      "distinct_acceptance_case": "Một child thất bại không bị thay bằng output mẫu",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "cancelAnalysisBundle",
+      "http_method": "post",
+      "path": "/analysis-bundles/{bundle_id}/cancel",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "bundle_id; reason_code",
+      "response_proposal": "200 {bundle_id,state,cancellation_requested_at}",
+      "business_invariant": "Propagate cancel tới child chưa terminal; outbox dedupe theo bundle và child",
+      "distinct_acceptance_case": "Retry cancel sau crash không enqueue thêm child hoặc tính phí lần hai",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "reports",
+      "http_method": "get",
+      "path": "/subjects/{subjectId}/reports",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "work_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; product_id tùy chọn; cursor; limit 1..100",
+      "response_proposal": "200 report summaries {report_id,revision_id,review_state,created_at}; next_cursor",
+      "business_invariant": "Chỉ report có quyền; draft/published/withdrawn tách rõ trong list",
+      "distinct_acceptance_case": "Người được chia sẻ published không nhìn thấy draft mới chưa review",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "reportRevisions",
+      "http_method": "get",
+      "path": "/reports/{reportId}/revisions",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "work_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "request_proposal": "reportId; cursor; limit 1..100",
+      "response_proposal": "200 revisions {revision_id,snapshot_digest,supersedes,review_state}; next_cursor",
+      "business_invariant": "Revision bất biến; historical access vẫn cần quyền hiện tại",
+      "distinct_acceptance_case": "Revision trước revoke không trở thành đường vòng xem dữ liệu đã thu hồi",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "review",
+      "http_method": "post",
+      "path": "/reports/{reportId}/reviews",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "work_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "request_proposal": "reportId; snapshot_digest; decision approve/request_changes; findings",
+      "response_proposal": "201 {review_id,snapshot_digest,reviewer_id,decision}",
+      "business_invariant": "Reviewer lấy từ actor; không tự review khi policy cần độc lập; review gắn đúng digest",
+      "distinct_acceptance_case": "Sửa snapshot sau review làm publish từ chối digest cũ",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "reviewReportV2",
+      "http_method": "post",
+      "path": "/reports/{reportId}/review",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "work_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "request_proposal": "reportId; snapshot_digest; decision approve/request_changes; findings",
+      "response_proposal": "201 cùng review receipt của endpoint reviews",
+      "business_invariant": "Hai đường review là alias có cùng policy/service; namespace idempotency chung theo hành động",
+      "distinct_acceptance_case": "Cùng key gửi qua cả hai alias chỉ tạo một review event",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "publish",
+      "http_method": "post",
+      "path": "/reports/{reportId}/publish",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "work_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "request_proposal": "reportId; snapshot_digest; review_ids; If-Match",
+      "response_proposal": "200 {report_id,published_revision_id,published_at}",
+      "business_invariant": "CAS draft đã review đúng digest; recheck grants/releases/content rights trước publish; không nhận approved=true",
+      "distinct_acceptance_case": "Freeze method giữa review và publish làm publish bị từ chối",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "withdrawReportV2",
+      "http_method": "post",
+      "path": "/reports/{reportId}/withdraw",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "work_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "request_proposal": "reportId; reason_code; affected_revision_ids; If-Match",
+      "response_proposal": "200 {report_id,state:withdrawn,withdrawal_receipt_id}",
+      "business_invariant": "Người có quyền withdraw; lưu lý do có kiểm soát, hủy access artifact và thông báo qua queue",
+      "distinct_acceptance_case": "Published link sau withdrawal trả trạng thái an toàn, không bản cache cũ",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "exportReport",
+      "http_method": "post",
+      "path": "/reports/{reportId}/exports",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "work_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "request_proposal": "reportId; revision_id; format pdf/docx/json; locale",
+      "response_proposal": "202 {job_id,artifact_id,state:queued}",
+      "business_invariant": "Render chỉ từ snapshot đã cho phép; content-type và escape đúng renderer; locale phải thuộc revision",
+      "distinct_acceptance_case": "Payload HTML/script trong note không thực thi khi render/export",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "downloadArtifact",
+      "http_method": "get",
+      "path": "/artifacts/{artifactId}/download",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "work_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "request_proposal": "artifactId",
+      "response_proposal": "200 stream với Content-Type, Content-Disposition và Cache-Control private/no-store",
+      "business_invariant": "Proxy kiểm quyền, artifact state, expiry và withdrawal trước stream; đường object storage không public",
+      "distinct_acceptance_case": "Replay URL sau revoke, đổi artifactId và HEAD/Range đều chịu cùng policy",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "order",
+      "http_method": "post",
+      "path": "/orders",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "work_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "product_release_id; price_version_id; quantity 1; territory_id",
+      "response_proposal": "201 {order_id,amount_minor,currency,price_version_id,state:pending,expires_at}",
+      "business_invariant": "Số tiền nguyên do server chốt theo price version; currency được hỗ trợ chính xác; eligibility chưa đủ thì deny",
+      "distinct_acceptance_case": "Client gửi amount/currency/discount tùy ý bị từ chối hoặc không được dùng làm authority",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "orderStatus",
+      "http_method": "get",
+      "path": "/orders/{orderId}",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "work_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "orderId",
+      "response_proposal": "200 {order_id,state,amount_minor,currency,payment_state,entitlement_state}",
+      "business_invariant": "Owner order; payment và entitlement có trạng thái riêng; chưa đối soát không gọi settled",
+      "distinct_acceptance_case": "Return URL success giả không đổi pending thành paid",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "checkout",
+      "http_method": "post",
+      "path": "/orders/{orderId}/checkout",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "work_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "orderId; payment_method_id thuộc allowlist",
+      "response_proposal": "201 {checkout_id,provider_id,redirect_url,expires_at}",
+      "business_invariant": "Một checkout còn hiệu lực cho order/key; endpoint provider do server cấu hình; không nhận arbitrary callback URL",
+      "distinct_acceptance_case": "Double-click không tạo hai payment intents; stale price order yêu cầu đặt lại",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "requestRefund",
+      "http_method": "post",
+      "path": "/orders/{orderId}/refund-requests",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "work_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "orderId; amount_minor; reason_code; note tối đa 1000 ký tự",
+      "response_proposal": "202 {refund_request_id,state:requested}",
+      "business_invariant": "Refund request không đồng nghĩa refunded; khóa tổng pending+completed không vượt captured refundable balance",
+      "distinct_acceptance_case": "Hai refund đồng thời không hoàn tiền vượt số đã thu; chargeback xử lý bằng trạng thái riêng",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "paymentWebhook",
+      "http_method": "post",
+      "path": "/webhooks/payments/{providerId}",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "work_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "providerId allowlist; raw body; signature và timestamp theo provider adapter",
+      "response_proposal": "200 sau durable inbox; 400 chữ ký/payload sai; 503 nếu không lưu được",
+      "business_invariant": "Unique provider/account/event_id; kiểm số tiền, currency, order và trạng thái tại reducer; không dùng cookie/CSRF người dùng",
+      "distinct_acceptance_case": "Duplicate, sai thứ tự, sai merchant, chữ ký sai và inbox commit fail không cấp entitlement sai",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "entitlements",
+      "http_method": "get",
+      "path": "/entitlements",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "work_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "product_id tùy chọn; cursor; limit 1..100",
+      "response_proposal": "200 {items:[{entitlement_id,product_release_id,state,valid_until}],next_cursor}",
+      "business_invariant": "Chỉ account hiện tại; entitlement không cấp grant đọc subject; refund/revoke được phản ánh",
+      "distinct_acceptance_case": "Có quyền sản phẩm nhưng không có subject grant vẫn không đọc report người khác",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "privacyExport",
+      "http_method": "post",
+      "path": "/subjects/{subjectId}/data-exports",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "work_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; scope field IDs; format json; reauth_reference",
+      "response_proposal": "202 {request_id,job_id,state:queued}",
+      "business_invariant": "Reauth gần đây, minimization theo quyền và nguồn; không gộp ghi chú riêng của người khác",
+      "distinct_acceptance_case": "Export đang chờ gặp revoke phải recompute scope hoặc hủy",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "deleteSubject",
+      "http_method": "post",
+      "path": "/subjects/{subjectId}/deletion-jobs",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "work_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; scope whole_subject; reauth_reference; confirmation_digest",
+      "response_proposal": "202 {request_id,job_id,state:queued}",
+      "business_invariant": "Tombstone/deny reads trước purge; retention hold minh bạch theo dữ liệu cụ thể, không silently mark complete",
+      "distinct_acceptance_case": "Restore backup phải áp tombstone trước mở traffic; thử đọc subject sau restore",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "deletionStatus",
+      "http_method": "get",
+      "path": "/deletion-jobs/{jobId}",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "work_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "jobId",
+      "response_proposal": "200 {request_id,job_id,state,completed_stores,pending_processors,retention_exceptions}",
+      "business_invariant": "completed chỉ khi receipts đủ theo graph; không chỉ do xóa bảng chính",
+      "distinct_acceptance_case": "Processor thất bại khiến state partial hoặc blocked, không completed",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "newDeletionV2",
+      "http_method": "post",
+      "path": "/privacy/deletion-requests",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "work_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "subject_id; scope; reauth_reference; confirmation_digest",
+      "response_proposal": "202 cùng request/job của deleteSubject",
+      "business_invariant": "Hai route deletion dùng cùng coordinator và idempotency scope; schema scope cần chốt trước mở rộng field deletion",
+      "distinct_acceptance_case": "Gọi hai route cho cùng subject/key không tạo hai purge graphs",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "deletionStatusV2",
+      "http_method": "get",
+      "path": "/privacy/deletion-requests/{requestId}",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "work_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "requestId",
+      "response_proposal": "200 cùng public status projection của deletionStatus",
+      "business_invariant": "Resolve request→job server; owner kiểm ở request và job",
+      "distinct_acceptance_case": "Request A không được dùng để đọc status job của B",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "syncOfflineBatch",
+      "http_method": "post",
+      "path": "/subjects/{subjectId}/offline-batches",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "work_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; device_id; batch_id; operations 1..100 mỗi op có op_id,base_version_id,type,payload",
+      "response_proposal": "200 {batch_id,results:[{op_id,status,server_version_id,error_code}],server_cursor}",
+      "business_invariant": "Private offline tắt ở v1; khi bật chỉ allowlisted observation/check-in, per-item atomic và dedupe; không last-write-wins cho hồ sơ",
+      "distinct_acceptance_case": "Replay batch, local clock sai, stale version và revoke giữa batch đều có kết quả riêng không double-write",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "newAutomation",
+      "http_method": "post",
+      "path": "/automations",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "work_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "request_proposal": "subject_id; template_id; schedule; timezone_id; purpose_id; delivery_channel; consent_reference",
+      "response_proposal": "201 {automation_id,state:active,next_run_at}",
+      "business_invariant": "Opt-in riêng; allowlisted template/channel, quota; DST policy rõ và occurrence key ổn định; message gửi chỉ theo quyền đã cấp",
+      "distinct_acceptance_case": "DST fold không gửi hai lần ngoài policy; job quá hạn không phát hàng loạt khi resume",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "stopAutomation",
+      "http_method": "delete",
+      "path": "/automations/{automationId}",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "work_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "request_proposal": "automationId",
+      "response_proposal": "204",
+      "business_invariant": "Stop idempotent, tăng generation để job đã enqueue không còn gửi; không hứa thu hồi thông báo đã gửi",
+      "distinct_acceptance_case": "Worker claim trước stop nhưng gửi sau stop phải recheck generation",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "ticket",
+      "http_method": "post",
+      "path": "/support/tickets",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "work_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "request_proposal": "subject_id tùy chọn; category; message tối đa 4000 ký tự; artifact_refs đã kiểm quyền",
+      "response_proposal": "201 {ticket_id,state:open,created_at}",
+      "business_invariant": "Support không mặc định được xem hồ sơ/report; attachment malware/content policy trước hiển thị",
+      "distinct_acceptance_case": "Ticket chứa token/DOB không bị ghi toàn bộ vào log hoặc analytics",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "ticketStatus",
+      "http_method": "get",
+      "path": "/support/tickets/{ticketId}",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "work_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "request_proposal": "ticketId",
+      "response_proposal": "200 {ticket_id,state,public_updates,updated_at}",
+      "business_invariant": "Requester và support được phân công; internal notes tách khỏi public projection",
+      "distinct_acceptance_case": "Người dùng không đọc được internal notes qua include hoặc field selection",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "cases",
+      "http_method": "get",
+      "path": "/practice/cases",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "request_proposal": "cursor; limit 1..100; case_state",
+      "response_proposal": "200 cases {case_id,display_label,state,grant_summary}; next_cursor",
+      "business_invariant": "Practitioner chỉ thấy case được cấp; credential chuyên gia không thay subject grant",
+      "distinct_acceptance_case": "Expired case grant loại case khỏi list và chặn detail",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "caseDetail",
+      "http_method": "get",
+      "path": "/practice/cases/{caseId}",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "request_proposal": "caseId",
+      "response_proposal": "200 {case_id,visible_subject_fields,report_refs,case_notes_projection}",
+      "business_invariant": "Phân biệt ghi chú practitioner và dữ liệu chia sẻ; quyền từng field/purpose còn hiệu lực",
+      "distinct_acceptance_case": "Practitioner A không xem note riêng của B trên cùng subject",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "courses",
+      "http_method": "get",
+      "path": "/academy/courses",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "request_proposal": "locale; cursor; limit 1..100",
+      "response_proposal": "200 {items:[{course_id,course_release_id,title,level,availability}],next_cursor}",
+      "business_invariant": "Catalog công bố khác nội dung bài học có license; không bắt mua mọi cấp trước để dùng cấp cao",
+      "distinct_acceptance_case": "Bản course draft và answer key không lọt vào catalog",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "assignment",
+      "http_method": "post",
+      "path": "/academy/assignments",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "request_proposal": "course_release_id; assignment_id; submission_artifact_id; attempt_key",
+      "response_proposal": "201 {submission_id,state:submitted,attempt_number}",
+      "business_invariant": "Enrollment, deadline và rubric cùng release; grader không nhận client score",
+      "distinct_acceptance_case": "Retry upload/submit không tăng attempt; artifact của học viên khác bị từ chối",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "verifyCertificate",
+      "http_method": "get",
+      "path": "/certificates/{certificateId}",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "request_proposal": "certificateId dạng token ngẫu nhiên không tuần tự",
+      "response_proposal": "200 {validity,course_release_id,issued_at,holder_display_opt_in}; 404 không public",
+      "business_invariant": "Verification metadata tối thiểu theo opt-in, trạng thái revoked/expired rõ; rate limit chống enumeration",
+      "distinct_acceptance_case": "Withdraw public display xóa tên khỏi verify response và cache",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "organizationOverview",
+      "http_method": "get",
+      "path": "/organizations/{organizationId}/overview",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "request_proposal": "organizationId; period; allowed_dimension filters",
+      "response_proposal": "200 {aggregate_release_id,metrics,suppressed_groups,limitations}",
+      "business_invariant": "Không xếp hạng cá nhân từ phương pháp biểu tượng; cohort threshold và chống differencing phải được review trước enable",
+      "distinct_acceptance_case": "Hai query chỉ khác một người không làm lộ giá trị cá nhân; nếu chưa có policy thì endpoint disabled",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "partner",
+      "http_method": "get",
+      "path": "/partners/{partnerId}",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "request_proposal": "partnerId",
+      "response_proposal": "200 {partner_id,public_profile,territories,credential_state}",
+      "business_invariant": "Public profile có consent; hợp đồng/commission/secret chỉ ở admin projection khác",
+      "distinct_acceptance_case": "Revoked credential không còn hiển thị như active dù cache còn bản trước",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "methodReleaseDraft",
+      "http_method": "post",
+      "path": "/admin/method-releases",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "method_id; source_refs; rule_bundle_digest; configuration_schema_ref; fixtures_digest; license_refs",
+      "response_proposal": "201 {release_id,state:draft}",
+      "business_invariant": "Chỉ role author; source rights/test/reviewer receipt cần riêng; tạo draft không cho phép compute production",
+      "distinct_acceptance_case": "Client gửi state=released bị từ chối",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "quality",
+      "http_method": "get",
+      "path": "/admin/quality",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "period; method_release_id tùy chọn; cursor",
+      "response_proposal": "200 {quality_counts,unresolved_findings,receipt_refs}; next_cursor",
+      "business_invariant": "Metrics phân biệt sampled/not_run/pass/fail; admin scope, không trả dữ liệu cá nhân trong samples",
+      "distinct_acceptance_case": "Không có test receipt thì quality là unknown, không 100%",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "operations",
+      "http_method": "get",
+      "path": "/admin/operations",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "period; service_scope",
+      "response_proposal": "200 {queue_health,incident_counts,restore_receipt_refs,release_refs}",
+      "business_invariant": "SRE scope; summary không chứa credentials, raw user payload hoặc tự tạo quyền deploy",
+      "distinct_acceptance_case": "Caller support role không xem privileged runtime config",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "previewMethod",
+      "http_method": "post",
+      "path": "/methods/{methodId}/preview",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "methodId; fixture_id thuộc curated synthetic set; release_id",
+      "response_proposal": "200 {preview_result,synthetic:true,limitations}",
+      "business_invariant": "Preview không nhận dữ liệu thật tự do; resource quotas, nonproduction release rõ",
+      "distinct_acceptance_case": "Đưa tên/DOB người thật vào extra field bị từ chối và không lưu",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "methodDependencies",
+      "http_method": "get",
+      "path": "/methods/{methodId}/dependencies",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "methodId; release_id",
+      "response_proposal": "200 {nodes:[{release_id,state}],edges,unresolved_dependencies}",
+      "business_invariant": "Version-pinned DAG; không tự lấy latest thay dependency bị thiếu",
+      "distinct_acceptance_case": "Cycle hoặc missing release giữ blocked, không flatten làm mất node",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "methodTestVectors",
+      "http_method": "get",
+      "path": "/methods/{methodId}/test-vectors",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "methodId; release_id; cursor; limit 1..100",
+      "response_proposal": "200 {items:[{fixture_id,input,expected,source_ref}],next_cursor}",
+      "business_invariant": "Chỉ fixture có quyền phân phối và synthetic/deidentified đã review",
+      "distinct_acceptance_case": "Fixture nhập từ nguồn hạn chế không được public dù method metadata public",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "releaseImpact",
+      "http_method": "get",
+      "path": "/operations/method-releases/{releaseId}/impact",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "releaseId; cursor; limit 1..100",
+      "response_proposal": "200 {affected_run_count,affected_report_count,visible_refs,next_cursor}",
+      "business_invariant": "Operator scope; phân trang IDs có kiểm quyền, tính closure dependencies không chỉ direct method",
+      "distinct_acceptance_case": "Freeze dependency cấp hai tìm được report phụ thuộc qua adapter",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "freezeMethod",
+      "http_method": "post",
+      "path": "/operations/method-releases/{releaseId}/freeze",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "releaseId; reason_code; incident_ref; If-Match",
+      "response_proposal": "200 {release_id,state:frozen,impact_job_id}",
+      "business_invariant": "Operator có quyền, append audit, block new compute và queue impact; unfreeze là quy trình riêng",
+      "distinct_acceptance_case": "Concurrent publish/compute sau freeze commit bị từ chối theo authorization/release version",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "getMethodSourceConflicts",
+      "http_method": "get",
+      "path": "/methods/{method_id}/source-conflicts",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "method_id; release_id; cursor",
+      "response_proposal": "200 {items:[{conflict_id,rule_key,variants,status,source_refs}],next_cursor}",
+      "business_invariant": "Conflict chưa resolve giữ nhiều variant; không hợp thức hóa bằng đa số website",
+      "distinct_acceptance_case": "Hai edition khác nhau không bị gộp thành một rule không nguồn",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "getMethodVersionHistory",
+      "http_method": "get",
+      "path": "/methods/{method_id}/versions",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "work_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "request_proposal": "method_id; cursor; limit 1..100",
+      "response_proposal": "200 {items:[{release_id,state,source_digest,change_summary}],next_cursor}",
+      "business_invariant": "Append-only lịch sử; version rollback không xóa nguồn/cảnh báo cũ",
+      "distinct_acceptance_case": "Frozen release vẫn có lịch sử nhưng không được coi usable",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "computeNumerologyFull",
+      "http_method": "post",
+      "path": "/numbers/numerology-full",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "work_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "request_proposal": "subject_id; profile_version_id; method_release_id; NumerologyConfig",
+      "response_proposal": "202 {run_id,state:queued}; result qua canonical analysis API",
+      "business_invariant": "Adapter của analyze, cùng idempotency/action/quota; không dùng demo dispatcher trực tiếp",
+      "distinct_acceptance_case": "all_digits và reduced_components của 1990-01-02 khác compound dưới master policy",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "computeBatCuc",
+      "http_method": "post",
+      "path": "/numbers/bat-cuc",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "work_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "request_proposal": "number_asset_id; asset_version_id; method_release_id; zero_five_policy strict/diagnostic_bridge",
+      "response_proposal": "202 {run_id,state:queued}; output giữ pairs/spans/coverage/missing_rules",
+      "business_invariant": "Giữ số dạng string, không bỏ leading zero; bridge là chẩn đoán, không nâng lên luận đoán đủ nguồn",
+      "distinct_acceptance_case": "12034 có coverage 2/4 trong base-pair mode; 150034 không âm thầm thành 134",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "computePsychomatrix",
+      "http_method": "post",
+      "path": "/numbers/psychomatrix",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "work_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "request_proposal": "subject_id; profile_version_id; method_release_id; variant_id",
+      "response_proposal": "202 {run_id,state:queued}; result {counts,derived_steps,variant_id,limitations}",
+      "business_invariant": "Mỗi variant có rule source và oracle riêng; label không thành chẩn đoán tâm lý",
+      "distinct_acceptance_case": "Count zero và missing ngày sinh khác nhau; variant chưa đủ nguồn trả unavailable",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "compareNumberAssets",
+      "http_method": "post",
+      "path": "/numbers/compare",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "work_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "request_proposal": "asset_version_ids 2..10; method_release_id; comparison_dimensions",
+      "response_proposal": "202 {run_id,state:queued}; pairwise results và comparability reasons",
+      "business_invariant": "Quyền từng asset; same release/policy; không xuất best-number hoặc tỷ lệ thành công thiếu evidence",
+      "distinct_acceptance_case": "Asset khác độ dài/coverage hiển thị hạn chế, không xếp hạng bằng tổng cặp thô",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "compareNameVariants",
+      "http_method": "post",
+      "path": "/names/compare",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "work_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "request_proposal": "subject_id; profile_version_id; candidates 2..10 có name_text và confirmed_mapping; method_release_id",
+      "response_proposal": "202 {run_id,state:queued}; per-variant traces và differences",
+      "business_invariant": "Cùng subject, DOB và policy; tên phương án không tự ghi đè tên hồ sơ",
+      "distinct_acceptance_case": "Đổi dấu/Unicode tương đương không làm tăng điểm do lỗi normalization",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "composeLifetime",
+      "http_method": "post",
+      "path": "/lifetime/compose",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "work_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "request_proposal": "subject_id; profile_version_id; run_ids; observation_ids; domain_ids; as_of_date",
+      "response_proposal": "202 {job_id,composition_id,state:queued}",
+      "business_invariant": "Tách sự kiện, chu kỳ theo quy ước và kế hoạch; không dự đoán tuổi thọ, bệnh hay chắc chắn sự kiện",
+      "distinct_acceptance_case": "Thiếu span policy trả partial với lý do, không tạo đủ timeline bằng text AI",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "getBatCucTable",
+      "http_method": "get",
+      "path": "/numbers/bat-cuc/table",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "work_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "request_proposal": "release_id; locale",
+      "response_proposal": "200 {table_release_id,pairs,zero_five_policy,source_refs,limitations}",
+      "business_invariant": "Quyền nguồn/release; 64 base pairs đủ identity, không chèn hai hệ mâu thuẫn vào một bảng",
+      "distinct_acceptance_case": "Toàn bộ 100 cặp chữ số có trạng thái defined/unmapped tường minh",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "resonanceSummaryV2",
+      "http_method": "get",
+      "path": "/subjects/{subjectId}/resonance/summary",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "work_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "request_proposal": "subjectId; profile_version_id; method_release_ids",
+      "response_proposal": "200 {supported_comparisons,incomparable_results,coverage,limitations}",
+      "business_invariant": "Không cộng các thang khác unit thành LCI/resonance score nếu chưa có mô hình được kiểm; read-only projection",
+      "distinct_acceptance_case": "Chỉ có symbolic outputs thì không xuất probability hoặc success_rate",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "countryPackReview",
+      "http_method": "post",
+      "path": "/admin/country-packs",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "country_id; pack_release_id; evidence_refs; decision; reviewer_scope",
+      "response_proposal": "201 {review_id,pack_release_id,decision,unresolved_gates}",
+      "business_invariant": "Review theo role và tài liệu có thời hạn; không tự tạo legal approval từ checkbox",
+      "distinct_acceptance_case": "Nguồn pháp lý hết hạn hoặc thiếu scope giữ release gate blocked",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "countryEligibility",
+      "http_method": "get",
+      "path": "/country-packs/{countryId}/eligibility",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "countryId; product_release_id; locale; subject_id tùy chọn khi cần quyền",
+      "response_proposal": "200 {eligible,gate_results,reason_codes,policy_release_id}",
+      "business_invariant": "Country chỉ là một điều kiện, còn age/data/source/processor/payment support; chưa biết trả pending",
+      "distinct_acceptance_case": "Unsupported currency/territory không tự chuyển quốc gia hay tỷ giá",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "getScopedProductEligibility",
+      "http_method": "get",
+      "path": "/products/{product_id}/eligibility",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "product_id; subject_id; purpose_id; territory_id",
+      "response_proposal": "200 {eligible,missing_inputs,missing_grants,blocked_releases,policy_release_id}",
+      "business_invariant": "Eligibility không đọc dữ liệu vượt grant và không tạo entitlement; chỉ liệt kê thiếu ở mức cần thiết",
+      "distinct_acceptance_case": "Người không có quyền subject không dùng endpoint để dò trường nhạy cảm đã tồn tại",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "createKnowledgeLegacyTransfer",
+      "http_method": "post",
+      "path": "/legacy-transfers",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "subject_id; recipient_id; scope_refs; trigger_policy_id; consent_reference",
+      "response_proposal": "201 {transfer_id,state:draft,pending_checks}",
+      "business_invariant": "Giai đoạn đầu chỉ draft, không tự giao dữ liệu vì lâu không đăng nhập; activation cần authority/identity/rights review",
+      "distinct_acceptance_case": "Giả mạo thông báo mất liên lạc hoặc tử vong không kích hoạt chuyển giao",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    },
+    {
+      "operation_id": "getTerritoryReleaseGates",
+      "http_method": "get",
+      "path": "/territories/{territory_id}/release-gates",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "work_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "request_proposal": "territory_id; product_release_id",
+      "response_proposal": "200 {territory_id,gate_states,evidence_refs,last_reviewed_at}",
+      "business_invariant": "Public chỉ summary; legal/contract evidence hạn chế; unknown hoặc expired không được coi pass",
+      "distinct_acceptance_case": "Một gate hết hạn làm eligibility unavailable dù các gate còn lại pass",
+      "contract_status": "SEMANTIC_PROPOSAL_REQUIRES_WIRE_SCHEMA_AND_REVIEW",
+      "codegen_ready": false,
+      "runtime_verified": false
+    }
+  ]
+}

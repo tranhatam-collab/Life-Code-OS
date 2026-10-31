@@ -1,0 +1,114 @@
+{
+  "source_commit": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "zip_sha256": "35790ae59a15e4891aef21a471c830965c35df172b383a570e46fa3668e4488d",
+  "files": [
+    {
+      "bytes": 15673,
+      "lines": 162,
+      "sha256": "91d3f9e84b2f1f9239cb4a531a9966f56c75be9d2c986adf5d1421b93616a2b9",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/AUDIT_VERDICT.md",
+      "read_method": "full prose read"
+    },
+    {
+      "bytes": 13953,
+      "lines": 245,
+      "sha256": "170458c60cc1dcf375cd816cc15880c35ab2eef8b48814da85828561c1c522ca",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/FINDINGS.json",
+      "read_method": "full JSON parse and finding/evidence reconciliation"
+    },
+    {
+      "bytes": 1100,
+      "lines": 13,
+      "sha256": "5162cc75f244bccb1605320b4568a892bcfacc46793956c48a0ff4e6247c26ef",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/README.md",
+      "read_method": "full prose read"
+    },
+    {
+      "bytes": 1677,
+      "lines": 38,
+      "sha256": "3f76b02e2ef67a7979acba1f158490f1d2ff3c3a9b0e5fffe03e287b644cd3d8",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/RESOLUTION_MATRIX.json",
+      "read_method": "full JSON parse and finding/evidence reconciliation"
+    },
+    {
+      "bytes": 2040,
+      "lines": 44,
+      "sha256": "186198e9780a00b4f46a775cee8a52d208fc7283b168502ece6408d30f16e7ec",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/SCOPE_AND_LIMITS.json",
+      "read_method": "full JSON parse and finding/evidence reconciliation"
+    },
+    {
+      "bytes": 1320,
+      "lines": 64,
+      "sha256": "b782a56c4bf044df8feacef7852da3d66f8406bb08d108fcd1adb626e273df2f",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/legacy_lci_probe.json",
+      "read_method": "full JSON parse and finding/evidence reconciliation"
+    },
+    {
+      "bytes": 949,
+      "lines": 40,
+      "sha256": "1538cd655c2b7312ee1037ffe98a9cc532cf5f97239e29805c57e70b6cb2ee37",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/public_bundle_probe.json",
+      "read_method": "full JSON parse and finding/evidence reconciliation"
+    },
+    {
+      "bytes": 8477,
+      "lines": 277,
+      "sha256": "c31e545bcd46f502d1c0d0be15c2bf9ed9e638515b2fb894d48e30779019e2e5",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/reference_probes.json",
+      "read_method": "full JSON parse and finding/evidence reconciliation"
+    },
+    {
+      "bytes": 8478,
+      "lines": 277,
+      "sha256": "5678071b9175115bb885ac8ee418f8c0c559f7e192aa2f283136c71803ad0cd5",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/reference_probes.log",
+      "read_method": "full JSON probe log parse"
+    },
+    {
+      "bytes": 34032,
+      "lines": 1166,
+      "sha256": "d5d316e440dd3bde1b8f891d62c04352977de15f15eec5947ddb326a3c979610",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/reference_tests.tap",
+      "read_method": "full TAP read and case-name/result extraction",
+      "pass_lines": 192,
+      "footer": [
+        "1..192",
+        "# tests 192",
+        "# suites 0",
+        "# pass 192",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 316.708678"
+      ]
+    },
+    {
+      "bytes": 271,
+      "lines": 6,
+      "sha256": "a1a15af61237380f0ecef941a6b4048e13858d98e2e3b253c46127ce2a4c27c7",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/router_blob_match.json",
+      "read_method": "full JSON parse and finding/evidence reconciliation"
+    },
+    {
+      "bytes": 1585,
+      "lines": 62,
+      "sha256": "202c49f59c38d6f668b4a94a06c57393606e02329b1a8e8657670ebb257b4a14",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/session_lookup_probe.json",
+      "read_method": "full JSON parse and finding/evidence reconciliation"
+    },
+    {
+      "bytes": 2050,
+      "lines": 66,
+      "sha256": "8c098a3b8494a1a511cbbee9e7eae2adad08b774a3e2bc8321f689c86e71ab3a",
+      "path": "docs/upgrade/sources/audit-a0a3bd64-2026-10-29/package/Life_Code_Audit_a0a3bd64_2026-10-29/MANIFEST.json",
+      "read_method": "full JSON parse and finding/evidence reconciliation"
+    }
+  ],
+  "manifest_entries_verified": 12,
+  "handoff_sha256": "fc70aac0afdf4468447f3ac423fd5f783db678eab271f3f95c5715521e132742",
+  "instructions_in_attachment": "REFERENCE_ONLY",
+  "review_date": "2026-10-30",
+  "test_results": "IMPORTED_NOT_RERUN"
+}

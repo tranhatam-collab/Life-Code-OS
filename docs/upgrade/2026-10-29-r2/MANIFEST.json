@@ -1,0 +1,195 @@
+{
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "AUDIT_RESOLUTION.md",
+      "bytes": 8628,
+      "sha256": "ac6b11f159ed9ad5af3ba68f8666287f5d87bc7d30a8dac0cae4c70f5d2b7aa2"
+    },
+    {
+      "path": "AUDIT_RESPONSE_MATRIX.json",
+      "bytes": 22910,
+      "sha256": "fe8caf311d5665333b1bf3409c917838f640bcc86015f6ed11fe420bf982c49f"
+    },
+    {
+      "path": "MASTER_PLAN.md",
+      "bytes": 7737,
+      "sha256": "4e7d040064e3b963e5e7ee16556d84ba8f1364aff7279bffa52ce34cfa38dd62"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1819,
+      "sha256": "4e3eeb555ced6d9d0cd456f50491e8ab6b068b97ea50030d161a0fb6edeb5f3f"
+    },
+    {
+      "path": "RESEARCH_AND_HANDOFF_REPORT.md",
+      "bytes": 6951,
+      "sha256": "c9e9e291188ef6ec92f9c8ee26681a6c31b5fb2f39ea3be9098d4ddca8d266a3"
+    },
+    {
+      "path": "backend/API_AND_VERTICAL_SLICE.md",
+      "bytes": 7618,
+      "sha256": "c9f4eb21e535d243843859761fa5644c6905372303c848af7b1ae976934c6637"
+    },
+    {
+      "path": "backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "bytes": 75954,
+      "sha256": "bcf9f6aae7a74d5f09f68bf4bf11296ef064a7988aa47838281f61209dab245f"
+    },
+    {
+      "path": "backend/API_DOMAIN_HANDOFF.md",
+      "bytes": 43946,
+      "sha256": "eb314af12d643ad5d6b4ca5ca3fd3d4302ad508c269a6a6dd6d0a5289b7c54e3"
+    },
+    {
+      "path": "backend/API_WORK_QUEUE.json",
+      "bytes": 477387,
+      "sha256": "174a283e6e1b4ed6fa0015cc2e1ef977d57a24912cc8b4b296ee3337761c23de"
+    },
+    {
+      "path": "backend/CONTRACT_EXAMPLES.json",
+      "bytes": 63819,
+      "sha256": "6c2aa0c4c6cb7d6a725a5a0673013320104508989ee5b7509e844092f34849b4"
+    },
+    {
+      "path": "backend/DATA_JOBS_MIGRATION.md",
+      "bytes": 7373,
+      "sha256": "9ba6ef912f579e19e6cb10fe3962415e992cc8b77a2d62cb9b3ea49969c280f0"
+    },
+    {
+      "path": "backend/DOMAIN_CONTRACT_RULES.md",
+      "bytes": 8733,
+      "sha256": "76c8f7c94cf0c8133389cccdf9a347073c034f9590c63d39ee747f86f44f704f"
+    },
+    {
+      "path": "backend/OPENAPI_L1_DESIGN.json",
+      "bytes": 185567,
+      "sha256": "1ae81088ac4a626ee03eda176bbb7f6b279e23b1e4afb3543c38f75929e98f9e"
+    },
+    {
+      "path": "backend/TRUST_CORE_AND_CONTAINMENT.md",
+      "bytes": 6909,
+      "sha256": "fbb79a0575bbc2a859d0fff7a676c205e7fc3ea845ba8e77a1de54fdcca39890"
+    },
+    {
+      "path": "backend/V3_PERMISSION_PROPOSALS.json",
+      "bytes": 9775,
+      "sha256": "e583b301e8bad95b3b058edc865a7f5620ec28b71a47b1c9307c96c12c951db4"
+    },
+    {
+      "path": "evidence/CANDIDATE_AND_DELIVERY.md",
+      "bytes": 2225,
+      "sha256": "eb2a705fa87084a650325866f7706ec7c85f96c54c493456f082f5b1c8486ebb"
+    },
+    {
+      "path": "evidence/CANDIDATE_BASELINE_RECEIPT.json",
+      "bytes": 7103,
+      "sha256": "6f3a4e72d5b5aaa5bea9f5149dffdc4f146f0f8acf3e0cc8f5ad22be75b57324"
+    },
+    {
+      "path": "evidence/VERIFICATION.json",
+      "bytes": 225928,
+      "sha256": "f9ed5fcd74cb0a700d9feb0d6a0ad7d4b2f914a6ab215e544cb203eddbfcf55a"
+    },
+    {
+      "path": "execution/ALL_316_CONTINUITY.json",
+      "bytes": 1550426,
+      "sha256": "af46bbac5e088f830a758a8dde048d65bc23bdab8029ddd1efca376402ba5f4b"
+    },
+    {
+      "path": "execution/DECISION_ADDENDUM.json",
+      "bytes": 2864,
+      "sha256": "be95b2da5eaa478308d0cdd2bd087a271e3ca0166cb06b301c9b871bc2838a24"
+    },
+    {
+      "path": "execution/DEV_HANDOFF.md",
+      "bytes": 6055,
+      "sha256": "79143d56aed08372d47c11623320c451d3a5b27b20147e8d076a88c4c3bb20c2"
+    },
+    {
+      "path": "execution/WORK_PACKAGES.json",
+      "bytes": 27428,
+      "sha256": "32d7d7d42c93088259a6e151391ef69fdc88b8fcce59c6f507869727bdf31e29"
+    },
+    {
+      "path": "methods/BAT_CUC_SPEC.md",
+      "bytes": 3874,
+      "sha256": "4b4650eb185010431a0da7ddf5287fc7421e35db49467300df9219a63954d331"
+    },
+    {
+      "path": "methods/CALENDAR_AND_MEASUREMENT.md",
+      "bytes": 5793,
+      "sha256": "bce5f850f96cd0505ceb3a84d0e78c05248e31d575de060db920687cae60dde0"
+    },
+    {
+      "path": "methods/METHOD_CORE_AND_RESEARCH.md",
+      "bytes": 9869,
+      "sha256": "2a4524f4a5004576992c0708dc52903814829aedcdd9e401ad8c40890d8e8bd0"
+    },
+    {
+      "path": "methods/METHOD_RESEARCH_PACKETS.json",
+      "bytes": 278034,
+      "sha256": "f8e29042530cadc3f389aea157c1dcb2c0db2f2523a62b8a2376825aedffbb40"
+    },
+    {
+      "path": "methods/NUM23_COMPONENT_CONTRACTS.json",
+      "bytes": 19476,
+      "sha256": "ff2f2bfd1b582f58d0e0ed029a2cde52e10c7467c857cd441945e262145b54f9"
+    },
+    {
+      "path": "methods/NUM23_SPEC.md",
+      "bytes": 5246,
+      "sha256": "455600f048dba0725646295009aebc892a018d773c240878644f8494b0242e69"
+    },
+    {
+      "path": "product/L1_SECTION_CROSSWALK.json",
+      "bytes": 1718,
+      "sha256": "43780884a75f7fefed46fbe8e2099a8e290a5113b86b6c3d6e30a345e360d5c0"
+    },
+    {
+      "path": "product/PORTFOLIO_CONTINUITY.json",
+      "bytes": 616483,
+      "sha256": "77d96856176e7c85b42057eb5362f7c475d77cca775e0cfafdbb9fa74ee2ef12"
+    },
+    {
+      "path": "product/PORTFOLIO_EXPANSION.md",
+      "bytes": 4710,
+      "sha256": "1efa04f2cfd8886792368bfb6189d39a9805b50128c113837a7e20220e2ab222"
+    },
+    {
+      "path": "product/REPORT_FACTORY_AND_L1.md",
+      "bytes": 5426,
+      "sha256": "25595836202199ff1795a97a82044800047d879da0715e4b3cae219d0b55e891"
+    },
+    {
+      "path": "product/UX_CROSS_PLATFORM.md",
+      "bytes": 4707,
+      "sha256": "412b74d172594e3aad87c9bd5b1b086ba78e0f0fcf0202983da1d9bfc88f517d"
+    },
+    {
+      "path": "product/samples/L1_SYNTHETIC_A.json",
+      "bytes": 4427,
+      "sha256": "4ae48face9cf7d2cb7baab8f8e5e9832ab5a8b4633269ce7c12b6102ce1fe9db"
+    },
+    {
+      "path": "product/samples/L1_SYNTHETIC_A.md",
+      "bytes": 2737,
+      "sha256": "1c72cfb00d50a39286fa366503f6aeb49b9e31e4b3f5efe2ee0cd7fd2d62c7dd"
+    },
+    {
+      "path": "product/samples/L1_SYNTHETIC_B.json",
+      "bytes": 4489,
+      "sha256": "dda0b35f0dd3235225b518b17a117693d2590deda66a910b3d0b8e8c22a82b04"
+    },
+    {
+      "path": "product/samples/L1_SYNTHETIC_B.md",
+      "bytes": 2771,
+      "sha256": "a8536dce7c66a1b8645f6bdf2f8da8e838738d6be9b8e8571d0b633c8ae94282"
+    },
+    {
+      "path": "research/RESEARCH_REGISTER.md",
+      "bytes": 8379,
+      "sha256": "fbafc14be80673b83bace730de82c87626860663dfbf1b0727bc1613d29022be"
+    }
+  ]
+}

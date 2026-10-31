@@ -1,5 +1,9 @@
 # Checklist — Khóa chuẩn trước khi code sâu
 
+**Bổ sung `2026-10-30.r3`:** nhận việc duy nhất theo [tổng kế hoạch hợp nhất `2026-10-30-r3`](upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md), [đặc tả P0 Containment](upgrade/2026-10-30-r3/backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md), [25 API lát cắt L1](upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json) và [sổ 26 finding](upgrade/2026-10-30-r3/CROSS_GENERATION_AUDIT_LEDGER.json). Thực thi code bắt buộc tạo nhánh sạch từ `main`, không gộp kho nén kế hoạch vào nhánh deploy.
+
+**Bổ sung 2026-10-30:** dùng [bàn giao sau audit](upgrade/2026-10-29-r2/execution/DEV_HANDOFF.md) và [14 finding](upgrade/2026-10-29-r2/AUDIT_RESOLUTION.md). Trước khi giao một slice phải kiểm semantic contract, source/variant, quyền, test âm tính và candidate. Schema examples hoặc số test portable không thay bằng chứng ứng dụng. 13 API L1 và 16 permission mapping mới là đề xuất cần review, không là runtime đã đóng.
+
 **Bổ sung 2026-10-29:** nhận việc theo [bộ bàn giao DEV hiện tại](upgrade/2026-10-29/START_HERE.md), [316 task contract](upgrade/2026-10-29/execution/TASK_DEV_CONTRACTS.json), [20 work order](upgrade/2026-10-29/execution/INTEGRATION_WORK_ORDERS.json) và [45 decision packet](upgrade/2026-10-29/execution/DECISION_EXECUTION_PACKETS.json). Dấu chọn lịch sử không thay receipt đúng candidate, quyền nguồn, kiểm thử âm tính, reviewer hoặc release gate. Khóa scope và file allowlist trước khi code; bộ tài liệu này chưa triển khai ứng dụng.
 
 **Bổ sung 2026-10-20:** checklist này giữ làm nguồn thiết kế cũ. Các dấu đã chọn phía dưới cần revalidation theo [bộ chuẩn bị dev hiện tại](upgrade/2026-10-20/00_Doc_truoc/DEV_START_HERE_2026-10-20.md), method/source/rights registry và FPOS gate mapping. Không dùng checklist cũ thay approval của baseline mới. Phạm vi supersede là lời khẳng định đã khóa/đã sẵn sàng; giữ nội dung và lịch sử kiểm tra cũ để truy vết.

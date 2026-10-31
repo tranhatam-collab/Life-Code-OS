@@ -1,0 +1,66 @@
+{
+  "commit": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "scope": "AUDIT_DOCUMENTS_AND_SYNTHETIC_RESULTS_ONLY",
+  "files": [
+    {
+      "path": "AUDIT_VERDICT.md",
+      "bytes": 15673,
+      "sha256": "91d3f9e84b2f1f9239cb4a531a9966f56c75be9d2c986adf5d1421b93616a2b9"
+    },
+    {
+      "path": "FINDINGS.json",
+      "bytes": 13953,
+      "sha256": "170458c60cc1dcf375cd816cc15880c35ab2eef8b48814da85828561c1c522ca"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1100,
+      "sha256": "5162cc75f244bccb1605320b4568a892bcfacc46793956c48a0ff4e6247c26ef"
+    },
+    {
+      "path": "RESOLUTION_MATRIX.json",
+      "bytes": 1677,
+      "sha256": "3f76b02e2ef67a7979acba1f158490f1d2ff3c3a9b0e5fffe03e287b644cd3d8"
+    },
+    {
+      "path": "SCOPE_AND_LIMITS.json",
+      "bytes": 2040,
+      "sha256": "186198e9780a00b4f46a775cee8a52d208fc7283b168502ece6408d30f16e7ec"
+    },
+    {
+      "path": "evidence/legacy_lci_probe.json",
+      "bytes": 1320,
+      "sha256": "b782a56c4bf044df8feacef7852da3d66f8406bb08d108fcd1adb626e273df2f"
+    },
+    {
+      "path": "evidence/public_bundle_probe.json",
+      "bytes": 949,
+      "sha256": "1538cd655c2b7312ee1037ffe98a9cc532cf5f97239e29805c57e70b6cb2ee37"
+    },
+    {
+      "path": "evidence/reference_probes.json",
+      "bytes": 8477,
+      "sha256": "c31e545bcd46f502d1c0d0be15c2bf9ed9e638515b2fb894d48e30779019e2e5"
+    },
+    {
+      "path": "evidence/reference_probes.log",
+      "bytes": 8478,
+      "sha256": "5678071b9175115bb885ac8ee418f8c0c559f7e192aa2f283136c71803ad0cd5"
+    },
+    {
+      "path": "evidence/reference_tests.tap",
+      "bytes": 34032,
+      "sha256": "d5d316e440dd3bde1b8f891d62c04352977de15f15eec5947ddb326a3c979610"
+    },
+    {
+      "path": "evidence/router_blob_match.json",
+      "bytes": 271,
+      "sha256": "a1a15af61237380f0ecef941a6b4048e13858d98e2e3b253c46127ce2a4c27c7"
+    },
+    {
+      "path": "evidence/session_lookup_probe.json",
+      "bytes": 1585,
+      "sha256": "202c49f59c38d6f668b4a94a06c57393606e02329b1a8e8657670ebb257b4a14"
+    }
+  ]
+}

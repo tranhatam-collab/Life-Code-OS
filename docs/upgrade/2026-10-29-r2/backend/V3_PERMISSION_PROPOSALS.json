@@ -1,0 +1,322 @@
+[
+  {
+    "operation_id": "computeNumerologyFull",
+    "action": "method.compute",
+    "resource": "subject_profile_version",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "computeBatCuc",
+    "action": "method.compute",
+    "resource": "number_asset",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "computePsychomatrix",
+    "action": "method.compute",
+    "resource": "subject_profile_version",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "compareNumberAssets",
+    "action": "number.compare",
+    "resource": "number_asset_set",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "compareNameVariants",
+    "action": "name.compare",
+    "resource": "subject_name_variant_set",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "composeLifetime",
+    "action": "timeline.compose",
+    "resource": "subject_event_set",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "createAnalysisBundle",
+    "action": "analysis_bundle.create",
+    "resource": "subject_profile_version",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "getAnalysisBundle",
+    "action": "analysis_bundle.read",
+    "resource": "analysis_bundle",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "cancelAnalysisBundle",
+    "action": "analysis_bundle.cancel",
+    "resource": "analysis_bundle",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "getMethodSourceConflicts",
+    "action": "method.source_conflicts.read",
+    "resource": "method_release",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "getBatCucTable",
+    "action": "method.table.read",
+    "resource": "method_release",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "getLifeDomains",
+    "action": "catalog.domains.read",
+    "resource": "public_domain_catalog",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": true
+  },
+  {
+    "operation_id": "getScopedProductEligibility",
+    "action": "product.eligibility.read",
+    "resource": "subject_product",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "createKnowledgeLegacyTransfer",
+    "action": "legacy_transfer.create",
+    "resource": "subject_knowledge_package",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "getTerritoryReleaseGates",
+    "action": "territory.release_gates.read",
+    "resource": "territory_pack",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  },
+  {
+    "operation_id": "getMethodVersionHistory",
+    "action": "method.history.read",
+    "resource": "method_release",
+    "status": "PROPOSED_MAPPING_NOT_RUNTIME_ENFORCED",
+    "constraints": [
+      "server resolves actor/tenant/resource ownership",
+      "purpose and field grants",
+      "method/content rights and release state",
+      "entitlement when required",
+      "recheck before side effect/readback"
+    ],
+    "client_authority_fields_forbidden": [
+      "tenant_id",
+      "owner_account_id",
+      "grant_approved",
+      "method_release_approved"
+    ],
+    "public_exception": false
+  }
+]

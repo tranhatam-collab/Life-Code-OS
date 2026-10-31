@@ -1,0 +1,277 @@
+[
+  {
+    "id": "AUD-01",
+    "method": "constructor",
+    "input": {
+      "score": 99,
+      "probability": 0.99
+    },
+    "expected": "METHOD_NOT_SUPPORTED",
+    "observed": {
+      "accepted": true,
+      "output": {
+        "score": 99,
+        "probability": 0.99
+      }
+    }
+  },
+  {
+    "id": "AUD-02",
+    "method": "toString",
+    "input": {},
+    "expected": "METHOD_NOT_SUPPORTED",
+    "observed": {
+      "accepted": true,
+      "output": "[object Object]"
+    }
+  },
+  {
+    "id": "AUD-03",
+    "method": "lifetime",
+    "input": {
+      "birth_date": "1990-01-02",
+      "as_of": "2026-10-29",
+      "events": [
+        {
+          "id": "event-a",
+          "date": "2020-01-02",
+          "title": "Synthetic event",
+          "domain": "work",
+          "probability": "0.99",
+          "score": 99,
+          "approved_model_release": "not_real"
+        }
+      ]
+    },
+    "expected": "Reject fields absent from closed input schema",
+    "observed": {
+      "accepted": true,
+      "output": [
+        {
+          "id": "event-a",
+          "date": "2020-01-02",
+          "title": "Synthetic event",
+          "domain": "work",
+          "probability": "0.99",
+          "score": 99,
+          "approved_model_release": "not_real",
+          "claim_type": "self_report"
+        }
+      ]
+    }
+  },
+  {
+    "id": "AUD-04",
+    "method": "all_in_one",
+    "input": {
+      "profile": [],
+      "selected": []
+    },
+    "expected": "Reject profile array, object required",
+    "observed": {
+      "accepted": true,
+      "output": {
+        "status": "REFERENCE_ONLY",
+        "missing": [],
+        "sections": [
+          {
+            "id": "identity",
+            "title": "Dữ liệu gốc và phạm vi",
+            "text": "Hồ sơ dùng tên và ngày do người nhập cung cấp. Giờ sinh chưa được cung cấp; không tự điền.",
+            "type": "self_report"
+          },
+          {
+            "id": "analysis",
+            "title": "Kết quả và giới hạn",
+            "text": "Đã tính 0 mô-đun tham chiếu. Các tổng, cặp số và ma trận là phép biến đổi dữ liệu, không phải bằng chứng về nội tâm hoặc biến cố.",
+            "type": "derived_metric"
+          },
+          {
+            "id": "timeline",
+            "title": "Dòng đời",
+            "text": "Lịch sử do người dùng kể, chu kỳ biểu tượng và kế hoạch được giữ thành các đường riêng. Các khoảng trống không được viết thành chuyện đời.",
+            "type": "guidance"
+          },
+          {
+            "id": "action",
+            "title": "Bước tiếp theo",
+            "text": "Chưa có mục tiêu: báo cáo không tự quyết định nhiệm vụ cuộc đời. Người dùng chọn một vấn đề muốn làm rõ trước.",
+            "type": "guidance"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "AUD-05",
+    "method": "all_in_one",
+    "input": {
+      "profile": {
+        "full_name": "AN BINH",
+        "birth_date": "1990-01-02",
+        "birth_time": "99:99"
+      },
+      "selected": [
+        "numerology"
+      ]
+    },
+    "expected": "Reject invalid birth time (not use as a known time)",
+    "observed": {
+      "accepted": true,
+      "output": {
+        "status": "REFERENCE_ONLY",
+        "identity": {
+          "id": "identity",
+          "title": "Dữ liệu gốc và phạm vi",
+          "text": "Hồ sơ dùng tên và ngày do người nhập cung cấp. Giờ được lưu để tham chiếu; chưa dùng cho các phép tính này.",
+          "type": "self_report"
+        }
+      }
+    }
+  },
+  {
+    "id": "AUD-06",
+    "method": "numerology_full",
+    "input": {
+      "full_name": "AN BINH",
+      "birth_date": "1990-01-02",
+      "owner_account_id": "foreign",
+      "score": 99
+    },
+    "expected": "Reject unknown fields according to closed schema",
+    "observed": {
+      "accepted": true,
+      "output": {
+        "status": "REFERENCE_ONLY",
+        "method_id": "LCV3-NUM23"
+      }
+    }
+  },
+  {
+    "id": "AUD-07",
+    "method": "all_in_one",
+    "input": {
+      "profile": {
+        "full_name": "AN BINH",
+        "birth_date": "1990-01-02"
+      },
+      "as_of": "2026-10-29",
+      "selected": [
+        "raw_matrix",
+        "bat_cuc"
+      ],
+      "number_sequence": "invalid"
+    },
+    "expected": "Diagnostic: one invalid module aborts entire bundle rather than producing per-module error",
+    "observed": {
+      "accepted": false,
+      "error": "INVALID_PHONE",
+      "message": "Không nhập máy lẻ, chữ hoặc ký tự không hỗ trợ."
+    }
+  },
+  {
+    "id": "AUD-08",
+    "expected": "Reader-facing narrative should explain subject-specific calculations, not just section count",
+    "observed": {
+      "identical_report_sections": true,
+      "sections": [
+        {
+          "id": "identity",
+          "title": "Dữ liệu gốc và phạm vi",
+          "text": "Hồ sơ dùng tên và ngày do người nhập cung cấp. Giờ sinh chưa được cung cấp; không tự điền.",
+          "type": "self_report"
+        },
+        {
+          "id": "analysis",
+          "title": "Kết quả và giới hạn",
+          "text": "Đã tính 3 mô-đun tham chiếu. Các tổng, cặp số và ma trận là phép biến đổi dữ liệu, không phải bằng chứng về nội tâm hoặc biến cố.",
+          "type": "derived_metric"
+        },
+        {
+          "id": "timeline",
+          "title": "Dòng đời",
+          "text": "Lịch sử do người dùng kể, chu kỳ biểu tượng và kế hoạch được giữ thành các đường riêng. Các khoảng trống không được viết thành chuyện đời.",
+          "type": "guidance"
+        },
+        {
+          "id": "action",
+          "title": "Bước tiếp theo",
+          "text": "Chưa có mục tiêu: báo cáo không tự quyết định nhiệm vụ cuộc đời. Người dùng chọn một vấn đề muốn làm rõ trước.",
+          "type": "guidance"
+        }
+      ],
+      "level_states": [
+        {
+          "level": 1,
+          "product_state": "DESIGN_CONTRACT_NOT_FULLY_IMPLEMENTED",
+          "report_in_this_demo": "FOUR_BLOCK_REFERENCE_PREVIEW",
+          "production_eligibility": "NOT_EVALUATED"
+        },
+        {
+          "level": 2,
+          "product_state": "DESIGN_CONTRACT_NOT_FULLY_IMPLEMENTED",
+          "report_in_this_demo": "NOT_GENERATED",
+          "production_eligibility": "NOT_EVALUATED"
+        },
+        {
+          "level": 3,
+          "product_state": "DESIGN_CONTRACT_NOT_FULLY_IMPLEMENTED",
+          "report_in_this_demo": "NOT_GENERATED",
+          "production_eligibility": "NOT_EVALUATED"
+        },
+        {
+          "level": 4,
+          "product_state": "DESIGN_CONTRACT_NOT_FULLY_IMPLEMENTED",
+          "report_in_this_demo": "NOT_GENERATED",
+          "production_eligibility": "NOT_EVALUATED"
+        },
+        {
+          "level": 5,
+          "product_state": "DESIGN_CONTRACT_NOT_FULLY_IMPLEMENTED",
+          "report_in_this_demo": "NOT_GENERATED",
+          "production_eligibility": "NOT_EVALUATED"
+        },
+        {
+          "level": 6,
+          "product_state": "DESIGN_CONTRACT_NOT_FULLY_IMPLEMENTED",
+          "report_in_this_demo": "NOT_GENERATED",
+          "production_eligibility": "NOT_EVALUATED"
+        },
+        {
+          "level": 7,
+          "product_state": "DESIGN_CONTRACT_NOT_FULLY_IMPLEMENTED",
+          "report_in_this_demo": "NOT_GENERATED",
+          "production_eligibility": "NOT_EVALUATED"
+        },
+        {
+          "level": 8,
+          "product_state": "DESIGN_CONTRACT_NOT_FULLY_IMPLEMENTED",
+          "report_in_this_demo": "NOT_GENERATED",
+          "production_eligibility": "NOT_EVALUATED"
+        },
+        {
+          "level": 9,
+          "product_state": "DESIGN_CONTRACT_NOT_FULLY_IMPLEMENTED",
+          "report_in_this_demo": "NOT_GENERATED",
+          "production_eligibility": "NOT_EVALUATED"
+        }
+      ]
+    }
+  },
+  {
+    "id": "AUD-09",
+    "expected": "Reject unlisted method through HTTP",
+    "observed": {
+      "status": 200,
+      "response": {
+        "request_id": "6091b13f-8861-4aa2-aa5c-8250c7b046d4",
+        "mode": "LOCAL_SYNTHETIC_DEMO",
+        "duration_ms": 0.025,
+        "data": {
+          "score": 99,
+          "probability": 0.99
+        }
+      }
+    }
+  }
+]

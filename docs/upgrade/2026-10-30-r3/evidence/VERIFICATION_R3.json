@@ -1,0 +1,816 @@
+{
+  "version": "2026-10-30.r3",
+  "scope": "CROSS_GENERATION_PLANNING_SCHEMA_AND_PRESERVATION_VERIFICATION",
+  "audited_baseline_sha": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "passed": 201,
+  "failed": 0,
+  "schema_vectors_tested": 50,
+  "runtime_revalidated": false,
+  "release_status": "HOLD",
+  "checks": [
+    {
+      "check": "historical manifest intact: 2026-10-20.r2 (215 files)",
+      "passed": true
+    },
+    {
+      "check": "historical manifest intact: V2-source (303 files)",
+      "passed": true
+    },
+    {
+      "check": "historical manifest intact: 2026-10-29.r1 (139 files)",
+      "passed": true
+    },
+    {
+      "check": "historical manifest intact: 2026-10-29-r2 (38 files)",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: .github/workflows/deploy-pages.yml",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: .github/workflows/deploy-worker.yml",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: api/server.cjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: engine/build-life-code-data.js",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: engine/core/lci.js",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: engine/core/risk-wealth-mission.js",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: engine/core/timeline.js",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: engine/data/life_code_data.json",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: engine/data/sample-input.json",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: engine/tests/smoke.cjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: scripts/contract-hardening-v1.cjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: scripts/deploy-pages.sh",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: scripts/prepare-pages.sh",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: scripts/rate-limit-smoke-v1.cjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: scripts/run-engine-v1.cjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: scripts/smoke-flow-v1.cjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: scripts/test-api-v1.cjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/migrations/001_create_tables.sql",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/migrations/002_create_sessions.sql",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/migrations/003_add_profile_metadata.sql",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/migrations/004_profile_advanced_and_session_meta.sql",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/migrations/005_rate_limit_and_audit.sql",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/migrations/006_alert_dispatch_logs.sql",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/migrations/007_session_token_hash_note.sql",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/src/engine.mjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/src/index.js",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/src/report.mjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/tests/report-smoke.mjs",
+      "passed": true
+    },
+    {
+      "check": "protected runtime byte unchanged: workers/life-code-api/wrangler.toml",
+      "passed": true
+    },
+    {
+      "check": "gitignore blocks node_modules symlinks",
+      "passed": true
+    },
+    {
+      "check": "all OpenAPI $refs resolve",
+      "passed": true
+    },
+    {
+      "check": "canonical schema preserved: Claim",
+      "passed": true
+    },
+    {
+      "check": "canonical schema preserved: Metric",
+      "passed": true
+    },
+    {
+      "check": "canonical schema preserved: ProfileVersion",
+      "passed": true
+    },
+    {
+      "check": "canonical schema preserved: MethodRelease",
+      "passed": true
+    },
+    {
+      "check": "canonical schema preserved: MethodResult",
+      "passed": true
+    },
+    {
+      "check": "canonical schema preserved: JobEnvelope",
+      "passed": true
+    },
+    {
+      "check": "canonical schema preserved: ReportSnapshot",
+      "passed": true
+    },
+    {
+      "check": "canonical schema preserved: ReleaseReceipt",
+      "passed": true
+    },
+    {
+      "check": "canonical schema preserved: Tail80Result",
+      "passed": true
+    },
+    {
+      "check": "25 unique typed L1 operations",
+      "passed": true
+    },
+    {
+      "check": "API_WORK_QUEUE_R3 preserves all 99 canonical operations",
+      "passed": true
+    },
+    {
+      "check": "25 typed L1 + 74 domain-specified partition 99 operations cleanly",
+      "passed": true
+    },
+    {
+      "check": "50 contract test vectors present",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-SubjectInput",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-ProfileInput",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-HypothesisInput",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-AnalysisInput",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-ReportInput",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-PlanInput",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-CheckinInput",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-Subject",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-ProfileVersion",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-Hypothesis",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-HypothesisPage",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-AnalysisRun",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-ResultPage",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-ReportAccepted",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-L1ReportSnapshot",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-Plan",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-Checkin",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-ReportDiff",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-L1MethodResult",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-array-profile",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-invalid-time",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-impossible-date",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-owner-injection",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-score-injection",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-Y-policy",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-four-actions",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-four-block-preview",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-unreviewed-publish",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-full-date-null",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-laundered-probability",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-output-score",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-symbolic-confidence",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-HealthStatus",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-HealthStatus-legacy-enabled",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-AuthChallengeResponse",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-AuthChallengeResponse-plain-pkce",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-SessionSummary-no-token-tail",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-SessionSummary-leaks-token-tail",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-SessionSummary-null-expires-at",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-SessionEstablishedResponse",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-SessionEstablishedResponse-raw-sha256-without-prefix",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-LogoutResponse",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-ConsentInput",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-ConsentInput-empty-fields",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-ConsentReceipt",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-GrantRevocationReceipt",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-DeletionRequestInput",
+      "passed": true
+    },
+    {
+      "check": "schema vector NEG-DeletionRequestInput-unconfirmed",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-DeletionJobStatus",
+      "passed": true
+    },
+    {
+      "check": "schema vector POS-Problem-401",
+      "passed": true
+    },
+    {
+      "check": "53 unified decisions Q1..Q53 with production_permission=False",
+      "passed": true
+    },
+    {
+      "check": "26 cross-generation findings all map to valid AF packages",
+      "passed": true
+    },
+    {
+      "check": "28 AF sprint packages form an acyclic DAG",
+      "passed": true
+    },
+    {
+      "check": "316 tasks strictly use list dependencies and form an acyclic DAG",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> MASTER_PLAN_RECONCILED.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> execution/DECISION_LEDGER_UNIFIED.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> execution/SPRINT_EXECUTION_QUEUE.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> execution/BACKLOG_316_NORMALIZED.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> CROSS_GENERATION_AUDIT_LEDGER.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> backend/API_WORK_QUEUE_R3.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> backend/CONTRACT_EXAMPLES_R3.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> ../2026-10-29-r2/methods/NUM23_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> ../2026-10-29-r2/methods/BAT_CUC_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> ../2026-10-29-r2/product/REPORT_FACTORY_AND_L1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> ../2026-10-29-r2/product/UX_CROSS_PLATFORM.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> execution/SPRINT_EXECUTION_QUEUE.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> execution/BACKLOG_316_NORMALIZED.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> ../sources/2026-10-11/",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> ../2026-10-20/",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> ../sources/2026-10-29/",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> ../2026-10-29/",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> ../sources/audit-a0a3bd64-2026-10-29/",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> ../2026-10-29-r2/",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> execution/DECISION_LEDGER_UNIFIED.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> backend/CONTRACT_EXAMPLES_R3.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> backend/API_WORK_QUEUE_R3.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> execution/DECISION_LEDGER_UNIFIED.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> execution/BACKLOG_316_NORMALIZED.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> execution/SPRINT_EXECUTION_QUEUE.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> CROSS_GENERATION_AUDIT_LEDGER.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md -> backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-30-r3/backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-30-r3/execution/SPRINT_EXECUTION_QUEUE.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-29-r2/MASTER_PLAN.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-29-r2/execution/DEV_HANDOFF.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-29/MASTER_PLAN.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-29/START_HERE.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-29/INTEGRATION_AND_DEV_HANDOFF_REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-29/DOCUMENT_AUTHORITY.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/README.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-20/00_Doc_truoc/DEV_START_HERE_2026-10-20.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> docs/upgrade/2026-10-20/00_Doc_truoc/DOCUMENT_AUTHORITY.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> ./docs/GIT_CLOUDFLARE_LIFECODE.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link README.md -> ./docs/GIT_CLOUDFLARE_LIFECODE.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link PROJECT_STATUS_MASTER.md -> docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link PROJECT_STATUS_MASTER.md -> docs/upgrade/2026-10-30-r3/backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link PROJECT_STATUS_MASTER.md -> docs/upgrade/2026-10-29-r2/MASTER_PLAN.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link PROJECT_STATUS_MASTER.md -> docs/upgrade/2026-10-29-r2/RESEARCH_AND_HANDOFF_REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link PROJECT_STATUS_MASTER.md -> docs/upgrade/2026-10-29/MASTER_PLAN.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link PROJECT_STATUS_MASTER.md -> docs/upgrade/2026-10-29/INTEGRATION_AND_DEV_HANDOFF_REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link PROJECT_STATUS_MASTER.md -> docs/upgrade/README.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link PROJECT_STATUS_MASTER.md -> ./docs/PRE_CODE_LOCK_CHECKLIST.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-30-r3/backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-30-r3/CROSS_GENERATION_AUDIT_LEDGER.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-29-r2/execution/DEV_HANDOFF.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-29-r2/AUDIT_RESOLUTION.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-29/START_HERE.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-29/execution/TASK_DEV_CONTRACTS.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-29/execution/INTEGRATION_WORK_ORDERS.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-29/execution/DECISION_EXECUTION_PACKETS.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> upgrade/2026-10-20/00_Doc_truoc/DEV_START_HERE_2026-10-20.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./GLOSSARY.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./DATA_MODEL.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./REPORT_LAYERS.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./schemas/engine-output-v1.schema.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./OUTPUT_CONTRACT_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./CORE_OUTPUT_CODES.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./LEVELS_ARCHITECTURE_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./REPORT_GENERATOR_ARCHITECTURE_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./ETHICS_GUARDRAILS_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./LCI_FORMULA_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./TIMELINE_ALGORITHM_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./RISK_WEALTH_MISSION_FORMULAS_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./AUTOMATIC_REPORT_APP_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./GLOSSARY.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./CORE_OUTPUT_CODES.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./LEVELS_ARCHITECTURE_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./REPORT_GENERATOR_ARCHITECTURE_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/PRE_CODE_LOCK_CHECKLIST.md -> ./OUTPUT_CONTRACT_V1.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-30-r3/MASTER_PLAN_RECONCILED.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-30-r3/README.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-30-r3/backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-30-r3/execution/SPRINT_EXECUTION_QUEUE.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-29-r2/MASTER_PLAN.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-29-r2/RESEARCH_AND_HANDOFF_REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-29-r2/execution/DEV_HANDOFF.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-29/MASTER_PLAN.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-29/START_HERE.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-29/INTEGRATION_AND_DEV_HANDOFF_REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> sources/2026-10-29/",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-20/README.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-20/INDEX.html",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-20/00_Doc_truoc/DEV_START_HERE_2026-10-20.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> sources/2026-10-11/",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> ../audit/",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/README.md -> 2026-10-20/00_Doc_truoc/DOCUMENT_AUTHORITY.md",
+      "passed": true
+    },
+    {
+      "check": "zero binary archive bloat in 2026-10-30-r3",
+      "passed": true
+    }
+  ]
+}

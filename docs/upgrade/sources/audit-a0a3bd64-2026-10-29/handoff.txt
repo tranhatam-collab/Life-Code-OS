@@ -1,0 +1,435 @@
+# LIFE CODE OS — PHÁN QUYẾT AUDIT ĐỘC LẬP
+## Đối chiếu bản r2, V2/V3 và commit hợp nhất `a0a3bd64`
+**Mốc kiểm tra: 29/10/2026**
+
+Anh Tâm, **commit mới đã giải quyết được một phần quan trọng của vấn đề hợp nhất kế hoạch. Nhưng chưa đủ điều kiện để merge sang nhánh tự triển khai, và chưa đáp ứng được ý nghĩa “All-in-One đã hoàn thiện” về sản phẩm.**
+
+Tôi đã chuyển toàn bộ nhận định sang đúng commit:
+
+```text
+a0a3bd64cc20dc07c054d4979d44dafc684ee7e0
+```
+
+Không tiếp tục dùng kết luận “remote chưa có bộ nâng cấp” của thời điểm trước khi anh push. Nhánh review hiện trỏ đúng commit này; `main` vẫn ở `99b402764437f81859fa0cd3a3af860125f7bd52`.  
+
+**Tôi cũng cần nhận trách nhiệm về cách bàn giao trước:** gọi các gói V2/V3 là “hoàn chỉnh” quá rộng đã làm mờ khoảng cách giữa *tài liệu thiết kế, mã tham chiếu và sản phẩm sử dụng được*. Lần đối chiếu này phát hiện cả lỗi trong chính mã demo đã bàn giao, không chỉ những thiếu sót của ứng dụng cũ.
+
+## Kết luận ngắn gọn
+
+| Phạm vi | Phán quyết |
+|---|---|
+| Hợp nhất tài liệu và bảo toàn kế hoạch | **Có tiến bộ thực chất; nên giữ làm nền điều phối** |
+| Backend hiện có | **Còn lỗi chặn phát hành, gồm lỗi xác thực đã tái hiện** |
+| Công thức và mã tham chiếu | **Có phần chạy được, nhưng còn lỗi ở khâu chọn phương pháp và kiểm tra dữ liệu** |
+| Báo cáo cá nhân hóa, chín cấp, trải nghiệm All-in-One | **Chưa được chứng minh là đã hoàn thiện** |
+| Merge vào `main` và triển khai | **HOLD** |
+| Tiếp tục nghiên cứu, hoàn thiện hợp đồng và sửa lỗi trong nhánh riêng | **Có thể tiếp tục theo phạm vi được giao; không cần bỏ kế hoạch cũ** |
+
+Tôi đã lập **14 mục audit**, kèm bằng chứng cục bộ và điều kiện nghiệm thu:
+
+**Life_Code_Audit_a0a3bd64_2026-10-29.zip[Tải bộ biên bản và bằng chứng audit](sandbox:/mnt/data/Life_Code_Audit_a0a3bd64_2026-10-29.zip)** · **AUDIT_VERDICT.md[Đọc báo cáo audit](sandbox:/mnt/data/Life_Code_Audit_a0a3bd64_2026-10-29/AUDIT_VERDICT.md)**
+
+---
+
+# 1. Những thông tin của lần push đã được xác nhận
+
+GitHub xác nhận commit có **1.202.317 dòng thêm, 59 dòng xóa**. Kiểm tra phân trang cuối của danh sách thay đổi xác nhận **1.413 tệp thay đổi trong commit**; đây không phải số lượng tệp độc lập hoặc số chức năng đã hoàn thành.   
+
+Tại lúc kiểm tra:
+
+- GitHub Actions trả về **0 workflow run** cho SHA mới.
+- Danh sách PR đang mở, lọc đúng nhánh này, trả về rỗng. Đường dẫn `/pull/new/...` anh gửi là màn hình tạo PR, chưa phải một PR có số để ghi nhận review.
+- Những kết quả này **không thay cho deployment receipt của Cloudflare** và không xác nhận SHA đang phục vụ website.  
+
+Bản PDF anh gửi là **59 trang, phiên bản `2026-10-20.r2`**, tự xác định trạng thái phát hành là **HOLD**. Vì vậy, nó phải được đối chiếu như một bản bổ sung riêng, không được nhầm với master 47 trang của bộ 11/10. Life_Code_OS_Master_Upgrade_Plan
+
+---
+
+# 2. Những thiếu sót trước đây đã được bộ mới xử lý
+
+Điểm này cần ghi nhận công bằng: **bộ mới không còn chỉ là đưa V3 vào một thư mục rồi gọi là hợp nhất.**
+
+`DOCUMENT_AUTHORITY.md` đã quy định giữ những hợp đồng r2 mạnh hơn khi tài liệu đầu vào yếu hơn; bảo toàn nguồn; phân biệt quyền tạo kế hoạch với quyền sửa ứng dụng và triển khai. 
+
+Báo cáo hợp nhất hiện thể hiện:
+
+| Vấn đề của V3 độc lập | Cách bộ mới xử lý |
+|---|---|
+| Thiếu 16 đầu việc UPG từ local r2 | Đưa lại vào danh sách hợp nhất |
+| Thứ tự phụ thuộc P0 bị lệch | Giữ thứ tự đã sửa của local r2 |
+| Điều kiện quyết định không đi hết vào backlog | Hợp nhất lại 674 quan hệ điều kiện được ghi nhận |
+| Các schema mới yếu hơn schema đã có | Giữ chín schema chuẩn của r2 |
+| API mới lặp `/api/v2` trong cả server URL và path | Chuẩn hóa đường dẫn, giữ nguồn đối chiếu |
+| Hợp đồng báo cáo V3 quá sơ lược | Giữ hợp đồng chín cấp chi tiết hơn của local |
+| Nhãn tự chủ AI A0–A3 thay đổi nghĩa giữa các bản | Yêu cầu gắn phiên bản chính sách thay vì dựa vào tên nhãn |
+
+Bộ hợp nhất ghi rõ những việc này mới được giải quyết ở **lớp đặc tả và điều phối**, chưa đồng nghĩa ứng dụng đã thực hiện đúng. Đó là cách ghi trạng thái cần giữ. 
+
+Ở mã ứng dụng, tôi cũng xác nhận ba sửa đổi tích cực:
+
+**Đọc profile** đã yêu cầu session và so khớp chủ sở hữu.
+
+**Tạo report** đã truy vấn kết quả theo cả `result_id` và `user_id`.
+
+**Session start** không còn dùng trực tiếp `user_id` client gửi để gắn vào hồ sơ có sẵn khi thiếu bearer.  
+
+**Nhưng các kiểm tra chủ sở hữu vẫn phụ thuộc vào việc session có đáng tin hay không.** Lỗi dưới đây làm nền xác thực đó chưa đủ an toàn.
+
+---
+
+# 3. Những lỗi chặn phát hành đã xác nhận
+
+## 3.1. Hash trong DB được chấp nhận như bearer — đúng cảnh báo của anh, và có thêm tác động phụ
+
+Trong `lookupSessionByBearer`, hệ thống:
+
+1. Băm token nhận được rồi tìm trong DB.
+2. Nếu không thấy, tìm trực tiếp token nhận được trong cùng cột `session_token`.
+3. Nếu tìm được ở bước hai, coi đó là dữ liệu plaintext cũ và cập nhật lại hash. 
+
+**Vấn đề:** cột này không phân biệt rõ hàng chứa token thô với hàng chứa hash. Người đã có một digest của session còn hiệu lực có thể khiến hệ thống nhận digest đó như credential.
+
+Tôi đã tái hiện **cục bộ bằng dữ liệu giả và bộ mô phỏng DB**, không gọi API production:
+
+| Tình huống | Kết quả quan sát |
+|---|---|
+| Token gốc hợp lệ | Được nhận |
+| Digest đang lưu trong DB được dùng làm đầu vào xác thực | **Cũng được nhận** |
+| Sau lần nhận digest | DB bị cập nhật sang một hash khác |
+| Dùng lại token gốc sau cập nhật đó | **Không còn được nhận** |
+| Mô phỏng lỗi khi cập nhật DB | Nhánh `catch` vẫn cho phép yêu cầu tiếp tục |
+
+Bằng chứng: session_lookup_probe.json[kết quả kiểm tra session](sandbox:/mnt/data/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/session_lookup_probe.json).
+
+**Phạm vi kết luận:** lỗi mã đã được tái hiện. Chưa có bằng chứng digest thật đã bị lộ hoặc có người đã khai thác trên production.
+
+Migration `007_session_token_hash_note.sql` chỉ có chú thích và `SELECT 1`; nó không chuyển đổi toàn bộ session hay tự thu hồi các session cũ. 
+
+### Cách sửa cần nghiệm thu
+
+Loại bỏ cơ chế nhận mơ hồ cả hash và plaintext trong cùng đường xác thực. Cần một cơ chế digest-only rõ ràng và quy trình xử lý legacy được phê duyệt, hoặc thu hồi legacy theo kế hoạch.
+
+Không chỉ sửa bằng việc đổi tên cột thành `token_hash`.
+
+Các ca bắt buộc phải đạt: token gốc hợp lệ được nhận; digest không được nhận như credential; yêu cầu bị từ chối không sửa dữ liệu; lỗi chuyển đổi không mở quyền. Thiết kế vòng đời session phải bao gồm hết hạn, thu hồi và khôi phục phù hợp, không chỉ thao tác băm. [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+
+### Lỗi liên quan
+
+Hàm hiện tại còn nhận `expires_at` rỗng hoặc không phân tích được trong fixture cục bộ, vì phép so sánh với giá trị ngày không hợp lệ không làm điều kiện từ chối bật lên.
+
+Đây là lỗi cần sửa theo hướng **dữ liệu phiên không hợp lệ thì từ chối**, không phải bằng chứng client thông thường tự sửa được hạn sử dụng trong DB.
+
+---
+
+## 3.2. `/life-code-data` vẫn có thể tạo hồ sơ khi chưa đăng nhập
+
+Mã hiện dùng:
+
+```text
+sessionUserId || (payload.name ? generateId() : null)
+```
+
+Nếu có DB và payload có tên, hệ thống có thể tạo ID mới rồi lưu hồ sơ dù không có session hợp lệ. Nhánh này còn tính kết quả trước khi giải quyết danh tính. 
+
+Điều đó chưa khớp với kiến trúc đã duyệt để nghiên cứu: **Account → Subject → quyền → mục đích xử lý → phiên bản hồ sơ → phân tích**.
+
+**Yêu cầu sửa:** tách công cụ khách dùng không lưu dữ liệu khỏi luồng tiếp nhận hồ sơ. Với persistent intake, thiếu hoặc sai phiên phải bị từ chối; không được âm thầm chuyển thành tạo hồ sơ mới.
+
+---
+
+## 3.3. LCI và timeline legacy vẫn có đường chạy
+
+Ở commit mới, `/api/v1/lci` vẫn tính từ `layers` client gửi; `/api/v1/timeline` vẫn gọi bộ máy theo `calibration_seed`. 
+
+Tôi đã đối chiếu hàm LCI và tái hiện cục bộ:
+
+| Đầu vào thử nghiệm | Kết quả hiện tại |
+|---|---|
+| Một lớp duy nhất, có điểm và trọng số | `data_coverage = 1`, trạng thái `full` |
+| Điểm 500, confidence 2, trọng số 1 | `normalized_lci = 500`, `adjusted_lci = 1000`, vẫn `full` |
+| Điểm âm | Vẫn được tính |
+
+Bằng chứng: legacy_lci_probe.json[kiểm tra LCI legacy](sandbox:/mnt/data/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/legacy_lci_probe.json).
+
+Timeline vẫn dùng `Math.sin` tạo tín hiệu. Riêng mission có:
+
+\[
+missionSignal<0,75
+\]
+
+nhưng điều kiện kích hoạt là:
+
+\[
+missionSignal\ge0,78
+\]
+
+Nhánh đó không thể kích hoạt với giá trị hợp lệ của chính công thức. 
+
+**Cách xử lý không phải hạ ngưỡng để báo cáo có thêm “năm sứ mệnh”.** Phải cách ly bộ máy này và chặn nó khỏi kết quả cá nhân cho tới khi có phương pháp được phép sử dụng.
+
+Tài liệu đã gọi đây là `experimental_legacy`, nhưng **tên gọi trong tài liệu chưa trở thành rào chắn thực thi ở các route đã đọc**.
+
+---
+
+## 3.4. HOLD chưa được ràng buộc vào workflow triển khai
+
+Anh nói đúng: push nhánh review không khớp trigger `push: main` của hai workflow.
+
+Nhưng hai workflow đều có `workflow_dispatch`. Workflow Pages còn truyền cố định:
+
+```text
+--branch=main
+--commit-dirty=true
+```
+
+Workflow Worker triển khai trực tiếp bằng cấu hình Worker. Trong hai tệp đã đọc, chưa thấy chuỗi kiểm tra và phê duyệt phát hành được ràng buộc trước bước deploy.  
+
+**Hệ quả:** không thể coi “push review không tự deploy” là đủ để cho phép merge. Commit này chứa thay đổi runtime, không chỉ tài liệu; merge vào `main` có thể đưa các thay đổi đó vào luồng triển khai.
+
+Cần có kiểm tra nhánh/ref, môi trường phê duyệt, các kiểm thử bắt buộc, artifact được khóa và bản khôi phục an toàn.
+
+---
+
+## 3.5. Public build vẫn dùng danh sách loại trừ
+
+`prepare-pages.sh` vẫn sao chép repository bằng `rsync` rồi loại trừ một số thư mục. 
+
+Tôi đã chạy đúng quy tắc này trong một thư mục hoàn toàn giả lập:
+
+| Marker thử nghiệm | Có vào `dist` không? |
+|---|---:|
+| `tools/planning/...` | **Có** |
+| `api/...` | **Có** |
+| `engine/...` | **Có** |
+| `.env.audit_marker` | **Có** |
+| `docs/...` | Không |
+| `workers/...` | Không |
+
+Bằng chứng: public_bundle_probe.json[kiểm tra public bundle](sandbox:/mnt/data/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/public_bundle_probe.json).
+
+**Tôi không kết luận đã lộ secret thật. Cũng không nói ZIP bàn giao dưới `docs/` chắc chắn bị phát hành ra website.** Kết quả chứng minh cơ chế đóng gói chưa đáp ứng nguyên tắc allowlist trong kế hoạch.
+
+Cần build từ danh mục tài nguyên công khai được phép, rồi kiểm tra chính artifact đầu ra. Thêm vài dòng `exclude` nữa vẫn để nguyên vấn đề gốc.
+
+---
+
+# 4. Những lỗi của mã tham chiếu V3 phải sửa trước khi tái sử dụng
+
+Đây là phần tôi không được bỏ qua chỉ vì mã ấy do tôi đã bàn giao trước đây.
+
+## 4.1. Tên phương pháp không đăng ký vẫn chạy được
+
+Dispatcher dùng `NEW_METHODS[method]` trên object thông thường. Vì vậy, những thuộc tính kế thừa như `constructor` hoặc `toString` có thể bị hiểu thành phương pháp. 
+
+Tái hiện trên demo cục bộ cho thấy một yêu cầu dùng tên phương pháp không đăng ký được trả HTTP 200 và trả nguyên các trường điểm do input gửi.
+
+Tôi đã đối chiếu Git blob của router cục bộ với tệp được bảo toàn trong commit mới: **khớp**.
+
+**Giới hạn:** đây là lỗi của code demo trong khu nguồn bảo toàn; chưa chứng minh ứng dụng production có cùng route hoặc cùng dispatcher.
+
+**Cách sửa:** tạo lõi triển khai mới dùng danh mục phương pháp đóng, kiểm tra khóa thuộc chính registry, kiểm tra schema đầu vào và kết quả. **Không sửa âm thầm archive gốc**; ghi lỗi đã biết và liên kết sang bản sửa.
+
+## 4.2. Có schema nhưng runtime chưa thực thi đủ
+
+Các phép thử độc lập còn cho thấy:
+
+- `profile` dạng mảng vẫn được nhận.
+- Giờ `99:99` được giữ như một giờ đã cung cấp.
+- Trường ngoài hợp đồng có thể đi qua.
+- Dữ liệu sự kiện có thể giữ những trường tự thêm rồi được gắn nhãn `self_report`.
+
+Bằng chứng được lưu trong reference_probes.json[các phép thử reference](sandbox:/mnt/data/Life_Code_Audit_a0a3bd64_2026-10-29/evidence/reference_probes.json).
+
+Điều phải sửa không chỉ là “viết thêm JSON Schema”. Cần nối schema vào đúng ranh giới thực thi và kiểm tra kết quả sau tính toán.
+
+## 4.3. Bộ test xanh chưa phát hiện những lỗi này
+
+Tôi đã chạy lại **192 kiểm thử có sẵn của V3: tất cả đạt**. Nhưng các phép thử bổ sung vẫn phát hiện các trường hợp sai vừa nêu.
+
+Điều này cho thấy **bộ test hiện có kiểm được một phạm vi, chưa bao phủ các điều kiện chấp nhận mà sản phẩm yêu cầu**. Không nên tiếp tục dùng số lượng test như điểm chất lượng tổng thể.
+
+---
+
+# 5. Vì sao trải nghiệm All-in-One vẫn chưa đạt kỳ vọng của anh?
+
+## 5.1. Bản đọc hiện vẫn là mẫu giới thiệu kết quả, chưa phải thuyết minh cá nhân sâu
+
+Trong demo `all_in_one.mjs`, bốn đoạn báo cáo chủ yếu nói rằng đã dùng tên/ngày sinh, đã tính bao nhiêu mô-đun, giữ riêng lịch sử và yêu cầu người dùng chọn mục tiêu.
+
+Hai hồ sơ giả lập khác nhau cho **bốn đoạn nội dung giống nhau** khi cùng số lượng mô-đun và cùng trạng thái mục tiêu.
+
+Chính code cũng ghi:
+
+- Level 1: `FOUR_BLOCK_REFERENCE_PREVIEW`.
+- Level 2–9: `NOT_GENERATED`. 
+
+Nhãn đó trung thực. **Nhưng nó xác nhận sản phẩm chưa phải chín cấp báo cáo đã vận hành.**
+
+Điều anh yêu cầu còn thiếu là:
+
+> Từ kết quả thực sự đã tính, hệ thống phải giải thích riêng từng giá trị, chỉ ra khác biệt giữa các phương pháp, điều kiện áp dụng, câu hỏi phù hợp và hành động nối được với hoàn cảnh người dùng.
+
+Không bịa điều chưa biết là yêu cầu bắt buộc. Nhưng **chỉ nhắc đi nhắc lại giới hạn mà không giải thích sâu phần đã tính được cũng chưa đạt chất lượng sản phẩm**.
+
+## 5.2. 62 adapter mới là phạm vi và hợp đồng tích hợp
+
+Ma trận mới ghi:
+
+```text
+method_count = 62
+source_reference_flag_count = 11
+production_released_count = 0
+```
+
+Nó còn phân biệt rõ phương pháp, công thức và tên hàm demo là các không gian mã khác nhau; liên kết một phần không làm phương pháp được phê duyệt. 
+
+Vì vậy, chưa thể diễn đạt thành “đã hoàn thiện 62 bộ môn”. Cũng không nên suy ngược rằng mọi phần nghiên cứu đều vô ích.
+
+**Cách nghiệm thu đúng là từng gói phương pháp**, gồm:
+
+> Nguồn cụ thể → quy tắc → biến thể → đầu vào → kết quả → phép giải thích → ca đúng/sai → báo cáo mẫu → người rà soát.
+
+Với **Bát Cực Linh Số**, cần đóng rõ cặp cơ sở, vị trí, chuỗi, quy tắc 0/5, thứ bậc và những phần không có nguồn. Bảng 64 cặp không thay toàn bộ nội dung nâng cao.
+
+Với **23 thành phần số–tên**, cần khóa cách dùng tên, chữ Y, số trung gian, ranh giới chu kỳ và biến thể. Không có một bảng duy nhất áp dụng ngầm cho mọi ngôn ngữ.
+
+Với **HNH tổng hợp**, cần một cơ chế tạo nhận định có điều kiện từ những đầu ra ấy, không chỉ một phần văn xuôi nêu triết lý.
+
+## 5.3. Một hồ sơ không đồng nghĩa một kết quả duy nhất
+
+“All-in-One” nên thống nhất việc nhập dữ liệu, quản lý quyền, đọc kết quả và theo dõi hành động.
+
+Nó **không nên hòa tan mọi phương pháp thành một điểm duy nhất** để che những khác biệt. Phần r2 đã quy định rất rõ điều này; cần giữ nguyên khi triển khai. Life_Code_OS_Master_Upgrade_Plan
+
+---
+
+# 6. Kế hoạch backend đã rõ hơn, nhưng vẫn chưa đủ để giao lập trình toàn hệ
+
+Bản đối chiếu API mới tự ghi nhận:
+
+| Vướng mắc | Số thao tác |
+|---|---:|
+| Phản hồi thành công còn là `Resource/ResourcePage` chung | **65** |
+| Chưa có schema phản hồi thành công cụ thể | **10** |
+| Dùng `ReferenceResult` chỉ dành cho demo | **6** |
+| **Tổng có vướng mắc về cấu trúc phản hồi** | **81/99** |
+
+Ngoài ra, **16 thao tác V3 chưa khóa action/resource cụ thể cho phân quyền**. 
+
+Đây là bước tiến vì tài liệu đã chỉ ra thiếu ở đâu. Nhưng **đánh dấu thiếu chưa phải hoàn thành hợp đồng**.
+
+Nếu giao toàn bộ 99 API để DEV tự triển khai ngay, DEV vẫn phải tự quyết các cấu trúc nghiệp vụ quan trọng. Kết quả dễ thành nhiều cách hiểu khác nhau giữa frontend, backend, QA và report engine.
+
+### Nên hoàn thành theo một luồng chức năng xuyên suốt
+
+Ví dụ:
+
+**Tạo hồ sơ → chọn giả thuyết → chạy một nhóm phương pháp → nhận kết quả → xem bản đọc → chọn hành động → sửa dữ liệu → so sánh phiên bản.**
+
+Với riêng luồng đó, phải chốt đủ:
+
+| Thành phần | Yêu cầu |
+|---|---|
+| API | Request, response, lỗi, phân trang, phiên bản và idempotency cụ thể |
+| Dữ liệu | Quan hệ chủ thể, phiên bản, quyền và nguồn |
+| Method | Cấu hình, bảng, trường hợp không áp dụng và dấu vết tính |
+| Báo cáo | Nội dung riêng theo kết quả, không phải đoạn mẫu cố định |
+| UI | Mobile/desktop, tải, lỗi, thiếu dữ liệu, mất quyền và sửa sai |
+| QA | Ca đúng, sai, biên, quyền chéo và cập nhật đồng thời |
+| Nghiệm thu | Chạy qua các thành phần thật của môi trường được duyệt |
+
+Bộ mới có **316 task**, nhưng báo cáo cũng nói chỉ **149 task có liên kết trực tiếp trong formal trace**; các task khác được giữ qua scope và backward trace. Điều đó không tự là lỗi, nhưng từng task phải được rà đúng quan hệ trước khi giao, không suy “407 dòng trace” nghĩa là mọi phụ thuộc đã được nghiệm thu. 
+
+---
+
+# 7. Phải hiểu lại đúng kết quả 1.618/1.618
+
+Tôi đã đọc receipt được commit. Nó ghi:
+
+```text
+scope = PORTABLE_PLANNING_BUNDLE_ONLY
+passed = 1618
+failed = 0
+protected_runtime_files_checked = 0
+app_code_or_deployment_verified = false
+release_status = HOLD
+```
+
+Vì vậy, **1.618 đạt là bằng chứng về gói kế hoạch trong phạm vi kiểm tra của công cụ, không phải 1.618 kiểm thử an toàn của ứng dụng**. 
+
+Điều này không làm mất giá trị của receipt. Nó chỉ cần được dùng đúng.
+
+Có thêm một vấn đề phải xử lý khi tái kiểm trên clone mới: chế độ không portable so HEAD với receipt nhập nguồn ở `336ef35a…`, trong khi commit hiện tại là `a0a3bd64…`. Receipt nhập nguồn là lịch sử hợp lệ; không nên sửa nó để biến thành receipt của candidate mới.  
+
+**Cần bổ sung một Candidate Audit Receipt sau commit**, nối:
+
+```text
+Baseline nhập nguồn
+→ commit hợp nhất
+→ phần app thay đổi
+→ test đúng candidate
+→ artifact
+→ môi trường
+→ phê duyệt
+```
+
+Đây là phần còn thiếu để các nhóm không tiếp tục dùng receipt cũ cho một đối tượng mới.
+
+---
+
+# 8. ZIP lớn và yêu cầu không bỏ kế hoạch cũ
+
+Receipt ghi ZIP bàn giao có **82.721.403 byte**, khoảng **78,89 MiB**. 
+
+GitHub cảnh báo với tệp lớn hơn 50 MiB và chặn tệp lớn hơn 100 MiB trong Git thông thường. Vì thế, việc gói này được push thành công không mâu thuẫn với cảnh báo kích thước. [GitHub Docs](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+Tôi không đề nghị xóa bộ cũ hoặc viết lại lịch sử ngay lúc audit.
+
+**Phương án hợp lý:** giữ commit này làm mốc đối chiếu; với những gói phân phối lớn về sau, chọn GitHub Releases, Git LFS hoặc kho artifact có hash và chính sách lưu giữ. Trong repository giữ chỉ mục, manifest và tài liệu điều phối phù hợp.
+
+Bảo toàn nội dung không đòi hỏi mỗi lần nâng cấp phải nhân thêm toàn bộ các ZIP lồng nhau vào mọi bản bàn giao.
+
+---
+
+# 9. Những đầu việc phải đóng trước lần nghiệm thu tiếp theo
+
+Không cần tạo thêm một bản V4 chỉ tăng số trang. Cần hoàn thành những đầu ra sau trên nền đang có:
+
+| Thứ tự | Đầu ra cần hoàn thành | Điều kiện nghiệm thu |
+|---|---|---|
+| **1** | Sửa session và chính sách legacy | Hash không dùng được như bearer; phiên lỗi bị từ chối; request bị từ chối không ghi dữ liệu |
+| **2** | Chặn intake và engine chưa được phép | Không lưu hồ sơ khi thiếu quyền; không xuất điểm/timeline legacy như phân tích thật |
+| **3** | Khóa triển khai và public build | Dispatch sai ref không deploy; artifact chỉ có tệp được phép |
+| **4** | Method core mới, không tái sử dụng lỗi demo | Registry đóng; schema được thực thi; unknown method không được chạy |
+| **5** | Hoàn thành một luồng Level 1 thực sự | Đủ 14 mục, tính đúng, giải thích riêng từng kết quả, có hành động và sửa phiên bản |
+| **6** | Đóng API cho luồng đó | Không còn phản hồi chung khiến DEV phải tự đoán; quyền và lỗi được kiểm thử |
+| **7** | Hoàn thiện gói phương pháp số–tên/Bát Cực | Nguồn, cấu hình, biến thể, trace, ca đúng/sai và nội dung mẫu được rà soát |
+| **8** | Receipt đúng candidate và môi trường | Tách rõ kiểm tra gói, mã, tích hợp, vận hành và quyết định phát hành |
+
+Các sửa đổi nên nằm trong phần triển khai mới hoặc commit sửa được review. **Archive nguồn cũ giữ nguyên**, kèm danh sách lỗi đã biết và đường dẫn đến phần thay thế.
+
+Khi một luồng đã đạt, mở rộng sang các cấp khác theo hợp đồng. Không cần bỏ nghiên cứu dài hạn, Academy, tổ chức hay quốc tế; nhưng cũng không coi chúng là đã vận hành chỉ vì đã có mục trong danh mục.
+
+---
+
+# 10. Phạm vi audit này và điều tôi chưa tự xác minh
+
+Tôi đã đọc nội dung 59 trang của PDF r2; đối chiếu các tài liệu hợp nhất trọng yếu, source xác thực, hồ sơ, report, engine, workflow, build và receipt ở commit mới; chạy lại suite V3 cùng các phép thử độc lập cục bộ.
+
+**Tôi chưa tự chạy lại toàn bộ portable 1.618 hoặc `engine:test`/`report:test` của checkout đầy đủ commit mới.** Môi trường hiện tại không tải được toàn bộ archive GitHub qua mạng trực tiếp; các tệp source được đọc bằng kết nối GitHub. Tôi không dùng hạn chế đó để suy ra repository hoặc website đang lỗi.
+
+Tôi cũng chưa xác nhận deployment SHA, chưa kiểm thử Worker+D1 đầy đủ, chưa kiểm thử IdP/PostgreSQL/R2/thanh toán thật và chưa kiểm chứng sự cố truy cập dữ liệu. Các giới hạn được ghi trong SCOPE_AND_LIMITS.json[phạm vi và giới hạn audit](sandbox:/mnt/data/Life_Code_Audit_a0a3bd64_2026-10-29/SCOPE_AND_LIMITS.json).
+
+---
+
+## Phán quyết cuối cùng
+
+**Bộ hợp nhất mới đáng được giữ lại và tiếp tục phát triển. Nhưng hiện tại, nó là một nền điều phối tốt hơn, chưa phải một sản phẩm Life Code All-in-One đã hoàn thiện.**
+
+Điểm khiến anh chưa hài lòng không nên được xử lý bằng thêm tên môn, thêm trang sách hoặc thêm số lượng test. Nó cần được xử lý bằng ba kết quả nhìn thấy được:
+
+> **Một bộ máy tính đúng và từ chối đúng.  
+> Một bản đọc thực sự giải thích những gì đã tính cho từng hồ sơ.  
+> Một luồng sản phẩm chạy xuyên suốt mà vẫn giữ đúng quyền, nguồn và khả năng sửa sai.**
+
+**Giữ HOLD cho merge và phát hành ở commit `a0a3bd64`. Tiếp tục trên chính nền này để đóng các lỗi và hoàn thiện từng luồng, không bỏ kế hoạch cũ và không công bố “đã hoàn tất” trước bằng chứng.**

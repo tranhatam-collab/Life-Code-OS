@@ -1,0 +1,10 @@
+{
+  "path": "docs/upgrade/deliverables/Life_Code_OS_Post_Audit_Research_Delta_2026-10-30.zip",
+  "bytes": 423153,
+  "sha256": "76337740a19c9f160ac399d703cba02b88af975e4905220be830e04e2c589de9",
+  "listed_files": 66,
+  "zip_entries": 67,
+  "baseline_commit": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "scope": "DELTA_PLANNING_ONLY",
+  "release_status": "HOLD"
+}

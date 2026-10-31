@@ -1,0 +1,2193 @@
+{
+  "version": "2026-10-30.r3",
+  "scope": "JSON_SCHEMA_2020_12_VALIDATION_VECTORS_ONLY",
+  "preserved_r2_cases": 32,
+  "added_r3_cases": 18,
+  "total_cases": 50,
+  "cases": [
+    {
+      "id": "POS-SubjectInput",
+      "schema": "SubjectInput",
+      "expected_valid": true,
+      "value": {
+        "display_name": "Synthetic A",
+        "subject_kind": "self",
+        "purpose_id": "self_reflection"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-ProfileInput",
+      "schema": "ProfileInput",
+      "expected_valid": true,
+      "value": {
+        "base_version_id": null,
+        "full_name_original": "AN BINH",
+        "birth": {
+          "calendar": "gregorian",
+          "date_original": "1990-01-02",
+          "date_iso": "1990-01-02",
+          "date_precision": "full_date",
+          "time_local": null,
+          "time_precision": "unknown",
+          "time_range_local": null,
+          "place_original": null,
+          "timezone_id": null,
+          "tzdb_version": null,
+          "timezone_status": "unknown",
+          "timezone_fold": null,
+          "source_kind": "self_report",
+          "hypothesis_ids": []
+        },
+        "purpose_id": "self_reflection"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-HypothesisInput",
+      "schema": "HypothesisInput",
+      "expected_valid": true,
+      "value": {
+        "profile_version_id": "00000000-0000-4000-8000-000000000001",
+        "label": "User proposed date",
+        "birth": {
+          "calendar": "gregorian",
+          "date_original": "1990-01-02",
+          "date_iso": "1990-01-02",
+          "date_precision": "full_date",
+          "time_local": null,
+          "time_precision": "unknown",
+          "time_range_local": null,
+          "place_original": null,
+          "timezone_id": null,
+          "tzdb_version": null,
+          "timezone_status": "unknown",
+          "timezone_fold": null,
+          "source_kind": "self_report",
+          "hypothesis_ids": []
+        },
+        "source_note": "Synthetic source",
+        "purpose_id": "self_reflection"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-AnalysisInput",
+      "schema": "AnalysisInput",
+      "expected_valid": true,
+      "value": {
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "hypothesis_id": null,
+        "purpose_id": "self_reflection",
+        "method_release_id": "synthetic-release",
+        "configuration": {
+          "life_path_variant": "all_digits",
+          "reduction_policy": "single_digit",
+          "y_policy": "unknown",
+          "name_mapping_release_id": "latin-fixture-v1",
+          "confirmed_latin_name": "AN BINH",
+          "common_name": null,
+          "given_name": null,
+          "pinnacle_boundary_policy": "unmapped",
+          "challenge_span_policy": "unmapped",
+          "period_span_policy": "unmapped"
+        }
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-ReportInput",
+      "schema": "ReportInput",
+      "expected_valid": true,
+      "value": {
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "run_id": "00000000-0000-4000-8000-000000000001",
+        "product_id": "LC-L1",
+        "purpose_id": "self_reflection",
+        "locale": "vi-VN",
+        "goal_text": "Duy trì lịch học"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-PlanInput",
+      "schema": "PlanInput",
+      "expected_valid": true,
+      "value": {
+        "report_id": "00000000-0000-4000-8000-000000000001",
+        "goal_text": "Học 20 phút",
+        "purpose_id": "self_reflection",
+        "actions": [
+          {
+            "title": "Học một bài",
+            "due_date": "2026-11-06",
+            "measure": "Số buổi đã học"
+          }
+        ]
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-CheckinInput",
+      "schema": "CheckinInput",
+      "expected_valid": true,
+      "value": {
+        "observed_on": "2026-10-30",
+        "state": "partial",
+        "note": "Synthetic observation",
+        "purpose_id": "self_reflection"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-Subject",
+      "schema": "Subject",
+      "expected_valid": true,
+      "value": {
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "display_name": "Synthetic A",
+        "subject_kind": "self",
+        "status": "active",
+        "head_profile_version_id": null,
+        "created_at": "2026-10-30T00:00:00Z"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-ProfileVersion",
+      "schema": "ProfileVersion",
+      "expected_valid": true,
+      "value": {
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "2.0-proposed",
+        "version_number": 1,
+        "full_name_original": "AN BINH",
+        "full_name_nfc": "AN BINH",
+        "birth": {
+          "calendar": "gregorian",
+          "date_original": "1990-01-02",
+          "date_iso": "1990-01-02",
+          "date_precision": "full_date",
+          "time_local": null,
+          "time_precision": "unknown",
+          "time_range_local": null,
+          "place_original": null,
+          "timezone_id": null,
+          "tzdb_version": null,
+          "timezone_status": "unknown",
+          "timezone_fold": null,
+          "source_kind": "self_report",
+          "hypothesis_ids": []
+        },
+        "created_at": "2026-10-30T00:00:00Z",
+        "supersedes": null,
+        "record_origin": "user_entry"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-Hypothesis",
+      "schema": "Hypothesis",
+      "expected_valid": true,
+      "value": {
+        "hypothesis_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "label": "Synthetic hypothesis",
+        "birth": {
+          "calendar": "gregorian",
+          "date_original": "1990-01-02",
+          "date_iso": "1990-01-02",
+          "date_precision": "full_date",
+          "time_local": null,
+          "time_precision": "unknown",
+          "time_range_local": null,
+          "place_original": null,
+          "timezone_id": null,
+          "tzdb_version": null,
+          "timezone_status": "unknown",
+          "timezone_fold": null,
+          "source_kind": "self_report",
+          "hypothesis_ids": []
+        },
+        "source_note": "Synthetic source",
+        "status": "unresolved",
+        "created_at": "2026-10-30T00:00:00Z"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-HypothesisPage",
+      "schema": "HypothesisPage",
+      "expected_valid": true,
+      "value": {
+        "items": [
+          {
+            "hypothesis_id": "00000000-0000-4000-8000-000000000001",
+            "subject_id": "00000000-0000-4000-8000-000000000001",
+            "profile_version_id": "00000000-0000-4000-8000-000000000002",
+            "label": "Synthetic hypothesis",
+            "birth": {
+              "calendar": "gregorian",
+              "date_original": "1990-01-02",
+              "date_iso": "1990-01-02",
+              "date_precision": "full_date",
+              "time_local": null,
+              "time_precision": "unknown",
+              "time_range_local": null,
+              "place_original": null,
+              "timezone_id": null,
+              "tzdb_version": null,
+              "timezone_status": "unknown",
+              "timezone_fold": null,
+              "source_kind": "self_report",
+              "hypothesis_ids": []
+            },
+            "source_note": "Synthetic source",
+            "status": "unresolved",
+            "created_at": "2026-10-30T00:00:00Z"
+          }
+        ],
+        "next_cursor": null
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-AnalysisRun",
+      "schema": "AnalysisRun",
+      "expected_valid": true,
+      "value": {
+        "run_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "hypothesis_id": null,
+        "status": "queued",
+        "method_release_id": "synthetic-release",
+        "configuration_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "input_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "result_ids": [],
+        "failure_code": null,
+        "created_at": "2026-10-30T00:00:00Z",
+        "updated_at": "2026-10-30T00:00:00Z"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-ResultPage",
+      "schema": "ResultPage",
+      "expected_valid": true,
+      "value": {
+        "items": [
+          {
+            "schema_version": "2.0-proposed",
+            "result_id": "00000000-0000-4000-8000-000000000001",
+            "run_id": "00000000-0000-4000-8000-000000000001",
+            "subject_id": "00000000-0000-4000-8000-000000000001",
+            "profile_version_id": "00000000-0000-4000-8000-000000000002",
+            "method_id": "NUM23",
+            "method_release_id": "synthetic-release",
+            "configuration_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "input_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "input_field_ids": [
+              "F002",
+              "F011"
+            ],
+            "calculation_version": "new-adapter-proposed-v1",
+            "calculation": {
+              "components": {
+                "life_path": {
+                  "value": 4,
+                  "root": 4,
+                  "path": [
+                    22,
+                    4
+                  ]
+                },
+                "birthday": {
+                  "day": 2,
+                  "reduction": {
+                    "value": 2,
+                    "root": 2,
+                    "path": [
+                      2
+                    ]
+                  }
+                },
+                "karmic_debt_markers": [],
+                "expression": {
+                  "value": 3,
+                  "root": 3,
+                  "path": [
+                    30,
+                    3
+                  ]
+                },
+                "minor_expression": null,
+                "heart_desire": {
+                  "value": 1,
+                  "root": 1,
+                  "path": [
+                    10,
+                    1
+                  ]
+                },
+                "minor_heart_desire": null,
+                "compound_numbers": [
+                  {
+                    "component": "life_path",
+                    "path": [
+                      22,
+                      4
+                    ]
+                  },
+                  {
+                    "component": "expression",
+                    "path": [
+                      30,
+                      3
+                    ]
+                  },
+                  {
+                    "component": "heart_desire",
+                    "path": [
+                      10,
+                      1
+                    ]
+                  },
+                  {
+                    "component": "personality",
+                    "path": [
+                      20,
+                      2
+                    ]
+                  }
+                ],
+                "personality": {
+                  "value": 2,
+                  "root": 2,
+                  "path": [
+                    20,
+                    2
+                  ]
+                },
+                "minor_personality": null,
+                "maturity": {
+                  "value": 7,
+                  "root": 7,
+                  "path": [
+                    7
+                  ]
+                },
+                "rational_thought": null,
+                "karmic_lessons": [
+                  3,
+                  4,
+                  6,
+                  7
+                ],
+                "balance": {
+                  "value": 3,
+                  "root": 3,
+                  "path": [
+                    3
+                  ]
+                },
+                "hidden_passion": [
+                  5
+                ],
+                "subconscious_confidence": {
+                  "distinct_name_values": 5,
+                  "probability": null
+                },
+                "challenges": [
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "challenge_spans": null,
+                "pinnacles": [
+                  {
+                    "value": 3,
+                    "root": 3,
+                    "path": [
+                      3
+                    ]
+                  },
+                  {
+                    "value": 3,
+                    "root": 3,
+                    "path": [
+                      3
+                    ]
+                  },
+                  {
+                    "value": 6,
+                    "root": 6,
+                    "path": [
+                      6
+                    ]
+                  },
+                  {
+                    "value": 2,
+                    "root": 2,
+                    "path": [
+                      2
+                    ]
+                  }
+                ],
+                "pinnacle_spans": null,
+                "life_path_periods": {
+                  "values": [
+                    1,
+                    2,
+                    1
+                  ],
+                  "spans": null
+                },
+                "life_expression_bridge": 1,
+                "heart_personality_bridge": 1
+              },
+              "missing_reasons": [
+                {
+                  "component": "minor_expression",
+                  "reason": "MISSING_COMMON_NAME"
+                },
+                {
+                  "component": "minor_heart_desire",
+                  "reason": "MISSING_COMMON_NAME"
+                },
+                {
+                  "component": "minor_personality",
+                  "reason": "MISSING_COMMON_NAME"
+                },
+                {
+                  "component": "rational_thought",
+                  "reason": "MISSING_GIVEN_NAME"
+                },
+                {
+                  "component": "challenge_spans",
+                  "reason": "SPAN_POLICY_UNMAPPED"
+                },
+                {
+                  "component": "pinnacle_spans",
+                  "reason": "SPAN_POLICY_UNMAPPED"
+                },
+                {
+                  "component": "life_path_periods",
+                  "reason": "SPAN_POLICY_UNMAPPED"
+                }
+              ]
+            },
+            "output_kind": "deterministic_calculation",
+            "metric": null,
+            "confidence": null,
+            "probability": null,
+            "model_evidence": null,
+            "claims": [],
+            "missing_inputs": [
+              "common_name",
+              "given_name"
+            ],
+            "unresolved_rules": [
+              "period_spans"
+            ],
+            "limitations": [
+              "Synthetic schema example, not a released method result"
+            ],
+            "created_at": "2026-10-30T00:00:00Z",
+            "state": "partial"
+          }
+        ],
+        "next_cursor": null
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-ReportAccepted",
+      "schema": "ReportAccepted",
+      "expected_valid": true,
+      "value": {
+        "job_id": "00000000-0000-4000-8000-000000000001",
+        "report_id": "00000000-0000-4000-8000-000000000002",
+        "state": "queued"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-L1ReportSnapshot",
+      "schema": "L1ReportSnapshot",
+      "expected_valid": true,
+      "value": {
+        "schema_version": "2.0-proposed",
+        "report_id": "00000000-0000-4000-8000-000000000001",
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "subject_ids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "profile_version_ids": [
+          "00000000-0000-4000-8000-000000000002"
+        ],
+        "product_release_id": "synthetic-L1",
+        "method_release_ids": [
+          "synthetic-NUM23"
+        ],
+        "claim_ids": [],
+        "locale": "vi-VN",
+        "content_version": "r2-proposed",
+        "sections": [
+          {
+            "section_id": "cover",
+            "block": "appendix",
+            "title": "cover",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Hồ sơ giả lập A: AN BINH. Bản đọc thiết kế r2, chưa phát hành; ngày sinh 1990-01-02.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "source_of_truth",
+            "block": "appendix",
+            "title": "source_of_truth",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Tên/ngày và mục tiêu đều là fixture synthetic; policy ASCII Latin-cycle1–9, all_digits, single_digit. Không có hồ sơ người thật.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "input_completeness",
+            "block": "appendix",
+            "title": "input_completeness",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Chưa có giờ/nơi sinh và common_name/given_name. Không tự đoán; các module cần chúng chưa áp dụng.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "data_coverage",
+            "block": "appendix",
+            "title": "data_coverage",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Trong mẫu chỉ kiểm8 đại lượng arithmetic được liệt kê; không tính coverage toàn62method. Các phương pháp không chọn không bị tính thành điểm thiếu.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "lci_status",
+            "block": "appendix",
+            "title": "lci_status",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "LCI cá nhân bị vô hiệu hóa; không có điểm chung, confidence hay xác suất vận mệnh.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "identity",
+            "block": "appendix",
+            "title": "identity",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Tên chủ thể xác nhận trong fixture là AN BINH; giữ nguyên cách viết. Không suy câu chuyện cuộc đời từ tên.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "name_code_if_applicable",
+            "block": "appendix",
+            "title": "name_code_if_applicable",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Tổng chữ tên là 1+5+2+9+5+8=30, rút gọn=3. Tổng nguyên âm=10→1, phụ âm=20→2. Đây là khác biệt phép biến đổi tên; không đo tính cách.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "chrono_if_applicable",
+            "block": "appendix",
+            "title": "chrono_if_applicable",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Ngày 1990-01-02: tổng các chữ số=22→4. Nếu chuyển sang preserve11/22/33, giá trị22 được giữ, root vẫn4.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "matrix_if_applicable",
+            "block": "appendix",
+            "title": "matrix_if_applicable",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Chưa chọn PSYCHO17/Bát Cực nên không tạo ma trận của hai phương pháp. Những ô chưa có dữ liệu không mang nghĩa yếu kém.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "current_context",
+            "block": "appendix",
+            "title": "current_context",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Mục tiêu tự khai: Duy trì lịch học 20 phút mỗi ngày. Chưa có dữ kiện về thu nhập, sức khỏe hay quan hệ, nên không thêm nhận định các lĩnh vực này.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "risk_boundaries",
+            "block": "appendix",
+            "title": "risk_boundaries",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Không dùng các số trên để kết luận bệnh, trí tuệ, tai họa hoặc quyết định tiền bạc. Nếu tên/ngày sai, sửa dữ kiện và tạo phiên bản mới.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "mission_options",
+            "block": "appendix",
+            "title": "mission_options",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Một lựa chọn là thử mục tiêu đã nêu trong7ngày; có thể chọn mục tiêu khác hoặc chưa hành động. Lựa chọn xuất phát từ mục tiêu tự khai, không từ căn số.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "action_plan",
+            "block": "appendix",
+            "title": "action_plan",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Đặt lịch20phút vào19h; ghi số buổi đã thực hiện, xem lại sau7ngày. Nếu không phù hợp có thể giảm phạm vi hoặc dừng; ghi outcome tự thuật, không suy hiệu quả nhân quả.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "limitations_and_sources",
+            "block": "appendix",
+            "title": "limitations_and_sources",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Nguồn phép tính: NUM23_SPEC và fixture policy trong gói này; source tradition review chưa đóng. Quyền sửa/xuất/xóa/chia sẻ cần UI và quyền thật khi triển khai; mẫu không phải artifact production.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          }
+        ],
+        "review_state": "draft",
+        "reviewer_id": null,
+        "snapshot_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "source_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rendered_from_snapshot_only": true,
+        "authorization_snapshot_id": null,
+        "published_at": null,
+        "created_at": "2026-10-30T00:00:00Z"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-Plan",
+      "schema": "Plan",
+      "expected_valid": true,
+      "value": {
+        "plan_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "report_id": "00000000-0000-4000-8000-000000000002",
+        "goal_text": "Học 20 phút",
+        "actions": [
+          {
+            "action_id": "00000000-0000-4000-8000-000000000001",
+            "title": "Học một bài",
+            "due_date": "2026-11-06",
+            "measure": "Số buổi",
+            "status": "proposed"
+          }
+        ],
+        "created_at": "2026-10-30T00:00:00Z"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-Checkin",
+      "schema": "Checkin",
+      "expected_valid": true,
+      "value": {
+        "checkin_id": "00000000-0000-4000-8000-000000000001",
+        "action_id": "00000000-0000-4000-8000-000000000001",
+        "observed_on": "2026-10-30",
+        "state": "partial",
+        "note": "Synthetic",
+        "source_kind": "self_report",
+        "created_at": "2026-10-30T00:00:00Z"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-ReportDiff",
+      "schema": "ReportDiff",
+      "expected_valid": true,
+      "value": {
+        "report_id": "00000000-0000-4000-8000-000000000001",
+        "previous_report_id": "00000000-0000-4000-8000-000000000002",
+        "changes": []
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "POS-L1MethodResult",
+      "schema": "L1MethodResult",
+      "expected_valid": true,
+      "value": {
+        "schema_version": "2.0-proposed",
+        "result_id": "00000000-0000-4000-8000-000000000001",
+        "run_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "method_id": "NUM23",
+        "method_release_id": "synthetic-release",
+        "configuration_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "input_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "input_field_ids": [
+          "F002",
+          "F011"
+        ],
+        "calculation_version": "new-adapter-proposed-v1",
+        "calculation": {
+          "components": {
+            "life_path": {
+              "value": 4,
+              "root": 4,
+              "path": [
+                22,
+                4
+              ]
+            },
+            "birthday": {
+              "day": 2,
+              "reduction": {
+                "value": 2,
+                "root": 2,
+                "path": [
+                  2
+                ]
+              }
+            },
+            "karmic_debt_markers": [],
+            "expression": {
+              "value": 3,
+              "root": 3,
+              "path": [
+                30,
+                3
+              ]
+            },
+            "minor_expression": null,
+            "heart_desire": {
+              "value": 1,
+              "root": 1,
+              "path": [
+                10,
+                1
+              ]
+            },
+            "minor_heart_desire": null,
+            "compound_numbers": [
+              {
+                "component": "life_path",
+                "path": [
+                  22,
+                  4
+                ]
+              },
+              {
+                "component": "expression",
+                "path": [
+                  30,
+                  3
+                ]
+              },
+              {
+                "component": "heart_desire",
+                "path": [
+                  10,
+                  1
+                ]
+              },
+              {
+                "component": "personality",
+                "path": [
+                  20,
+                  2
+                ]
+              }
+            ],
+            "personality": {
+              "value": 2,
+              "root": 2,
+              "path": [
+                20,
+                2
+              ]
+            },
+            "minor_personality": null,
+            "maturity": {
+              "value": 7,
+              "root": 7,
+              "path": [
+                7
+              ]
+            },
+            "rational_thought": null,
+            "karmic_lessons": [
+              3,
+              4,
+              6,
+              7
+            ],
+            "balance": {
+              "value": 3,
+              "root": 3,
+              "path": [
+                3
+              ]
+            },
+            "hidden_passion": [
+              5
+            ],
+            "subconscious_confidence": {
+              "distinct_name_values": 5,
+              "probability": null
+            },
+            "challenges": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "challenge_spans": null,
+            "pinnacles": [
+              {
+                "value": 3,
+                "root": 3,
+                "path": [
+                  3
+                ]
+              },
+              {
+                "value": 3,
+                "root": 3,
+                "path": [
+                  3
+                ]
+              },
+              {
+                "value": 6,
+                "root": 6,
+                "path": [
+                  6
+                ]
+              },
+              {
+                "value": 2,
+                "root": 2,
+                "path": [
+                  2
+                ]
+              }
+            ],
+            "pinnacle_spans": null,
+            "life_path_periods": {
+              "values": [
+                1,
+                2,
+                1
+              ],
+              "spans": null
+            },
+            "life_expression_bridge": 1,
+            "heart_personality_bridge": 1
+          },
+          "missing_reasons": [
+            {
+              "component": "minor_expression",
+              "reason": "MISSING_COMMON_NAME"
+            },
+            {
+              "component": "minor_heart_desire",
+              "reason": "MISSING_COMMON_NAME"
+            },
+            {
+              "component": "minor_personality",
+              "reason": "MISSING_COMMON_NAME"
+            },
+            {
+              "component": "rational_thought",
+              "reason": "MISSING_GIVEN_NAME"
+            },
+            {
+              "component": "challenge_spans",
+              "reason": "SPAN_POLICY_UNMAPPED"
+            },
+            {
+              "component": "pinnacle_spans",
+              "reason": "SPAN_POLICY_UNMAPPED"
+            },
+            {
+              "component": "life_path_periods",
+              "reason": "SPAN_POLICY_UNMAPPED"
+            }
+          ]
+        },
+        "output_kind": "deterministic_calculation",
+        "metric": null,
+        "confidence": null,
+        "probability": null,
+        "model_evidence": null,
+        "claims": [],
+        "missing_inputs": [
+          "common_name",
+          "given_name"
+        ],
+        "unresolved_rules": [
+          "period_spans"
+        ],
+        "limitations": [
+          "Synthetic schema example, not a released method result"
+        ],
+        "created_at": "2026-10-30T00:00:00Z",
+        "state": "partial"
+      },
+      "scope": "SCHEMA_ONLY_NOT_RUNTIME_OR_SEMANTIC_APPROVAL"
+    },
+    {
+      "id": "NEG-array-profile",
+      "schema": "ProfileInput",
+      "expected_valid": false,
+      "value": [],
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-invalid-time",
+      "schema": "ProfileInput",
+      "expected_valid": false,
+      "value": {
+        "base_version_id": null,
+        "full_name_original": "AN BINH",
+        "birth": {
+          "calendar": "gregorian",
+          "date_original": "1990-01-02",
+          "date_iso": "1990-01-02",
+          "date_precision": "full_date",
+          "time_local": "99:99",
+          "time_precision": "unknown",
+          "time_range_local": null,
+          "place_original": null,
+          "timezone_id": null,
+          "tzdb_version": null,
+          "timezone_status": "unknown",
+          "timezone_fold": null,
+          "source_kind": "self_report",
+          "hypothesis_ids": []
+        },
+        "purpose_id": "self_reflection"
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-impossible-date",
+      "schema": "ProfileInput",
+      "expected_valid": false,
+      "value": {
+        "base_version_id": null,
+        "full_name_original": "AN BINH",
+        "birth": {
+          "calendar": "gregorian",
+          "date_original": "1990-01-02",
+          "date_iso": "2026-02-30",
+          "date_precision": "full_date",
+          "time_local": null,
+          "time_precision": "unknown",
+          "time_range_local": null,
+          "place_original": null,
+          "timezone_id": null,
+          "tzdb_version": null,
+          "timezone_status": "unknown",
+          "timezone_fold": null,
+          "source_kind": "self_report",
+          "hypothesis_ids": []
+        },
+        "purpose_id": "self_reflection"
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-owner-injection",
+      "schema": "ProfileInput",
+      "expected_valid": false,
+      "value": {
+        "base_version_id": null,
+        "full_name_original": "AN BINH",
+        "birth": {
+          "calendar": "gregorian",
+          "date_original": "1990-01-02",
+          "date_iso": "1990-01-02",
+          "date_precision": "full_date",
+          "time_local": null,
+          "time_precision": "unknown",
+          "time_range_local": null,
+          "place_original": null,
+          "timezone_id": null,
+          "tzdb_version": null,
+          "timezone_status": "unknown",
+          "timezone_fold": null,
+          "source_kind": "self_report",
+          "hypothesis_ids": []
+        },
+        "purpose_id": "self_reflection",
+        "owner_account_id": "foreign"
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-score-injection",
+      "schema": "AnalysisInput",
+      "expected_valid": false,
+      "value": {
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "hypothesis_id": null,
+        "purpose_id": "self_reflection",
+        "method_release_id": "synthetic-release",
+        "configuration": {
+          "life_path_variant": "all_digits",
+          "reduction_policy": "single_digit",
+          "y_policy": "unknown",
+          "name_mapping_release_id": "latin-fixture-v1",
+          "confirmed_latin_name": "AN BINH",
+          "common_name": null,
+          "given_name": null,
+          "pinnacle_boundary_policy": "unmapped",
+          "challenge_span_policy": "unmapped",
+          "period_span_policy": "unmapped"
+        },
+        "score": 99
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-Y-policy",
+      "schema": "AnalysisInput",
+      "expected_valid": false,
+      "value": {
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "hypothesis_id": null,
+        "purpose_id": "self_reflection",
+        "method_release_id": "synthetic-release",
+        "configuration": {
+          "life_path_variant": "all_digits",
+          "reduction_policy": "single_digit",
+          "y_policy": "guess",
+          "name_mapping_release_id": "latin-fixture-v1",
+          "confirmed_latin_name": "AN BINH",
+          "common_name": null,
+          "given_name": null,
+          "pinnacle_boundary_policy": "unmapped",
+          "challenge_span_policy": "unmapped",
+          "period_span_policy": "unmapped"
+        }
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-four-actions",
+      "schema": "PlanInput",
+      "expected_valid": false,
+      "value": {
+        "report_id": "00000000-0000-4000-8000-000000000001",
+        "goal_text": "Học 20 phút",
+        "purpose_id": "self_reflection",
+        "actions": [
+          {
+            "title": "Học một bài",
+            "due_date": "2026-11-06",
+            "measure": "Số buổi đã học"
+          },
+          {
+            "title": "Học một bài",
+            "due_date": "2026-11-06",
+            "measure": "Số buổi đã học"
+          },
+          {
+            "title": "Học một bài",
+            "due_date": "2026-11-06",
+            "measure": "Số buổi đã học"
+          },
+          {
+            "title": "Học một bài",
+            "due_date": "2026-11-06",
+            "measure": "Số buổi đã học"
+          }
+        ]
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-four-block-preview",
+      "schema": "L1ReportSnapshot",
+      "expected_valid": false,
+      "value": {
+        "schema_version": "2.0-proposed",
+        "report_id": "00000000-0000-4000-8000-000000000001",
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "subject_ids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "profile_version_ids": [
+          "00000000-0000-4000-8000-000000000002"
+        ],
+        "product_release_id": "synthetic-L1",
+        "method_release_ids": [
+          "synthetic-NUM23"
+        ],
+        "claim_ids": [],
+        "locale": "vi-VN",
+        "content_version": "r2-proposed",
+        "sections": [
+          {
+            "section_id": "cover",
+            "block": "appendix",
+            "title": "cover",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Hồ sơ giả lập A: AN BINH. Bản đọc thiết kế r2, chưa phát hành; ngày sinh 1990-01-02.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "source_of_truth",
+            "block": "appendix",
+            "title": "source_of_truth",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Tên/ngày và mục tiêu đều là fixture synthetic; policy ASCII Latin-cycle1–9, all_digits, single_digit. Không có hồ sơ người thật.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "input_completeness",
+            "block": "appendix",
+            "title": "input_completeness",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Chưa có giờ/nơi sinh và common_name/given_name. Không tự đoán; các module cần chúng chưa áp dụng.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "data_coverage",
+            "block": "appendix",
+            "title": "data_coverage",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Trong mẫu chỉ kiểm8 đại lượng arithmetic được liệt kê; không tính coverage toàn62method. Các phương pháp không chọn không bị tính thành điểm thiếu.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          }
+        ],
+        "review_state": "draft",
+        "reviewer_id": null,
+        "snapshot_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "source_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rendered_from_snapshot_only": true,
+        "authorization_snapshot_id": null,
+        "published_at": null,
+        "created_at": "2026-10-30T00:00:00Z"
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-unreviewed-publish",
+      "schema": "L1ReportSnapshot",
+      "expected_valid": false,
+      "value": {
+        "schema_version": "2.0-proposed",
+        "report_id": "00000000-0000-4000-8000-000000000001",
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "subject_ids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "profile_version_ids": [
+          "00000000-0000-4000-8000-000000000002"
+        ],
+        "product_release_id": "synthetic-L1",
+        "method_release_ids": [
+          "synthetic-NUM23"
+        ],
+        "claim_ids": [],
+        "locale": "vi-VN",
+        "content_version": "r2-proposed",
+        "sections": [
+          {
+            "section_id": "cover",
+            "block": "appendix",
+            "title": "cover",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Hồ sơ giả lập A: AN BINH. Bản đọc thiết kế r2, chưa phát hành; ngày sinh 1990-01-02.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "source_of_truth",
+            "block": "appendix",
+            "title": "source_of_truth",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Tên/ngày và mục tiêu đều là fixture synthetic; policy ASCII Latin-cycle1–9, all_digits, single_digit. Không có hồ sơ người thật.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "input_completeness",
+            "block": "appendix",
+            "title": "input_completeness",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Chưa có giờ/nơi sinh và common_name/given_name. Không tự đoán; các module cần chúng chưa áp dụng.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "data_coverage",
+            "block": "appendix",
+            "title": "data_coverage",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Trong mẫu chỉ kiểm8 đại lượng arithmetic được liệt kê; không tính coverage toàn62method. Các phương pháp không chọn không bị tính thành điểm thiếu.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "lci_status",
+            "block": "appendix",
+            "title": "lci_status",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "LCI cá nhân bị vô hiệu hóa; không có điểm chung, confidence hay xác suất vận mệnh.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "identity",
+            "block": "appendix",
+            "title": "identity",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Tên chủ thể xác nhận trong fixture là AN BINH; giữ nguyên cách viết. Không suy câu chuyện cuộc đời từ tên.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "name_code_if_applicable",
+            "block": "appendix",
+            "title": "name_code_if_applicable",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Tổng chữ tên là 1+5+2+9+5+8=30, rút gọn=3. Tổng nguyên âm=10→1, phụ âm=20→2. Đây là khác biệt phép biến đổi tên; không đo tính cách.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "chrono_if_applicable",
+            "block": "appendix",
+            "title": "chrono_if_applicable",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Ngày 1990-01-02: tổng các chữ số=22→4. Nếu chuyển sang preserve11/22/33, giá trị22 được giữ, root vẫn4.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "matrix_if_applicable",
+            "block": "appendix",
+            "title": "matrix_if_applicable",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Chưa chọn PSYCHO17/Bát Cực nên không tạo ma trận của hai phương pháp. Những ô chưa có dữ liệu không mang nghĩa yếu kém.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "current_context",
+            "block": "appendix",
+            "title": "current_context",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Mục tiêu tự khai: Duy trì lịch học 20 phút mỗi ngày. Chưa có dữ kiện về thu nhập, sức khỏe hay quan hệ, nên không thêm nhận định các lĩnh vực này.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "risk_boundaries",
+            "block": "appendix",
+            "title": "risk_boundaries",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Không dùng các số trên để kết luận bệnh, trí tuệ, tai họa hoặc quyết định tiền bạc. Nếu tên/ngày sai, sửa dữ kiện và tạo phiên bản mới.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "mission_options",
+            "block": "appendix",
+            "title": "mission_options",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Một lựa chọn là thử mục tiêu đã nêu trong7ngày; có thể chọn mục tiêu khác hoặc chưa hành động. Lựa chọn xuất phát từ mục tiêu tự khai, không từ căn số.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "action_plan",
+            "block": "appendix",
+            "title": "action_plan",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Đặt lịch20phút vào19h; ghi số buổi đã thực hiện, xem lại sau7ngày. Nếu không phù hợp có thể giảm phạm vi hoặc dừng; ghi outcome tự thuật, không suy hiệu quả nhân quả.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          },
+          {
+            "section_id": "limitations_and_sources",
+            "block": "appendix",
+            "title": "limitations_and_sources",
+            "content_type": "general_education",
+            "claim_ids": [],
+            "text": "Nguồn phép tính: NUM23_SPEC và fixture policy trong gói này; source tradition review chưa đóng. Quyền sửa/xuất/xóa/chia sẻ cần UI và quyền thật khi triển khai; mẫu không phải artifact production.",
+            "limitations": [
+              "Synthetic schema fixture; personal claim linkage not reviewed"
+            ]
+          }
+        ],
+        "review_state": "published",
+        "reviewer_id": null,
+        "snapshot_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "source_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "rendered_from_snapshot_only": true,
+        "authorization_snapshot_id": null,
+        "published_at": null,
+        "created_at": "2026-10-30T00:00:00Z"
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-full-date-null",
+      "schema": "ProfileVersion",
+      "expected_valid": false,
+      "value": {
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "tenant_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "2.0-proposed",
+        "version_number": 1,
+        "full_name_original": "AN BINH",
+        "full_name_nfc": "AN BINH",
+        "birth": {
+          "calendar": "gregorian",
+          "date_original": "1990-01-02",
+          "date_iso": null,
+          "date_precision": "full_date",
+          "time_local": null,
+          "time_precision": "unknown",
+          "time_range_local": null,
+          "place_original": null,
+          "timezone_id": null,
+          "tzdb_version": null,
+          "timezone_status": "unknown",
+          "timezone_fold": null,
+          "source_kind": "self_report",
+          "hypothesis_ids": []
+        },
+        "created_at": "2026-10-30T00:00:00Z",
+        "supersedes": null,
+        "record_origin": "user_entry"
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-laundered-probability",
+      "schema": "CheckinInput",
+      "expected_valid": false,
+      "value": {
+        "observed_on": "2026-10-30",
+        "state": "partial",
+        "note": "Synthetic observation",
+        "purpose_id": "self_reflection",
+        "probability": 0.99
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-output-score",
+      "schema": "L1MethodResult",
+      "expected_valid": false,
+      "value": {
+        "schema_version": "2.0-proposed",
+        "result_id": "00000000-0000-4000-8000-000000000001",
+        "run_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "method_id": "NUM23",
+        "method_release_id": "synthetic-release",
+        "configuration_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "input_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "input_field_ids": [
+          "F002",
+          "F011"
+        ],
+        "calculation_version": "new-adapter-proposed-v1",
+        "calculation": {
+          "components": {
+            "life_path": {
+              "value": 4,
+              "root": 4,
+              "path": [
+                22,
+                4
+              ]
+            },
+            "birthday": {
+              "day": 2,
+              "reduction": {
+                "value": 2,
+                "root": 2,
+                "path": [
+                  2
+                ]
+              }
+            },
+            "karmic_debt_markers": [],
+            "expression": {
+              "value": 3,
+              "root": 3,
+              "path": [
+                30,
+                3
+              ]
+            },
+            "minor_expression": null,
+            "heart_desire": {
+              "value": 1,
+              "root": 1,
+              "path": [
+                10,
+                1
+              ]
+            },
+            "minor_heart_desire": null,
+            "compound_numbers": [
+              {
+                "component": "life_path",
+                "path": [
+                  22,
+                  4
+                ]
+              },
+              {
+                "component": "expression",
+                "path": [
+                  30,
+                  3
+                ]
+              },
+              {
+                "component": "heart_desire",
+                "path": [
+                  10,
+                  1
+                ]
+              },
+              {
+                "component": "personality",
+                "path": [
+                  20,
+                  2
+                ]
+              }
+            ],
+            "personality": {
+              "value": 2,
+              "root": 2,
+              "path": [
+                20,
+                2
+              ]
+            },
+            "minor_personality": null,
+            "maturity": {
+              "value": 7,
+              "root": 7,
+              "path": [
+                7
+              ]
+            },
+            "rational_thought": null,
+            "karmic_lessons": [
+              3,
+              4,
+              6,
+              7
+            ],
+            "balance": {
+              "value": 3,
+              "root": 3,
+              "path": [
+                3
+              ]
+            },
+            "hidden_passion": [
+              5
+            ],
+            "subconscious_confidence": {
+              "distinct_name_values": 5,
+              "probability": null
+            },
+            "challenges": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "challenge_spans": null,
+            "pinnacles": [
+              {
+                "value": 3,
+                "root": 3,
+                "path": [
+                  3
+                ]
+              },
+              {
+                "value": 3,
+                "root": 3,
+                "path": [
+                  3
+                ]
+              },
+              {
+                "value": 6,
+                "root": 6,
+                "path": [
+                  6
+                ]
+              },
+              {
+                "value": 2,
+                "root": 2,
+                "path": [
+                  2
+                ]
+              }
+            ],
+            "pinnacle_spans": null,
+            "life_path_periods": {
+              "values": [
+                1,
+                2,
+                1
+              ],
+              "spans": null
+            },
+            "life_expression_bridge": 1,
+            "heart_personality_bridge": 1
+          },
+          "missing_reasons": [
+            {
+              "component": "minor_expression",
+              "reason": "MISSING_COMMON_NAME"
+            },
+            {
+              "component": "minor_heart_desire",
+              "reason": "MISSING_COMMON_NAME"
+            },
+            {
+              "component": "minor_personality",
+              "reason": "MISSING_COMMON_NAME"
+            },
+            {
+              "component": "rational_thought",
+              "reason": "MISSING_GIVEN_NAME"
+            },
+            {
+              "component": "challenge_spans",
+              "reason": "SPAN_POLICY_UNMAPPED"
+            },
+            {
+              "component": "pinnacle_spans",
+              "reason": "SPAN_POLICY_UNMAPPED"
+            },
+            {
+              "component": "life_path_periods",
+              "reason": "SPAN_POLICY_UNMAPPED"
+            }
+          ],
+          "score": 99
+        },
+        "output_kind": "deterministic_calculation",
+        "metric": null,
+        "confidence": null,
+        "probability": null,
+        "model_evidence": null,
+        "claims": [],
+        "missing_inputs": [
+          "common_name",
+          "given_name"
+        ],
+        "unresolved_rules": [
+          "period_spans"
+        ],
+        "limitations": [
+          "Synthetic schema example, not a released method result"
+        ],
+        "created_at": "2026-10-30T00:00:00Z",
+        "state": "partial"
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "NEG-symbolic-confidence",
+      "schema": "L1MethodResult",
+      "expected_valid": false,
+      "value": {
+        "schema_version": "2.0-proposed",
+        "result_id": "00000000-0000-4000-8000-000000000001",
+        "run_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000001",
+        "profile_version_id": "00000000-0000-4000-8000-000000000002",
+        "method_id": "NUM23",
+        "method_release_id": "synthetic-release",
+        "configuration_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "input_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "input_field_ids": [
+          "F002",
+          "F011"
+        ],
+        "calculation_version": "new-adapter-proposed-v1",
+        "calculation": {
+          "components": {
+            "life_path": {
+              "value": 4,
+              "root": 4,
+              "path": [
+                22,
+                4
+              ]
+            },
+            "birthday": {
+              "day": 2,
+              "reduction": {
+                "value": 2,
+                "root": 2,
+                "path": [
+                  2
+                ]
+              }
+            },
+            "karmic_debt_markers": [],
+            "expression": {
+              "value": 3,
+              "root": 3,
+              "path": [
+                30,
+                3
+              ]
+            },
+            "minor_expression": null,
+            "heart_desire": {
+              "value": 1,
+              "root": 1,
+              "path": [
+                10,
+                1
+              ]
+            },
+            "minor_heart_desire": null,
+            "compound_numbers": [
+              {
+                "component": "life_path",
+                "path": [
+                  22,
+                  4
+                ]
+              },
+              {
+                "component": "expression",
+                "path": [
+                  30,
+                  3
+                ]
+              },
+              {
+                "component": "heart_desire",
+                "path": [
+                  10,
+                  1
+                ]
+              },
+              {
+                "component": "personality",
+                "path": [
+                  20,
+                  2
+                ]
+              }
+            ],
+            "personality": {
+              "value": 2,
+              "root": 2,
+              "path": [
+                20,
+                2
+              ]
+            },
+            "minor_personality": null,
+            "maturity": {
+              "value": 7,
+              "root": 7,
+              "path": [
+                7
+              ]
+            },
+            "rational_thought": null,
+            "karmic_lessons": [
+              3,
+              4,
+              6,
+              7
+            ],
+            "balance": {
+              "value": 3,
+              "root": 3,
+              "path": [
+                3
+              ]
+            },
+            "hidden_passion": [
+              5
+            ],
+            "subconscious_confidence": {
+              "distinct_name_values": 5,
+              "probability": null
+            },
+            "challenges": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "challenge_spans": null,
+            "pinnacles": [
+              {
+                "value": 3,
+                "root": 3,
+                "path": [
+                  3
+                ]
+              },
+              {
+                "value": 3,
+                "root": 3,
+                "path": [
+                  3
+                ]
+              },
+              {
+                "value": 6,
+                "root": 6,
+                "path": [
+                  6
+                ]
+              },
+              {
+                "value": 2,
+                "root": 2,
+                "path": [
+                  2
+                ]
+              }
+            ],
+            "pinnacle_spans": null,
+            "life_path_periods": {
+              "values": [
+                1,
+                2,
+                1
+              ],
+              "spans": null
+            },
+            "life_expression_bridge": 1,
+            "heart_personality_bridge": 1
+          },
+          "missing_reasons": [
+            {
+              "component": "minor_expression",
+              "reason": "MISSING_COMMON_NAME"
+            },
+            {
+              "component": "minor_heart_desire",
+              "reason": "MISSING_COMMON_NAME"
+            },
+            {
+              "component": "minor_personality",
+              "reason": "MISSING_COMMON_NAME"
+            },
+            {
+              "component": "rational_thought",
+              "reason": "MISSING_GIVEN_NAME"
+            },
+            {
+              "component": "challenge_spans",
+              "reason": "SPAN_POLICY_UNMAPPED"
+            },
+            {
+              "component": "pinnacle_spans",
+              "reason": "SPAN_POLICY_UNMAPPED"
+            },
+            {
+              "component": "life_path_periods",
+              "reason": "SPAN_POLICY_UNMAPPED"
+            }
+          ]
+        },
+        "output_kind": "deterministic_calculation",
+        "metric": null,
+        "confidence": {
+          "kind": "data_quality",
+          "value": 0.99,
+          "meaning": "Unsupported",
+          "evidence_ids": [
+            "fake"
+          ]
+        },
+        "probability": null,
+        "model_evidence": null,
+        "claims": [],
+        "missing_inputs": [
+          "common_name",
+          "given_name"
+        ],
+        "unresolved_rules": [
+          "period_spans"
+        ],
+        "limitations": [
+          "Synthetic schema example, not a released method result"
+        ],
+        "created_at": "2026-10-30T00:00:00Z",
+        "state": "partial"
+      },
+      "scope": "SCHEMA_REJECTION_ONLY"
+    },
+    {
+      "id": "POS-HealthStatus",
+      "schema": "HealthStatus",
+      "expected_valid": true,
+      "value": {
+        "ok": true,
+        "service": "life-code-api",
+        "release_mode": "containment_pilot",
+        "legacy_engine_enabled": false,
+        "checked_at": "2026-10-30T10:00:00Z"
+      },
+      "scope": "L1_PREREQUISITE_SLICE"
+    },
+    {
+      "id": "NEG-HealthStatus-legacy-enabled",
+      "schema": "HealthStatus",
+      "expected_valid": false,
+      "value": {
+        "ok": true,
+        "service": "life-code-api",
+        "release_mode": "production",
+        "legacy_engine_enabled": true,
+        "checked_at": "2026-10-30T10:00:00Z"
+      },
+      "scope": "LC_AUD_03_REJECTION"
+    },
+    {
+      "id": "POS-AuthChallengeResponse",
+      "schema": "AuthChallengeResponse",
+      "expected_valid": true,
+      "value": {
+        "challenge_id": "00000000-0000-4000-8000-000000000001",
+        "authorization_url": "https://id.lifecode.iai.one/authorize?client_id=web",
+        "pkce_method": "S256",
+        "state": "state_0123456789abcdef",
+        "expires_at": "2026-10-30T10:00:00Z"
+      },
+      "scope": "L1_AUTH_PKCE"
+    },
+    {
+      "id": "NEG-AuthChallengeResponse-plain-pkce",
+      "schema": "AuthChallengeResponse",
+      "expected_valid": false,
+      "value": {
+        "challenge_id": "00000000-0000-4000-8000-000000000001",
+        "authorization_url": "https://id.lifecode.iai.one/authorize",
+        "pkce_method": "plain",
+        "state": "state_0123456789abcdef",
+        "expires_at": "2026-10-30T10:00:00Z"
+      },
+      "scope": "L1_AUTH_PKCE_REJECTION"
+    },
+    {
+      "id": "POS-SessionSummary-no-token-tail",
+      "schema": "SessionSummary",
+      "expected_valid": true,
+      "value": {
+        "session_id": "00000000-0000-4000-8000-000000000001",
+        "principal_id": "00000000-0000-4000-8000-000000000002",
+        "device_label": "MacBook Safari",
+        "scheme": "lc_s2",
+        "created_at": "2026-10-30T10:00:00Z",
+        "last_seen_at": "2026-10-30T10:00:00Z",
+        "expires_at": "2026-10-30T10:00:00Z",
+        "revoked_at": null,
+        "is_current": true
+      },
+      "scope": "NEW_AUD_01_SAFE_SESSION_VIEW"
+    },
+    {
+      "id": "NEG-SessionSummary-leaks-token-tail",
+      "schema": "SessionSummary",
+      "expected_valid": false,
+      "value": {
+        "session_id": "00000000-0000-4000-8000-000000000001",
+        "principal_id": "00000000-0000-4000-8000-000000000002",
+        "device_label": "MacBook Safari",
+        "scheme": "lc_s2",
+        "created_at": "2026-10-30T10:00:00Z",
+        "last_seen_at": "2026-10-30T10:00:00Z",
+        "expires_at": "2026-10-30T10:00:00Z",
+        "revoked_at": null,
+        "is_current": true,
+        "token_tail": "deadbeef"
+      },
+      "scope": "NEW_AUD_01_TOKEN_TAIL_FORBIDDEN"
+    },
+    {
+      "id": "NEG-SessionSummary-null-expires-at",
+      "schema": "SessionSummary",
+      "expected_valid": false,
+      "value": {
+        "session_id": "00000000-0000-4000-8000-000000000001",
+        "principal_id": "00000000-0000-4000-8000-000000000002",
+        "device_label": "MacBook Safari",
+        "scheme": "lc_s2",
+        "created_at": "2026-10-30T10:00:00Z",
+        "last_seen_at": "2026-10-30T10:00:00Z",
+        "expires_at": null,
+        "revoked_at": null,
+        "is_current": true
+      },
+      "scope": "LC_AUD_12_NULL_EXPIRY_FORBIDDEN"
+    },
+    {
+      "id": "POS-SessionEstablishedResponse",
+      "schema": "SessionEstablishedResponse",
+      "expected_valid": true,
+      "value": {
+        "access_token": "lc_s2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "session": {
+          "session_id": "00000000-0000-4000-8000-000000000001",
+          "principal_id": "00000000-0000-4000-8000-000000000002",
+          "device_label": "iPhone PWA",
+          "scheme": "lc_s2",
+          "created_at": "2026-10-30T10:00:00Z",
+          "last_seen_at": "2026-10-30T10:00:00Z",
+          "expires_at": "2026-10-30T10:00:00Z",
+          "revoked_at": null,
+          "is_current": true
+        }
+      },
+      "scope": "LC_AUD_01_VERSIONED_CREDENTIAL"
+    },
+    {
+      "id": "NEG-SessionEstablishedResponse-raw-sha256-without-prefix",
+      "schema": "SessionEstablishedResponse",
+      "expected_valid": false,
+      "value": {
+        "access_token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "session": {
+          "session_id": "00000000-0000-4000-8000-000000000001",
+          "principal_id": "00000000-0000-4000-8000-000000000002",
+          "device_label": "iPhone PWA",
+          "scheme": "lc_s2",
+          "created_at": "2026-10-30T10:00:00Z",
+          "last_seen_at": "2026-10-30T10:00:00Z",
+          "expires_at": "2026-10-30T10:00:00Z",
+          "revoked_at": null,
+          "is_current": true
+        }
+      },
+      "scope": "LC_AUD_01_DIGEST_AS_BEARER_REJECTED"
+    },
+    {
+      "id": "POS-LogoutResponse",
+      "schema": "LogoutResponse",
+      "expected_valid": true,
+      "value": {
+        "revoked": true,
+        "session_id": "00000000-0000-4000-8000-000000000001",
+        "revoked_at": "2026-10-30T10:00:00Z"
+      },
+      "scope": "L1_SESSION_REVOKE"
+    },
+    {
+      "id": "POS-ConsentInput",
+      "schema": "ConsentInput",
+      "expected_valid": true,
+      "value": {
+        "purpose_id": "self_reflection",
+        "policy_version": "2026-10-30.r3",
+        "decision": "granted",
+        "field_scope": [
+          "F002",
+          "F011"
+        ]
+      },
+      "scope": "L1_PURPOSE_BASIS"
+    },
+    {
+      "id": "NEG-ConsentInput-empty-fields",
+      "schema": "ConsentInput",
+      "expected_valid": false,
+      "value": {
+        "purpose_id": "self_reflection",
+        "policy_version": "2026-10-30.r3",
+        "decision": "granted",
+        "field_scope": []
+      },
+      "scope": "L1_PURPOSE_BASIS_REJECTION"
+    },
+    {
+      "id": "POS-ConsentReceipt",
+      "schema": "ConsentReceipt",
+      "expected_valid": true,
+      "value": {
+        "consent_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000002",
+        "principal_id": "00000000-0000-4000-8000-000000000001",
+        "purpose_id": "self_reflection",
+        "policy_version": "2026-10-30.r3",
+        "decision": "granted",
+        "field_scope": [
+          "F002",
+          "F011"
+        ],
+        "epoch": 1,
+        "recorded_at": "2026-10-30T10:00:00Z"
+      },
+      "scope": "L1_CONSENT_RECEIPT"
+    },
+    {
+      "id": "POS-GrantRevocationReceipt",
+      "schema": "GrantRevocationReceipt",
+      "expected_valid": true,
+      "value": {
+        "grant_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000002",
+        "status": "revoked",
+        "new_authorization_epoch": 2,
+        "revoked_at": "2026-10-30T10:00:00Z"
+      },
+      "scope": "D05_GRANT_EPOCH_BUMP"
+    },
+    {
+      "id": "POS-DeletionRequestInput",
+      "schema": "DeletionRequestInput",
+      "expected_valid": true,
+      "value": {
+        "reason": "user_requested",
+        "confirm_irreversible": true
+      },
+      "scope": "D11_SUBJECT_ERASURE"
+    },
+    {
+      "id": "NEG-DeletionRequestInput-unconfirmed",
+      "schema": "DeletionRequestInput",
+      "expected_valid": false,
+      "value": {
+        "reason": "user_requested",
+        "confirm_irreversible": false
+      },
+      "scope": "D11_UNCONFIRMED_DELETE_REJECTED"
+    },
+    {
+      "id": "POS-DeletionJobStatus",
+      "schema": "DeletionJobStatus",
+      "expected_valid": true,
+      "value": {
+        "deletion_job_id": "00000000-0000-4000-8000-000000000001",
+        "subject_id": "00000000-0000-4000-8000-000000000002",
+        "status": "completed_tombstoned",
+        "tombstone_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "requested_at": "2026-10-30T10:00:00Z",
+        "completed_at": "2026-10-30T10:00:00Z"
+      },
+      "scope": "D11_TOMBSTONE_STATUS"
+    },
+    {
+      "id": "POS-Problem-401",
+      "schema": "Problem",
+      "expected_valid": true,
+      "value": {
+        "type": "urn:lifecode:problem:unauthorized",
+        "title": "Unauthorized",
+        "status": 401,
+        "code": "INVALID_OR_EXPIRED_SESSION",
+        "request_id": "00000000-0000-4000-8000-000000000001",
+        "detail": "Credential rejected without mutating session state."
+      },
+      "scope": "RFC9457_PROBLEM_ENVELOPE"
+    }
+  ]
+}

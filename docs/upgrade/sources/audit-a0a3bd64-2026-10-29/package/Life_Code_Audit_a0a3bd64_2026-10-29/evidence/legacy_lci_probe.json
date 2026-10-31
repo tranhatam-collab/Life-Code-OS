@@ -1,0 +1,64 @@
+{
+  "commit": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "scope": "Selected source function reproduced locally, not production endpoint",
+  "cases": [
+    {
+      "id": "single_layer_marked_full",
+      "input": [
+        {
+          "weight": 1,
+          "score": 70,
+          "confidence": 0.5
+        }
+      ],
+      "output": {
+        "raw_lci": 70,
+        "adjusted_lci": 35,
+        "data_coverage": 1,
+        "normalized_lci": 70,
+        "status": "full"
+      }
+    },
+    {
+      "id": "out_of_scale_score_and_confidence",
+      "input": [
+        {
+          "weight": 1,
+          "score": 500,
+          "confidence": 2
+        }
+      ],
+      "output": {
+        "raw_lci": 500,
+        "adjusted_lci": 1000,
+        "data_coverage": 1,
+        "normalized_lci": 500,
+        "status": "full"
+      }
+    },
+    {
+      "id": "negative_score",
+      "input": [
+        {
+          "weight": 1,
+          "score": -10,
+          "confidence": 1
+        }
+      ],
+      "output": {
+        "raw_lci": -10,
+        "adjusted_lci": -10,
+        "data_coverage": 1,
+        "normalized_lci": -10,
+        "status": "full"
+      }
+    }
+  ],
+  "mission_threshold": {
+    "frac_range": "[0,1)",
+    "bias": -0.25,
+    "max_exclusive": 0.75,
+    "required_threshold": 0.78,
+    "reachable": false
+  }
+}

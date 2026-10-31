@@ -1,0 +1,905 @@
+[
+  {
+    "id": "AF-01",
+    "title": "Chốt candidate và audit trace",
+    "owner_role": "Tech Lead + QA",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [],
+    "deliverables": [
+      "candidate receipt",
+      "source inventory"
+    ],
+    "acceptance": "Full SHA/tree và mọi nguồn có hash; intake lịch sử không đổi",
+    "estimate_person_days_proposed": [
+      1,
+      2
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-02",
+    "title": "Session digest-only và legacy cutover",
+    "owner_role": "Security + Backend",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-01"
+    ],
+    "deliverables": [
+      "session patch",
+      "cutover runbook"
+    ],
+    "acceptance": "raw token pass; stored digest/invalid expiry fail; denied requests zero writes",
+    "estimate_person_days_proposed": [
+      3,
+      6
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-03",
+    "title": "Intake có quyền và profile version",
+    "owner_role": "Backend + Data",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-02"
+    ],
+    "deliverables": [
+      "intake patch",
+      "version transaction"
+    ],
+    "acceptance": "anonymous/invalid bearer zero persistence; omitted khác null; CAS conflict không mất dữ liệu",
+    "estimate_person_days_proposed": [
+      4,
+      7
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-04",
+    "title": "Cách ly LCI/timeline legacy",
+    "owner_role": "Backend + Method reviewer",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-01"
+    ],
+    "deliverables": [
+      "route gates",
+      "frontend compatibility"
+    ],
+    "acceptance": "legacy default disabled; client score không tạo personal analysis",
+    "estimate_person_days_proposed": [
+      2,
+      4
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-05",
+    "title": "Public artifact allowlist",
+    "owner_role": "Frontend + Security",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-01"
+    ],
+    "deliverables": [
+      "public file manifest",
+      "build verification"
+    ],
+    "acceptance": "marker ngoài manifest không lọt; asset links hoạt động",
+    "estimate_person_days_proposed": [
+      2,
+      4
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-06",
+    "title": "Deployment gates và rollback",
+    "owner_role": "DevOps + Reviewer",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-02",
+      "AF-03",
+      "AF-04",
+      "AF-05"
+    ],
+    "deliverables": [
+      "workflow patch",
+      "environment readback",
+      "rollback test"
+    ],
+    "acceptance": "dispatch sai ref/SHA/digest không tới deploy; Pages/Worker receipts riêng",
+    "estimate_person_days_proposed": [
+      3,
+      6
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-07",
+    "title": "IdP và Trust Core",
+    "owner_role": "Backend + Security",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-02"
+    ],
+    "deliverables": [
+      "auth ADR",
+      "principal/grant contracts"
+    ],
+    "acceptance": "issuer/audience/session/tenant/subject/purpose được resolve ở server",
+    "estimate_person_days_proposed": [
+      4,
+      8
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-08",
+    "title": "Mô hình dữ liệu và migration rehearsal",
+    "owner_role": "Data + QA",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-03",
+      "AF-07"
+    ],
+    "deliverables": [
+      "entity delta",
+      "mapping",
+      "reconciliation"
+    ],
+    "acceptance": "source valid=migrated+quarantine+excluded; restore không hồi sinh dữ liệu đã xóa",
+    "estimate_person_days_proposed": [
+      5,
+      10
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-09",
+    "title": "Registry method và runtime schema",
+    "owner_role": "Method Engineer + QA",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-04",
+      "AF-07"
+    ],
+    "deliverables": [
+      "closed registry",
+      "input/output validators"
+    ],
+    "acceptance": "constructor/toString/__proto__/array/99:99/unknown fields bị từ chối",
+    "estimate_person_days_proposed": [
+      3,
+      6
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-10",
+    "title": "Nguồn và variant NUM23",
+    "owner_role": "Method Council + Native reviewer",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-01"
+    ],
+    "deliverables": [
+      "23 rule packets",
+      "source/rights gaps",
+      "hand vectors"
+    ],
+    "acceptance": "23 component phân biệt value/root/path; source chưa đọc không được approve",
+    "estimate_person_days_proposed": [
+      5,
+      10
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-11",
+    "title": "Adapter NUM23 mới",
+    "owner_role": "Method Engineer",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-09",
+      "AF-10"
+    ],
+    "deliverables": [
+      "adapter",
+      "golden negatives"
+    ],
+    "acceptance": "hai oracle số tay khớp; Y/missing names/biên tuổi không tự điền",
+    "estimate_person_days_proposed": [
+      4,
+      8
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-12",
+    "title": "Bát Cực base/0/5/tổ hợp",
+    "owner_role": "Method Council + Backend",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-09"
+    ],
+    "deliverables": [
+      "64 pair QA",
+      "variant/conflict packets",
+      "4 demos"
+    ],
+    "acceptance": "100 cặp digit phân loại đúng; bridges không sửa coverage; no unsupported intensity",
+    "estimate_person_days_proposed": [
+      5,
+      10
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-13",
+    "title": "13 API lát cắt L1",
+    "owner_role": "Backend + Frontend + QA",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-07",
+      "AF-08",
+      "AF-09"
+    ],
+    "deliverables": [
+      "typed schemas",
+      "permission tests",
+      "SDK review"
+    ],
+    "acceptance": "request/response/errors/idempotency và semantic constraints được kiểm trên adapter thật",
+    "estimate_person_days_proposed": [
+      4,
+      8
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-14",
+    "title": "Queue DAG/cancel/retry/cache",
+    "owner_role": "Backend + SRE",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-08",
+      "AF-13"
+    ],
+    "deliverables": [
+      "worker jobs",
+      "outbox",
+      "partial result contract"
+    ],
+    "acceptance": "duplicate effects=0; cancel/revoke/freeze chặn late publish; no cross-subject cache",
+    "estimate_person_days_proposed": [
+      4,
+      8
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-15",
+    "title": "Provenance và HNH rules",
+    "owner_role": "Knowledge + AI + QA",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-10",
+      "AF-13"
+    ],
+    "deliverables": [
+      "claim graph",
+      "conditional rules",
+      "counterexamples"
+    ],
+    "acceptance": "mọi personal statement có claim refs; no independent evidence double count",
+    "estimate_person_days_proposed": [
+      4,
+      8
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-16",
+    "title": "Report L1 14 mục",
+    "owner_role": "Report + Method reviewer",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-11",
+      "AF-14",
+      "AF-15"
+    ],
+    "deliverables": [
+      "content tree",
+      "two golden reports",
+      "human rubric"
+    ],
+    "acceptance": "14 sections; 0 unsupported numbers; different inputs change dependent text; ≤3 actions",
+    "estimate_person_days_proposed": [
+      5,
+      9
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-17",
+    "title": "UI responsive L1",
+    "owner_role": "UX + Frontend + A11y",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-13",
+      "AF-16"
+    ],
+    "deliverables": [
+      "8-step journey",
+      "mobile/desktop states"
+    ],
+    "acceptance": "complete/error/partial/revoked/version conflict đều dùng được bằng bàn phím",
+    "estimate_person_days_proposed": [
+      5,
+      10
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-18",
+    "title": "Revision và semantic diff",
+    "owner_role": "Backend + Frontend",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-16",
+      "AF-17"
+    ],
+    "deliverables": [
+      "compare UI",
+      "dependency invalidation"
+    ],
+    "acceptance": "report cũ bất biến; field đổi chỉ cập nhật phần phụ thuộc; quyền hai bản rechecked",
+    "estimate_person_days_proposed": [
+      3,
+      6
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-19",
+    "title": "Exports và quyền tải",
+    "owner_role": "Report + Security",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-16"
+    ],
+    "deliverables": [
+      "web/PDF/Word renderer",
+      "artifact access"
+    ],
+    "acceptance": "cùng content tree; arbitrary fetch blocked; grant revoke ngừng tải",
+    "estimate_person_days_proposed": [
+      4,
+      7
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-20",
+    "title": "Xóa, restore và offline",
+    "owner_role": "Privacy + SRE + Frontend",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-08",
+      "AF-14",
+      "AF-19"
+    ],
+    "deliverables": [
+      "deletion graph",
+      "restore receipt",
+      "offline policy"
+    ],
+    "acceptance": "cache/vector/object/queue covered; restore áp tombstones; offline limitation rõ",
+    "estimate_person_days_proposed": [
+      4,
+      8
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-21",
+    "title": "Demos E2E và performance",
+    "owner_role": "QA + SRE",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-06",
+      "AF-17",
+      "AF-18",
+      "AF-19",
+      "AF-20"
+    ],
+    "deliverables": [
+      "synthetic staging suite",
+      "load results",
+      "cost baseline"
+    ],
+    "acceptance": "same candidate; wrong-owner negatives; p95/cost measured with stated load",
+    "estimate_person_days_proposed": [
+      4,
+      8
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-22",
+    "title": "API còn lại và hợp đồng miền",
+    "owner_role": "API owners",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-13"
+    ],
+    "deliverables": [
+      "per-operation response contracts",
+      "99-operation review"
+    ],
+    "acceptance": "mọi operation có owner/action/resource; SDK generation chỉ cho contract được review",
+    "estimate_person_days_proposed": [
+      8,
+      16
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-23",
+    "title": "L2–L9 và 62 method research",
+    "owner_role": "Method Council + Report",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-16"
+    ],
+    "deliverables": [
+      "method-specific packs",
+      "level golden reports"
+    ],
+    "acceptance": "từng method qua source-to-report; level chưa đủ dữ liệu không được đánh generated",
+    "estimate_person_days_proposed": [
+      10,
+      20
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-24",
+    "title": "Practice/Family/Organization",
+    "owner_role": "Product + Privacy",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-07",
+      "AF-20"
+    ],
+    "deliverables": [
+      "multi-party grants",
+      "case demo",
+      "aggregate policy"
+    ],
+    "acceptance": "revoke người thứ2 ngừng mọi derivative share; không hiring score",
+    "estimate_person_days_proposed": [
+      6,
+      12
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-25",
+    "title": "Academy và licensing",
+    "owner_role": "Education + Legal reviewer",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-10",
+      "AF-23"
+    ],
+    "deliverables": [
+      "9 lessons",
+      "rubrics",
+      "rights/territory packets"
+    ],
+    "acceptance": "học liệu có quyền; certificate scope/expiry/revoke; country approval riêng",
+    "estimate_person_days_proposed": [
+      6,
+      12
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-26",
+    "title": "Commerce và unit economics",
+    "owner_role": "Product + Finance + Backend",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-07",
+      "AF-21"
+    ],
+    "deliverables": [
+      "price proposal",
+      "sandbox payment/refund ledger"
+    ],
+    "acceptance": "signed webhook/dedupe/reconcile; no currency coercion; entitlement server-owned",
+    "estimate_person_days_proposed": [
+      5,
+      10
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-27",
+    "title": "Support và pilot acceptance",
+    "owner_role": "Support + Product + QA",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-21"
+    ],
+    "deliverables": [
+      "support runbook",
+      "usability results",
+      "release recommendation"
+    ],
+    "acceptance": "user sửa/xóa dễ dùng; blockers có owner; review không đổi thành release approval",
+    "estimate_person_days_proposed": [
+      3,
+      6
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  },
+  {
+    "id": "AF-28",
+    "title": "Artifact distribution và preservation",
+    "owner_role": "Tech Lead",
+    "assignee": null,
+    "independent_reviewer": null,
+    "dependencies": [
+      "AF-01"
+    ],
+    "deliverables": [
+      "delta bundle",
+      "manifest",
+      "restore instructions"
+    ],
+    "acceptance": "old source hashes intact; no recursive ZIP growth; new candidate receipt after commit",
+    "estimate_person_days_proposed": [
+      1,
+      3
+    ],
+    "estimate_scope": "REFINEMENT_OVERLAPS_316_OLD_TASKS_DO_NOT_ADD",
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "implementation_authority": "separate scoped dev instruction",
+    "evidence_required": [
+      "candidate_sha",
+      "patch_digest",
+      "commands_exit_codes",
+      "positive_negative_tests",
+      "artifact_digest",
+      "reviewer_receipt"
+    ],
+    "rollback": "Disable changed capability; restore compatible artifact only; never resurrect revoked sessions/deleted data."
+  }
+]

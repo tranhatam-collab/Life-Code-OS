@@ -1,0 +1,245 @@
+{
+  "audit_commit": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
+  "findings": [
+    {
+      "id": "LC-AUD-01",
+      "priority": "P1_RELEASE_BLOCKER",
+      "area": "session",
+      "status": "CONFIRMED_SOURCE_AND_OFFLINE_REPRO",
+      "finding": "Hash trong session_token có thể được dùng trực tiếp như bearer do fallback so khớp token thô.",
+      "precondition": "Người gửi đã có giá trị digest trong DB của một session còn hiệu lực; audit không chứng minh digest đã lộ.",
+      "impact": "Được chấp nhận và có thể rehash làm bearer gốc mất hiệu lực; lỗi UPDATE cũng bị nuốt và request vẫn được phép.",
+      "source": "workers/life-code-api/src/index.js:87-123",
+      "fix": "Loại bỏ fallback mơ hồ. Chỉ nhận raw credential để băm và so với digest; có scheme/version rõ hoặc thu hồi legacy theo quy trình; không nâng quyền từ bearer legacy.",
+      "tests": [
+        "raw token hợp lệ được nhận",
+        "stored digest và digest-of-digest bị từ chối",
+        "request bị từ chối không sửa session",
+        "migration lỗi không cho phép request"
+      ],
+      "evidence": [
+        "evidence/session_lookup_probe.json"
+      ]
+    },
+    {
+      "id": "LC-AUD-02",
+      "priority": "P1_RELEASE_BLOCKER",
+      "area": "intake",
+      "status": "CONFIRMED_SOURCE_NOT_RUNTIME_TESTED",
+      "finding": "POST /api/v1/life-code-data vẫn tạo và lưu hồ sơ mới khi không có session nhưng có name.",
+      "source": "workers/life-code-api/src/index.js:994-1088",
+      "impact": "Dữ liệu cá nhân được nhận/lưu ngoài Trust Core, tạo chủ thể mồ côi; route này cũng dùng dữ liệu điểm do client cung cấp.",
+      "fix": "Containment mặc định deny; guest compute phải stateless và synthetic/public scope; persistent intake chỉ sau account/subject/purpose/basis được kiểm tra.",
+      "tests": [
+        "anonymous không có DB write",
+        "invalid/revoked bearer không rơi về tạo guest profile",
+        "input score/weight không có thẩm quyền"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "LC-AUD-03",
+      "priority": "P1_RELEASE_BLOCKER",
+      "area": "engine",
+      "status": "CONFIRMED_SOURCE_AND_OFFLINE_REPRO",
+      "finding": "Endpoint vẫn trả LCI từ score/weight client và timeline Math.sin; một lớp đạt full, điểm vượt 100 vẫn được nhận.",
+      "source": "workers/life-code-api/src/index.js:735-749; workers/life-code-api/src/engine.mjs:18-119",
+      "impact": "Đầu ra có thể trông đầy đủ nhưng không phải đánh giá cá nhân; missionSignal < 0.75 không thể qua ngưỡng 0.78.",
+      "fix": "Cách ly experimental_legacy và khóa route thật; không sửa threshold để tạo năm sứ mệnh; coverage do server-defined requirements.",
+      "tests": [
+        "single layer không tạo full toàn hồ sơ",
+        "score 500/confidence 2 bị từ chối",
+        "legacy routes disabled by default",
+        "timeline không có generated fate claims"
+      ],
+      "evidence": [
+        "evidence/legacy_lci_probe.json"
+      ]
+    },
+    {
+      "id": "LC-AUD-04",
+      "priority": "P1_MERGE_RELEASE_BLOCKER",
+      "area": "deployment",
+      "status": "CONFIRMED_WORKFLOW_SOURCE",
+      "finding": "Nhánh review không auto-deploy bởi push nhưng workflow_dispatch và merge main có thể triển khai không qua gates. Pages luôn --branch=main, commit-dirty=true.",
+      "source": ".github/workflows/deploy-pages.yml; .github/workflows/deploy-worker.yml",
+      "impact": "Merge nhánh gộp cả tài liệu và runtime có thể phát hành code chưa an toàn. Không khẳng định deploy đã xảy ra.",
+      "fix": "Tách doc review và runtime changes bằng quy trình không phá lịch sử; thêm branch/ref guard, protected environment, required validation, artifact receipt và safe rollback.",
+      "tests": [
+        "dispatch trên review ref không được tới deploy step",
+        "merge chỉ qua scope được duyệt",
+        "Pages/Worker có receipt tách riêng"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "LC-AUD-05",
+      "priority": "P1_RELEASE_BLOCKER",
+      "area": "public_bundle",
+      "status": "CONFIRMED_SOURCE_AND_SYNTHETIC_BUILD",
+      "finding": "prepare-pages.sh dùng denylist; tools/, api/, engine/ và .env marker lọt dist trong thử nghiệm synthetic.",
+      "source": "scripts/prepare-pages.sh",
+      "impact": "Tài liệu/công cụ không thuộc site có thể bị phát hành; chưa chứng minh secret thật tồn tại hoặc đã lộ. ZIP dưới docs/ bị loại, không được nói ZIP chắc chắn public.",
+      "fix": "Build bằng allowlist và fail khi artifact chứa nội dung ngoài danh mục; không chỉ thêm một số mục exclude.",
+      "tests": [
+        "tools/api/engine/.env markers không xuất hiện",
+        "asset manifest exact",
+        "không gói hồ sơ/evidence/fixtures riêng tư"
+      ],
+      "evidence": [
+        "evidence/public_bundle_probe.json"
+      ]
+    },
+    {
+      "id": "LC-AUD-06",
+      "priority": "P1_INTEGRATION_BLOCKER",
+      "area": "reference_dispatcher",
+      "status": "CONFIRMED_BLOB_MATCH_AND_LOCAL_HTTP_REPRO",
+      "finding": "Dispatcher V3 tra property trên object thường nên constructor/toString bị coi là method; constructor trả nguyên score/probability client.",
+      "source": "docs/upgrade/sources/2026-10-29/v3/package/LIFE_CODE_OS_ALL_IN_ONE_V3_2026-10-29/08_ALL_IN_ONE_LAB/src/router.mjs",
+      "impact": "Lỗi nằm trong nguồn demo được bảo toàn, chưa chứng minh có route production tương đương. Không được tái dùng như reference đạt chuẩn.",
+      "fix": "Giữ archive nguyên; tạo adapter mới dùng Map/Object.hasOwn, schema trước dispatch và validate envelope sau xử lý.",
+      "tests": [
+        "constructor/toString/__proto__/method không có trong registry bị từ chối",
+        "output ngoài result contract bị chặn"
+      ],
+      "evidence": [
+        "evidence/router_blob_match.json",
+        "evidence/reference_probes.json"
+      ]
+    },
+    {
+      "id": "LC-AUD-07",
+      "priority": "P2_INTEGRATION_BLOCKER",
+      "area": "schema_runtime",
+      "status": "CONFIRMED_REFERENCE_REPRO",
+      "finding": "Demo nhận profile là array, birth_time 99:99 và trường ngoài schema; lifetime giữ trường tùy ý rồi gắn self_report.",
+      "source": "V3 lab all_in_one.mjs, lifetime.mjs và dispatcher",
+      "impact": "Schema và runtime không đồng nhất; dữ liệu client có thể được mang qua envelope dưới nhãn khác.",
+      "fix": "Input/output schema ở ranh giới mỗi adapter; object không nhận array; đóng additionalProperties phù hợp; phân biệt self_report với derived/model fields.",
+      "tests": [
+        "array profile bị từ chối",
+        "invalid time bị từ chối hoặc giữ raw-unconfirmed rõ",
+        "unknown fields không đi vào claims",
+        "declared schema và runtime đồng thuận"
+      ],
+      "evidence": [
+        "evidence/reference_probes.json"
+      ]
+    },
+    {
+      "id": "LC-AUD-08",
+      "priority": "P2_PRODUCT_ACCEPTANCE_GAP",
+      "area": "reports",
+      "status": "CONFIRMED_SOURCE_AND_LOCAL_COMPARISON",
+      "finding": "Bốn đoạn đọc của hai hồ sơ synthetic khác nhau giống nhau khi cùng số module; L2–L9 được code đánh NOT_GENERATED.",
+      "source": "V3 lab src/all_in_one.mjs:sections and levelStates",
+      "impact": "Đây là preview tham chiếu, chưa là báo cáo cá nhân hóa hoặc all-in-one 9 cấp.",
+      "fix": "Xây content plan theo claims, method trace, câu hỏi/goal; mỗi cấp có golden report và diff semantics; dữ liệu thiếu không bịa nhưng phần có thể tính phải được giải thích.",
+      "tests": [
+        "thay dữ kiện chỉ đổi phần phụ thuộc",
+        "có giải thích số thực tính của hồ sơ",
+        "L1 đủ 14 mục",
+        "9 contracts không bị coi là 9 engine đã chạy"
+      ],
+      "evidence": [
+        "evidence/reference_probes.json"
+      ]
+    },
+    {
+      "id": "LC-AUD-09",
+      "priority": "P2_DESIGN_BLOCKER",
+      "area": "api_contracts",
+      "status": "CONFIRMED_DOCUMENTED_BLOCKER",
+      "finding": "81/99 API đích còn blockers:65 generic success,10 thiếu typed success,6 ReferenceResult;16 V3 operations thiếu action/resource cụ thể.",
+      "source": "docs/upgrade/2026-10-29/backend/API_CONTRACT_RECONCILIATION.md",
+      "impact": "Đã hợp nhất tốt hơn nhưng chưa đủ giao codegen hoặc nghiệm thu toàn hệ; con số99 là catalog không phải runtime coverage.",
+      "fix": "Đóng contract theo vertical slice, typed responses/errors/state/permissions/idempotency và ví dụ positive/negative.",
+      "tests": [
+        "SDK chỉ sinh cho slice có contract hoàn chỉnh",
+        "every operation có quyền cụ thể",
+        "schema semantic review không chỉ resolve refs"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "LC-AUD-10",
+      "priority": "P2_AUDIT_PORTABILITY",
+      "area": "receipts",
+      "status": "CONFIRMED_VERIFIER_AND_INTAKE_SOURCE",
+      "finding": "--portable bỏ kiểm tra Git và protected runtime; non-portable lại so HEAD với intake 336ef35a, không phải commit mới a0a3bd64.",
+      "source": "tools/planning/oct29/verify_final.py; docs/upgrade/sources/2026-10-29/SOURCE_RECEIPT.json",
+      "impact": "1618 PASS không phải chứng minh ứng dụng hoặc candidate mới đã an toàn; checker mặc định cần phân biệt input baseline với candidate.",
+      "fix": "Giữ intake receipt; thêm post-commit candidate receipt liên kết parent/source-tree/current SHA và app diff; tách bundle,source,test,runtime,approval receipts.",
+      "tests": [
+        "không sửa lịch sử intake để làm pass",
+        "non-portable kiểm exact candidate mới",
+        "portable receipt scope vẫn planning-only"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "LC-AUD-11",
+      "priority": "P2_METHOD_COMPLETENESS",
+      "area": "HNH_and_methods",
+      "status": "CONFIRMED_REGISTER_SCOPE",
+      "finding": "62 adapter là phạm vi tích hợp; source_reference_flag_count=11, production_released_count=0.",
+      "source": "docs/upgrade/2026-10-29/backend/FORMULA_METHOD_EXECUTION_MATRIX.json",
+      "impact": "Không đủ kết luận đã hoàn chỉnh toàn bộ môn hoặc 23 chỉ số đã có mọi variant/nguồn; đây là plan+reference có lộ trình.",
+      "fix": "Nghiệm thu từng method pack: nguồn/edition,rule/input/output,variants,trace,golden,negative,report và reviewer; bảo toàn các môn chưa hoàn tất.",
+      "tests": [
+        "từng mục cần đáp ứng source-to-report chain",
+        "không công bố prediction validity từ tính xác định"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "LC-AUD-12",
+      "priority": "P2_SESSION_ROBUSTNESS",
+      "area": "session",
+      "status": "CONFIRMED_SOURCE_AND_OFFLINE_REPRO",
+      "finding": "expires_at rỗng/null/không parse được được nhận; fallback có thể cập nhật hàng trước kiểm revoked/expiry.",
+      "source": "workers/life-code-api/src/index.js:87-123",
+      "impact": "Fail-open khi dữ liệu phiên lỗi hoặc migrate không sạch; không khẳng định client thông thường tự sửa được expiry.",
+      "fix": "Validate expiry hữu hạn, hợp lệ và còn hạn; kiểm revoked/expiry trước mọi write; không swallow lỗi ngoài trường hợp đã phân loại.",
+      "tests": [
+        "invalid/missing/expired/revoked đều reject",
+        "reject không sửa token"
+      ],
+      "evidence": [
+        "evidence/session_lookup_probe.json"
+      ]
+    },
+    {
+      "id": "LC-AUD-13",
+      "priority": "P2_DATA_INTEGRITY",
+      "area": "profiles",
+      "status": "CONFIRMED_SOURCE_NOT_DB_REPLAYED",
+      "finding": "Session start hoặc life-code-data upsert profile dùng payload.birth_* || null, có thể thay dữ kiện đang có bằng null khi không gửi lại.",
+      "source": "workers/life-code-api/src/index.js:session/start and life-code-data INSERT OR REPLACE",
+      "impact": "Gộp tạo phiên/tính toán với cập nhật toàn hồ sơ, không theo profile_version bất biến đã đặc tả.",
+      "fix": "Tách session, profile update và analysis; absent khác explicit null; khóa version/concurrency; không rewrite profile ngoài request được phép.",
+      "tests": [
+        "đăng nhập/khởi chạy lại không xóa birth fields",
+        "PATCH omitted khác explicit null",
+        "report cũ giữ snapshot"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "LC-AUD-14",
+      "priority": "P2_DELIVERY_MAINTAINABILITY",
+      "area": "archive",
+      "status": "CONFIRMED_DELIVERY_RECEIPT",
+      "finding": "ZIP 82,721,403 byte được commit, cùng nhiều archive/snapshot lồng nhau.",
+      "source": "docs/upgrade/deliverables/Life_Code_OS_Integrated_Dev_Handoff_2026-10-29_Receipt.json",
+      "impact": "Chi phí clone/review tăng; dưới100MiB nên không phải bằng chứng push lỗi. Không được xóa nguồn để làm gọn trước đối soát.",
+      "fix": "Giữ audit checkpoint; các gói lớn về sau dùng Releases/LFS hoặc kho artifact có digest/retention theo quyết định, không force-push lịch sử.",
+      "tests": [
+        "path/hash crosswalk nguồn không mất",
+        "reader start chỉ một canonical root"
+      ],
+      "evidence": []
+    }
+  ]
+}

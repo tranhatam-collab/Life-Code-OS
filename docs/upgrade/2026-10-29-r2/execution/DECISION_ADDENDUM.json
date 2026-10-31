@@ -1,0 +1,74 @@
+[
+  {
+    "id": "AD-01",
+    "proposal": "Digest-only scheme; re-auth legacy lacking trusted provenance",
+    "rationale": "Session fallback mơ hồ tạo pass-the-hash",
+    "owner_role": "Security Lead",
+    "status": "PROPOSED_NOT_APPROVED",
+    "approval_receipt": null,
+    "previous_decisions": "Q1-Q45 preserved, never replaced by this proposal"
+  },
+  {
+    "id": "AD-02",
+    "proposal": "Keep Worker/D1 containment before deciding PostgreSQL migration",
+    "rationale": "Không ép big-bang platform migration",
+    "owner_role": "Architecture + Data",
+    "status": "PROPOSED_NOT_APPROVED",
+    "approval_receipt": null,
+    "previous_decisions": "Q1-Q45 preserved, never replaced by this proposal"
+  },
+  {
+    "id": "AD-03",
+    "proposal": "Idempotency 16–128 ASCII, no truncation; operation namespace",
+    "rationale": "Hợp nhất giới hạn V2/V3; old JobEnvelope max200 giữ nguyên",
+    "owner_role": "API Lead",
+    "status": "PROPOSED_NOT_APPROVED",
+    "approval_receipt": null,
+    "previous_decisions": "Q1-Q45 preserved, never replaced by this proposal"
+  },
+  {
+    "id": "AD-04",
+    "proposal": "PWA first; native/mobile wrapper after measured pilot",
+    "rationale": "Một content tree/cùng API; không giả đã có native app",
+    "owner_role": "Product",
+    "status": "PROPOSED_NOT_APPROVED",
+    "approval_receipt": null,
+    "previous_decisions": "Q1-Q45 preserved, never replaced by this proposal"
+  },
+  {
+    "id": "AD-05",
+    "proposal": "NUM23 explicit policy per run; no universal reduction/Y defaults",
+    "rationale": "Các biến thể đổi value/trace",
+    "owner_role": "Method Council",
+    "status": "PROPOSED_NOT_APPROVED",
+    "approval_receipt": null,
+    "previous_decisions": "Q1-Q45 preserved, never replaced by this proposal"
+  },
+  {
+    "id": "AD-06",
+    "proposal": "BCLC0/5 diagnostic pending source",
+    "rationale": "Không tạo multiplier hay advanced claim không nguồn",
+    "owner_role": "Method Council",
+    "status": "PROPOSED_NOT_APPROVED",
+    "approval_receipt": null,
+    "previous_decisions": "Q1-Q45 preserved, never replaced by this proposal"
+  },
+  {
+    "id": "AD-07",
+    "proposal": "Delta bundle + previous commit manifest; artifact storage later",
+    "rationale": "Giữ nội dung nhưng tránh ZIP recursive",
+    "owner_role": "Tech Lead",
+    "status": "PROPOSED_NOT_APPROVED",
+    "approval_receipt": null,
+    "previous_decisions": "Q1-Q45 preserved, never replaced by this proposal"
+  },
+  {
+    "id": "AD-08",
+    "proposal": "Pilot capacity/SLO/cost measured before external promise",
+    "rationale": "Không chốt ngày/ngân sách khi chưa có resource",
+    "owner_role": "Founder + SRE",
+    "status": "PROPOSED_NOT_APPROVED",
+    "approval_receipt": null,
+    "previous_decisions": "Q1-Q45 preserved, never replaced by this proposal"
+  }
+]
