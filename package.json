@@ -13,6 +13,7 @@
     "engine:sample": "node scripts/run-engine-v1.cjs",
     "engine:test": "node engine/tests/smoke.cjs",
     "report:test": "node workers/life-code-api/tests/report-smoke.mjs",
+    "p0:test": "node --test workers/life-code-api/tests/p0-containment.test.mjs",
     "e2e:smoke": "node scripts/smoke-flow-v1.cjs",
     "qa:contract": "node scripts/contract-hardening-v1.cjs",
     "qa:rate-limit": "node scripts/rate-limit-smoke-v1.cjs",

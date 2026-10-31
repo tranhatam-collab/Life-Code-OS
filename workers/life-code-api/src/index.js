@@ -15,20 +15,24 @@ const DEFAULT_AUDIT_SPIKE_THRESHOLD = 25;
 const DEFAULT_RATE_LIMIT_SPIKE_THRESHOLD = 120;
 const DEFAULT_ALERT_COOLDOWN_SECONDS = 600;
 
+const TOKEN_PREFIX = "lc_s2_";
+const TOKEN_REGEX = /^lc_s2_[a-f0-9]{64}$/;
+
+function isOriginAllowed(origin) {
+  if (!origin) return false;
+  return ALLOWED_ORIGIN_PATTERNS.some((re) => re.test(origin));
+}
+
 function corsHeaders(request) {
   const origin = request.headers.get("Origin") || "";
-  const allow =
-    ALLOWED_ORIGIN_PATTERNS.some((re) => re.test(origin)) || origin === "";
   const headers = {
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
   };
-  if (allow && origin) {
+  if (origin && isOriginAllowed(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
-    headers.Vary = "Origin";
-  } else if (!origin) {
-    headers["Access-Control-Allow-Origin"] = "*";
   }
   return headers;
 }
@@ -59,43 +63,72 @@ function sessionExpiryIso() {
   return d.toISOString();
 }
 
+async function hashSessionToken(token) {
+  const data = new TextEncoder().encode(token);
+  const digestBuffer = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digestBuffer), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function generateSessionToken() {
+  const randomBytes = crypto.getRandomValues(new Uint8Array(32));
+  const hex = Array.from(randomBytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return `${TOKEN_PREFIX}${hex}`;
+}
+
 function bearerToken(request) {
   const value = request.headers.get("Authorization") || "";
-  const [scheme, token] = value.split(" ");
-  if (scheme !== "Bearer" || !token) return null;
-  return token;
+  const parts = value.trim().split(/\s+/);
+  if (parts.length !== 2 || parts[0] !== "Bearer" || !parts[1]) return null;
+  return parts[1];
 }
 
-async function resolveSessionUserId(request, db) {
-  if (!db) return null;
-  const token = bearerToken(request);
-  if (!token) return null;
-  const session = await db
-    .prepare(
-      "SELECT user_id, expires_at, revoked_at FROM user_sessions WHERE session_token = ? LIMIT 1"
-    )
-    .bind(token)
-    .first();
-  if (!session) return null;
-  if (session.revoked_at) return null;
-  if (session.expires_at && Date.parse(session.expires_at) < Date.now()) return null;
-  return session.user_id || null;
-}
+async function lookupSessionByBearer(db, token) {
+  if (!db || !token || typeof token !== "string") return null;
+  // Strictly enforce format: token must match ^lc_s2_[a-f0-9]{64}$
+  // Reject raw 64-hex SHA-256 digests or malformed tokens without hitting DB (closes LC-AUD-01)
+  if (!TOKEN_REGEX.test(token)) return null;
 
-async function resolveSession(request, db) {
-  if (!db) return null;
-  const token = bearerToken(request);
-  if (!token) return null;
+  const tokenHash = await hashSessionToken(token);
   const session = await db
     .prepare(
-      "SELECT id, user_id, session_token, expires_at, revoked_at FROM user_sessions WHERE session_token = ? LIMIT 1"
+      "SELECT id, user_id, session_token, expires_at, created_at, last_seen_at, revoked_at, device_label, ip_address, user_agent FROM user_sessions WHERE session_token = ? LIMIT 1"
     )
-    .bind(token)
+    .bind(tokenHash)
     .first();
+
   if (!session) return null;
-  if (session.revoked_at) return null;
-  if (session.expires_at && Date.parse(session.expires_at) < Date.now()) return null;
+  if (session.revoked_at !== null) return null;
+  if (!session.expires_at) return null;
+
+  const expMs = Date.parse(session.expires_at);
+  if (!Number.isFinite(expMs) || expMs <= Date.now()) return null;
+
   return session;
+}
+
+async function authenticateRequest(request, db) {
+  if (!request.headers.has("Authorization")) {
+    return { authenticated: false, session: null, headerPresent: false };
+  }
+  const token = bearerToken(request);
+  if (!token) {
+    return {
+      authenticated: false,
+      session: null,
+      headerPresent: true,
+      errorResponse: jsonResponse(request, 401, { error: "Unauthorized" }),
+    };
+  }
+  const session = await lookupSessionByBearer(db, token);
+  if (!session) {
+    return {
+      authenticated: false,
+      session: null,
+      headerPresent: true,
+      errorResponse: jsonResponse(request, 401, { error: "Unauthorized" }),
+    };
+  }
+  return { authenticated: true, session, headerPresent: true };
 }
 
 function parseReportLevel(value) {
@@ -211,7 +244,7 @@ function requestUserAgent(request) {
 }
 
 function monitorAuthorized(request, env) {
-  const key = env.MONITOR_KEY;
+  const key = env?.MONITOR_KEY;
   if (!key) return { ok: false, status: 503, error: "Monitoring key not configured" };
   const received = request.headers.get("x-monitor-key") || "";
   if (received !== key) return { ok: false, status: 401, error: "Unauthorized" };
@@ -283,8 +316,8 @@ async function auditLog(db, request, userId, action, details) {
 
 async function computeOpsSummary(db, env, windowMinutes) {
   const sinceIso = new Date(Date.now() - windowMinutes * 60 * 1000).toISOString();
-  const auditThreshold = Number(env.AUDIT_SPIKE_THRESHOLD || DEFAULT_AUDIT_SPIKE_THRESHOLD);
-  const rateLimitThreshold = Number(env.RATE_LIMIT_SPIKE_THRESHOLD || DEFAULT_RATE_LIMIT_SPIKE_THRESHOLD);
+  const auditThreshold = Number(env?.AUDIT_SPIKE_THRESHOLD || DEFAULT_AUDIT_SPIKE_THRESHOLD);
+  const rateLimitThreshold = Number(env?.RATE_LIMIT_SPIKE_THRESHOLD || DEFAULT_RATE_LIMIT_SPIKE_THRESHOLD);
 
   const [users, sessions, results, audits, limits, latestAudit, recentAudits, recentRateWindowCount, recentRateRequestSum, topRateBuckets] = await Promise.all([
     db.prepare("SELECT COUNT(*) AS c FROM user_profiles").first(),
@@ -354,7 +387,7 @@ async function computeOpsSummary(db, env, windowMinutes) {
 }
 
 async function sendAlertWebhookIfNeeded(db, env, summary) {
-  const webhook = env.ALERT_WEBHOOK_URL;
+  const webhook = env?.ALERT_WEBHOOK_URL;
   if (!webhook) {
     return { sent: false, reason: "ALERT_WEBHOOK_URL not configured" };
   }
@@ -362,7 +395,7 @@ async function sendAlertWebhookIfNeeded(db, env, summary) {
     return { sent: false, reason: "severity is normal" };
   }
 
-  const cooldown = Number(env.ALERT_COOLDOWN_SECONDS || DEFAULT_ALERT_COOLDOWN_SECONDS);
+  const cooldown = Number(env?.ALERT_COOLDOWN_SECONDS || DEFAULT_ALERT_COOLDOWN_SECONDS);
   const alertType = [
     summary.alerts.audit_spike.triggered ? "audit_spike" : null,
     summary.alerts.rate_limit_spike.triggered ? "rate_limit_spike" : null,
@@ -420,7 +453,7 @@ function parseNotificationPrefsJson(raw) {
 
 function sessionView(row, currentSessionId) {
   if (!row) return null;
-  const token = row.session_token || "";
+  // Closed NEW-AUD-01: token_tail permanently removed
   return {
     id: row.id,
     created_at: row.created_at,
@@ -428,7 +461,6 @@ function sessionView(row, currentSessionId) {
     last_seen_at: row.last_seen_at,
     revoked_at: row.revoked_at,
     is_current: row.id === currentSessionId,
-    token_tail: token ? token.slice(-8) : null,
     device_label: row.device_label || null,
     ip_address: row.ip_address || null,
     user_agent: row.user_agent || null,
@@ -481,22 +513,46 @@ function profileCompleteness(row) {
 
 export default {
   async fetch(request, env) {
+    const origin = request.headers.get("Origin");
+
+    // Strictly enforce CORS origin validation (closes NEW-AUD-01)
+    if (origin && !isOriginAllowed(origin)) {
+      if (["POST", "PUT", "PATCH", "DELETE"].includes(request.method)) {
+        return jsonResponse(request, 403, { error: "ORIGIN_DENIED", message: "Origin not allowed" });
+      }
+    }
+
     if (request.method === "OPTIONS") {
+      if (origin && !isOriginAllowed(origin)) {
+        return new Response(null, { status: 403, headers: { Vary: "Origin" } });
+      }
       return new Response(null, { status: 204, headers: corsHeaders(request) });
     }
 
     const url = new URL(request.url);
-    const db = env.LIFE_CODE_DB;
+    const db = env?.LIFE_CODE_DB;
 
     if (request.method === "GET" && url.pathname === "/health") {
       return jsonResponse(request, 200, { ok: true, service: "life-code-api", version: "1" });
     }
 
+    // Global Authorization check (closes NEW-AUD-01):
+    // If an Authorization header is supplied anywhere and is invalid/expired/revoked,
+    // reject immediately across all routes with 401 Unauthorized.
+    if (request.headers.has("Authorization")) {
+      const auth = await authenticateRequest(request, db);
+      if (!auth.authenticated) {
+        return auth.errorResponse;
+      }
+    }
+
     if (request.method === "GET" && url.pathname === "/api/v1/me") {
       if (!db) return jsonResponse(request, 503, { error: "Database not configured" });
-      const session = await resolveSession(request, db);
-      const sessionUserId = session?.user_id;
-      if (!sessionUserId) return jsonResponse(request, 401, { error: "Unauthorized" });
+      const auth = await authenticateRequest(request, db);
+      if (!auth.authenticated) return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+      const session = auth.session;
+      const sessionUserId = session.user_id;
+
       const meRate = await rateLimitHit(db, `me:${sessionUserId}`, 120, 60);
       if (meRate) return jsonResponse(request, 429, { error: "Rate limit exceeded", ...meRate });
       try {
@@ -529,8 +585,10 @@ export default {
 
     if (request.method === "GET" && url.pathname === "/api/v1/sessions") {
       if (!db) return jsonResponse(request, 503, { error: "Database not configured" });
-      const session = await resolveSession(request, db);
-      if (!session?.user_id) return jsonResponse(request, 401, { error: "Unauthorized" });
+      const auth = await authenticateRequest(request, db);
+      if (!auth.authenticated) return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+      const session = auth.session;
+
       const sessionsRate = await rateLimitHit(db, `sessions:${session.user_id}`, 60, 60);
       if (sessionsRate) return jsonResponse(request, 429, { error: "Rate limit exceeded", ...sessionsRate });
       try {
@@ -552,8 +610,10 @@ export default {
 
     if (request.method === "GET" && url.pathname === "/api/v1/account/audit-logs") {
       if (!db) return jsonResponse(request, 503, { error: "Database not configured" });
-      const session = await resolveSession(request, db);
-      if (!session?.user_id) return jsonResponse(request, 401, { error: "Unauthorized" });
+      const auth = await authenticateRequest(request, db);
+      if (!auth.authenticated) return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+      const session = auth.session;
+
       const auditRate = await rateLimitHit(db, `audit_logs:${session.user_id}`, 40, 60);
       if (auditRate) return jsonResponse(request, 429, { error: "Rate limit exceeded", ...auditRate });
 
@@ -582,8 +642,10 @@ export default {
 
     if (request.method === "GET" && url.pathname === "/api/v1/results") {
       if (!db) return jsonResponse(request, 503, { error: "Database not configured" });
-      const session = await resolveSession(request, db);
-      if (!session?.user_id) return jsonResponse(request, 401, { error: "Unauthorized" });
+      const auth = await authenticateRequest(request, db);
+      if (!auth.authenticated) return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+      const session = auth.session;
+
       const resultsRate = await rateLimitHit(db, `results:${session.user_id}`, 60, 60);
       if (resultsRate) return jsonResponse(request, 429, { error: "Rate limit exceeded", ...resultsRate });
 
@@ -652,11 +714,16 @@ export default {
 
     if (request.method === "GET" && url.pathname.startsWith("/api/v1/profile/")) {
       if (!db) return jsonResponse(request, 503, { error: "Database not configured" });
-      const userId = url.pathname.split("/").pop();
+      const auth = await authenticateRequest(request, db);
+      if (!auth.authenticated) return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+      const targetUserId = url.pathname.split("/").pop();
+      if (auth.session.user_id !== targetUserId) {
+        return jsonResponse(request, 403, { error: "Forbidden: profile access restricted" });
+      }
       try {
-        const profile = await db.prepare("SELECT * FROM user_profiles WHERE id = ?").bind(userId).first();
+        const profile = await db.prepare("SELECT * FROM user_profiles WHERE id = ?").bind(targetUserId).first();
         if (!profile) return jsonResponse(request, 404, { error: "Profile not found" });
-        const results = await db.prepare("SELECT * FROM life_code_results WHERE user_id = ? ORDER BY generated_at DESC LIMIT 1").bind(userId).all();
+        const results = await db.prepare("SELECT * FROM life_code_results WHERE user_id = ? ORDER BY generated_at DESC LIMIT 1").bind(targetUserId).all();
         return jsonResponse(request, 200, {
           profile: profileView(profile),
           latest_result: results.results[0] || null,
@@ -673,11 +740,24 @@ export default {
     try {
       const payload = await readJsonBody(request);
 
+      // Isolated Legacy endpoints (AF-04 — Closes LC-AUD-03)
       if (url.pathname === "/api/v1/lci") {
+        if (env?.ENABLE_EXPERIMENTAL_LEGACY !== "true") {
+          return jsonResponse(request, 422, {
+            error: "LEGACY_METHOD_DISABLED",
+            message: "Legacy LCI endpoint is disabled",
+          });
+        }
         return jsonResponse(request, 200, computeLci(payload.layers ?? []));
       }
 
       if (url.pathname === "/api/v1/timeline") {
+        if (env?.ENABLE_EXPERIMENTAL_LEGACY !== "true") {
+          return jsonResponse(request, 422, {
+            error: "LEGACY_METHOD_DISABLED",
+            message: "Legacy timeline endpoint is disabled",
+          });
+        }
         return jsonResponse(
           request,
           200,
@@ -690,13 +770,25 @@ export default {
         if (!payload.name || !String(payload.name).trim()) {
           return jsonResponse(request, 400, { error: "name is required" });
         }
+
+        const auth = await authenticateRequest(request, db);
+        if (request.headers.has("Authorization") && !auth.authenticated) {
+          return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+        }
+        if (auth.authenticated && payload.user_id && payload.user_id !== auth.session.user_id) {
+          return jsonResponse(request, 403, { error: "User ID mismatch" });
+        }
+
         const startRate = await rateLimitHit(db, `session_start:${requestIp(request)}`, 15, 60);
         if (startRate) return jsonResponse(request, 429, { error: "Rate limit exceeded", ...startRate });
-        const userId = payload.user_id || generateId();
+
+        const userId = auth.authenticated ? auth.session.user_id : (payload.user_id || generateId());
         const now = new Date().toISOString();
         const expiresAt = sessionExpiryIso();
         const sessionId = generateId();
-        const sessionToken = `${generateId()}${generateId().replace(/-/g, "")}`;
+        const rawSessionToken = generateSessionToken();
+        const tokenHash = await hashSessionToken(rawSessionToken);
+
         const profileMetadata = sanitizeProfileMetadata(payload.profile_metadata);
         const nickname = payload.nickname ? String(payload.nickname).trim().slice(0, 120) : null;
         const avatarUrl = validateAvatarUrl(payload.avatar_url);
@@ -708,52 +800,84 @@ export default {
           ? String(payload.device_label).trim().slice(0, 120)
           : (userAgent ? userAgent.slice(0, 120) : "Unknown device");
 
+        // Preserve profile data; do not overwrite birth fields if already present (closes LC-AUD-13)
         const current = await db
-          .prepare("SELECT created_at, profile_metadata_json, nickname, avatar_url, locale, notification_prefs_json FROM user_profiles WHERE id = ? LIMIT 1")
+          .prepare("SELECT * FROM user_profiles WHERE id = ? LIMIT 1")
           .bind(userId)
           .first();
-        const createdAt = current?.created_at || now;
-        const mergedMetadata = {
-          ...parseProfileMetadataJson(current?.profile_metadata_json),
-          ...profileMetadata,
-        };
-        const resolvedNickname = nickname || current?.nickname || null;
-        const resolvedAvatarUrl = avatarUrl || current?.avatar_url || null;
-        const resolvedLocale = locale || current?.locale || "vi-VN";
-        const mergedNotificationPrefs = {
-          ...parseNotificationPrefsJson(current?.notification_prefs_json),
-          ...notificationPrefs,
-        };
 
-        await db
-          .prepare(
-            `INSERT OR REPLACE INTO user_profiles (id, full_name, nickname, avatar_url, locale, notification_prefs_json, profile_metadata_json, birth_date, birth_time, birth_place, gender, current_location, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-          )
-          .bind(
-            userId,
-            String(payload.name || "").trim(),
-            resolvedNickname,
-            resolvedAvatarUrl,
-            resolvedLocale,
-            JSON.stringify(mergedNotificationPrefs),
-            JSON.stringify(mergedMetadata),
-            payload.birth_date || null,
-            payload.birth_time || null,
-            payload.birth_place || null,
-            payload.gender || null,
-            payload.current_location || null,
-            createdAt,
-            now
-          )
-          .run();
+        if (current) {
+          const mergedMetadata = {
+            ...parseProfileMetadataJson(current.profile_metadata_json),
+            ...profileMetadata,
+          };
+          const resolvedNickname = nickname !== null ? nickname : current.nickname;
+          const resolvedAvatarUrl = avatarUrl !== undefined ? avatarUrl : current.avatar_url;
+          const resolvedLocale = locale !== undefined ? locale : (current.locale || "vi-VN");
+          const mergedNotificationPrefs = {
+            ...parseNotificationPrefsJson(current.notification_prefs_json),
+            ...notificationPrefs,
+          };
+          const birthDate = payload.birth_date !== undefined ? payload.birth_date : current.birth_date;
+          const birthTime = payload.birth_time !== undefined ? payload.birth_time : current.birth_time;
+          const birthPlace = payload.birth_place !== undefined ? payload.birth_place : current.birth_place;
+          const gender = payload.gender !== undefined ? payload.gender : current.gender;
+          const currentLocation = payload.current_location !== undefined ? payload.current_location : current.current_location;
 
+          await db
+            .prepare(
+              `UPDATE user_profiles
+               SET full_name = ?, nickname = ?, avatar_url = ?, locale = ?, notification_prefs_json = ?, profile_metadata_json = ?, birth_date = ?, birth_time = ?, birth_place = ?, gender = ?, current_location = ?, updated_at = ?
+               WHERE id = ?`
+            )
+            .bind(
+              String(payload.name || current.full_name || "").trim(),
+              resolvedNickname,
+              resolvedAvatarUrl,
+              resolvedLocale,
+              JSON.stringify(mergedNotificationPrefs),
+              JSON.stringify(mergedMetadata),
+              birthDate,
+              birthTime,
+              birthPlace,
+              gender,
+              currentLocation,
+              now,
+              userId
+            )
+            .run();
+        } else {
+          await db
+            .prepare(
+              `INSERT INTO user_profiles (id, full_name, nickname, avatar_url, locale, notification_prefs_json, profile_metadata_json, birth_date, birth_time, birth_place, gender, current_location, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            )
+            .bind(
+              userId,
+              String(payload.name || "").trim(),
+              nickname,
+              avatarUrl || null,
+              locale || "vi-VN",
+              JSON.stringify(notificationPrefs),
+              JSON.stringify(profileMetadata),
+              payload.birth_date || null,
+              payload.birth_time || null,
+              payload.birth_place || null,
+              payload.gender || null,
+              payload.current_location || null,
+              now,
+              now
+            )
+            .run();
+        }
+
+        // Store SHA-256 token digest only (closes LC-AUD-01)
         await db
           .prepare(
             `INSERT INTO user_sessions (id, user_id, session_token, device_label, ip_address, user_agent, created_at, expires_at, last_seen_at, revoked_at)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)`
           )
-          .bind(sessionId, userId, sessionToken, deviceLabel, ipAddress, userAgent, now, expiresAt, now)
+          .bind(sessionId, userId, tokenHash, deviceLabel, ipAddress, userAgent, now, expiresAt, now)
           .run();
 
         await auditLog(db, request, userId, "session_start", {
@@ -765,15 +889,17 @@ export default {
           ok: true,
           user_id: userId,
           session_id: sessionId,
-          session_token: sessionToken,
+          session_token: rawSessionToken,
           expires_at: expiresAt,
         });
       }
 
       if (url.pathname === "/api/v1/profile/update") {
         if (!db) return jsonResponse(request, 503, { error: "Database not configured" });
-        const session = await resolveSession(request, db);
-        if (!session?.user_id) return jsonResponse(request, 401, { error: "Unauthorized" });
+        const auth = await authenticateRequest(request, db);
+        if (!auth.authenticated) return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+        const session = auth.session;
+
         const profileRate = await rateLimitHit(db, `profile_update:${session.user_id}`, 20, 60);
         if (profileRate) return jsonResponse(request, 429, { error: "Rate limit exceeded", ...profileRate });
 
@@ -804,6 +930,13 @@ export default {
           ...sanitizeProfileMetadata(payload.profile_metadata),
         };
 
+        // Explicit undefined vs null distinction (closes LC-AUD-13)
+        const birthDate = payload.birth_date !== undefined ? payload.birth_date : current.birth_date;
+        const birthTime = payload.birth_time !== undefined ? payload.birth_time : current.birth_time;
+        const birthPlace = payload.birth_place !== undefined ? payload.birth_place : current.birth_place;
+        const gender = payload.gender !== undefined ? payload.gender : current.gender;
+        const currentLocation = payload.current_location !== undefined ? payload.current_location : current.current_location;
+
         await db
           .prepare(
             `UPDATE user_profiles
@@ -817,11 +950,11 @@ export default {
             locale,
             JSON.stringify(mergedNotificationPrefs),
             JSON.stringify(mergedMetadata),
-            payload.birth_date ?? current.birth_date,
-            payload.birth_time ?? current.birth_time,
-            payload.birth_place ?? current.birth_place,
-            payload.gender ?? current.gender,
-            payload.current_location ?? current.current_location,
+            birthDate,
+            birthTime,
+            birthPlace,
+            gender,
+            currentLocation,
             now,
             session.user_id
           )
@@ -844,8 +977,10 @@ export default {
 
       if (url.pathname === "/api/v1/session/update-label") {
         if (!db) return jsonResponse(request, 503, { error: "Database not configured" });
-        const session = await resolveSession(request, db);
-        if (!session?.user_id) return jsonResponse(request, 401, { error: "Unauthorized" });
+        const auth = await authenticateRequest(request, db);
+        if (!auth.authenticated) return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+        const session = auth.session;
+
         const labelRate = await rateLimitHit(db, `session_label:${session.user_id}`, 40, 60);
         if (labelRate) return jsonResponse(request, 429, { error: "Rate limit exceeded", ...labelRate });
 
@@ -875,8 +1010,10 @@ export default {
 
       if (url.pathname === "/api/v1/session/revoke" || url.pathname === "/api/v1/logout") {
         if (!db) return jsonResponse(request, 503, { error: "Database not configured" });
-        const session = await resolveSession(request, db);
-        if (!session?.user_id) return jsonResponse(request, 401, { error: "Unauthorized" });
+        const auth = await authenticateRequest(request, db);
+        if (!auth.authenticated) return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+        const session = auth.session;
+
         const revokeRate = await rateLimitHit(db, `session_revoke:${session.user_id}`, 30, 60);
         if (revokeRate) return jsonResponse(request, 429, { error: "Rate limit exceeded", ...revokeRate });
 
@@ -922,119 +1059,92 @@ export default {
         if (!payload.layers || !Array.isArray(payload.layers) || payload.layers.length === 0) {
           return jsonResponse(request, 400, { error: "Missing or invalid layers" });
         }
+
+        const auth = await authenticateRequest(request, db);
+        if (request.headers.has("Authorization") && !auth.authenticated) {
+          return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized" });
+        }
+
+        // Unauthenticated access: zero database writes permitted (closes LC-AUD-02)
+        if (!auth.authenticated) {
+          if (payload.synthetic === true) {
+            const statelessResult = buildLifeCodeData(payload);
+            statelessResult.synthetic = true;
+            return jsonResponse(request, 200, statelessResult);
+          }
+          return jsonResponse(request, 401, {
+            error: "Unauthorized: authentication required to compute and persist life code data",
+          });
+        }
+
+        if (payload.user_id && payload.user_id !== auth.session.user_id) {
+          return jsonResponse(request, 403, { error: "User ID mismatch" });
+        }
+
+        const userId = auth.session.user_id;
         const result = buildLifeCodeData(payload);
 
         if (db) {
-          const sessionUserId = await resolveSessionUserId(request, db);
-          const userId = payload.user_id || sessionUserId || (payload.name ? generateId() : null);
-          if (userId) {
-          const now = new Date().toISOString();
-          const metadataUpdate = sanitizeProfileMetadata(payload.profile_metadata);
-          const nicknameUpdate = payload.nickname ? String(payload.nickname).trim().slice(0, 120) : null;
-          const avatarUrlUpdate = payload.avatar_url ? String(payload.avatar_url).trim().slice(0, 2000) : null;
-          const localeUpdate = payload.locale ? String(payload.locale).trim().slice(0, 40) : null;
-          const notificationPrefsUpdate = sanitizeNotificationPrefs(payload.notification_prefs);
-
-          const profile = await db
-            .prepare("SELECT created_at, full_name, nickname, avatar_url, locale, notification_prefs_json, profile_metadata_json FROM user_profiles WHERE id = ? LIMIT 1")
-            .bind(userId)
-            .first();
-          const createdAt = profile?.created_at || now;
-          const fullName = String(payload.name || profile?.full_name || "Life Code User").trim();
-          const mergedMetadata = {
-            ...parseProfileMetadataJson(profile?.profile_metadata_json),
-            ...metadataUpdate,
-          };
-          const mergedNotificationPrefs = {
-            ...parseNotificationPrefsJson(profile?.notification_prefs_json),
-            ...notificationPrefsUpdate,
-          };
-          const resolvedNickname = nicknameUpdate || profile?.nickname || null;
-          const resolvedAvatarUrl = avatarUrlUpdate || profile?.avatar_url || null;
-          const resolvedLocale = localeUpdate || profile?.locale || "vi-VN";
-
-          await db.prepare(
-            `INSERT OR REPLACE INTO user_profiles (id, full_name, nickname, avatar_url, locale, notification_prefs_json, profile_metadata_json, birth_date, birth_time, birth_place, gender, current_location, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-          ).bind(
-            userId,
-            fullName,
-            resolvedNickname,
-            resolvedAvatarUrl,
-            resolvedLocale,
-            JSON.stringify(mergedNotificationPrefs),
-            JSON.stringify(mergedMetadata),
-            payload.birth_date || null,
-            payload.birth_time || null,
-            payload.birth_place || null,
-            payload.gender || null,
-            payload.current_location || null,
-            createdAt,
-            now
-          ).run();
-
-          await db.prepare(
-            `INSERT INTO life_code_results (id, user_id, generated_at, identity_layer, analysis_layer, timeline_layer, action_layer,
-             life_code_index, adjusted_life_code_index, raw_lci, adjusted_lci, data_coverage, normalized_lci, status,
-             risk_score, risk_score_raw, wealth_score, wealth_score_raw, mission_signal, mission_signal_raw,
-             timeline_events, opportunity_windows, transformation_windows, mission_activation_years, raw_json)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-          ).bind(
-            generateId(),
-            userId,
-            result.generated_at,
-            result.identity_layer,
-            result.analysis_layer,
-            result.timeline_layer,
-            result.action_layer,
-            result.life_code_index,
-            result.adjusted_life_code_index,
-            result.raw_lci,
-            result.adjusted_lci,
-            result.data_coverage,
-            result.normalized_lci,
-            result.status,
-            result.risk_score,
-            result.risk_score_raw,
-            result.wealth_score,
-            result.wealth_score_raw,
-            result.mission_signal,
-            result.mission_signal_raw,
-            JSON.stringify(result.timeline_events || []),
-            JSON.stringify(result.opportunity_windows || []),
-            JSON.stringify(result.transformation_windows || []),
-            JSON.stringify(result.mission_activation_years || []),
-            JSON.stringify(result)
-          ).run();
+          // Zero profile overwrite here: user_profiles is untouched (closes LC-AUD-13)
+          await db
+            .prepare(
+              `INSERT INTO life_code_results (id, user_id, generated_at, identity_layer, analysis_layer, timeline_layer, action_layer,
+               life_code_index, adjusted_life_code_index, raw_lci, adjusted_lci, data_coverage, normalized_lci, status,
+               risk_score, risk_score_raw, wealth_score, wealth_score_raw, mission_signal, mission_signal_raw,
+               timeline_events, opportunity_windows, transformation_windows, mission_activation_years, raw_json)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            )
+            .bind(
+              generateId(),
+              userId,
+              result.generated_at,
+              result.identity_layer,
+              result.analysis_layer,
+              result.timeline_layer,
+              result.action_layer,
+              result.life_code_index,
+              result.adjusted_life_code_index,
+              result.raw_lci,
+              result.adjusted_lci,
+              result.data_coverage,
+              result.normalized_lci,
+              result.status,
+              result.risk_score,
+              result.risk_score_raw,
+              result.wealth_score,
+              result.wealth_score_raw,
+              result.mission_signal,
+              result.mission_signal_raw,
+              JSON.stringify(result.timeline_events || []),
+              JSON.stringify(result.opportunity_windows || []),
+              JSON.stringify(result.transformation_windows || []),
+              JSON.stringify(result.mission_activation_years || []),
+              JSON.stringify(result)
+            )
+            .run();
 
           result.user_id = userId;
-          }
         }
 
         return jsonResponse(request, 200, result);
       }
 
       if (url.pathname === "/api/v1/report") {
-        const resultId = payload.result_id;
-        let userId = payload.user_id;
-        let level;
         if (!db) return jsonResponse(request, 503, { error: "Database not configured" });
+        const auth = await authenticateRequest(request, db);
+        if (!auth.authenticated) return auth.errorResponse || jsonResponse(request, 401, { error: "Unauthorized: user session required" });
+        const sessionUserId = auth.session.user_id;
+        const resultId = payload.result_id;
 
         try {
-          level = parseReportLevel(payload.level);
-          if (!userId) {
-            userId = await resolveSessionUserId(request, db);
-          }
-          if (!userId && !resultId) {
-            return jsonResponse(request, 401, { error: "Unauthorized: user session required" });
-          }
+          const level = parseReportLevel(payload.level);
           let rawJson;
           if (resultId) {
-            const row = await db.prepare("SELECT raw_json FROM life_code_results WHERE id = ?").bind(resultId).first();
-            if (!row) return jsonResponse(request, 404, { error: "Result not found" });
+            const row = await db.prepare("SELECT raw_json, user_id FROM life_code_results WHERE id = ?").bind(resultId).first();
+            if (!row || row.user_id !== sessionUserId) return jsonResponse(request, 404, { error: "Result not found" });
             rawJson = row.raw_json;
           } else {
-            const row = await db.prepare("SELECT raw_json FROM life_code_results WHERE user_id = ? ORDER BY generated_at DESC LIMIT 1").bind(userId).first();
+            const row = await db.prepare("SELECT raw_json FROM life_code_results WHERE user_id = ? ORDER BY generated_at DESC LIMIT 1").bind(sessionUserId).first();
             if (!row) return jsonResponse(request, 404, { error: "No results found for user" });
             rawJson = row.raw_json;
           }

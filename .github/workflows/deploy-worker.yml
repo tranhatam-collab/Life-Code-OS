@@ -7,6 +7,12 @@ on:
     paths:
       - "workers/life-code-api/**"
       - ".github/workflows/deploy-worker.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "workers/life-code-api/**"
+      - ".github/workflows/deploy-worker.yml"
   workflow_dispatch:
 
 permissions:
@@ -17,8 +23,29 @@ env:
   WRANGLER_VERSION: 4.77.0
 
 jobs:
-  deploy-worker:
+  validate-and-test:
     runs-on: ubuntu-latest
+    name: Validate and Test Worker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run worker tests
+        run: |
+          node workers/life-code-api/tests/report-smoke.mjs
+          node workers/life-code-api/tests/p0-containment.test.mjs
+
+  deploy-worker:
+    needs: validate-and-test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    name: Deploy Worker
+    environment: production
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: f3f9e76222dcb488d5e303e29e8ba192
@@ -36,5 +63,3 @@ jobs:
 
       - name: Deploy Worker
         run: wrangler deploy --config workers/life-code-api/wrangler.toml
-        env:
-          WRANGLER_CONFIG_PATH: /dev/null
