@@ -276,16 +276,31 @@ test("API v2: exercises all core operations of Level 1 OpenAPI slice", async () 
   }), env);
   assert.equal(checkinRes.status, 201);
 
-  // 9. POST /api/v2/analysis-runs (execute Level 1 analysis)
+  // 9. POST /api/v2/analysis-runs (execute Level 1 analysis with Idempotency Key)
+  const idempKey = "idemp-key-test-1234567890";
   const runRes = await worker.fetch(new Request("https://api.local/api/v2/analysis-runs", {
     method: "POST",
-    headers: authHeader,
+    headers: { ...authHeader, "Idempotency-Key": idempKey },
     body: JSON.stringify({ subject_id: subject.id }),
   }), env);
   assert.equal(runRes.status, 201);
   const run = await runRes.json();
   assert.equal(run.status, "completed");
   assert.ok(run.provenance_hash);
+
+  // AF-14: Test idempotency replay
+  const runReplayRes = await worker.fetch(new Request("https://api.local/api/v2/analysis-runs", {
+    method: "POST",
+    headers: { ...authHeader, "Idempotency-Key": idempKey },
+    body: JSON.stringify({ subject_id: subject.id }),
+  }), env);
+  assert.equal(runReplayRes.status, 200, "Idempotent replay must return 200");
+  const runReplay = await runReplayRes.json();
+  assert.equal(runReplay.id, run.id, "Replay must return original run ID with zero duplicate effects");
+
+  // AF-15: Verify claim graph entries recorded in D1
+  const claimRows = await env.LIFE_CODE_DB.prepare("SELECT * FROM claim_graph_entries WHERE run_id = ?").bind(run.id).all();
+  assert.ok(claimRows.results.length >= 5, "Claims must be recorded in claim_graph_entries");
 
   // 10. GET /api/v2/analysis-runs/{runId}
   const runStatusRes = await worker.fetch(new Request(`https://api.local/api/v2/analysis-runs/${run.id}`, {
@@ -322,12 +337,27 @@ test("API v2: exercises all core operations of Level 1 OpenAPI slice", async () 
   const reportData = await reportGetRes.json();
   assert.match(reportData.content_markdown, /Báo Cáo Life Code Cấp 1/);
 
-  // 14. GET /api/v2/reports/{id}/diff/{id}
+  // AF-16: Verify all 14 required sections exist in the markdown report
+  for (let s = 1; s <= 14; s++) {
+    assert.match(reportData.content_markdown, new RegExp(`## ${s}\\. `), `Report must contain Section ${s}`);
+  }
+
+  // AF-19: Test HTML export format
+  const htmlRes = await worker.fetch(new Request(`https://api.local/api/v2/reports/${report.id}?format=html`, {
+    method: "GET",
+    headers: authHeader,
+  }), env);
+  assert.equal(htmlRes.status, 200);
+  assert.match(htmlRes.headers.get("content-type"), /text\/html/);
+
+  // 14. GET /api/v2/reports/{id}/diff/{id} (AF-18: Semantic diff)
   const diffRes = await worker.fetch(new Request(`https://api.local/api/v2/reports/${report.id}/diff/${report.id}`, {
     method: "GET",
     headers: authHeader,
   }), env);
   assert.equal(diffRes.status, 200);
+  const diffData = await diffRes.json();
+  assert.ok(diffData.diff.includes("--- Previous Version"));
 
   // 19. GET /api/v2/methods
   const methodsRes = await worker.fetch(new Request("https://api.local/api/v2/methods", {

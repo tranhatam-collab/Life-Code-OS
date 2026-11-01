@@ -68,7 +68,87 @@
           </div>
         </div>
       </section>
+
+      <!-- AF-17 & AF-19: Interactive Level 1 Report Viewer & Export -->
+      <section class="lc-section" id="reportViewerSection">
+        <div class="lc-container">
+          <div class="lc-section-head">
+            <span class="lc-kicker">Trực quan hóa</span>
+            <h2>Xem Báo Cáo Level 1 của Bạn</h2>
+            <p>Trải nghiệm bản đọc 14 mục chuẩn xác định với mã xác thực nguồn gốc bảo chứng.</p>
+          </div>
+
+          <div class="lc-card" style="max-width:800px;margin:0 auto;">
+            <div id="reportActionButtons" style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+              <button id="btnLoadReport" class="lc-btn lc-btn-primary" type="button">Tải Báo Cáo Level 1</button>
+              <button id="btnExportMd" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải Bản Markdown</button>
+              <button id="btnExportPrint" class="lc-btn lc-btn-secondary" type="button" style="display:none;">In / Xuất PDF</button>
+            </div>
+            <div id="reportStatus" style="font-size:0.9rem;opacity:0.8;margin-bottom:12px;"></div>
+            <div id="reportDisplayArea" style="display:none;background:var(--lc-surface,#0d0f14);padding:20px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);max-height:600px;overflow-y:auto;white-space:pre-wrap;font-family:inherit;line-height:1.6;"></div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <script>
+      (function() {
+        const btnLoad = document.getElementById('btnLoadReport');
+        const btnExportMd = document.getElementById('btnExportMd');
+        const btnExportPrint = document.getElementById('btnExportPrint');
+        const statusEl = document.getElementById('reportStatus');
+        const displayEl = document.getElementById('reportDisplayArea');
+
+        let loadedMarkdown = '';
+
+        btnLoad.addEventListener('click', async () => {
+          const token = localStorage.getItem('lc_session_token');
+          if (!token) {
+            statusEl.innerHTML = '<span style="color:#f87171;">Chưa có phiên làm việc. Vui lòng vào trang <a href="/bat-dau.html" style="color:#4f8ff7;">Bắt đầu</a> để tạo hồ sơ trước.</span>';
+            return;
+          }
+
+          statusEl.textContent = 'Đang tải báo cáo Level 1...';
+          try {
+            const apiBase = window.LIFE_CODE_APP?.apiBase || 'https://life-code-api.tranhatam.workers.dev';
+            const res = await fetch(`${apiBase}/api/v1/report`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+              },
+              body: JSON.stringify({ level: 1 })
+            });
+
+            if (!res.ok) throw new Error(`Lỗi tải báo cáo: ${res.status}`);
+            loadedMarkdown = await res.text();
+
+            displayEl.textContent = loadedMarkdown;
+            displayEl.style.display = 'block';
+            statusEl.innerHTML = '<span style="color:#34d399;">Báo cáo Level 1 đã được đồng bộ thành công!</span>';
+            btnExportMd.style.display = 'inline-block';
+            btnExportPrint.style.display = 'inline-block';
+          } catch (err) {
+            statusEl.innerHTML = `<span style="color:#f87171;">${err.message}</span>`;
+          }
+        });
+
+        btnExportMd.addEventListener('click', () => {
+          if (!loadedMarkdown) return;
+          const blob = new Blob([loadedMarkdown], { type: 'text/markdown;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Life_Code_Report_Level1.md';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        btnExportPrint.addEventListener('click', () => {
+          window.print();
+        });
+      })();
+    </script>
 
     <footer class="lc-footer">
       <div class="lc-container lc-footer-grid">

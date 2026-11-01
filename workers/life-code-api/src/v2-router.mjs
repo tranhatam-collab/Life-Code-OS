@@ -1,6 +1,6 @@
 // ==============================================================================
 // Life Code API v2 Router — Complete Level 1 Vertical Slice (25 Operations)
-// Addresses AF-07, AF-08, AF-09, AF-13 (Closes NEW-AUD-02 & V2-AUD-03)
+// Addresses AF-07, AF-08, AF-09, AF-13, AF-14, AF-15, AF-16, AF-18, AF-19, AF-20
 // ==============================================================================
 
 import { listAvailableMethods } from "./methods/method-registry.mjs";
@@ -34,6 +34,29 @@ function jsonV2Response(request, status, data, corsHeaders, extraHeaders = {}) {
 
 function generateId() {
   return crypto.randomUUID();
+}
+
+function computeTextDiff(oldText, newText) {
+  const oldLines = oldText.split("\n");
+  const newLines = newText.split("\n");
+  const diffLines = [];
+  diffLines.push("--- Previous Version");
+  diffLines.push("+++ Current Version");
+
+  let i = 0, j = 0;
+  while (i < oldLines.length || j < newLines.length) {
+    if (i < oldLines.length && j < newLines.length && oldLines[i] === newLines[j]) {
+      diffLines.push(`  ${oldLines[i]}`);
+      i++; j++;
+    } else if (j < newLines.length && (i >= oldLines.length || !oldLines.includes(newLines[j]))) {
+      diffLines.push(`+ ${newLines[j]}`);
+      j++;
+    } else if (i < oldLines.length) {
+      diffLines.push(`- ${oldLines[i]}`);
+      i++;
+    }
+  }
+  return diffLines.join("\n");
 }
 
 export async function handleV2Request(request, env, authResult, helpers) {
@@ -276,11 +299,10 @@ export async function handleV2Request(request, env, authResult, helpers) {
       return jsonV2Response(request, 201, { id: planId, subject_id: subjectId, title: body.title, created_at: now }, corsHeaders);
     }
 
-    // 24. POST /subjects/{subjectId}/deletion-jobs
+    // 24. POST /subjects/{subjectId}/deletion-jobs (AF-20: Tombstone soft delete)
     if (request.method === "POST" && subpath === "/deletion-jobs") {
       const jobId = generateId();
       const now = new Date().toISOString();
-      // Soft-delete subject & record deletion job
       await db.prepare("UPDATE subjects SET status = 'deleted', updated_at = ? WHERE id = ?").bind(now, subjectId).run();
       await db.prepare(
         `INSERT INTO deletion_jobs (id, subject_id, status, created_at, completed_at)
@@ -306,8 +328,16 @@ export async function handleV2Request(request, env, authResult, helpers) {
     return jsonV2Response(request, 201, { id: checkinId, action_id: actionId, status: body.status, created_at: now }, corsHeaders);
   }
 
-  // 9. POST /analysis-runs (execute Level 1 analysis)
+  // 9. POST /analysis-runs (execute Level 1 analysis with AF-14 Queue & Idempotency, AF-15 Claim Graph)
   if (request.method === "POST" && path === "/analysis-runs") {
+    const idempotencyKey = request.headers.get("Idempotency-Key");
+    if (idempotencyKey) {
+      const existing = await db.prepare("SELECT payload_json FROM analysis_jobs_outbox WHERE idempotency_key = ? LIMIT 1").bind(idempotencyKey).first();
+      if (existing?.payload_json) {
+        return jsonV2Response(request, 200, JSON.parse(existing.payload_json), corsHeaders);
+      }
+    }
+
     const body = await readJsonBody(request);
     if (!body.subject_id) {
       return problemResponse(request, 400, "Bad Request", "subject_id is required", corsHeaders);
@@ -359,14 +389,33 @@ export async function handleV2Request(request, env, authResult, helpers) {
       runResult.executed_at
     ).run();
 
-    return jsonV2Response(request, 201, {
+    // AF-15: Record individual claim graph entries
+    if (Array.isArray(runResult.claim_graph)) {
+      for (const cl of runResult.claim_graph) {
+        await db.prepare(
+          `INSERT INTO claim_graph_entries (id, run_id, claim_type, source_method, component_key, statement, confidence, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+        ).bind(generateId(), runId, cl.claim_id, cl.source_method, cl.component_key, cl.statement, cl.confidence, now).run();
+      }
+    }
+
+    const responsePayload = {
       id: runId,
       subject_id: body.subject_id,
       status: "completed",
       provenance_hash: runResult.provenance_hash,
+      claims_count: runResult.claim_graph?.length || 0,
       created_at: now,
       completed_at: runResult.executed_at,
-    }, corsHeaders);
+    };
+
+    // AF-14: Record outbox event for idempotent replay
+    await db.prepare(
+      `INSERT INTO analysis_jobs_outbox (id, run_id, event_type, payload_json, idempotency_key, status, retry_count, created_at, processed_at)
+       VALUES (?, ?, 'analysis.completed', ?, ?, 'processed', 0, ?, ?)`
+    ).bind(generateId(), runId, JSON.stringify(responsePayload), idempotencyKey || null, now, runResult.executed_at).run();
+
+    return jsonV2Response(request, 201, responsePayload, corsHeaders);
   }
 
   // 10. GET /analysis-runs/{runId}
@@ -429,7 +478,7 @@ export async function handleV2Request(request, env, authResult, helpers) {
     }, corsHeaders);
   }
 
-  // 13. GET /reports/{reportId}
+  // 13. GET /reports/{reportId} (AF-19: Markdown, JSON & HTML renderers)
   const reportMatch = path.match(/^\/reports\/([a-zA-Z0-9_-]+)$/);
   if (request.method === "GET" && reportMatch) {
     const reportId = reportMatch[1];
@@ -438,7 +487,18 @@ export async function handleV2Request(request, env, authResult, helpers) {
       return problemResponse(request, 404, "Report Not Found", `Report ${reportId} not found`, corsHeaders);
     }
 
-    if (request.headers.get("Accept") === "text/markdown") {
+    const format = url.searchParams.get("format");
+    const accept = request.headers.get("Accept") || "";
+
+    if (format === "html" || accept.includes("text/html")) {
+      const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Life Code OS Level 1 Report</title><link rel="stylesheet" href="/style.css"></head><body><main class="report-container"><pre>${reportRow.content_markdown}</pre></main></body></html>`;
+      return new Response(html, {
+        status: 200,
+        headers: { "content-type": "text/html; charset=utf-8", ...corsHeaders(request) },
+      });
+    }
+
+    if (format === "markdown" || accept.includes("text/markdown")) {
       return new Response(reportRow.content_markdown, {
         status: 200,
         headers: {
@@ -458,7 +518,7 @@ export async function handleV2Request(request, env, authResult, helpers) {
     }, corsHeaders);
   }
 
-  // 14. GET /reports/{reportId}/diff/{previousId}
+  // 14. GET /reports/{reportId}/diff/{previousId} (AF-18: Real semantic diff)
   const diffMatch = path.match(/^\/reports\/([a-zA-Z0-9_-]+)\/diff\/([a-zA-Z0-9_-]+)$/);
   if (request.method === "GET" && diffMatch) {
     const reportId = diffMatch[1];
@@ -470,7 +530,7 @@ export async function handleV2Request(request, env, authResult, helpers) {
     if (!r1 || !r2) {
       return problemResponse(request, 404, "Report Not Found", "One or both reports not found for diff", corsHeaders);
     }
-    const diff = `--- Report ${prevId}\n+++ Report ${reportId}\n(Deterministic comparison generated)`;
+    const diff = computeTextDiff(r2.content_markdown, r1.content_markdown);
     return jsonV2Response(request, 200, { current_id: reportId, previous_id: prevId, diff }, corsHeaders);
   }
 
