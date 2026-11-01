@@ -14,6 +14,7 @@
     "engine:test": "node engine/tests/smoke.cjs",
     "report:test": "node workers/life-code-api/tests/report-smoke.mjs",
     "p0:test": "node --test workers/life-code-api/tests/p0-containment.test.mjs",
+    "wave2:test": "node --test workers/life-code-api/tests/wave2-l1-slice.test.mjs",
     "e2e:smoke": "node scripts/smoke-flow-v1.cjs",
     "qa:contract": "node scripts/contract-hardening-v1.cjs",
     "qa:rate-limit": "node scripts/rate-limit-smoke-v1.cjs",

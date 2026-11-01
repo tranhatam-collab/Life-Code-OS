@@ -1,5 +1,6 @@
 import { buildLifeCodeData, buildTimeline, computeLci } from "./engine.mjs";
 import { getSupportedReportLevels, renderLevelReport } from "./report.mjs";
+import { handleV2Request } from "./v2-router.mjs";
 
 const ALLOWED_ORIGIN_PATTERNS = [
   /^https:\/\/lifecode\.iai\.one$/,
@@ -544,6 +545,16 @@ export default {
       if (!auth.authenticated) {
         return auth.errorResponse;
       }
+    }
+
+    // Mount API v2 Complete Level 1 Vertical Slice (AF-13, closes NEW-AUD-02 & V2-AUD-03)
+    if (url.pathname.startsWith("/api/v2") || url.pathname === "/methods") {
+      const auth = await authenticateRequest(request, db);
+      return handleV2Request(request, env, auth, {
+        corsHeaders,
+        readJsonBody,
+        jsonResponse,
+      });
     }
 
     if (request.method === "GET" && url.pathname === "/api/v1/me") {

@@ -39,6 +39,7 @@ jobs:
         run: |
           node workers/life-code-api/tests/report-smoke.mjs
           node workers/life-code-api/tests/p0-containment.test.mjs
+          node workers/life-code-api/tests/wave2-l1-slice.test.mjs
 
   deploy-worker:
     needs: validate-and-test
