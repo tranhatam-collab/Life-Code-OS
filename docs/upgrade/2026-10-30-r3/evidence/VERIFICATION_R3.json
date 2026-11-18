@@ -2,7 +2,7 @@
   "version": "2026-10-30.r3",
   "scope": "CROSS_GENERATION_PLANNING_SCHEMA_AND_PRESERVATION_VERIFICATION",
   "audited_baseline_sha": "a0a3bd64cc20dc07c054d4979d44dafc684ee7e0",
-  "passed": 201,
+  "passed": 205,
   "failed": 0,
   "schema_vectors_tested": 50,
   "runtime_revalidated": false,
@@ -417,6 +417,18 @@
       "passed": true
     },
     {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> AUTONOMOUS_DEV_LOOP_COMPLETION_REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> evidence/AUTONOMOUS_DEV_LOOP_RECEIPT.json",
+      "passed": true
+    },
+    {
+      "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> AUTONOMOUS_DEV_LOOP_COMPLETION_REPORT.md",
+      "passed": true
+    },
+    {
       "check": "markdown link docs/upgrade/2026-10-30-r3/README.md -> MASTER_PLAN_RECONCILED.md",
       "passed": true
     },
@@ -590,6 +602,10 @@
     },
     {
       "check": "markdown link README.md -> ./docs/GIT_CLOUDFLARE_LIFECODE.md",
+      "passed": true
+    },
+    {
+      "check": "markdown link PROJECT_STATUS_MASTER.md -> docs/upgrade/2026-10-30-r3/AUTONOMOUS_DEV_LOOP_COMPLETION_REPORT.md",
       "passed": true
     },
     {

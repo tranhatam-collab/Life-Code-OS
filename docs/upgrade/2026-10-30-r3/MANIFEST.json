@@ -3,6 +3,11 @@
   "self_excluded": true,
   "files": [
     {
+      "path": "AUTONOMOUS_DEV_LOOP_COMPLETION_REPORT.md",
+      "bytes": 33007,
+      "sha256": "dfac4d43af14295c06b406d7bc1fd004bf5bccd7428810925d94c4f386e9337e"
+    },
+    {
       "path": "CROSS_GENERATION_AUDIT_LEDGER.json",
       "bytes": 12640,
       "sha256": "0e6b1dd9f5f246cac1976e194a1ee2653482fe03f79f8ecfe76a8792561f4d25"
@@ -14,8 +19,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2233,
-      "sha256": "36c9027b2104c9e926d5ca2d2ce053cc00146c457c310db9fd7f4d6473e760a7"
+      "bytes": 2606,
+      "sha256": "d7ce6524ff15ef0ba52db66225ede1455249a7bff23099f2f98a5ecf17920cb1"
     },
     {
       "path": "backend/API_WORK_QUEUE_R3.json",
@@ -38,9 +43,14 @@
       "sha256": "da704d203b3784ee9adc35d81149ad52c7e435dc5c0e5d5203a8a13dd5449bd0"
     },
     {
+      "path": "evidence/AUTONOMOUS_DEV_LOOP_RECEIPT.json",
+      "bytes": 3339,
+      "sha256": "d010c2142bbe4b36a73964e22f55908db6b8432065d83ff731064c49f048f2b8"
+    },
+    {
       "path": "evidence/VERIFICATION_R3.json",
-      "bytes": 24196,
-      "sha256": "437fd7b9fe72546b7111302685bea2856c5dac899202587c8d244e44ea34400b"
+      "bytes": 24800,
+      "sha256": "5498b9410697faff437d0caa640e53311abc0c832bda076657a23bcbf1b310fd"
     },
     {
       "path": "execution/BACKLOG_316_NORMALIZED.json",
