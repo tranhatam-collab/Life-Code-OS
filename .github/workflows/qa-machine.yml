@@ -1,0 +1,59 @@
+name: QA machine gates (no deploy)
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "cursor/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  machine-local:
+    runs-on: ubuntu-latest
+    name: Local machine gates
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Engine + report + local API + pages build
+        run: npm run qa:machine
+
+  machine-live:
+    runs-on: ubuntu-latest
+    name: Live probe + smoke (read-only secrets)
+    # Live hits production API; keep optional so PR spam does not thrash rate limits.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Live public probe
+        run: npm run qa:live-probe
+
+      - name: Contract + E2E smoke
+        run: npm run qa:live-smoke

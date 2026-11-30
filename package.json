@@ -17,6 +17,11 @@
     "qa:contract": "node scripts/contract-hardening-v1.cjs",
     "qa:rate-limit": "node scripts/rate-limit-smoke-v1.cjs",
     "qa:hardening": "npm run qa:contract && npm run qa:rate-limit",
+    "qa:live-probe": "node scripts/live-probe-v1.cjs",
+    "qa:live-smoke": "npm run qa:contract && npm run e2e:smoke",
+    "qa:live": "npm run qa:live-probe && npm run qa:live-smoke",
+    "qa:machine": "npm run engine:test && npm run report:test && npm run api:test && npm run build:pages",
+    "qa:lich30": "npm run qa:machine && npm run qa:live && npm run qa:rate-limit",
     "api:dev": "node api/server.cjs",
     "api:test": "node scripts/test-api-v1.cjs"
   },
