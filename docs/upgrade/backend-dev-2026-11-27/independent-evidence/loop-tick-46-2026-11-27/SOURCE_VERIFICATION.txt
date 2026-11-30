@@ -1,0 +1,15 @@
+SOURCE_VERIFICATION
+repo_root: .worktree/runtime
+remote: (local worktree; tracks origin/main ahead)
+branch: feat/runtime-trust-core-l1
+head: 031f7e0fdc84721dd828ebd390343bf2b6b8ab5d
+working_tree: dirty
+planning_sha: 3b2c8a935edaf3761fbd815ba0af95e8a5c38f9f
+report_commit: n/a (HOLD inventory)
+domain: n/a
+deployment_target: local SQLite mock only
+checked_at: 2026-11-27T23:40:05Z
+tests: 78 pass / 0 fail / 0 skip
+manifest_sha256: 2e156d5ca1b0146cb571c4513bdccaa48fdc700a60f992a50b7b2dc77260e5d2
+inventory_md_sha256: 24397c567ff177be098b86013d3738b1f7094427b8eb455c6d3983c40ebd3da5
+inventory_tests_sha256: 0e2190807fba1166ea54c8c9835a08406006d7382b1e44ba09d664892a193e39

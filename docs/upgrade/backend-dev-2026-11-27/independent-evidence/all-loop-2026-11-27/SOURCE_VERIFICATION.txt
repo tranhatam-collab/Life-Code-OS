@@ -1,0 +1,13 @@
+SOURCE_VERIFICATION
+repo_root: /Users/tranhatam/Documents/Devnewproject/Life-Code-OS/.worktree/runtime
+branch: feat/runtime-trust-core-l1
+head: 031f7e0fdc84721dd828ebd390343bf2b6b8ab5d
+working_tree: dirty
+report_commit: worktree-only
+domain: NOT_CHECKED
+deployment_target: NOT_CHECKED
+checked_at: 2026-11-27T12:07:06Z
+tests: 41/41
+source_manifest_sha256: f5a62ae1b7dc036693c8af575a4794327911d9dfd02a4f0dd3d3641fe845de8b
+release_status: HOLD
+assignees: null

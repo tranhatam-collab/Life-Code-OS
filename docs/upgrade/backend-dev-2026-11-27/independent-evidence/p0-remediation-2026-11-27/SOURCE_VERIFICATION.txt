@@ -1,0 +1,14 @@
+SOURCE_VERIFICATION
+repo_root: /Users/tranhatam/Documents/Devnewproject/Life-Code-OS/.worktree/runtime
+remote: origin/main (branch ahead 5)
+branch: feat/runtime-trust-core-l1
+head: 031f7e0fdc84721dd828ebd390343bf2b6b8ab5d
+working_tree: dirty (P0 remediations uncommitted)
+report_commit: worktree-only
+domain: NOT_CHECKED
+deployment_target: NOT_CHECKED (local Worker + in-memory SQLite only)
+checked_at: 2026-11-27T11:45:14Z
+tests: 41/41 pass (node --test workers/life-code-api/tests/*.test.mjs)
+source_manifest_sha256: d6a1ad5163e44cb46cd27cb9ef69981fb70202b64886d2916bc7327119e7fffe
+release_status: HOLD
+assignees: null

@@ -1,0 +1,3783 @@
+{
+  "date": "2026-11-27",
+  "release_status": "HOLD",
+  "planning_sha": "3b2c8a935edaf3761fbd815ba0af95e8a5c38f9f",
+  "runtime_head": "031f7e0fdc84721dd828ebd390343bf2b6b8ab5d",
+  "runtime_input_manifest_sha256": "eed14125854b80c1e45d32274be51f8453c620e073f7a87e16206509d38b2d65",
+  "source_report": "DEV_LOOP_BOARD.json",
+  "audit": "INDEPENDENT_AUDIT_AND_ASSIGNMENT.md",
+  "verification": {
+    "scope": "local dirty worktree loop-tick-200",
+    "provider_staging": "NOT_CHECKED",
+    "evidence_dir": "independent-evidence/loop-tick-200-2026-11-27/",
+    "checked_at": "2026-11-29T13:53:58Z",
+    "inventory_snapshot_tests": "41/41 at project-inventory/tests.txt (unchanged hash)"
+  },
+  "update_rules": [
+    "Từng hàng có owner và reviewer thật khi nhận việc.",
+    "Đóng theo bằng chứng cùng SHA, môi trường và hợp đồng.",
+    "Duyệt lại khi thay đổi code, schema hoặc nguồn công thức có liên quan."
+  ],
+  "packages": {
+    "BE-01": {
+      "status": "OPEN",
+      "priority": "P1",
+      "owner_role": "Tech Lead + QA",
+      "reviewer_role": "SRE",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [],
+      "deliverable": "Ứng viên bất biến, migration dữ liệu legacy và matrix HTTP",
+      "previous_reported_status": "DONE_LOCAL",
+      "evidence_to_close": [
+        "legacy data migrate test",
+        "migrations 011-013",
+        "be01-*"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Biên nhận ứng viên và D1 rehearsal với dữ liệu legacy có sẵn.",
+      "independent_review": "OPEN",
+      "local_all_loop_2026_11_27": "migration 014 evidence_ref; 14 SQL files local"
+    },
+    "BE-02": {
+      "status": "OPEN",
+      "priority": "P0",
+      "owner_role": "Backend Identity",
+      "reviewer_role": "Security + QA",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [
+        "BE-01"
+      ],
+      "deliverable": "Cô lập mock, xác thực IdP và vòng đời session",
+      "previous_reported_status": "DONE_LOCAL",
+      "evidence_to_close": [
+        "mock isolation ALLOW_MOCK_IDP"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Từ chối cấu hình không được hỗ trợ. Xác minh IdP và tiêu thụ state có điều kiện.",
+      "independent_review": "OPEN",
+      "local_p0_remediation_2026_11_27": {
+        "local_patch": "IDP_MODE allowlist; login không tạo state khi adapter off; callback conditional consume; verified chỉ khi mock/oidc adapter sẵn sàng",
+        "local_tests": [
+          "P0 BE-02",
+          "BE-02"
+        ],
+        "independent_review": "OPEN",
+        "still_required": [
+          "IdP sandbox thật",
+          "PKCE/issuer/nonce/session staging"
+        ]
+      },
+      "local_all_loop_tick_90": "v1 /me profileView allowlist + latest_result summary; audit details projection; results list shaped",
+      "local_all_loop_tick_91": "ops bucket redact; life-code-data allowlist; ticket/obs bounds",
+      "local_all_loop_tick_94": "v1 security headers; problem no timestamp + HOLD; v2 Retry-After; drain HOLD",
+      "local_all_loop_tick_95": "DELETE body refuse; alert dispatch codes; health/IdP/advance HOLD; restore reason allowlist",
+      "local_all_loop_tick_96": "TRACE 405; auth HOLD markers; v1 500 generic",
+      "local_all_loop_tick_130": "Keep-Alive/Connection tokens; W3C trace/baggage; host-spoof; correlation id; Accept-Encoding bounds",
+      "local_all_loop_tick_131": "Accept-Charset/Priority/CSRF/prefix/middleware spoof; JSON number bounds",
+      "local_all_loop_tick_132": "COEP require-corp; vendor-trace/timing/OAC; Sec-Fetch-User",
+      "local_all_loop_tick_133": "Query/fragment bounds; DNT/GPC; envoy/runtime; extended COEP parity",
+      "local_all_loop_tick_134": "Digest/Signature; identity spoof; Save-Data; Clear-Site; Permissions-Policy expand",
+      "local_all_loop_tick_135": "v1 PUT/report headers; path dot-segment; cluster-IP; v2 report COEP",
+      "local_all_loop_tick_136": "OPTIONS security parity; Sec-Fetch-Mode; negotiation/IP; path segments",
+      "local_all_loop_tick_137": "CDN IP spoof; Idempotency on GET; only-if-cached; 401 WWW-Authenticate",
+      "local_all_loop_tick_138": "Header-map ceiling; Content-Length zeros; Expose-Headers; Sec-WebSocket-Accept",
+      "local_all_loop_tick_139": "Absolute path; Host mismatch; forwarded-method; queue drain HOLD",
+      "local_all_loop_tick_140": "JSON BOM/prefix; TLS spoof; cross-site Origin; email HOLD",
+      "local_all_loop_tick_141": "Content-Type comma; method/Amz spoof; tail observe HOLD",
+      "local_all_loop_tick_142": "Cloud identity spoof; bad percent-encoding; empty query key",
+      "local_all_loop_tick_143": "Alt auth headers; query key flood; multi-Bearer Authorization",
+      "local_all_loop_tick_144": "Admin/service tokens; non-ASCII path/query; health HOLD fields",
+      "local_all_loop_tick_145": "B3/Datadog/NewRelic trace refuse; x-assignees/x-founder-signoff headers",
+      "local_all_loop_tick_146": "Sentry/Elastic APM refuse; Expose-Headers; health gate map",
+      "local_all_loop_tick_147": "Jaeger/Honeycomb/Lightstep refuse; x-reviewers/immutable headers",
+      "local_all_loop_tick_148": "SkyWalking/OT/gRPC-bin refuse; vendor request-id; founder-signoff assert",
+      "local_all_loop_tick_149": "BaaS/gateway spoof refuse; background HOLD gate fields",
+      "local_all_loop_tick_150": "IdP/edge assertion spoof refuse; health commerce gate",
+      "local_all_loop_tick_151": "webhook spoof refuse; x-commerce-status WAITING_PROVIDER",
+      "local_all_loop_tick_152": "Svix/Paddle/PayPal/Discord webhook spoof; health commerce_status",
+      "local_all_loop_tick_153": "HTML Accept 406 on health/mutating; x-assignee-gate BLOCKED",
+      "local_all_loop_tick_154": "download/Expect-CT refuse; x-reviewer-gate BLOCKED",
+      "local_all_loop_tick_155": "security response-header spoof refuse; x-founder-gate BLOCKED",
+      "local_all_loop_tick_156": "policy/cache header spoof refuse; x-immutable-gate BLOCKED",
+      "local_all_loop_tick_157": "fingerprint header spoof refuse; x-provider-gate BLOCKED",
+      "local_all_loop_tick_158": "deploy/env meta spoof refuse; x-staging-gate BLOCKED",
+      "local_all_loop_tick_159": "restore/backup meta spoof refuse; x-restore-gate BLOCKED",
+      "local_all_loop_tick_160": "IdP protocol spoof refuse; x-idp-gate BLOCKED",
+      "local_all_loop_tick_161": "D1/Worker binding spoof refuse; x-d1-gate BLOCKED",
+      "local_all_loop_tick_162": "quota/billing spoof refuse; x-commerce-gate BLOCKED",
+      "local_all_loop_tick_163": "contract/release spoof refuse; x-release-gate BLOCKED",
+      "local_all_loop_tick_164": "audit/finding verdict spoof refuse; x-audit-gate BLOCKED",
+      "local_all_loop_tick_165": "inventory/method/demo spoof refuse; x-inventory-gate BLOCKED",
+      "local_all_loop_tick_166": "BE/API package spoof refuse; x-be-gate/x-api-gate BLOCKED",
+      "local_all_loop_tick_167": "candidate/local-green spoof refuse; x-candidate-gate BLOCKED",
+      "local_all_loop_tick_168": "loop/remediation spoof refuse; x-hold-gate ACTIVE; local_suite_implies_go false",
+      "local_all_loop_tick_169": "evidence/CI/board spoof refuse; x-evidence-gate BLOCKED; local_evidence_implies_go false",
+      "local_all_loop_tick_170": "decision/acceptance spoof refuse; x-decision-gate BLOCKED",
+      "local_all_loop_tick_171": "maturity/lifecycle spoof refuse; x-maturity-gate BLOCKED",
+      "local_all_loop_tick_172": "worktree/git spoof refuse; x-worktree-gate BLOCKED",
+      "local_all_loop_tick_173": "content/UI spoof refuse; x-content-gate BLOCKED",
+      "local_all_loop_tick_174": "CI/cost spoof refuse; x-cost-gate BLOCKED",
+      "local_all_loop_tick_175": "ops/SLO spoof refuse; x-ops-gate BLOCKED",
+      "local_all_loop_tick_176": "domain/DNS spoof refuse; x-domain-gate BLOCKED",
+      "local_all_loop_tick_177": "privacy/deletion spoof refuse; x-privacy-gate BLOCKED",
+      "local_all_loop_tick_178": "email/queue spoof refuse; x-email-gate BLOCKED",
+      "local_all_loop_tick_179": "secret/binding spoof refuse; x-secret-gate BLOCKED",
+      "local_all_loop_tick_180": "method-portfolio spoof refuse; x-method-gate BLOCKED",
+      "local_all_loop_tick_181": "migration/schema spoof refuse; x-migration-gate BLOCKED",
+      "local_all_loop_tick_182": "L1 vertical-slice spoof refuse; x-l1-gate BLOCKED",
+      "local_all_loop_tick_183": "finding-ledger spoof refuse; x-finding-gate BLOCKED",
+      "local_all_loop_tick_184": "ownership/RACI spoof refuse; x-ownership-gate BLOCKED; assignees null",
+      "local_all_loop_tick_185": "release-gates matrix spoof refuse; x-gates-gate BLOCKED",
+      "local_all_loop_tick_186": "extended/commerce spoof refuse; x-extended-gate BLOCKED; commerce WAITING_PROVIDER",
+      "local_all_loop_tick_187": "abuse/WAF spoof refuse; x-abuse-gate BLOCKED",
+      "local_all_loop_tick_188": "R3 backlog/AF ledger spoof refuse; x-backlog-gate BLOCKED",
+      "local_all_loop_tick_189": "demo/portfolio spoof refuse; x-demo-gate BLOCKED",
+      "local_all_loop_tick_190": "AF package-wave spoof refuse; x-af-gate BLOCKED",
+      "local_all_loop_tick_191": "four-P0 backend spoof refuse; x-p0-gate BLOCKED",
+      "local_all_loop_tick_192": "OpenAPI L1 contract spoof refuse; x-openapi-gate BLOCKED",
+      "local_all_loop_tick_193": "pending sign-off spoof refuse; x-signoff-gate BLOCKED",
+      "local_all_loop_tick_194": "twelve release-gates spoof refuse; x-release12-gate BLOCKED",
+      "local_all_loop_tick_195": "six-commerce provider spoof refuse; x-commerce6-gate BLOCKED",
+      "local_all_loop_tick_196": "requirement-link spoof refuse; x-reqlink-gate BLOCKED",
+      "local_all_loop_tick_197": "unassigned-proposal spoof refuse; x-proposal-gate BLOCKED",
+      "local_all_loop_tick_198": "six-P1 backend spoof refuse; x-p1-gate BLOCKED",
+      "local_all_loop_tick_199": "62-method portfolio spoof refuse; x-method62-gate BLOCKED",
+      "local_all_loop_tick_200": "product/screen surface spoof refuse; x-surface-gate BLOCKED"
+    },
+    "BE-03": {
+      "status": "OPEN",
+      "priority": "P0",
+      "owner_role": "Backend Policy",
+      "reviewer_role": "Security + QA",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [
+        "BE-01"
+      ],
+      "deliverable": "Cách ly quyền vận hành và policy theo tài nguyên",
+      "previous_reported_status": "DONE_LOCAL",
+      "evidence_to_close": [
+        "ops token + subject policy"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Kiểm quyền trước replay. Ràng buộc idempotency theo actor, tài nguyên và mục đích.",
+      "independent_review": "OPEN",
+      "local_p0_remediation_2026_11_27": {
+        "local_patch": "assertSubjectAccess trước idempotency replay; grant bắt buộc expires_at; purpose-bound analysis consent",
+        "local_tests": [
+          "P0 BE-03 idempotency",
+          "P0 BE-03 foreign",
+          "BE-03"
+        ],
+        "independent_review": "OPEN",
+        "still_required": [
+          "binding key theo tenant/actor/digest trên staging"
+        ]
+      },
+      "local_all_loop_tick_90": "v1 /me profileView allowlist + latest_result summary; audit details projection; results list shaped",
+      "local_all_loop_tick_92": "GET body refuse; run error/provenance bounds; privacy HOLD",
+      "local_all_loop_tick_93": "Retry-After 429; legacy LCI/timeline project; withdraw HOLD; artifact disposition; trace shape",
+      "local_all_loop_tick_94": "v1 security headers; problem no timestamp + HOLD; v2 Retry-After; drain HOLD",
+      "local_all_loop_tick_96": "TRACE 405; auth HOLD markers; v1 500 generic",
+      "local_all_loop_tick_130": "Keep-Alive/Connection tokens; W3C trace/baggage; host-spoof; correlation id; Accept-Encoding bounds",
+      "local_all_loop_tick_131": "Accept-Charset/Priority/CSRF/prefix/middleware spoof; JSON number bounds",
+      "local_all_loop_tick_132": "COEP require-corp; vendor-trace/timing/OAC; Sec-Fetch-User",
+      "local_all_loop_tick_133": "Query/fragment bounds; DNT/GPC; envoy/runtime; extended COEP parity",
+      "local_all_loop_tick_134": "Digest/Signature; identity spoof; Save-Data; Clear-Site; Permissions-Policy expand",
+      "local_all_loop_tick_135": "v1 PUT/report headers; path dot-segment; cluster-IP; v2 report COEP",
+      "local_all_loop_tick_136": "OPTIONS security parity; Sec-Fetch-Mode; negotiation/IP; path segments",
+      "local_all_loop_tick_137": "CDN IP spoof; Idempotency on GET; only-if-cached; 401 WWW-Authenticate",
+      "local_all_loop_tick_138": "Header-map ceiling; Content-Length zeros; Expose-Headers; Sec-WebSocket-Accept",
+      "local_all_loop_tick_139": "Absolute path; Host mismatch; forwarded-method; queue drain HOLD",
+      "local_all_loop_tick_140": "JSON BOM/prefix; TLS spoof; cross-site Origin; email HOLD",
+      "local_all_loop_tick_141": "Content-Type comma; method/Amz spoof; tail observe HOLD",
+      "local_all_loop_tick_142": "Cloud identity spoof; bad percent-encoding; empty query key",
+      "local_all_loop_tick_143": "Alt auth headers; query key flood; multi-Bearer Authorization",
+      "local_all_loop_tick_144": "Admin/service tokens; non-ASCII path/query; health HOLD fields",
+      "local_all_loop_tick_145": "B3/Datadog/NewRelic trace refuse; x-assignees/x-founder-signoff headers",
+      "local_all_loop_tick_146": "Sentry/Elastic APM refuse; Expose-Headers; health gate map",
+      "local_all_loop_tick_147": "Jaeger/Honeycomb/Lightstep refuse; x-reviewers/immutable headers",
+      "local_all_loop_tick_148": "SkyWalking/OT/gRPC-bin refuse; vendor request-id; founder-signoff assert",
+      "local_all_loop_tick_149": "BaaS/gateway spoof refuse; background HOLD gate fields",
+      "local_all_loop_tick_150": "IdP/edge assertion spoof refuse; health commerce gate",
+      "local_all_loop_tick_151": "webhook spoof refuse; x-commerce-status WAITING_PROVIDER",
+      "local_all_loop_tick_152": "Svix/Paddle/PayPal/Discord webhook spoof; health commerce_status",
+      "local_all_loop_tick_153": "HTML Accept 406 on health/mutating; x-assignee-gate BLOCKED",
+      "local_all_loop_tick_154": "download/Expect-CT refuse; x-reviewer-gate BLOCKED",
+      "local_all_loop_tick_155": "security response-header spoof refuse; x-founder-gate BLOCKED",
+      "local_all_loop_tick_156": "policy/cache header spoof refuse; x-immutable-gate BLOCKED",
+      "local_all_loop_tick_157": "fingerprint header spoof refuse; x-provider-gate BLOCKED",
+      "local_all_loop_tick_158": "deploy/env meta spoof refuse; x-staging-gate BLOCKED",
+      "local_all_loop_tick_159": "restore/backup meta spoof refuse; x-restore-gate BLOCKED",
+      "local_all_loop_tick_160": "IdP protocol spoof refuse; x-idp-gate BLOCKED",
+      "local_all_loop_tick_161": "D1/Worker binding spoof refuse; x-d1-gate BLOCKED",
+      "local_all_loop_tick_162": "quota/billing spoof refuse; x-commerce-gate BLOCKED",
+      "local_all_loop_tick_163": "contract/release spoof refuse; x-release-gate BLOCKED",
+      "local_all_loop_tick_164": "audit/finding verdict spoof refuse; x-audit-gate BLOCKED",
+      "local_all_loop_tick_165": "inventory/method/demo spoof refuse; x-inventory-gate BLOCKED",
+      "local_all_loop_tick_166": "BE/API package spoof refuse; x-be-gate/x-api-gate BLOCKED",
+      "local_all_loop_tick_167": "candidate/local-green spoof refuse; x-candidate-gate BLOCKED",
+      "local_all_loop_tick_168": "loop/remediation spoof refuse; x-hold-gate ACTIVE; local_suite_implies_go false",
+      "local_all_loop_tick_169": "evidence/CI/board spoof refuse; x-evidence-gate BLOCKED; local_evidence_implies_go false",
+      "local_all_loop_tick_170": "decision/acceptance spoof refuse; x-decision-gate BLOCKED",
+      "local_all_loop_tick_171": "maturity/lifecycle spoof refuse; x-maturity-gate BLOCKED",
+      "local_all_loop_tick_172": "worktree/git spoof refuse; x-worktree-gate BLOCKED",
+      "local_all_loop_tick_173": "content/UI spoof refuse; x-content-gate BLOCKED",
+      "local_all_loop_tick_174": "CI/cost spoof refuse; x-cost-gate BLOCKED",
+      "local_all_loop_tick_175": "ops/SLO spoof refuse; x-ops-gate BLOCKED",
+      "local_all_loop_tick_176": "domain/DNS spoof refuse; x-domain-gate BLOCKED",
+      "local_all_loop_tick_177": "privacy/deletion spoof refuse; x-privacy-gate BLOCKED",
+      "local_all_loop_tick_178": "email/queue spoof refuse; x-email-gate BLOCKED",
+      "local_all_loop_tick_179": "secret/binding spoof refuse; x-secret-gate BLOCKED",
+      "local_all_loop_tick_180": "method-portfolio spoof refuse; x-method-gate BLOCKED",
+      "local_all_loop_tick_181": "migration/schema spoof refuse; x-migration-gate BLOCKED",
+      "local_all_loop_tick_182": "L1 vertical-slice spoof refuse; x-l1-gate BLOCKED",
+      "local_all_loop_tick_183": "finding-ledger spoof refuse; x-finding-gate BLOCKED",
+      "local_all_loop_tick_184": "ownership/RACI spoof refuse; x-ownership-gate BLOCKED; assignees null",
+      "local_all_loop_tick_185": "release-gates matrix spoof refuse; x-gates-gate BLOCKED",
+      "local_all_loop_tick_186": "extended/commerce spoof refuse; x-extended-gate BLOCKED; commerce WAITING_PROVIDER",
+      "local_all_loop_tick_187": "abuse/WAF spoof refuse; x-abuse-gate BLOCKED",
+      "local_all_loop_tick_188": "R3 backlog/AF ledger spoof refuse; x-backlog-gate BLOCKED",
+      "local_all_loop_tick_189": "demo/portfolio spoof refuse; x-demo-gate BLOCKED",
+      "local_all_loop_tick_190": "AF package-wave spoof refuse; x-af-gate BLOCKED",
+      "local_all_loop_tick_191": "four-P0 backend spoof refuse; x-p0-gate BLOCKED",
+      "local_all_loop_tick_192": "OpenAPI L1 contract spoof refuse; x-openapi-gate BLOCKED",
+      "local_all_loop_tick_193": "pending sign-off spoof refuse; x-signoff-gate BLOCKED",
+      "local_all_loop_tick_194": "twelve release-gates spoof refuse; x-release12-gate BLOCKED",
+      "local_all_loop_tick_195": "six-commerce provider spoof refuse; x-commerce6-gate BLOCKED",
+      "local_all_loop_tick_196": "requirement-link spoof refuse; x-reqlink-gate BLOCKED",
+      "local_all_loop_tick_197": "unassigned-proposal spoof refuse; x-proposal-gate BLOCKED",
+      "local_all_loop_tick_198": "six-P1 backend spoof refuse; x-p1-gate BLOCKED",
+      "local_all_loop_tick_199": "62-method portfolio spoof refuse; x-method62-gate BLOCKED",
+      "local_all_loop_tick_200": "product/screen surface spoof refuse; x-surface-gate BLOCKED"
+    },
+    "BE-04": {
+      "status": "OPEN",
+      "priority": "P1",
+      "owner_role": "Backend Data",
+      "reviewer_role": "QA",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [
+        "BE-03"
+      ],
+      "deliverable": "Profile/head nguyên tử và đúng hợp đồng HTTP",
+      "previous_reported_status": "DONE_LOCAL",
+      "evidence_to_close": [
+        "BEGIN IMMEDIATE profile+head tx"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Commit profile/head nguyên tử, tương thích If-Match và kiểm lỗi giữa giao dịch.",
+      "independent_review": "OPEN",
+      "local_all_loop_2026_11_27": "If-Match + BEGIN IMMEDIATE already local; D1 binding NOT_CHECKED",
+      "local_all_loop_tick_130": "Keep-Alive/Connection tokens; W3C trace/baggage; host-spoof; correlation id; Accept-Encoding bounds",
+      "local_all_loop_tick_131": "Accept-Charset/Priority/CSRF/prefix/middleware spoof; JSON number bounds",
+      "local_all_loop_tick_132": "COEP require-corp; vendor-trace/timing/OAC; Sec-Fetch-User",
+      "local_all_loop_tick_133": "Query/fragment bounds; DNT/GPC; envoy/runtime; extended COEP parity",
+      "local_all_loop_tick_134": "Digest/Signature; identity spoof; Save-Data; Clear-Site; Permissions-Policy expand",
+      "local_all_loop_tick_135": "v1 PUT/report headers; path dot-segment; cluster-IP; v2 report COEP",
+      "local_all_loop_tick_136": "OPTIONS security parity; Sec-Fetch-Mode; negotiation/IP; path segments",
+      "local_all_loop_tick_137": "CDN IP spoof; Idempotency on GET; only-if-cached; 401 WWW-Authenticate",
+      "local_all_loop_tick_138": "Header-map ceiling; Content-Length zeros; Expose-Headers; Sec-WebSocket-Accept",
+      "local_all_loop_tick_139": "Absolute path; Host mismatch; forwarded-method; queue drain HOLD",
+      "local_all_loop_tick_140": "JSON BOM/prefix; TLS spoof; cross-site Origin; email HOLD",
+      "local_all_loop_tick_141": "Content-Type comma; method/Amz spoof; tail observe HOLD",
+      "local_all_loop_tick_142": "Cloud identity spoof; bad percent-encoding; empty query key",
+      "local_all_loop_tick_143": "Alt auth headers; query key flood; multi-Bearer Authorization",
+      "local_all_loop_tick_144": "Admin/service tokens; non-ASCII path/query; health HOLD fields",
+      "local_all_loop_tick_145": "B3/Datadog/NewRelic trace refuse; x-assignees/x-founder-signoff headers",
+      "local_all_loop_tick_146": "Sentry/Elastic APM refuse; Expose-Headers; health gate map",
+      "local_all_loop_tick_147": "Jaeger/Honeycomb/Lightstep refuse; x-reviewers/immutable headers",
+      "local_all_loop_tick_148": "SkyWalking/OT/gRPC-bin refuse; vendor request-id; founder-signoff assert",
+      "local_all_loop_tick_149": "BaaS/gateway spoof refuse; background HOLD gate fields",
+      "local_all_loop_tick_150": "IdP/edge assertion spoof refuse; health commerce gate",
+      "local_all_loop_tick_151": "webhook spoof refuse; x-commerce-status WAITING_PROVIDER",
+      "local_all_loop_tick_152": "Svix/Paddle/PayPal/Discord webhook spoof; health commerce_status",
+      "local_all_loop_tick_153": "HTML Accept 406 on health/mutating; x-assignee-gate BLOCKED",
+      "local_all_loop_tick_154": "download/Expect-CT refuse; x-reviewer-gate BLOCKED",
+      "local_all_loop_tick_155": "security response-header spoof refuse; x-founder-gate BLOCKED",
+      "local_all_loop_tick_156": "policy/cache header spoof refuse; x-immutable-gate BLOCKED",
+      "local_all_loop_tick_157": "fingerprint header spoof refuse; x-provider-gate BLOCKED",
+      "local_all_loop_tick_158": "deploy/env meta spoof refuse; x-staging-gate BLOCKED",
+      "local_all_loop_tick_159": "restore/backup meta spoof refuse; x-restore-gate BLOCKED",
+      "local_all_loop_tick_160": "IdP protocol spoof refuse; x-idp-gate BLOCKED",
+      "local_all_loop_tick_161": "D1/Worker binding spoof refuse; x-d1-gate BLOCKED",
+      "local_all_loop_tick_162": "quota/billing spoof refuse; x-commerce-gate BLOCKED",
+      "local_all_loop_tick_163": "contract/release spoof refuse; x-release-gate BLOCKED",
+      "local_all_loop_tick_164": "audit/finding verdict spoof refuse; x-audit-gate BLOCKED",
+      "local_all_loop_tick_165": "inventory/method/demo spoof refuse; x-inventory-gate BLOCKED",
+      "local_all_loop_tick_166": "BE/API package spoof refuse; x-be-gate/x-api-gate BLOCKED",
+      "local_all_loop_tick_167": "candidate/local-green spoof refuse; x-candidate-gate BLOCKED",
+      "local_all_loop_tick_168": "loop/remediation spoof refuse; x-hold-gate ACTIVE; local_suite_implies_go false",
+      "local_all_loop_tick_169": "evidence/CI/board spoof refuse; x-evidence-gate BLOCKED; local_evidence_implies_go false",
+      "local_all_loop_tick_170": "decision/acceptance spoof refuse; x-decision-gate BLOCKED",
+      "local_all_loop_tick_171": "maturity/lifecycle spoof refuse; x-maturity-gate BLOCKED",
+      "local_all_loop_tick_172": "worktree/git spoof refuse; x-worktree-gate BLOCKED",
+      "local_all_loop_tick_173": "content/UI spoof refuse; x-content-gate BLOCKED",
+      "local_all_loop_tick_174": "CI/cost spoof refuse; x-cost-gate BLOCKED",
+      "local_all_loop_tick_175": "ops/SLO spoof refuse; x-ops-gate BLOCKED",
+      "local_all_loop_tick_176": "domain/DNS spoof refuse; x-domain-gate BLOCKED",
+      "local_all_loop_tick_177": "privacy/deletion spoof refuse; x-privacy-gate BLOCKED",
+      "local_all_loop_tick_178": "email/queue spoof refuse; x-email-gate BLOCKED",
+      "local_all_loop_tick_179": "secret/binding spoof refuse; x-secret-gate BLOCKED",
+      "local_all_loop_tick_180": "method-portfolio spoof refuse; x-method-gate BLOCKED",
+      "local_all_loop_tick_181": "migration/schema spoof refuse; x-migration-gate BLOCKED",
+      "local_all_loop_tick_182": "L1 vertical-slice spoof refuse; x-l1-gate BLOCKED",
+      "local_all_loop_tick_183": "finding-ledger spoof refuse; x-finding-gate BLOCKED",
+      "local_all_loop_tick_184": "ownership/RACI spoof refuse; x-ownership-gate BLOCKED; assignees null",
+      "local_all_loop_tick_185": "release-gates matrix spoof refuse; x-gates-gate BLOCKED",
+      "local_all_loop_tick_186": "extended/commerce spoof refuse; x-extended-gate BLOCKED; commerce WAITING_PROVIDER",
+      "local_all_loop_tick_187": "abuse/WAF spoof refuse; x-abuse-gate BLOCKED",
+      "local_all_loop_tick_188": "R3 backlog/AF ledger spoof refuse; x-backlog-gate BLOCKED",
+      "local_all_loop_tick_189": "demo/portfolio spoof refuse; x-demo-gate BLOCKED",
+      "local_all_loop_tick_190": "AF package-wave spoof refuse; x-af-gate BLOCKED",
+      "local_all_loop_tick_191": "four-P0 backend spoof refuse; x-p0-gate BLOCKED",
+      "local_all_loop_tick_192": "OpenAPI L1 contract spoof refuse; x-openapi-gate BLOCKED",
+      "local_all_loop_tick_193": "pending sign-off spoof refuse; x-signoff-gate BLOCKED",
+      "local_all_loop_tick_194": "twelve release-gates spoof refuse; x-release12-gate BLOCKED",
+      "local_all_loop_tick_195": "six-commerce provider spoof refuse; x-commerce6-gate BLOCKED",
+      "local_all_loop_tick_196": "requirement-link spoof refuse; x-reqlink-gate BLOCKED",
+      "local_all_loop_tick_197": "unassigned-proposal spoof refuse; x-proposal-gate BLOCKED",
+      "local_all_loop_tick_198": "six-P1 backend spoof refuse; x-p1-gate BLOCKED",
+      "local_all_loop_tick_199": "62-method portfolio spoof refuse; x-method62-gate BLOCKED",
+      "local_all_loop_tick_200": "product/screen surface spoof refuse; x-surface-gate BLOCKED"
+    },
+    "BE-05": {
+      "status": "OPEN",
+      "priority": "P1",
+      "owner_role": "Method Engineer",
+      "reviewer_role": "Method reviewer + QA",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [
+        "BE-01"
+      ],
+      "deliverable": "Oracle độc lập, nguồn/quyền và kiểm nội dung",
+      "previous_reported_status": "DONE_LOCAL",
+      "evidence_to_close": [
+        "A/B oracle matrix"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Oracle A/B chính xác theo thành phần và nguồn đã review.",
+      "independent_review": "OPEN",
+      "local_all_loop_2026_11_27": "oracle + Y-policy vowel/consonant + master birth cases",
+      "local_all_loop_tick_97": "CONNECT 405; compute/compare HOLD; generic JSON errors; safeExecute bound",
+      "local_all_loop_tick_98": "x-release-status/x-provider-staging headers; methods/subject/cancel/export/revisions HOLD",
+      "local_all_loop_tick_99": "profile-version/hypotheses/run/results/grants/catalog HOLD; OPTIONS/TRACE + report artifact headers",
+      "local_all_loop_tick_100": "tickets/automations/bundles/observations/questionnaire/plans/timeline HOLD",
+      "local_all_loop_tick_101": "privacy/review/export/offline/report/deletion/checkin HOLD",
+      "local_all_loop_tick_102": "subjects/consents/hypotheses/method-meta/tickets/grants HOLD",
+      "local_all_loop_tick_103": "jobs/results/trace/deps/claims/legacy/429 HOLD",
+      "local_all_loop_tick_104": "v1 jsonResponse auto-inject release_status HOLD",
+      "local_all_loop_tick_105": "v2 jsonV2Response/json auto-inject release_status HOLD",
+      "local_all_loop_tick_106": "v1 PUT/PATCH 405; artifact download + v1 report markdown HOLD headers",
+      "local_all_loop_tick_107": "HEAD health empty; generic catch errors; v2 non-commerce PUT/PATCH 405",
+      "local_all_loop_tick_108": "Transfer-Encoding rejected; HEAD /me and /methods empty body",
+      "local_all_loop_tick_109": "Cookie rejected; pragma/expires; HEAD /sessions empty",
+      "local_all_loop_tick_110": "non-Bearer auth rejected; method-override and Upgrade refused",
+      "local_all_loop_tick_111": "Expect/Range rejected; invalid raw paths refused",
+      "local_all_loop_tick_112": "If-Range/path-rewrite rejected; Content-Encoding non-identity 415",
+      "local_all_loop_tick_113": "WebDAV 405; Proxy-Auth/Forwarded/Max-Forwards/query rejected",
+      "local_all_loop_tick_114": "Via/Trailer/TE/X-Forwarded-Host rejected; COOP same-origin",
+      "local_all_loop_tick_115": "Client-IP/Proxy-Connection/Early-Data rejected; v2 COOP",
+      "local_all_loop_tick_116": "WebSocket/Auth/Idempotency bounds; CSP on JSON",
+      "local_all_loop_tick_117": "Ops/worker/If-Match bounds; prefetch on POST rejected",
+      "local_all_loop_tick_118": "Unknown methods 405; User-Agent/Accept-Language bounds",
+      "local_all_loop_tick_119": "Referer/Sec-Fetch/PNA rejected; DNS-prefetch off",
+      "local_all_loop_tick_120": "ACRH allowlist; Accept bounds; report DNS-prefetch",
+      "local_all_loop_tick_121": "Content-Type/charset/Link/WebDAV; CORS Allow includes HEAD",
+      "local_all_loop_tick_122": "ACRM/From rejected; monitor-key bound; INVALID_PARAM shape",
+      "local_all_loop_tick_123": "Service-Worker/Sec-Fetch/Client-Hints/XRW bounds",
+      "local_all_loop_tick_124": "Path slash/backslash; Alt-Svc; OPTIONS security headers",
+      "local_all_loop_tick_125": "Permissions-Policy expanded; Report-To/CDN-Loop/Host bounds",
+      "local_all_loop_tick_126": "JSON proto/depth/root-object guards; Vary Authorization",
+      "local_all_loop_tick_127": "JSON string/key length and control-char guards",
+      "local_all_loop_tick_128": "Content-Length grammar; OPTIONS body; early payload ceiling",
+      "local_all_loop_tick_129": "X-Robots-Tag; X-Forwarded-Server; scheduled workerId sanitize",
+      "local_all_loop_tick_130": "Keep-Alive/Connection tokens; W3C trace/baggage; host-spoof; correlation id; Accept-Encoding bounds",
+      "local_all_loop_tick_131": "Accept-Charset/Priority/CSRF/prefix/middleware spoof; JSON number bounds",
+      "local_all_loop_tick_132": "COEP require-corp; vendor-trace/timing/OAC; Sec-Fetch-User",
+      "local_all_loop_tick_133": "Query/fragment bounds; DNT/GPC; envoy/runtime; extended COEP parity",
+      "local_all_loop_tick_134": "Digest/Signature; identity spoof; Save-Data; Clear-Site; Permissions-Policy expand",
+      "local_all_loop_tick_135": "v1 PUT/report headers; path dot-segment; cluster-IP; v2 report COEP",
+      "local_all_loop_tick_136": "OPTIONS security parity; Sec-Fetch-Mode; negotiation/IP; path segments",
+      "local_all_loop_tick_137": "CDN IP spoof; Idempotency on GET; only-if-cached; 401 WWW-Authenticate",
+      "local_all_loop_tick_138": "Header-map ceiling; Content-Length zeros; Expose-Headers; Sec-WebSocket-Accept",
+      "local_all_loop_tick_139": "Absolute path; Host mismatch; forwarded-method; queue drain HOLD",
+      "local_all_loop_tick_140": "JSON BOM/prefix; TLS spoof; cross-site Origin; email HOLD",
+      "local_all_loop_tick_141": "Content-Type comma; method/Amz spoof; tail observe HOLD",
+      "local_all_loop_tick_142": "Cloud identity spoof; bad percent-encoding; empty query key",
+      "local_all_loop_tick_143": "Alt auth headers; query key flood; multi-Bearer Authorization",
+      "local_all_loop_tick_144": "Admin/service tokens; non-ASCII path/query; health HOLD fields",
+      "local_all_loop_tick_145": "B3/Datadog/NewRelic trace refuse; x-assignees/x-founder-signoff headers",
+      "local_all_loop_tick_146": "Sentry/Elastic APM refuse; Expose-Headers; health gate map",
+      "local_all_loop_tick_147": "Jaeger/Honeycomb/Lightstep refuse; x-reviewers/immutable headers",
+      "local_all_loop_tick_148": "SkyWalking/OT/gRPC-bin refuse; vendor request-id; founder-signoff assert",
+      "local_all_loop_tick_149": "BaaS/gateway spoof refuse; background HOLD gate fields",
+      "local_all_loop_tick_150": "IdP/edge assertion spoof refuse; health commerce gate",
+      "local_all_loop_tick_151": "webhook spoof refuse; x-commerce-status WAITING_PROVIDER",
+      "local_all_loop_tick_152": "Svix/Paddle/PayPal/Discord webhook spoof; health commerce_status",
+      "local_all_loop_tick_153": "HTML Accept 406 on health/mutating; x-assignee-gate BLOCKED",
+      "local_all_loop_tick_154": "download/Expect-CT refuse; x-reviewer-gate BLOCKED",
+      "local_all_loop_tick_155": "security response-header spoof refuse; x-founder-gate BLOCKED",
+      "local_all_loop_tick_156": "policy/cache header spoof refuse; x-immutable-gate BLOCKED",
+      "local_all_loop_tick_157": "fingerprint header spoof refuse; x-provider-gate BLOCKED",
+      "local_all_loop_tick_158": "deploy/env meta spoof refuse; x-staging-gate BLOCKED",
+      "local_all_loop_tick_159": "restore/backup meta spoof refuse; x-restore-gate BLOCKED",
+      "local_all_loop_tick_160": "IdP protocol spoof refuse; x-idp-gate BLOCKED",
+      "local_all_loop_tick_161": "D1/Worker binding spoof refuse; x-d1-gate BLOCKED",
+      "local_all_loop_tick_162": "quota/billing spoof refuse; x-commerce-gate BLOCKED",
+      "local_all_loop_tick_163": "contract/release spoof refuse; x-release-gate BLOCKED",
+      "local_all_loop_tick_164": "audit/finding verdict spoof refuse; x-audit-gate BLOCKED",
+      "local_all_loop_tick_165": "inventory/method/demo spoof refuse; x-inventory-gate BLOCKED",
+      "local_all_loop_tick_166": "BE/API package spoof refuse; x-be-gate/x-api-gate BLOCKED",
+      "local_all_loop_tick_167": "candidate/local-green spoof refuse; x-candidate-gate BLOCKED",
+      "local_all_loop_tick_168": "loop/remediation spoof refuse; x-hold-gate ACTIVE; local_suite_implies_go false",
+      "local_all_loop_tick_169": "evidence/CI/board spoof refuse; x-evidence-gate BLOCKED; local_evidence_implies_go false",
+      "local_all_loop_tick_170": "decision/acceptance spoof refuse; x-decision-gate BLOCKED",
+      "local_all_loop_tick_171": "maturity/lifecycle spoof refuse; x-maturity-gate BLOCKED",
+      "local_all_loop_tick_172": "worktree/git spoof refuse; x-worktree-gate BLOCKED",
+      "local_all_loop_tick_173": "content/UI spoof refuse; x-content-gate BLOCKED",
+      "local_all_loop_tick_174": "CI/cost spoof refuse; x-cost-gate BLOCKED",
+      "local_all_loop_tick_175": "ops/SLO spoof refuse; x-ops-gate BLOCKED",
+      "local_all_loop_tick_176": "domain/DNS spoof refuse; x-domain-gate BLOCKED",
+      "local_all_loop_tick_177": "privacy/deletion spoof refuse; x-privacy-gate BLOCKED",
+      "local_all_loop_tick_178": "email/queue spoof refuse; x-email-gate BLOCKED",
+      "local_all_loop_tick_179": "secret/binding spoof refuse; x-secret-gate BLOCKED",
+      "local_all_loop_tick_180": "method-portfolio spoof refuse; x-method-gate BLOCKED",
+      "local_all_loop_tick_181": "migration/schema spoof refuse; x-migration-gate BLOCKED",
+      "local_all_loop_tick_182": "L1 vertical-slice spoof refuse; x-l1-gate BLOCKED",
+      "local_all_loop_tick_183": "finding-ledger spoof refuse; x-finding-gate BLOCKED",
+      "local_all_loop_tick_184": "ownership/RACI spoof refuse; x-ownership-gate BLOCKED; assignees null",
+      "local_all_loop_tick_185": "release-gates matrix spoof refuse; x-gates-gate BLOCKED",
+      "local_all_loop_tick_186": "extended/commerce spoof refuse; x-extended-gate BLOCKED; commerce WAITING_PROVIDER",
+      "local_all_loop_tick_187": "abuse/WAF spoof refuse; x-abuse-gate BLOCKED",
+      "local_all_loop_tick_188": "R3 backlog/AF ledger spoof refuse; x-backlog-gate BLOCKED",
+      "local_all_loop_tick_189": "demo/portfolio spoof refuse; x-demo-gate BLOCKED",
+      "local_all_loop_tick_190": "AF package-wave spoof refuse; x-af-gate BLOCKED",
+      "local_all_loop_tick_191": "four-P0 backend spoof refuse; x-p0-gate BLOCKED",
+      "local_all_loop_tick_192": "OpenAPI L1 contract spoof refuse; x-openapi-gate BLOCKED",
+      "local_all_loop_tick_193": "pending sign-off spoof refuse; x-signoff-gate BLOCKED",
+      "local_all_loop_tick_194": "twelve release-gates spoof refuse; x-release12-gate BLOCKED",
+      "local_all_loop_tick_195": "six-commerce provider spoof refuse; x-commerce6-gate BLOCKED",
+      "local_all_loop_tick_196": "requirement-link spoof refuse; x-reqlink-gate BLOCKED",
+      "local_all_loop_tick_197": "unassigned-proposal spoof refuse; x-proposal-gate BLOCKED",
+      "local_all_loop_tick_198": "six-P1 backend spoof refuse; x-p1-gate BLOCKED",
+      "local_all_loop_tick_199": "62-method portfolio spoof refuse; x-method62-gate BLOCKED",
+      "local_all_loop_tick_200": "product/screen surface spoof refuse; x-surface-gate BLOCKED"
+    },
+    "BE-06": {
+      "status": "OPEN",
+      "priority": "P0",
+      "owner_role": "Backend Jobs + SRE",
+      "reviewer_role": "Security + QA",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [
+        "BE-03",
+        "BE-04",
+        "BE-05"
+      ],
+      "deliverable": "Consumer, lease, idempotency, revoke/cancel và ghi kết quả nguyên tử",
+      "previous_reported_status": "DONE_LOCAL",
+      "evidence_to_close": [
+        "scheduled() cron drain + lease"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Consumer, xác định consent đúng mục đích, commit có ràng buộc lease và quyền.",
+      "independent_review": "OPEN",
+      "local_p0_remediation_2026_11_27": {
+        "local_patch": "purpose consent gate; lease fail-closed trước process và tại commit cuối; atomic BEGIN/COMMIT write",
+        "local_tests": [
+          "P0 BE-06 lease+purpose",
+          "P0 BE-06 concurrent",
+          "BE-06 scheduled"
+        ],
+        "independent_review": "OPEN",
+        "still_required": [
+          "queue/provider consumer",
+          "two-worker contention trên D1"
+        ]
+      },
+      "local_all_loop_tick_91": "ops bucket redact; life-code-data allowlist; ticket/obs bounds",
+      "local_all_loop_tick_92": "GET body refuse; run error/provenance bounds; privacy HOLD",
+      "local_all_loop_tick_93": "Retry-After 429; legacy LCI/timeline project; withdraw HOLD; artifact disposition; trace shape",
+      "local_all_loop_tick_94": "v1 security headers; problem no timestamp + HOLD; v2 Retry-After; drain HOLD",
+      "local_all_loop_tick_130": "Keep-Alive/Connection tokens; W3C trace/baggage; host-spoof; correlation id; Accept-Encoding bounds",
+      "local_all_loop_tick_131": "Accept-Charset/Priority/CSRF/prefix/middleware spoof; JSON number bounds",
+      "local_all_loop_tick_132": "COEP require-corp; vendor-trace/timing/OAC; Sec-Fetch-User",
+      "local_all_loop_tick_133": "Query/fragment bounds; DNT/GPC; envoy/runtime; extended COEP parity",
+      "local_all_loop_tick_134": "Digest/Signature; identity spoof; Save-Data; Clear-Site; Permissions-Policy expand",
+      "local_all_loop_tick_135": "v1 PUT/report headers; path dot-segment; cluster-IP; v2 report COEP",
+      "local_all_loop_tick_136": "OPTIONS security parity; Sec-Fetch-Mode; negotiation/IP; path segments",
+      "local_all_loop_tick_137": "CDN IP spoof; Idempotency on GET; only-if-cached; 401 WWW-Authenticate",
+      "local_all_loop_tick_138": "Header-map ceiling; Content-Length zeros; Expose-Headers; Sec-WebSocket-Accept",
+      "local_all_loop_tick_139": "Absolute path; Host mismatch; forwarded-method; queue drain HOLD",
+      "local_all_loop_tick_140": "JSON BOM/prefix; TLS spoof; cross-site Origin; email HOLD",
+      "local_all_loop_tick_141": "Content-Type comma; method/Amz spoof; tail observe HOLD",
+      "local_all_loop_tick_142": "Cloud identity spoof; bad percent-encoding; empty query key",
+      "local_all_loop_tick_143": "Alt auth headers; query key flood; multi-Bearer Authorization",
+      "local_all_loop_tick_144": "Admin/service tokens; non-ASCII path/query; health HOLD fields",
+      "local_all_loop_tick_145": "B3/Datadog/NewRelic trace refuse; x-assignees/x-founder-signoff headers",
+      "local_all_loop_tick_146": "Sentry/Elastic APM refuse; Expose-Headers; health gate map",
+      "local_all_loop_tick_147": "Jaeger/Honeycomb/Lightstep refuse; x-reviewers/immutable headers",
+      "local_all_loop_tick_148": "SkyWalking/OT/gRPC-bin refuse; vendor request-id; founder-signoff assert",
+      "local_all_loop_tick_149": "BaaS/gateway spoof refuse; background HOLD gate fields",
+      "local_all_loop_tick_150": "IdP/edge assertion spoof refuse; health commerce gate",
+      "local_all_loop_tick_151": "webhook spoof refuse; x-commerce-status WAITING_PROVIDER",
+      "local_all_loop_tick_152": "Svix/Paddle/PayPal/Discord webhook spoof; health commerce_status",
+      "local_all_loop_tick_153": "HTML Accept 406 on health/mutating; x-assignee-gate BLOCKED",
+      "local_all_loop_tick_154": "download/Expect-CT refuse; x-reviewer-gate BLOCKED",
+      "local_all_loop_tick_155": "security response-header spoof refuse; x-founder-gate BLOCKED",
+      "local_all_loop_tick_156": "policy/cache header spoof refuse; x-immutable-gate BLOCKED",
+      "local_all_loop_tick_157": "fingerprint header spoof refuse; x-provider-gate BLOCKED",
+      "local_all_loop_tick_158": "deploy/env meta spoof refuse; x-staging-gate BLOCKED",
+      "local_all_loop_tick_159": "restore/backup meta spoof refuse; x-restore-gate BLOCKED",
+      "local_all_loop_tick_160": "IdP protocol spoof refuse; x-idp-gate BLOCKED",
+      "local_all_loop_tick_161": "D1/Worker binding spoof refuse; x-d1-gate BLOCKED",
+      "local_all_loop_tick_162": "quota/billing spoof refuse; x-commerce-gate BLOCKED",
+      "local_all_loop_tick_163": "contract/release spoof refuse; x-release-gate BLOCKED",
+      "local_all_loop_tick_164": "audit/finding verdict spoof refuse; x-audit-gate BLOCKED",
+      "local_all_loop_tick_165": "inventory/method/demo spoof refuse; x-inventory-gate BLOCKED",
+      "local_all_loop_tick_166": "BE/API package spoof refuse; x-be-gate/x-api-gate BLOCKED",
+      "local_all_loop_tick_167": "candidate/local-green spoof refuse; x-candidate-gate BLOCKED",
+      "local_all_loop_tick_168": "loop/remediation spoof refuse; x-hold-gate ACTIVE; local_suite_implies_go false",
+      "local_all_loop_tick_169": "evidence/CI/board spoof refuse; x-evidence-gate BLOCKED; local_evidence_implies_go false",
+      "local_all_loop_tick_170": "decision/acceptance spoof refuse; x-decision-gate BLOCKED",
+      "local_all_loop_tick_171": "maturity/lifecycle spoof refuse; x-maturity-gate BLOCKED",
+      "local_all_loop_tick_172": "worktree/git spoof refuse; x-worktree-gate BLOCKED",
+      "local_all_loop_tick_173": "content/UI spoof refuse; x-content-gate BLOCKED",
+      "local_all_loop_tick_174": "CI/cost spoof refuse; x-cost-gate BLOCKED",
+      "local_all_loop_tick_175": "ops/SLO spoof refuse; x-ops-gate BLOCKED",
+      "local_all_loop_tick_176": "domain/DNS spoof refuse; x-domain-gate BLOCKED",
+      "local_all_loop_tick_177": "privacy/deletion spoof refuse; x-privacy-gate BLOCKED",
+      "local_all_loop_tick_178": "email/queue spoof refuse; x-email-gate BLOCKED",
+      "local_all_loop_tick_179": "secret/binding spoof refuse; x-secret-gate BLOCKED",
+      "local_all_loop_tick_180": "method-portfolio spoof refuse; x-method-gate BLOCKED",
+      "local_all_loop_tick_181": "migration/schema spoof refuse; x-migration-gate BLOCKED",
+      "local_all_loop_tick_182": "L1 vertical-slice spoof refuse; x-l1-gate BLOCKED",
+      "local_all_loop_tick_183": "finding-ledger spoof refuse; x-finding-gate BLOCKED",
+      "local_all_loop_tick_184": "ownership/RACI spoof refuse; x-ownership-gate BLOCKED; assignees null",
+      "local_all_loop_tick_185": "release-gates matrix spoof refuse; x-gates-gate BLOCKED",
+      "local_all_loop_tick_186": "extended/commerce spoof refuse; x-extended-gate BLOCKED; commerce WAITING_PROVIDER",
+      "local_all_loop_tick_187": "abuse/WAF spoof refuse; x-abuse-gate BLOCKED",
+      "local_all_loop_tick_188": "R3 backlog/AF ledger spoof refuse; x-backlog-gate BLOCKED",
+      "local_all_loop_tick_189": "demo/portfolio spoof refuse; x-demo-gate BLOCKED",
+      "local_all_loop_tick_190": "AF package-wave spoof refuse; x-af-gate BLOCKED",
+      "local_all_loop_tick_191": "four-P0 backend spoof refuse; x-p0-gate BLOCKED",
+      "local_all_loop_tick_192": "OpenAPI L1 contract spoof refuse; x-openapi-gate BLOCKED",
+      "local_all_loop_tick_193": "pending sign-off spoof refuse; x-signoff-gate BLOCKED",
+      "local_all_loop_tick_194": "twelve release-gates spoof refuse; x-release12-gate BLOCKED",
+      "local_all_loop_tick_195": "six-commerce provider spoof refuse; x-commerce6-gate BLOCKED",
+      "local_all_loop_tick_196": "requirement-link spoof refuse; x-reqlink-gate BLOCKED",
+      "local_all_loop_tick_197": "unassigned-proposal spoof refuse; x-proposal-gate BLOCKED",
+      "local_all_loop_tick_198": "six-P1 backend spoof refuse; x-p1-gate BLOCKED",
+      "local_all_loop_tick_199": "62-method portfolio spoof refuse; x-method62-gate BLOCKED",
+      "local_all_loop_tick_200": "product/screen surface spoof refuse; x-surface-gate BLOCKED"
+    },
+    "BE-07": {
+      "status": "OPEN",
+      "priority": "P1",
+      "owner_role": "Backend Report + Product",
+      "reviewer_role": "Content reviewer + QA",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "deliverable": "Nghiệm thu report A/B, claim, revision và UI",
+      "previous_reported_status": "DONE_LOCAL",
+      "evidence_to_close": [
+        "sourced claims + 14 sections"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Kiểm nội dung A/B, provenance lưu bền vững và bỏ confidence thiếu căn cứ.",
+      "independent_review": "OPEN",
+      "local_all_loop_2026_11_27": "claim evidence_ref persisted; confidence=1.0 for computed; report sections fact-bound; A/B diff",
+      "local_all_loop_tick_92": "GET body refuse; run error/provenance bounds; privacy HOLD",
+      "local_all_loop_tick_93": "Retry-After 429; legacy LCI/timeline project; withdraw HOLD; artifact disposition; trace shape",
+      "local_all_loop_tick_97": "CONNECT 405; compute/compare HOLD; generic JSON errors; safeExecute bound",
+      "local_all_loop_tick_98": "x-release-status/x-provider-staging headers; methods/subject/cancel/export/revisions HOLD",
+      "local_all_loop_tick_99": "profile-version/hypotheses/run/results/grants/catalog HOLD; OPTIONS/TRACE + report artifact headers",
+      "local_all_loop_tick_100": "tickets/automations/bundles/observations/questionnaire/plans/timeline HOLD",
+      "local_all_loop_tick_101": "privacy/review/export/offline/report/deletion/checkin HOLD",
+      "local_all_loop_tick_102": "subjects/consents/hypotheses/method-meta/tickets/grants HOLD",
+      "local_all_loop_tick_103": "jobs/results/trace/deps/claims/legacy/429 HOLD",
+      "local_all_loop_tick_104": "v1 jsonResponse auto-inject release_status HOLD",
+      "local_all_loop_tick_105": "v2 jsonV2Response/json auto-inject release_status HOLD",
+      "local_all_loop_tick_106": "v1 PUT/PATCH 405; artifact download + v1 report markdown HOLD headers",
+      "local_all_loop_tick_107": "HEAD health empty; generic catch errors; v2 non-commerce PUT/PATCH 405",
+      "local_all_loop_tick_108": "Transfer-Encoding rejected; HEAD /me and /methods empty body",
+      "local_all_loop_tick_109": "Cookie rejected; pragma/expires; HEAD /sessions empty",
+      "local_all_loop_tick_110": "non-Bearer auth rejected; method-override and Upgrade refused",
+      "local_all_loop_tick_111": "Expect/Range rejected; invalid raw paths refused",
+      "local_all_loop_tick_112": "If-Range/path-rewrite rejected; Content-Encoding non-identity 415",
+      "local_all_loop_tick_113": "WebDAV 405; Proxy-Auth/Forwarded/Max-Forwards/query rejected",
+      "local_all_loop_tick_114": "Via/Trailer/TE/X-Forwarded-Host rejected; COOP same-origin",
+      "local_all_loop_tick_115": "Client-IP/Proxy-Connection/Early-Data rejected; v2 COOP",
+      "local_all_loop_tick_116": "WebSocket/Auth/Idempotency bounds; CSP on JSON",
+      "local_all_loop_tick_117": "Ops/worker/If-Match bounds; prefetch on POST rejected",
+      "local_all_loop_tick_118": "Unknown methods 405; User-Agent/Accept-Language bounds",
+      "local_all_loop_tick_119": "Referer/Sec-Fetch/PNA rejected; DNS-prefetch off",
+      "local_all_loop_tick_120": "ACRH allowlist; Accept bounds; report DNS-prefetch",
+      "local_all_loop_tick_121": "Content-Type/charset/Link/WebDAV; CORS Allow includes HEAD",
+      "local_all_loop_tick_122": "ACRM/From rejected; monitor-key bound; INVALID_PARAM shape",
+      "local_all_loop_tick_123": "Service-Worker/Sec-Fetch/Client-Hints/XRW bounds",
+      "local_all_loop_tick_124": "Path slash/backslash; Alt-Svc; OPTIONS security headers",
+      "local_all_loop_tick_125": "Permissions-Policy expanded; Report-To/CDN-Loop/Host bounds",
+      "local_all_loop_tick_126": "JSON proto/depth/root-object guards; Vary Authorization",
+      "local_all_loop_tick_127": "JSON string/key length and control-char guards",
+      "local_all_loop_tick_128": "Content-Length grammar; OPTIONS body; early payload ceiling",
+      "local_all_loop_tick_129": "X-Robots-Tag; X-Forwarded-Server; scheduled workerId sanitize",
+      "local_all_loop_tick_130": "Keep-Alive/Connection tokens; W3C trace/baggage; host-spoof; correlation id; Accept-Encoding bounds",
+      "local_all_loop_tick_131": "Accept-Charset/Priority/CSRF/prefix/middleware spoof; JSON number bounds",
+      "local_all_loop_tick_132": "COEP require-corp; vendor-trace/timing/OAC; Sec-Fetch-User",
+      "local_all_loop_tick_133": "Query/fragment bounds; DNT/GPC; envoy/runtime; extended COEP parity",
+      "local_all_loop_tick_134": "Digest/Signature; identity spoof; Save-Data; Clear-Site; Permissions-Policy expand",
+      "local_all_loop_tick_135": "v1 PUT/report headers; path dot-segment; cluster-IP; v2 report COEP",
+      "local_all_loop_tick_136": "OPTIONS security parity; Sec-Fetch-Mode; negotiation/IP; path segments",
+      "local_all_loop_tick_137": "CDN IP spoof; Idempotency on GET; only-if-cached; 401 WWW-Authenticate",
+      "local_all_loop_tick_138": "Header-map ceiling; Content-Length zeros; Expose-Headers; Sec-WebSocket-Accept",
+      "local_all_loop_tick_139": "Absolute path; Host mismatch; forwarded-method; queue drain HOLD",
+      "local_all_loop_tick_140": "JSON BOM/prefix; TLS spoof; cross-site Origin; email HOLD",
+      "local_all_loop_tick_141": "Content-Type comma; method/Amz spoof; tail observe HOLD",
+      "local_all_loop_tick_142": "Cloud identity spoof; bad percent-encoding; empty query key",
+      "local_all_loop_tick_143": "Alt auth headers; query key flood; multi-Bearer Authorization",
+      "local_all_loop_tick_144": "Admin/service tokens; non-ASCII path/query; health HOLD fields",
+      "local_all_loop_tick_145": "B3/Datadog/NewRelic trace refuse; x-assignees/x-founder-signoff headers",
+      "local_all_loop_tick_146": "Sentry/Elastic APM refuse; Expose-Headers; health gate map",
+      "local_all_loop_tick_147": "Jaeger/Honeycomb/Lightstep refuse; x-reviewers/immutable headers",
+      "local_all_loop_tick_148": "SkyWalking/OT/gRPC-bin refuse; vendor request-id; founder-signoff assert",
+      "local_all_loop_tick_149": "BaaS/gateway spoof refuse; background HOLD gate fields",
+      "local_all_loop_tick_150": "IdP/edge assertion spoof refuse; health commerce gate",
+      "local_all_loop_tick_151": "webhook spoof refuse; x-commerce-status WAITING_PROVIDER",
+      "local_all_loop_tick_152": "Svix/Paddle/PayPal/Discord webhook spoof; health commerce_status",
+      "local_all_loop_tick_153": "HTML Accept 406 on health/mutating; x-assignee-gate BLOCKED",
+      "local_all_loop_tick_154": "download/Expect-CT refuse; x-reviewer-gate BLOCKED",
+      "local_all_loop_tick_155": "security response-header spoof refuse; x-founder-gate BLOCKED",
+      "local_all_loop_tick_156": "policy/cache header spoof refuse; x-immutable-gate BLOCKED",
+      "local_all_loop_tick_157": "fingerprint header spoof refuse; x-provider-gate BLOCKED",
+      "local_all_loop_tick_158": "deploy/env meta spoof refuse; x-staging-gate BLOCKED",
+      "local_all_loop_tick_159": "restore/backup meta spoof refuse; x-restore-gate BLOCKED",
+      "local_all_loop_tick_160": "IdP protocol spoof refuse; x-idp-gate BLOCKED",
+      "local_all_loop_tick_161": "D1/Worker binding spoof refuse; x-d1-gate BLOCKED",
+      "local_all_loop_tick_162": "quota/billing spoof refuse; x-commerce-gate BLOCKED",
+      "local_all_loop_tick_163": "contract/release spoof refuse; x-release-gate BLOCKED",
+      "local_all_loop_tick_164": "audit/finding verdict spoof refuse; x-audit-gate BLOCKED",
+      "local_all_loop_tick_165": "inventory/method/demo spoof refuse; x-inventory-gate BLOCKED",
+      "local_all_loop_tick_166": "BE/API package spoof refuse; x-be-gate/x-api-gate BLOCKED",
+      "local_all_loop_tick_167": "candidate/local-green spoof refuse; x-candidate-gate BLOCKED",
+      "local_all_loop_tick_168": "loop/remediation spoof refuse; x-hold-gate ACTIVE; local_suite_implies_go false",
+      "local_all_loop_tick_169": "evidence/CI/board spoof refuse; x-evidence-gate BLOCKED; local_evidence_implies_go false",
+      "local_all_loop_tick_170": "decision/acceptance spoof refuse; x-decision-gate BLOCKED",
+      "local_all_loop_tick_171": "maturity/lifecycle spoof refuse; x-maturity-gate BLOCKED",
+      "local_all_loop_tick_172": "worktree/git spoof refuse; x-worktree-gate BLOCKED",
+      "local_all_loop_tick_173": "content/UI spoof refuse; x-content-gate BLOCKED",
+      "local_all_loop_tick_174": "CI/cost spoof refuse; x-cost-gate BLOCKED",
+      "local_all_loop_tick_175": "ops/SLO spoof refuse; x-ops-gate BLOCKED",
+      "local_all_loop_tick_176": "domain/DNS spoof refuse; x-domain-gate BLOCKED",
+      "local_all_loop_tick_177": "privacy/deletion spoof refuse; x-privacy-gate BLOCKED",
+      "local_all_loop_tick_178": "email/queue spoof refuse; x-email-gate BLOCKED",
+      "local_all_loop_tick_179": "secret/binding spoof refuse; x-secret-gate BLOCKED",
+      "local_all_loop_tick_180": "method-portfolio spoof refuse; x-method-gate BLOCKED",
+      "local_all_loop_tick_181": "migration/schema spoof refuse; x-migration-gate BLOCKED",
+      "local_all_loop_tick_182": "L1 vertical-slice spoof refuse; x-l1-gate BLOCKED",
+      "local_all_loop_tick_183": "finding-ledger spoof refuse; x-finding-gate BLOCKED",
+      "local_all_loop_tick_184": "ownership/RACI spoof refuse; x-ownership-gate BLOCKED; assignees null",
+      "local_all_loop_tick_185": "release-gates matrix spoof refuse; x-gates-gate BLOCKED",
+      "local_all_loop_tick_186": "extended/commerce spoof refuse; x-extended-gate BLOCKED; commerce WAITING_PROVIDER",
+      "local_all_loop_tick_187": "abuse/WAF spoof refuse; x-abuse-gate BLOCKED",
+      "local_all_loop_tick_188": "R3 backlog/AF ledger spoof refuse; x-backlog-gate BLOCKED",
+      "local_all_loop_tick_189": "demo/portfolio spoof refuse; x-demo-gate BLOCKED",
+      "local_all_loop_tick_190": "AF package-wave spoof refuse; x-af-gate BLOCKED",
+      "local_all_loop_tick_191": "four-P0 backend spoof refuse; x-p0-gate BLOCKED",
+      "local_all_loop_tick_192": "OpenAPI L1 contract spoof refuse; x-openapi-gate BLOCKED",
+      "local_all_loop_tick_193": "pending sign-off spoof refuse; x-signoff-gate BLOCKED",
+      "local_all_loop_tick_194": "twelve release-gates spoof refuse; x-release12-gate BLOCKED",
+      "local_all_loop_tick_195": "six-commerce provider spoof refuse; x-commerce6-gate BLOCKED",
+      "local_all_loop_tick_196": "requirement-link spoof refuse; x-reqlink-gate BLOCKED",
+      "local_all_loop_tick_197": "unassigned-proposal spoof refuse; x-proposal-gate BLOCKED",
+      "local_all_loop_tick_198": "six-P1 backend spoof refuse; x-p1-gate BLOCKED",
+      "local_all_loop_tick_199": "62-method portfolio spoof refuse; x-method62-gate BLOCKED",
+      "local_all_loop_tick_200": "product/screen surface spoof refuse; x-surface-gate BLOCKED"
+    },
+    "BE-08": {
+      "status": "OPEN",
+      "priority": "P0",
+      "owner_role": "Data + Privacy + SRE",
+      "reviewer_role": "QA độc lập",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [
+        "BE-03",
+        "BE-06",
+        "BE-07"
+      ],
+      "deliverable": "Ngăn báo xóa sai ngay. Nghiệm thu xóa/restore theo từng kho sau phụ thuộc",
+      "previous_reported_status": "DONE_LOCAL",
+      "evidence_to_close": [
+        "purge verify-read"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Xóa và kiểm lại toàn inventory. Receipt, retry, chạy đồng thời và provider restore.",
+      "independent_review": "OPEN",
+      "local_p0_remediation_2026_11_27": {
+        "local_patch": "DELETION_INVENTORY gồm artifacts+grants_locks; purge+verify-read; restore blocked sau receipts",
+        "local_tests": [
+          "P0 BE-08 full inventory",
+          "BE-08"
+        ],
+        "independent_review": "OPEN",
+        "still_required": [
+          "provider restore",
+          "parallel job + artifact store ngoài SQLite"
+        ]
+      },
+      "local_all_loop_tick_90": "v1 /me profileView allowlist + latest_result summary; audit details projection; results list shaped",
+      "local_all_loop_tick_92": "GET body refuse; run error/provenance bounds; privacy HOLD",
+      "local_all_loop_tick_95": "DELETE body refuse; alert dispatch codes; health/IdP/advance HOLD; restore reason allowlist",
+      "local_all_loop_tick_130": "Keep-Alive/Connection tokens; W3C trace/baggage; host-spoof; correlation id; Accept-Encoding bounds",
+      "local_all_loop_tick_131": "Accept-Charset/Priority/CSRF/prefix/middleware spoof; JSON number bounds",
+      "local_all_loop_tick_132": "COEP require-corp; vendor-trace/timing/OAC; Sec-Fetch-User",
+      "local_all_loop_tick_133": "Query/fragment bounds; DNT/GPC; envoy/runtime; extended COEP parity",
+      "local_all_loop_tick_134": "Digest/Signature; identity spoof; Save-Data; Clear-Site; Permissions-Policy expand",
+      "local_all_loop_tick_135": "v1 PUT/report headers; path dot-segment; cluster-IP; v2 report COEP",
+      "local_all_loop_tick_136": "OPTIONS security parity; Sec-Fetch-Mode; negotiation/IP; path segments",
+      "local_all_loop_tick_137": "CDN IP spoof; Idempotency on GET; only-if-cached; 401 WWW-Authenticate",
+      "local_all_loop_tick_138": "Header-map ceiling; Content-Length zeros; Expose-Headers; Sec-WebSocket-Accept",
+      "local_all_loop_tick_139": "Absolute path; Host mismatch; forwarded-method; queue drain HOLD",
+      "local_all_loop_tick_140": "JSON BOM/prefix; TLS spoof; cross-site Origin; email HOLD",
+      "local_all_loop_tick_141": "Content-Type comma; method/Amz spoof; tail observe HOLD",
+      "local_all_loop_tick_142": "Cloud identity spoof; bad percent-encoding; empty query key",
+      "local_all_loop_tick_143": "Alt auth headers; query key flood; multi-Bearer Authorization",
+      "local_all_loop_tick_144": "Admin/service tokens; non-ASCII path/query; health HOLD fields",
+      "local_all_loop_tick_145": "B3/Datadog/NewRelic trace refuse; x-assignees/x-founder-signoff headers",
+      "local_all_loop_tick_146": "Sentry/Elastic APM refuse; Expose-Headers; health gate map",
+      "local_all_loop_tick_147": "Jaeger/Honeycomb/Lightstep refuse; x-reviewers/immutable headers",
+      "local_all_loop_tick_148": "SkyWalking/OT/gRPC-bin refuse; vendor request-id; founder-signoff assert",
+      "local_all_loop_tick_149": "BaaS/gateway spoof refuse; background HOLD gate fields",
+      "local_all_loop_tick_150": "IdP/edge assertion spoof refuse; health commerce gate",
+      "local_all_loop_tick_151": "webhook spoof refuse; x-commerce-status WAITING_PROVIDER",
+      "local_all_loop_tick_152": "Svix/Paddle/PayPal/Discord webhook spoof; health commerce_status",
+      "local_all_loop_tick_153": "HTML Accept 406 on health/mutating; x-assignee-gate BLOCKED",
+      "local_all_loop_tick_154": "download/Expect-CT refuse; x-reviewer-gate BLOCKED",
+      "local_all_loop_tick_155": "security response-header spoof refuse; x-founder-gate BLOCKED",
+      "local_all_loop_tick_156": "policy/cache header spoof refuse; x-immutable-gate BLOCKED",
+      "local_all_loop_tick_157": "fingerprint header spoof refuse; x-provider-gate BLOCKED",
+      "local_all_loop_tick_158": "deploy/env meta spoof refuse; x-staging-gate BLOCKED",
+      "local_all_loop_tick_159": "restore/backup meta spoof refuse; x-restore-gate BLOCKED",
+      "local_all_loop_tick_160": "IdP protocol spoof refuse; x-idp-gate BLOCKED",
+      "local_all_loop_tick_161": "D1/Worker binding spoof refuse; x-d1-gate BLOCKED",
+      "local_all_loop_tick_162": "quota/billing spoof refuse; x-commerce-gate BLOCKED",
+      "local_all_loop_tick_163": "contract/release spoof refuse; x-release-gate BLOCKED",
+      "local_all_loop_tick_164": "audit/finding verdict spoof refuse; x-audit-gate BLOCKED",
+      "local_all_loop_tick_165": "inventory/method/demo spoof refuse; x-inventory-gate BLOCKED",
+      "local_all_loop_tick_166": "BE/API package spoof refuse; x-be-gate/x-api-gate BLOCKED",
+      "local_all_loop_tick_167": "candidate/local-green spoof refuse; x-candidate-gate BLOCKED",
+      "local_all_loop_tick_168": "loop/remediation spoof refuse; x-hold-gate ACTIVE; local_suite_implies_go false",
+      "local_all_loop_tick_169": "evidence/CI/board spoof refuse; x-evidence-gate BLOCKED; local_evidence_implies_go false",
+      "local_all_loop_tick_170": "decision/acceptance spoof refuse; x-decision-gate BLOCKED",
+      "local_all_loop_tick_171": "maturity/lifecycle spoof refuse; x-maturity-gate BLOCKED",
+      "local_all_loop_tick_172": "worktree/git spoof refuse; x-worktree-gate BLOCKED",
+      "local_all_loop_tick_173": "content/UI spoof refuse; x-content-gate BLOCKED",
+      "local_all_loop_tick_174": "CI/cost spoof refuse; x-cost-gate BLOCKED",
+      "local_all_loop_tick_175": "ops/SLO spoof refuse; x-ops-gate BLOCKED",
+      "local_all_loop_tick_176": "domain/DNS spoof refuse; x-domain-gate BLOCKED",
+      "local_all_loop_tick_177": "privacy/deletion spoof refuse; x-privacy-gate BLOCKED",
+      "local_all_loop_tick_178": "email/queue spoof refuse; x-email-gate BLOCKED",
+      "local_all_loop_tick_179": "secret/binding spoof refuse; x-secret-gate BLOCKED",
+      "local_all_loop_tick_180": "method-portfolio spoof refuse; x-method-gate BLOCKED",
+      "local_all_loop_tick_181": "migration/schema spoof refuse; x-migration-gate BLOCKED",
+      "local_all_loop_tick_182": "L1 vertical-slice spoof refuse; x-l1-gate BLOCKED",
+      "local_all_loop_tick_183": "finding-ledger spoof refuse; x-finding-gate BLOCKED",
+      "local_all_loop_tick_184": "ownership/RACI spoof refuse; x-ownership-gate BLOCKED; assignees null",
+      "local_all_loop_tick_185": "release-gates matrix spoof refuse; x-gates-gate BLOCKED",
+      "local_all_loop_tick_186": "extended/commerce spoof refuse; x-extended-gate BLOCKED; commerce WAITING_PROVIDER",
+      "local_all_loop_tick_187": "abuse/WAF spoof refuse; x-abuse-gate BLOCKED",
+      "local_all_loop_tick_188": "R3 backlog/AF ledger spoof refuse; x-backlog-gate BLOCKED",
+      "local_all_loop_tick_189": "demo/portfolio spoof refuse; x-demo-gate BLOCKED",
+      "local_all_loop_tick_190": "AF package-wave spoof refuse; x-af-gate BLOCKED",
+      "local_all_loop_tick_191": "four-P0 backend spoof refuse; x-p0-gate BLOCKED",
+      "local_all_loop_tick_192": "OpenAPI L1 contract spoof refuse; x-openapi-gate BLOCKED",
+      "local_all_loop_tick_193": "pending sign-off spoof refuse; x-signoff-gate BLOCKED",
+      "local_all_loop_tick_194": "twelve release-gates spoof refuse; x-release12-gate BLOCKED",
+      "local_all_loop_tick_195": "six-commerce provider spoof refuse; x-commerce6-gate BLOCKED",
+      "local_all_loop_tick_196": "requirement-link spoof refuse; x-reqlink-gate BLOCKED",
+      "local_all_loop_tick_197": "unassigned-proposal spoof refuse; x-proposal-gate BLOCKED",
+      "local_all_loop_tick_198": "six-P1 backend spoof refuse; x-p1-gate BLOCKED",
+      "local_all_loop_tick_199": "62-method portfolio spoof refuse; x-method62-gate BLOCKED",
+      "local_all_loop_tick_200": "product/screen surface spoof refuse; x-surface-gate BLOCKED"
+    },
+    "BE-09": {
+      "status": "OPEN",
+      "priority": "P1",
+      "owner_role": "QA + SRE",
+      "reviewer_role": "Tech Lead",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [
+        "BE-02",
+        "BE-03",
+        "BE-04",
+        "BE-05",
+        "BE-06",
+        "BE-07",
+        "BE-08"
+      ],
+      "deliverable": "25 ID có contract test, staging, benchmark, restore và review cùng ứng viên",
+      "previous_reported_status": "DONE_LOCAL",
+      "evidence_to_close": [
+        "be-l1-http-25 + smoke HOLD"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Dùng status và payload thật theo OpenAPI cho 25 ID tại staging.",
+      "independent_review": "OPEN",
+      "local_all_loop_2026_11_27": "status từ response thật; analyze without drain = 202",
+      "local_all_loop_tick_91": "ops bucket redact; life-code-data allowlist; ticket/obs bounds",
+      "local_all_loop_tick_93": "Retry-After 429; legacy LCI/timeline project; withdraw HOLD; artifact disposition; trace shape",
+      "local_all_loop_tick_94": "v1 security headers; problem no timestamp + HOLD; v2 Retry-After; drain HOLD",
+      "local_all_loop_tick_95": "DELETE body refuse; alert dispatch codes; health/IdP/advance HOLD; restore reason allowlist",
+      "local_all_loop_tick_96": "TRACE 405; auth HOLD markers; v1 500 generic",
+      "local_all_loop_tick_130": "Keep-Alive/Connection tokens; W3C trace/baggage; host-spoof; correlation id; Accept-Encoding bounds",
+      "local_all_loop_tick_131": "Accept-Charset/Priority/CSRF/prefix/middleware spoof; JSON number bounds",
+      "local_all_loop_tick_132": "COEP require-corp; vendor-trace/timing/OAC; Sec-Fetch-User",
+      "local_all_loop_tick_133": "Query/fragment bounds; DNT/GPC; envoy/runtime; extended COEP parity",
+      "local_all_loop_tick_134": "Digest/Signature; identity spoof; Save-Data; Clear-Site; Permissions-Policy expand",
+      "local_all_loop_tick_135": "v1 PUT/report headers; path dot-segment; cluster-IP; v2 report COEP",
+      "local_all_loop_tick_136": "OPTIONS security parity; Sec-Fetch-Mode; negotiation/IP; path segments",
+      "local_all_loop_tick_137": "CDN IP spoof; Idempotency on GET; only-if-cached; 401 WWW-Authenticate",
+      "local_all_loop_tick_138": "Header-map ceiling; Content-Length zeros; Expose-Headers; Sec-WebSocket-Accept",
+      "local_all_loop_tick_139": "Absolute path; Host mismatch; forwarded-method; queue drain HOLD",
+      "local_all_loop_tick_140": "JSON BOM/prefix; TLS spoof; cross-site Origin; email HOLD",
+      "local_all_loop_tick_141": "Content-Type comma; method/Amz spoof; tail observe HOLD",
+      "local_all_loop_tick_142": "Cloud identity spoof; bad percent-encoding; empty query key",
+      "local_all_loop_tick_143": "Alt auth headers; query key flood; multi-Bearer Authorization",
+      "local_all_loop_tick_144": "Admin/service tokens; non-ASCII path/query; health HOLD fields",
+      "local_all_loop_tick_145": "B3/Datadog/NewRelic trace refuse; x-assignees/x-founder-signoff headers",
+      "local_all_loop_tick_146": "Sentry/Elastic APM refuse; Expose-Headers; health gate map",
+      "local_all_loop_tick_147": "Jaeger/Honeycomb/Lightstep refuse; x-reviewers/immutable headers",
+      "local_all_loop_tick_148": "SkyWalking/OT/gRPC-bin refuse; vendor request-id; founder-signoff assert",
+      "local_all_loop_tick_149": "BaaS/gateway spoof refuse; background HOLD gate fields",
+      "local_all_loop_tick_150": "IdP/edge assertion spoof refuse; health commerce gate",
+      "local_all_loop_tick_151": "webhook spoof refuse; x-commerce-status WAITING_PROVIDER",
+      "local_all_loop_tick_152": "Svix/Paddle/PayPal/Discord webhook spoof; health commerce_status",
+      "local_all_loop_tick_153": "HTML Accept 406 on health/mutating; x-assignee-gate BLOCKED",
+      "local_all_loop_tick_154": "download/Expect-CT refuse; x-reviewer-gate BLOCKED",
+      "local_all_loop_tick_155": "security response-header spoof refuse; x-founder-gate BLOCKED",
+      "local_all_loop_tick_156": "policy/cache header spoof refuse; x-immutable-gate BLOCKED",
+      "local_all_loop_tick_157": "fingerprint header spoof refuse; x-provider-gate BLOCKED",
+      "local_all_loop_tick_158": "deploy/env meta spoof refuse; x-staging-gate BLOCKED",
+      "local_all_loop_tick_159": "restore/backup meta spoof refuse; x-restore-gate BLOCKED",
+      "local_all_loop_tick_160": "IdP protocol spoof refuse; x-idp-gate BLOCKED",
+      "local_all_loop_tick_161": "D1/Worker binding spoof refuse; x-d1-gate BLOCKED",
+      "local_all_loop_tick_162": "quota/billing spoof refuse; x-commerce-gate BLOCKED",
+      "local_all_loop_tick_163": "contract/release spoof refuse; x-release-gate BLOCKED",
+      "local_all_loop_tick_164": "audit/finding verdict spoof refuse; x-audit-gate BLOCKED",
+      "local_all_loop_tick_165": "inventory/method/demo spoof refuse; x-inventory-gate BLOCKED",
+      "local_all_loop_tick_166": "BE/API package spoof refuse; x-be-gate/x-api-gate BLOCKED",
+      "local_all_loop_tick_167": "candidate/local-green spoof refuse; x-candidate-gate BLOCKED",
+      "local_all_loop_tick_168": "loop/remediation spoof refuse; x-hold-gate ACTIVE; local_suite_implies_go false",
+      "local_all_loop_tick_169": "evidence/CI/board spoof refuse; x-evidence-gate BLOCKED; local_evidence_implies_go false",
+      "local_all_loop_tick_170": "decision/acceptance spoof refuse; x-decision-gate BLOCKED",
+      "local_all_loop_tick_171": "maturity/lifecycle spoof refuse; x-maturity-gate BLOCKED",
+      "local_all_loop_tick_172": "worktree/git spoof refuse; x-worktree-gate BLOCKED",
+      "local_all_loop_tick_173": "content/UI spoof refuse; x-content-gate BLOCKED",
+      "local_all_loop_tick_174": "CI/cost spoof refuse; x-cost-gate BLOCKED",
+      "local_all_loop_tick_175": "ops/SLO spoof refuse; x-ops-gate BLOCKED",
+      "local_all_loop_tick_176": "domain/DNS spoof refuse; x-domain-gate BLOCKED",
+      "local_all_loop_tick_177": "privacy/deletion spoof refuse; x-privacy-gate BLOCKED",
+      "local_all_loop_tick_178": "email/queue spoof refuse; x-email-gate BLOCKED",
+      "local_all_loop_tick_179": "secret/binding spoof refuse; x-secret-gate BLOCKED",
+      "local_all_loop_tick_180": "method-portfolio spoof refuse; x-method-gate BLOCKED",
+      "local_all_loop_tick_181": "migration/schema spoof refuse; x-migration-gate BLOCKED",
+      "local_all_loop_tick_182": "L1 vertical-slice spoof refuse; x-l1-gate BLOCKED",
+      "local_all_loop_tick_183": "finding-ledger spoof refuse; x-finding-gate BLOCKED",
+      "local_all_loop_tick_184": "ownership/RACI spoof refuse; x-ownership-gate BLOCKED; assignees null",
+      "local_all_loop_tick_185": "release-gates matrix spoof refuse; x-gates-gate BLOCKED",
+      "local_all_loop_tick_186": "extended/commerce spoof refuse; x-extended-gate BLOCKED; commerce WAITING_PROVIDER",
+      "local_all_loop_tick_187": "abuse/WAF spoof refuse; x-abuse-gate BLOCKED",
+      "local_all_loop_tick_188": "R3 backlog/AF ledger spoof refuse; x-backlog-gate BLOCKED",
+      "local_all_loop_tick_189": "demo/portfolio spoof refuse; x-demo-gate BLOCKED",
+      "local_all_loop_tick_190": "AF package-wave spoof refuse; x-af-gate BLOCKED",
+      "local_all_loop_tick_191": "four-P0 backend spoof refuse; x-p0-gate BLOCKED",
+      "local_all_loop_tick_192": "OpenAPI L1 contract spoof refuse; x-openapi-gate BLOCKED",
+      "local_all_loop_tick_193": "pending sign-off spoof refuse; x-signoff-gate BLOCKED",
+      "local_all_loop_tick_194": "twelve release-gates spoof refuse; x-release12-gate BLOCKED",
+      "local_all_loop_tick_195": "six-commerce provider spoof refuse; x-commerce6-gate BLOCKED",
+      "local_all_loop_tick_196": "requirement-link spoof refuse; x-reqlink-gate BLOCKED",
+      "local_all_loop_tick_197": "unassigned-proposal spoof refuse; x-proposal-gate BLOCKED",
+      "local_all_loop_tick_198": "six-P1 backend spoof refuse; x-p1-gate BLOCKED",
+      "local_all_loop_tick_199": "62-method portfolio spoof refuse; x-method62-gate BLOCKED",
+      "local_all_loop_tick_200": "product/screen surface spoof refuse; x-surface-gate BLOCKED"
+    },
+    "BE-10": {
+      "status": "OPEN",
+      "priority": "P1",
+      "owner_role": "Chủ trì từng miền",
+      "reviewer_role": "API Lead + QA",
+      "assignee": null,
+      "reviewer": null,
+      "acceptance_dependencies": [
+        "BE-01"
+      ],
+      "deliverable": "74 hợp đồng truyền tải, handler và bằng chứng theo API",
+      "previous_reported_status": "SCHEMA_STUB_AND_WAITING",
+      "evidence_to_close": [
+        "v2-extended.mjs waves A-D",
+        "commerce 503 WAITING_PROVIDER",
+        "be10-waves.test.mjs"
+      ],
+      "remediation_status": "WORKTREE_LOCAL_COMPLETE",
+      "independent_next_acceptance": "Rà migration 013 và adapter mới. Hoàn tất hợp đồng và handler theo từng ID. Thay số finding gán sẵn bằng trạng thái có nguồn. Phân xử ca BE-10 waves smoke 401/200 theo chính sách truy cập và hợp đồng trước khi đóng.",
+      "independent_review": "OPEN",
+      "local_p0_remediation_2026_11_27": {
+        "local_note": "GET /methods/{id} public; suite be10-waves 200 trên SQLite local; schema parameters/response vẫn thiếu",
+        "local_tests": [
+          "BE-10 Wave A–D"
+        ],
+        "independent_review": "OPEN",
+        "still_required": [
+          "API Lead+QA đối chiếu auth contract vs OpenAPI cho từng route"
+        ]
+      },
+      "local_all_loop_2026_11_27": "OpenAPI path params + success/problem content stubs; admin/quality from DB counts; grants require expires_at",
+      "local_all_loop_tick_97": "CONNECT 405; compute/compare HOLD; generic JSON errors; safeExecute bound",
+      "local_all_loop_tick_98": "x-release-status/x-provider-staging headers; methods/subject/cancel/export/revisions HOLD",
+      "local_all_loop_tick_99": "profile-version/hypotheses/run/results/grants/catalog HOLD; OPTIONS/TRACE + report artifact headers",
+      "local_all_loop_tick_100": "tickets/automations/bundles/observations/questionnaire/plans/timeline HOLD",
+      "local_all_loop_tick_101": "privacy/review/export/offline/report/deletion/checkin HOLD",
+      "local_all_loop_tick_102": "subjects/consents/hypotheses/method-meta/tickets/grants HOLD",
+      "local_all_loop_tick_103": "jobs/results/trace/deps/claims/legacy/429 HOLD",
+      "local_all_loop_tick_104": "v1 jsonResponse auto-inject release_status HOLD",
+      "local_all_loop_tick_105": "v2 jsonV2Response/json auto-inject release_status HOLD",
+      "local_all_loop_tick_106": "v1 PUT/PATCH 405; artifact download + v1 report markdown HOLD headers",
+      "local_all_loop_tick_107": "HEAD health empty; generic catch errors; v2 non-commerce PUT/PATCH 405",
+      "local_all_loop_tick_108": "Transfer-Encoding rejected; HEAD /me and /methods empty body",
+      "local_all_loop_tick_109": "Cookie rejected; pragma/expires; HEAD /sessions empty",
+      "local_all_loop_tick_110": "non-Bearer auth rejected; method-override and Upgrade refused",
+      "local_all_loop_tick_111": "Expect/Range rejected; invalid raw paths refused",
+      "local_all_loop_tick_112": "If-Range/path-rewrite rejected; Content-Encoding non-identity 415",
+      "local_all_loop_tick_113": "WebDAV 405; Proxy-Auth/Forwarded/Max-Forwards/query rejected",
+      "local_all_loop_tick_114": "Via/Trailer/TE/X-Forwarded-Host rejected; COOP same-origin",
+      "local_all_loop_tick_115": "Client-IP/Proxy-Connection/Early-Data rejected; v2 COOP",
+      "local_all_loop_tick_116": "WebSocket/Auth/Idempotency bounds; CSP on JSON",
+      "local_all_loop_tick_117": "Ops/worker/If-Match bounds; prefetch on POST rejected",
+      "local_all_loop_tick_118": "Unknown methods 405; User-Agent/Accept-Language bounds",
+      "local_all_loop_tick_119": "Referer/Sec-Fetch/PNA rejected; DNS-prefetch off",
+      "local_all_loop_tick_120": "ACRH allowlist; Accept bounds; report DNS-prefetch",
+      "local_all_loop_tick_121": "Content-Type/charset/Link/WebDAV; CORS Allow includes HEAD",
+      "local_all_loop_tick_122": "ACRM/From rejected; monitor-key bound; INVALID_PARAM shape",
+      "local_all_loop_tick_123": "Service-Worker/Sec-Fetch/Client-Hints/XRW bounds",
+      "local_all_loop_tick_124": "Path slash/backslash; Alt-Svc; OPTIONS security headers",
+      "local_all_loop_tick_125": "Permissions-Policy expanded; Report-To/CDN-Loop/Host bounds",
+      "local_all_loop_tick_126": "JSON proto/depth/root-object guards; Vary Authorization",
+      "local_all_loop_tick_127": "JSON string/key length and control-char guards",
+      "local_all_loop_tick_128": "Content-Length grammar; OPTIONS body; early payload ceiling",
+      "local_all_loop_tick_129": "X-Robots-Tag; X-Forwarded-Server; scheduled workerId sanitize",
+      "local_all_loop_tick_130": "Keep-Alive/Connection tokens; W3C trace/baggage; host-spoof; correlation id; Accept-Encoding bounds",
+      "local_all_loop_tick_131": "Accept-Charset/Priority/CSRF/prefix/middleware spoof; JSON number bounds",
+      "local_all_loop_tick_132": "COEP require-corp; vendor-trace/timing/OAC; Sec-Fetch-User",
+      "local_all_loop_tick_133": "Query/fragment bounds; DNT/GPC; envoy/runtime; extended COEP parity",
+      "local_all_loop_tick_134": "Digest/Signature; identity spoof; Save-Data; Clear-Site; Permissions-Policy expand",
+      "local_all_loop_tick_135": "v1 PUT/report headers; path dot-segment; cluster-IP; v2 report COEP",
+      "local_all_loop_tick_136": "OPTIONS security parity; Sec-Fetch-Mode; negotiation/IP; path segments",
+      "local_all_loop_tick_137": "CDN IP spoof; Idempotency on GET; only-if-cached; 401 WWW-Authenticate",
+      "local_all_loop_tick_138": "Header-map ceiling; Content-Length zeros; Expose-Headers; Sec-WebSocket-Accept",
+      "local_all_loop_tick_139": "Absolute path; Host mismatch; forwarded-method; queue drain HOLD",
+      "local_all_loop_tick_140": "JSON BOM/prefix; TLS spoof; cross-site Origin; email HOLD",
+      "local_all_loop_tick_141": "Content-Type comma; method/Amz spoof; tail observe HOLD",
+      "local_all_loop_tick_142": "Cloud identity spoof; bad percent-encoding; empty query key",
+      "local_all_loop_tick_143": "Alt auth headers; query key flood; multi-Bearer Authorization",
+      "local_all_loop_tick_144": "Admin/service tokens; non-ASCII path/query; health HOLD fields",
+      "local_all_loop_tick_145": "B3/Datadog/NewRelic trace refuse; x-assignees/x-founder-signoff headers",
+      "local_all_loop_tick_146": "Sentry/Elastic APM refuse; Expose-Headers; health gate map",
+      "local_all_loop_tick_147": "Jaeger/Honeycomb/Lightstep refuse; x-reviewers/immutable headers",
+      "local_all_loop_tick_148": "SkyWalking/OT/gRPC-bin refuse; vendor request-id; founder-signoff assert",
+      "local_all_loop_tick_149": "BaaS/gateway spoof refuse; background HOLD gate fields",
+      "local_all_loop_tick_150": "IdP/edge assertion spoof refuse; health commerce gate",
+      "local_all_loop_tick_151": "webhook spoof refuse; x-commerce-status WAITING_PROVIDER",
+      "local_all_loop_tick_152": "Svix/Paddle/PayPal/Discord webhook spoof; health commerce_status",
+      "local_all_loop_tick_153": "HTML Accept 406 on health/mutating; x-assignee-gate BLOCKED",
+      "local_all_loop_tick_154": "download/Expect-CT refuse; x-reviewer-gate BLOCKED",
+      "local_all_loop_tick_155": "security response-header spoof refuse; x-founder-gate BLOCKED",
+      "local_all_loop_tick_156": "policy/cache header spoof refuse; x-immutable-gate BLOCKED",
+      "local_all_loop_tick_157": "fingerprint header spoof refuse; x-provider-gate BLOCKED",
+      "local_all_loop_tick_158": "deploy/env meta spoof refuse; x-staging-gate BLOCKED",
+      "local_all_loop_tick_159": "restore/backup meta spoof refuse; x-restore-gate BLOCKED",
+      "local_all_loop_tick_160": "IdP protocol spoof refuse; x-idp-gate BLOCKED",
+      "local_all_loop_tick_161": "D1/Worker binding spoof refuse; x-d1-gate BLOCKED",
+      "local_all_loop_tick_162": "quota/billing spoof refuse; x-commerce-gate BLOCKED",
+      "local_all_loop_tick_163": "contract/release spoof refuse; x-release-gate BLOCKED",
+      "local_all_loop_tick_164": "audit/finding verdict spoof refuse; x-audit-gate BLOCKED",
+      "local_all_loop_tick_165": "inventory/method/demo spoof refuse; x-inventory-gate BLOCKED",
+      "local_all_loop_tick_166": "BE/API package spoof refuse; x-be-gate/x-api-gate BLOCKED",
+      "local_all_loop_tick_167": "candidate/local-green spoof refuse; x-candidate-gate BLOCKED",
+      "local_all_loop_tick_168": "loop/remediation spoof refuse; x-hold-gate ACTIVE; local_suite_implies_go false",
+      "local_all_loop_tick_169": "evidence/CI/board spoof refuse; x-evidence-gate BLOCKED; local_evidence_implies_go false",
+      "local_all_loop_tick_170": "decision/acceptance spoof refuse; x-decision-gate BLOCKED",
+      "local_all_loop_tick_171": "maturity/lifecycle spoof refuse; x-maturity-gate BLOCKED",
+      "local_all_loop_tick_172": "worktree/git spoof refuse; x-worktree-gate BLOCKED",
+      "local_all_loop_tick_173": "content/UI spoof refuse; x-content-gate BLOCKED",
+      "local_all_loop_tick_174": "CI/cost spoof refuse; x-cost-gate BLOCKED",
+      "local_all_loop_tick_175": "ops/SLO spoof refuse; x-ops-gate BLOCKED",
+      "local_all_loop_tick_176": "domain/DNS spoof refuse; x-domain-gate BLOCKED",
+      "local_all_loop_tick_177": "privacy/deletion spoof refuse; x-privacy-gate BLOCKED",
+      "local_all_loop_tick_178": "email/queue spoof refuse; x-email-gate BLOCKED",
+      "local_all_loop_tick_179": "secret/binding spoof refuse; x-secret-gate BLOCKED",
+      "local_all_loop_tick_180": "method-portfolio spoof refuse; x-method-gate BLOCKED",
+      "local_all_loop_tick_181": "migration/schema spoof refuse; x-migration-gate BLOCKED",
+      "local_all_loop_tick_182": "L1 vertical-slice spoof refuse; x-l1-gate BLOCKED",
+      "local_all_loop_tick_183": "finding-ledger spoof refuse; x-finding-gate BLOCKED",
+      "local_all_loop_tick_184": "ownership/RACI spoof refuse; x-ownership-gate BLOCKED; assignees null",
+      "local_all_loop_tick_185": "release-gates matrix spoof refuse; x-gates-gate BLOCKED",
+      "local_all_loop_tick_186": "extended/commerce spoof refuse; x-extended-gate BLOCKED; commerce WAITING_PROVIDER",
+      "local_all_loop_tick_187": "abuse/WAF spoof refuse; x-abuse-gate BLOCKED",
+      "local_all_loop_tick_188": "R3 backlog/AF ledger spoof refuse; x-backlog-gate BLOCKED",
+      "local_all_loop_tick_189": "demo/portfolio spoof refuse; x-demo-gate BLOCKED",
+      "local_all_loop_tick_190": "AF package-wave spoof refuse; x-af-gate BLOCKED",
+      "local_all_loop_tick_191": "four-P0 backend spoof refuse; x-p0-gate BLOCKED",
+      "local_all_loop_tick_192": "OpenAPI L1 contract spoof refuse; x-openapi-gate BLOCKED",
+      "local_all_loop_tick_193": "pending sign-off spoof refuse; x-signoff-gate BLOCKED",
+      "local_all_loop_tick_194": "twelve release-gates spoof refuse; x-release12-gate BLOCKED",
+      "local_all_loop_tick_195": "six-commerce provider spoof refuse; x-commerce6-gate BLOCKED",
+      "local_all_loop_tick_196": "requirement-link spoof refuse; x-reqlink-gate BLOCKED",
+      "local_all_loop_tick_197": "unassigned-proposal spoof refuse; x-proposal-gate BLOCKED",
+      "local_all_loop_tick_198": "six-P1 backend spoof refuse; x-p1-gate BLOCKED",
+      "local_all_loop_tick_199": "62-method portfolio spoof refuse; x-method62-gate BLOCKED",
+      "local_all_loop_tick_200": "product/screen surface spoof refuse; x-surface-gate BLOCKED"
+    }
+  },
+  "operations": [
+    {
+      "operation_id": "health",
+      "method": "get",
+      "path": "/health",
+      "assignee": null,
+      "work_package": "BE-01",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "catalog",
+      "method": "get",
+      "path": "/catalog",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "related_design_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Catalog locale chưa có bản dịch không tự ghép nội dung từ bản draft",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "methods",
+      "method": "get",
+      "path": "/methods",
+      "assignee": null,
+      "work_package": "BE-05",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "methodDetail",
+      "method": "get",
+      "path": "/methods/{methodId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "related_design_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "release_id không thuộc methodId bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "login",
+      "method": "get",
+      "path": "/auth/login",
+      "assignee": null,
+      "work_package": "BE-02",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "authCallback",
+      "method": "get",
+      "path": "/auth/callback",
+      "assignee": null,
+      "work_package": "BE-02",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "logout",
+      "method": "post",
+      "path": "/auth/logout",
+      "assignee": null,
+      "work_package": "BE-02",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "subjects",
+      "method": "get",
+      "path": "/subjects",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "createSubject",
+      "method": "post",
+      "path": "/subjects",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "subject",
+      "method": "get",
+      "path": "/subjects/{subjectId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Thu hồi grant giữa list và detail làm detail bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "overview",
+      "method": "get",
+      "path": "/subjects/{subjectId}/overview",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Thiếu dữ liệu không tự trở thành coverage 100 hoặc điểm tâm lý",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "newProfileVersion",
+      "method": "post",
+      "path": "/subjects/{subjectId}/profile-versions",
+      "assignee": null,
+      "work_package": "BE-04",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "profileVersion",
+      "method": "get",
+      "path": "/subjects/{subjectId}/profile-versions/{versionId}",
+      "assignee": null,
+      "work_package": "BE-04",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "newHypothesis",
+      "method": "post",
+      "path": "/subjects/{subjectId}/hypotheses",
+      "assignee": null,
+      "work_package": "BE-04",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "listHypotheses",
+      "method": "get",
+      "path": "/subjects/{subjectId}/hypotheses",
+      "assignee": null,
+      "work_package": "BE-04",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "consents",
+      "method": "get",
+      "path": "/subjects/{subjectId}/consents",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "consentDecision",
+      "method": "post",
+      "path": "/subjects/{subjectId}/consents",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "grants",
+      "method": "get",
+      "path": "/subjects/{subjectId}/grants",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "consent_and_policy",
+      "owner_role": "Privacy + Security + Backend",
+      "related_design_packages": [
+        "AF-07",
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Delegate không đọc được toàn bộ danh bạ người nhận nếu chỉ có quyền một trường",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "grant",
+      "method": "post",
+      "path": "/subjects/{subjectId}/grants",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "consent_and_policy",
+      "owner_role": "Privacy + Security + Backend",
+      "related_design_packages": [
+        "AF-07",
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Field wildcard, ngày hết hạn sai và quyền vượt grantor đều bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "revokeGrant",
+      "method": "delete",
+      "path": "/grants/{grantId}",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "observations",
+      "method": "get",
+      "path": "/subjects/{subjectId}/observations",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai quan sát mâu thuẫn vẫn được giữ cùng nguồn và thời điểm",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "observation",
+      "method": "post",
+      "path": "/subjects/{subjectId}/observations",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Client gửi verified_source flag không nâng cấp nguồn tự khai",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "questionnaireResponse",
+      "method": "post",
+      "path": "/subjects/{subjectId}/questionnaire-responses",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Item đảo chiều và item thiếu có expected score độc lập; sai locale release bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "createPlan",
+      "method": "post",
+      "path": "/subjects/{subjectId}/plans",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "plans",
+      "method": "get",
+      "path": "/subjects/{subjectId}/plans",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Report bị withdraw không xóa nhật ký hành động nhưng đánh dấu nguồn không còn hiệu lực",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "checkin",
+      "method": "post",
+      "path": "/actions/{actionId}/check-ins",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "timeline",
+      "method": "get",
+      "path": "/subjects/{subjectId}/timeline",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Ngày sinh không đầy đủ không tạo ngày sự kiện hoặc dự báo giả",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "analyze",
+      "method": "post",
+      "path": "/analysis-runs",
+      "assignee": null,
+      "work_package": "BE-06",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "analysisStatus",
+      "method": "get",
+      "path": "/analysis-runs/{runId}",
+      "assignee": null,
+      "work_package": "BE-06",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "cancelAnalysis",
+      "method": "post",
+      "path": "/analysis-runs/{runId}/cancel",
+      "assignee": null,
+      "work_package": "BE-06",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "analysisResults",
+      "method": "get",
+      "path": "/analysis-runs/{runId}/results",
+      "assignee": null,
+      "work_package": "BE-06",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "methodResult",
+      "method": "get",
+      "path": "/results/{resultId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Result thuộc subject B không được đọc bằng run của A",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "createReport",
+      "method": "post",
+      "path": "/reports",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "reports",
+      "method": "get",
+      "path": "/subjects/{subjectId}/reports",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Người được chia sẻ published không nhìn thấy draft mới chưa review",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "report",
+      "method": "get",
+      "path": "/reports/{reportId}",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "reportRevisions",
+      "method": "get",
+      "path": "/reports/{reportId}/revisions",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Revision trước revoke không trở thành đường vòng xem dữ liệu đã thu hồi",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "review",
+      "method": "post",
+      "path": "/reports/{reportId}/reviews",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Sửa snapshot sau review làm publish từ chối digest cũ",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "publish",
+      "method": "post",
+      "path": "/reports/{reportId}/publish",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Freeze method giữa review và publish làm publish bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "exportReport",
+      "method": "post",
+      "path": "/reports/{reportId}/exports",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Payload HTML/script trong note không thực thi khi render/export",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "downloadArtifact",
+      "method": "get",
+      "path": "/artifacts/{artifactId}/download",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Replay URL sau revoke, đổi artifactId và HEAD/Range đều chịu cùng policy",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "order",
+      "method": "post",
+      "path": "/orders",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Client gửi amount/currency/discount tùy ý bị từ chối hoặc không được dùng làm authority",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "WAITING_PROVIDER",
+      "status": "WAITING_PROVIDER",
+      "integration_dependency": {
+        "status": "WAITING_PROVIDER",
+        "condition": "Merchant sandbox, chính sách tiền tệ và adapter đã chọn",
+        "owner_role": "Finance + Backend + Security"
+      },
+      "reviewer": null,
+      "evidence_to_close": [
+        "503 Waiting Provider"
+      ]
+    },
+    {
+      "operation_id": "orderStatus",
+      "method": "get",
+      "path": "/orders/{orderId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Return URL success giả không đổi pending thành paid",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "WAITING_PROVIDER",
+      "status": "WAITING_PROVIDER",
+      "integration_dependency": {
+        "status": "WAITING_PROVIDER",
+        "condition": "Merchant sandbox, chính sách tiền tệ và adapter đã chọn",
+        "owner_role": "Finance + Backend + Security"
+      },
+      "reviewer": null,
+      "evidence_to_close": [
+        "503 Waiting Provider"
+      ]
+    },
+    {
+      "operation_id": "checkout",
+      "method": "post",
+      "path": "/orders/{orderId}/checkout",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Double-click không tạo hai payment intents; stale price order yêu cầu đặt lại",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "WAITING_PROVIDER",
+      "status": "WAITING_PROVIDER",
+      "integration_dependency": {
+        "status": "WAITING_PROVIDER",
+        "condition": "Merchant sandbox, chính sách tiền tệ và adapter đã chọn",
+        "owner_role": "Finance + Backend + Security"
+      },
+      "reviewer": null,
+      "evidence_to_close": [
+        "503 Waiting Provider"
+      ]
+    },
+    {
+      "operation_id": "requestRefund",
+      "method": "post",
+      "path": "/orders/{orderId}/refund-requests",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai refund đồng thời không hoàn tiền vượt số đã thu; chargeback xử lý bằng trạng thái riêng",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "WAITING_PROVIDER",
+      "status": "WAITING_PROVIDER",
+      "integration_dependency": {
+        "status": "WAITING_PROVIDER",
+        "condition": "Merchant sandbox, chính sách tiền tệ và adapter đã chọn",
+        "owner_role": "Finance + Backend + Security"
+      },
+      "reviewer": null,
+      "evidence_to_close": [
+        "503 Waiting Provider"
+      ]
+    },
+    {
+      "operation_id": "paymentWebhook",
+      "method": "post",
+      "path": "/webhooks/payments/{providerId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Duplicate, sai thứ tự, sai merchant, chữ ký sai và inbox commit fail không cấp entitlement sai",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "WAITING_PROVIDER",
+      "status": "WAITING_PROVIDER",
+      "integration_dependency": {
+        "status": "WAITING_PROVIDER",
+        "condition": "Merchant sandbox, chính sách tiền tệ và adapter đã chọn",
+        "owner_role": "Finance + Backend + Security"
+      },
+      "reviewer": null,
+      "evidence_to_close": [
+        "503 Waiting Provider"
+      ]
+    },
+    {
+      "operation_id": "entitlements",
+      "method": "get",
+      "path": "/entitlements",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Có quyền sản phẩm nhưng không có subject grant vẫn không đọc report người khác",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "WAITING_PROVIDER",
+      "status": "WAITING_PROVIDER",
+      "integration_dependency": {
+        "status": "WAITING_PROVIDER",
+        "condition": "Merchant sandbox, chính sách tiền tệ và adapter đã chọn",
+        "owner_role": "Finance + Backend + Security"
+      },
+      "reviewer": null,
+      "evidence_to_close": [
+        "503 Waiting Provider"
+      ]
+    },
+    {
+      "operation_id": "ticket",
+      "method": "post",
+      "path": "/support/tickets",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "related_design_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Ticket chứa token/DOB không bị ghi toàn bộ vào log hoặc analytics",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "ticketStatus",
+      "method": "get",
+      "path": "/support/tickets/{ticketId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "related_design_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Người dùng không đọc được internal notes qua include hoặc field selection",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "privacyExport",
+      "method": "post",
+      "path": "/subjects/{subjectId}/data-exports",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "related_design_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-04",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Export đang chờ gặp revoke phải recompute scope hoặc hủy",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "deleteSubject",
+      "method": "post",
+      "path": "/subjects/{subjectId}/deletion-jobs",
+      "assignee": null,
+      "work_package": "BE-08",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "deletionStatus",
+      "method": "get",
+      "path": "/deletion-jobs/{jobId}",
+      "assignee": null,
+      "work_package": "BE-08",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "jobStatus",
+      "method": "get",
+      "path": "/jobs/{jobId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Worker exception chứa DOB/SQL được thay bằng failure_code",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "newAutomation",
+      "method": "post",
+      "path": "/automations",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "related_design_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "DST fold không gửi hai lần ngoài policy; job quá hạn không phát hàng loạt khi resume",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "stopAutomation",
+      "method": "delete",
+      "path": "/automations/{automationId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "related_design_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Worker claim trước stop nhưng gửi sau stop phải recheck generation",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "cases",
+      "method": "get",
+      "path": "/practice/cases",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Expired case grant loại case khỏi list và chặn detail",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "caseDetail",
+      "method": "get",
+      "path": "/practice/cases/{caseId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Practitioner A không xem note riêng của B trên cùng subject",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "courses",
+      "method": "get",
+      "path": "/academy/courses",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Bản course draft và answer key không lọt vào catalog",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "assignment",
+      "method": "post",
+      "path": "/academy/assignments",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Retry upload/submit không tăng attempt; artifact của học viên khác bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "verifyCertificate",
+      "method": "get",
+      "path": "/certificates/{certificateId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Withdraw public display xóa tên khỏi verify response và cache",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "organizationOverview",
+      "method": "get",
+      "path": "/organizations/{organizationId}/overview",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai query chỉ khác một người không làm lộ giá trị cá nhân; nếu chưa có policy thì endpoint disabled",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "partner",
+      "method": "get",
+      "path": "/partners/{partnerId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Revoked credential không còn hiển thị như active dù cache còn bản trước",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "methodReleaseDraft",
+      "method": "post",
+      "path": "/admin/method-releases",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Client gửi state=released bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "countryPackReview",
+      "method": "post",
+      "path": "/admin/country-packs",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Nguồn pháp lý hết hạn hoặc thiếu scope giữ release gate blocked",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "quality",
+      "method": "get",
+      "path": "/admin/quality",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Không có test receipt thì quality là unknown, không 100%",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "operations",
+      "method": "get",
+      "path": "/admin/operations",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Caller support role không xem privileged runtime config",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "compareRuns",
+      "method": "post",
+      "path": "/analysis-runs/compare",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai method releases không tương thích trả incomparable thay vì một điểm chênh lệch",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "previewMethod",
+      "method": "post",
+      "path": "/methods/{methodId}/preview",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Đưa tên/DOB người thật vào extra field bị từ chối và không lưu",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "methodDependencies",
+      "method": "get",
+      "path": "/methods/{methodId}/dependencies",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Cycle hoặc missing release giữ blocked, không flatten làm mất node",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "methodTestVectors",
+      "method": "get",
+      "path": "/methods/{methodId}/test-vectors",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Fixture nhập từ nguồn hạn chế không được public dù method metadata public",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "resolveHypotheses",
+      "method": "post",
+      "path": "/subjects/{subjectId}/hypotheses/resolve",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Concurrent resolution chỉ một CAS thắng, lần thua không tạo version mồ côi",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "runTrace",
+      "method": "get",
+      "path": "/analysis-runs/{runId}/trace",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Quyền result summary không tự cho xem mọi input trong trace",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "runDependencies",
+      "method": "get",
+      "path": "/analysis-runs/{runId}/dependencies",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Release bị freeze khiến node phụ thuộc hiện blocked, không chạy fallback khác variant",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "claimProvenance",
+      "method": "get",
+      "path": "/claims/{claimId}/provenance",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Reference bị xóa trả redacted/tombstone hợp lệ, không dereference tài nguyên khác tenant",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "reviewReportV2",
+      "method": "post",
+      "path": "/reports/{reportId}/review",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Cùng key gửi qua cả hai alias chỉ tạo một review event",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "withdrawReportV2",
+      "method": "post",
+      "path": "/reports/{reportId}/withdraw",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Published link sau withdrawal trả trạng thái an toàn, không bản cache cũ",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "reportDiff",
+      "method": "get",
+      "path": "/reports/{reportId}/diff/{previousId}",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE",
+      "previous_reported_status": "DONE_LOCAL",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "be-l1-http-25.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "newDeletionV2",
+      "method": "post",
+      "path": "/privacy/deletion-requests",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "related_design_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-04",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Gọi hai route cho cùng subject/key không tạo hai purge graphs",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "deletionStatusV2",
+      "method": "get",
+      "path": "/privacy/deletion-requests/{requestId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "related_design_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-04",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Request A không được dùng để đọc status job của B",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "countryEligibility",
+      "method": "get",
+      "path": "/country-packs/{countryId}/eligibility",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Unsupported currency/territory không tự chuyển quốc gia hay tỷ giá",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "releaseImpact",
+      "method": "get",
+      "path": "/operations/method-releases/{releaseId}/impact",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Freeze dependency cấp hai tìm được report phụ thuộc qua adapter",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "freezeMethod",
+      "method": "post",
+      "path": "/operations/method-releases/{releaseId}/freeze",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Concurrent publish/compute sau freeze commit bị từ chối theo authorization/release version",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "resonanceSummaryV2",
+      "method": "get",
+      "path": "/subjects/{subjectId}/resonance/summary",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Chỉ có symbolic outputs thì không xuất probability hoặc success_rate",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "syncOfflineBatch",
+      "method": "post",
+      "path": "/subjects/{subjectId}/offline-batches",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "related_design_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-04",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Replay batch, local clock sai, stale version và revoke giữa batch đều có kết quả riêng không double-write",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "computeNumerologyFull",
+      "method": "post",
+      "path": "/numbers/numerology-full",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "all_digits và reduced_components của 1990-01-02 khác compound dưới master policy",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "computeBatCuc",
+      "method": "post",
+      "path": "/numbers/bat-cuc",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "12034 có coverage 2/4 trong base-pair mode; 150034 không âm thầm thành 134",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "computePsychomatrix",
+      "method": "post",
+      "path": "/numbers/psychomatrix",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Count zero và missing ngày sinh khác nhau; variant chưa đủ nguồn trả unavailable",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "compareNumberAssets",
+      "method": "post",
+      "path": "/numbers/compare",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Asset khác độ dài/coverage hiển thị hạn chế, không xếp hạng bằng tổng cặp thô",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "compareNameVariants",
+      "method": "post",
+      "path": "/names/compare",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Đổi dấu/Unicode tương đương không làm tăng điểm do lỗi normalization",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "composeLifetime",
+      "method": "post",
+      "path": "/lifetime/compose",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Thiếu span policy trả partial với lý do, không tạo đủ timeline bằng text AI",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "createAnalysisBundle",
+      "method": "post",
+      "path": "/analysis-bundles",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Một method không đủ quyền làm request bị từ chối toàn bộ trước enqueue",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "getAnalysisBundle",
+      "method": "get",
+      "path": "/analysis-bundles/{bundle_id}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Một child thất bại không bị thay bằng output mẫu",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "cancelAnalysisBundle",
+      "method": "post",
+      "path": "/analysis-bundles/{bundle_id}/cancel",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Retry cancel sau crash không enqueue thêm child hoặc tính phí lần hai",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "getMethodSourceConflicts",
+      "method": "get",
+      "path": "/methods/{method_id}/source-conflicts",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai edition khác nhau không bị gộp thành một rule không nguồn",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "getBatCucTable",
+      "method": "get",
+      "path": "/numbers/bat-cuc/table",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Toàn bộ 100 cặp chữ số có trạng thái defined/unmapped tường minh",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "getLifeDomains",
+      "method": "get",
+      "path": "/lifetime/domains",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "related_design_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "So sánh hai session cho cùng catalog không phát sinh dữ liệu cá nhân",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "getScopedProductEligibility",
+      "method": "get",
+      "path": "/products/{product_id}/eligibility",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Người không có quyền subject không dùng endpoint để dò trường nhạy cảm đã tồn tại",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "createKnowledgeLegacyTransfer",
+      "method": "post",
+      "path": "/legacy-transfers",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Giả mạo thông báo mất liên lạc hoặc tử vong không kích hoạt chuyển giao",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "getTerritoryReleaseGates",
+      "method": "get",
+      "path": "/territories/{territory_id}/release-gates",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Một gate hết hạn làm eligibility unavailable dù các gate còn lại pass",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    },
+    {
+      "operation_id": "getMethodVersionHistory",
+      "method": "get",
+      "path": "/methods/{method_id}/versions",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Frozen release vẫn có lịch sử nhưng không được coi usable",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED",
+      "previous_reported_status": "SCHEMA_STUB",
+      "status": "IMPLEMENTED_LOCAL",
+      "integration_dependency": null,
+      "reviewer": null,
+      "evidence_to_close": [
+        "v2-extended.mjs",
+        "be10-waves.test.mjs"
+      ]
+    }
+  ],
+  "remediation": {
+    "updated_at": "2026-11-28T10:10:00Z",
+    "runtime_baseline": "031f7e0fdc84721dd828ebd390343bf2b6b8ab5d",
+    "tests_pass": 121,
+    "note": "HOLD tick 89: restore/diff/deletion-job store shaping; suite 121/121. Assignees null. Provider gates NOT_CHECKED. Inventory 41/41 unchanged.",
+    "tests_fail": 0,
+    "loop_tick": 89,
+    "latest_tick": 200,
+    "suite": "232/232",
+    "checked_at": "2026-11-29T13:53:58Z"
+  },
+  "latest_independent_recheck": {
+    "report": "REMEDIATION_INDEPENDENT_RECHECK.md",
+    "date": "2026-11-29",
+    "runtime_head": "031f7e0fdc84721dd828ebd390343bf2b6b8ab5d",
+    "runtime_input_manifest_sha256": "eed14125854b80c1e45d32274be51f8453c620e073f7a87e16206509d38b2d65",
+    "runtime_input_count": 44,
+    "runtime_inputs_changed_since_snapshot": [
+      "workers/life-code-api/src/index.js",
+      "workers/life-code-api/src/v2-router.mjs",
+      "workers/life-code-api/src/v2-extended.mjs",
+      "workers/life-code-api/tests/be-p0-security.test.mjs"
+    ],
+    "log": "independent-evidence/loop-tick-200-2026-11-27/tests.txt",
+    "tests": {
+      "passed": 232,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scope": "dirty worktree snapshot, Worker handler with in-memory SQLite",
+    "release_status": "HOLD",
+    "evidence": "independent-evidence/loop-tick-200-2026-11-27/"
+  },
+  "follow_on_snapshot": {
+    "runtime_head": "031f7e0fdc84721dd828ebd390343bf2b6b8ab5d",
+    "scope": "dirty worktree loop-tick-200",
+    "manifest_sha256": "eed14125854b80c1e45d32274be51f8453c620e073f7a87e16206509d38b2d65",
+    "tests": "232/232",
+    "log": "independent-evidence/loop-tick-200-2026-11-27/tests.txt",
+    "failure": null,
+    "release_status": "HOLD"
+  }
+}

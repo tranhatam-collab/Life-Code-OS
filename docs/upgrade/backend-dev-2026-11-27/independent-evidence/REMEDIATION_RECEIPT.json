@@ -1,0 +1,24 @@
+{
+  "receipt_id": "RECEIPT-INDEPENDENT-REMEDIATION-2026-11-27",
+  "generated_at": "2026-11-27T11:06:32Z",
+  "release_status": "HOLD",
+  "tests": {
+    "total": 34,
+    "pass": 34,
+    "fail": 0
+  },
+  "p0_addressed": [
+    "BE-02 mock isolation",
+    "BE-03 ops+subject policy",
+    "BE-06 lease+revoke",
+    "BE-08 real purge+verify"
+  ],
+  "still_open_gates": [
+    "real IdP",
+    "Worker/D1 provider",
+    "staging",
+    "assignee/reviewer names",
+    "BE-10 handlers"
+  ],
+  "independent_board": "INDEPENDENT_COMPLETION_BOARD.json"
+}

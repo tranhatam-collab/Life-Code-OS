@@ -1,0 +1,23 @@
+# Loop tick 185 RECEIPT
+
+## SOURCE_VERIFICATION
+- repo_root: .worktree/runtime
+- branch: feat/runtime-trust-core-l1
+- head: 031f7e0fdc84721dd828ebd390343bf2b6b8ab5d
+- working_tree: dirty
+- planning_sha: 3b2c8a935edaf3761fbd815ba0af95e8a5c38f9f
+- checked_at: 2026-11-29T10:09:28Z
+
+## Local remediation
+- Refuse X-Twelve-Gates-Pass/X-Gate-Matrix-Complete/X-All-Gates-Green/X-Gates-Clear-Hold spoof
+- Response header `x-gates-gate: BLOCKED`
+- Regression: `P0 tick-185:...`
+
+## Suite
+- **217/217 pass**
+- tests.txt sha256: `6a50fcb53a379e03125d0b313c98711be35d0795b9163319281d292b744d68ba`
+
+## Still NOT_CHECKED
+- Worker/D1 provider, real IdP, staging, provider restore
+- Assignees/reviewers remain null
+- release_status: HOLD (no GO)

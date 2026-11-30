@@ -1,0 +1,25 @@
+{
+  "receipt_id": "RECEIPT-DEV-LOOP-BE-2026-11-27",
+  "generated_at": "2026-11-27T10:55:58Z",
+  "baseline_runtime_sha": "031f7e0fdc84721dd828ebd390343bf2b6b8ab5d",
+  "planning_sha": "3b2c8a935edaf3761fbd815ba0af95e8a5c38f9f",
+  "status": "PACKAGES_CLOSED_LOCAL",
+  "release_status": "HOLD",
+  "tests": {
+    "pass": 30,
+    "fail": 0
+  },
+  "packages": {
+    "BE-01": "DONE_LOCAL",
+    "BE-02": "DONE_LOCAL",
+    "BE-03": "DONE_LOCAL",
+    "BE-04": "DONE_LOCAL",
+    "BE-05": "DONE_LOCAL",
+    "BE-06": "DONE_LOCAL",
+    "BE-07": "DONE_LOCAL",
+    "BE-08": "DONE_LOCAL",
+    "BE-09": "DONE_LOCAL",
+    "BE-10": "SCHEMA_STUB_AND_WAITING"
+  },
+  "note": "Local isolated SQLite/Worker harness only. Do not lift HOLD."
+}

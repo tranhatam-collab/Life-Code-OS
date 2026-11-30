@@ -1,0 +1,37 @@
+✔ P0 BE-02: mock IdP disabled by default outside ALLOW_MOCK_IDP (28.644708ms)
+✔ P0 BE-03: foreign user cannot read analysis/results/report of another subject (15.733416ms)
+✔ P0 BE-03: foreign user cannot read jobs or compare runs of another subject (8.547334ms)
+✔ P0 BE-03: admin ops fail-closed; questionnaire/hypotheses owner-only; unscoped artifact denied (5.741792ms)
+✔ P0 BE-06: concurrent claim — only one worker owns a job; revoke before write fails closed (5.648583ms)
+✔ P0 BE-03: idempotency replay requires subject auth first (5.936042ms)
+✖ P0 BE-03: deletion-job and legacy-transfer reads are owner-scoped (4.268125ms)
+✔ P0 BE-06: final write bound to live lease and purpose consent (4.41425ms)
+✔ P0 BE-03/10: analysis-bundle and claim provenance require subject auth (5.961417ms)
+✔ P0 BE-08: full inventory purge includes artifacts; restore blocked after receipts (6.532209ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.023
+
+✖ failing tests:
+
+test at workers/life-code-api/tests/be-p0-security.test.mjs:455:1
+✖ P0 BE-03: deletion-job and legacy-transfer reads are owner-scoped (4.268125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  403 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/tranhatam/Documents/Devnewproject/Life-Code-OS/.worktree/runtime/workers/life-code-api/tests/be-p0-security.test.mjs:469:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 403,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

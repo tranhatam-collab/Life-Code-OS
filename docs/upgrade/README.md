@@ -1,5 +1,9 @@
 # Life Code OS Bộ kế hoạch nâng cấp
 
+**Điều phối backend sau kiểm tra độc lập ngày 27/11/2026.** [Kết luận và giao việc](backend-dev-2026-11-27/INDEPENDENT_AUDIT_AND_ASSIGNMENT.md) · [Board theo dõi BE-01…BE-10 và 99 API](backend-dev-2026-11-27/INDEPENDENT_COMPLETION_BOARD.json). Trạng thái phát hành HOLD.
+
+**Giao việc backend ngày 27/11/2026.** Mở [kế hoạch nhận việc và nghiệm thu](BACKEND_DEV_HANDOFF_2026-11-27.md), [ma trận 99 API](backend-dev-2026-11-27/API_ASSIGNMENT.json), [audit verdict](backend-dev-2026-11-27/AUDIT_VERDICT_2026-11-27.md) và [dev-loop](backend-dev-2026-11-27/DEV_LOOP_PLAN.md). Chặng đầu tập trung khép Level 1 trên nhánh runtime hiện có. Release vẫn HOLD.
+
 **Điểm điều phối hợp nhất mới nhất `2026-10-30-r3`:** mở [tổng kế hoạch đối chiếu toàn hệ thống](2026-10-30-r3/MASTER_PLAN_RECONCILED.md), [hướng dẫn bắt đầu theo vai trò](2026-10-30-r3/README.md), [đặc tả P0 Containment](2026-10-30-r3/backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md) và [hàng đợi Sprint 28 gói AF](2026-10-30-r3/execution/SPRINT_EXECUTION_QUEUE.json). Bản này khóa 5 định hướng kiến trúc Chặng 1–2 (`LOCK-01..05`), hoàn thiện 25 thao tác OpenAPI cho lát cắt Level 1, hợp nhất 53 quyết định (`Q1–Q53`) và chuẩn hóa 26 finding (`LC-AUD` + `V2-AUD` + `NEW-AUD`) mà không sửa đổi byte của bất kỳ bản cũ nào dưới đây.
 
 **Điểm bắt đầu cập nhật 30/10/2026:** [tổng kế hoạch bổ sung sau audit](2026-10-29-r2/MASTER_PLAN.md), [nghiên cứu và bàn giao](2026-10-29-r2/RESEARCH_AND_HANDOFF_REPORT.md), [28 gói DEV](2026-10-29-r2/execution/DEV_HANDOFF.md). Áp dụng cùng bản hợp nhất bên dưới; toàn bộ nguồn/bản cũ được giữ. Các finding chưa có patch/test runtime vẫn OPEN.

@@ -1,0 +1,55 @@
+✔ BE-02: invalid callback rejected with zero session writes; valid one-time code passes once (51.7305ms)
+✔ BE-03: tenant from principal; grant required for foreign check-in (13.937542ms)
+✔ BE-04: concurrent head update — only one success, no orphan version (6.700334ms)
+✔ BE-04: mid-transaction throw rolls back — no orphan profile version (6.636208ms)
+✔ BE-05: formula oracle matrix asserts every expected field for A/B (1.527583ms)
+✔ BE-06: analyze queues outbox; drain completes; cancel while queued (8.512458ms)
+✔ BE-07: report requires completed run; diff between two reports (13.152958ms)
+✔ BE-08: deletion stays pending until stores advanced; restore blocked after purge (5.418708ms)
+✔ BE-08: restoreFromBackupSnapshot allowed only before purge receipts (3.599083ms)
+✔ BE-09: HTTP contract covers exactly 25 L1 operation IDs (56.393334ms)
+✔ P0 BE-02: mock IdP disabled by default outside ALLOW_MOCK_IDP (42.394917ms)
+✔ P0 BE-03: foreign user cannot read analysis/results/report of another subject (18.240333ms)
+✔ P0 BE-06: concurrent claim — only one worker owns a job; revoke before write fails closed (7.103792ms)
+✔ P0 BE-03: idempotency replay requires subject auth first (9.835625ms)
+✔ P0 BE-06: final write bound to live lease and purpose consent (6.674208ms)
+✔ P0 BE-08: full inventory purge includes artifacts; restore blocked after receipts (8.003625ms)
+✔ BE-01: empty DB migrates all SQL files including 011+012 (8.568708ms)
+✔ BE-01: legacy 001-008 then upgrade 009+ succeeds (2.785625ms)
+✔ BE-01: legacy user_profiles rows survive upgrade through 013 (18.159208ms)
+✔ BE-01: harness legacy_then_upgrade still works with 013 (10.033833ms)
+✔ BE-01: outbox FK rejects orphan run_id after upgrade (6.007125ms)
+{"be09":"DONE_LOCAL","release_status":"HOLD","sample_size":26,"p50_ms":1,"p95_ms":2,"note":"Worker/D1 isolated SQLite only; staging/IdP/D1 provider NOT_CHECKED"}
+✔ BE-09: smoke 25 L1 operations on isolated Worker/D1 + migration paths (68.338667ms)
+✔ BE-10 Wave A–D: handlers respond; commerce WAITING_PROVIDER (56.774541ms)
+{"event":"analysis_outbox_drain","workerId":"cron-1795788516775","processed":1}
+✔ BE-06 scheduled consumer drains outbox (7.905917ms)
+✔ P0-T01: valid raw token gives 200 OK and response contains NO token_tail (32.930542ms)
+✔ P0-T02: passing raw SHA-256 digest directly as bearer returns 401 and does not update DB (11.493833ms)
+✔ P0-T03: expired, invalid, null expiry, or revoked sessions return 401 without updating last_seen_at (6.3355ms)
+✔ P0-T04: session/start with invalid/expired Authorization header returns 401 with 0 DB writes (4.991625ms)
+✔ P0-T05: life-code-data without session returns 401 with 0 DB writes (4.91225ms)
+✔ P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reject disallowed origin mutations (3.683209ms)
+✔ P0-T07: prepare-pages.sh enforces strict allowlist and excludes all forbidden internal files (280.653666ms)
+✔ LC-AUD-13: session/start preserves existing profile birth fields when omitted in subsequent calls (4.713834ms)
+✔ AF-04: legacy LCI and timeline endpoints disabled by default (3.386375ms)
+✔ NUM23: correctly computes 23 components, preserves master numbers, and handles dynamic Y policy (0.980875ms)
+✔ BAT_CUC: preserves 0 and 5 without global strip and maps 8 stars accurately (0.232625ms)
+✔ Method Registry: rejects prototype pollution and lists available canonical methods (0.212042ms)
+✔ L1 Orchestrator: deterministically executes NUM23 + BAT_CUC and generates provenance hash (17.049042ms)
+✔ API v2: exercises all core operations of Level 1 OpenAPI slice (47.49125ms)
+✔ Wave 3 E2E: Full 8-step user journey, 14-section report, claim graph, and performance SLA (36.336667ms)
+✔ BaZi: accurately computes Four Pillars and 5-Element balance (0.538541ms)
+✔ Zi Wei: computes Cung Mệnh, Cung Thân and assigns governing main star (0.137084ms)
+✔ Mayan: computes Kin 1..260, Solar Seal and Galactic Tone (0.09175ms)
+✔ Human Design: computes Type, Strategy, Inner Authority and Profile (0.081ms)
+✔ Method Registry Portfolio: provides 6 verified canonical methods via API (20.227458ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 442.305708
+EXIT:0

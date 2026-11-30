@@ -1,0 +1,23 @@
+{
+  "receipt_id": "RECEIPT-ALL-LOOP-2026-11-27-CONTINUOUS",
+  "generated_at": "2026-11-27T11:23:00Z",
+  "release_status": "HOLD",
+  "tests": {
+    "total": 38,
+    "pass": 38,
+    "fail": 0
+  },
+  "deliverables": [
+    "BE-10 extended router waves A-D",
+    "Worker scheduled consumer",
+    "Profile CAS transaction",
+    "Legacy data migrate evidence",
+    "Commerce WAITING_PROVIDER"
+  ],
+  "not_done": [
+    "human assignee/reviewer",
+    "real IdP",
+    "D1 provider staging",
+    "production GO"
+  ]
+}

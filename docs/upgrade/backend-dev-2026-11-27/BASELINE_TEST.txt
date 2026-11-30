@@ -1,0 +1,34 @@
+Ngày 27/11/2026, Asia/Ho_Chi_Minh
+Runtime SHA 031f7e0fdc84721dd828ebd390343bf2b6b8ab5d
+Node v24.22.1. Bản trích git archive. Worker handler với binding giả lập trên SQLite trong bộ nhớ.
+Lệnh node --test workers/life-code-api/tests/{p0-containment,wave2-l1-slice,wave3-e2e-suite,wave4-portfolio}.test.mjs
+Exit 0. Phạm vi cục bộ. Worker/D1 thực, IdP, CI, staging và deploy chưa kiểm.
+
+✔ P0-T01: valid raw token gives 200 OK and response contains NO token_tail (22.489792ms)
+✔ P0-T02: passing raw SHA-256 digest directly as bearer returns 401 and does not update DB (2.006375ms)
+✔ P0-T03: expired, invalid, null expiry, or revoked sessions return 401 without updating last_seen_at (2.682042ms)
+✔ P0-T04: session/start with invalid/expired Authorization header returns 401 with 0 DB writes (1.339042ms)
+✔ P0-T05: life-code-data without session returns 401 with 0 DB writes (1.621333ms)
+✔ P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reject disallowed origin mutations (1.093792ms)
+✔ P0-T07: prepare-pages.sh enforces strict allowlist and excludes all forbidden internal files (201.349292ms)
+✔ LC-AUD-13: session/start preserves existing profile birth fields when omitted in subsequent calls (2.101834ms)
+✔ AF-04: legacy LCI and timeline endpoints disabled by default (0.967208ms)
+✔ NUM23: correctly computes 23 components, preserves master numbers, and handles dynamic Y policy (0.785875ms)
+✔ BAT_CUC: preserves 0 and 5 without global strip and maps 8 stars accurately (0.162458ms)
+✔ Method Registry: rejects prototype pollution and lists available canonical methods (0.175333ms)
+✔ L1 Orchestrator: deterministically executes NUM23 + BAT_CUC and generates provenance hash (4.080208ms)
+✔ API v2: exercises all core operations of Level 1 OpenAPI slice (21.532333ms)
+✔ Wave 3 E2E: Full 8-step user journey, 14-section report, claim graph, and performance SLA (27.063084ms)
+✔ BaZi: accurately computes Four Pillars and 5-Element balance (0.390708ms)
+✔ Zi Wei: computes Cung Mệnh, Cung Thân and assigns governing main star (0.090334ms)
+✔ Mayan: computes Kin 1..260, Solar Seal and Galactic Tone (0.064042ms)
+✔ Human Design: computes Type, Strategy, Inner Authority and Profile (0.05575ms)
+✔ Method Registry Portfolio: provides 6 verified canonical methods via API (18.631209ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 272.914833

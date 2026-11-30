@@ -1,0 +1,56 @@
+✔ BE-02: invalid callback rejected with zero session writes; valid one-time code passes once (26.895458ms)
+✔ BE-03: tenant from principal; grant required for foreign check-in (17.923625ms)
+✔ BE-04: concurrent head update — only one success, no orphan version (8.940916ms)
+✔ BE-04: mid-transaction throw rolls back — no orphan profile version (7.923458ms)
+✔ BE-05: formula oracle matrix asserts every expected field for A/B (1.409208ms)
+✔ BE-06: analyze queues outbox; drain completes; cancel while queued (8.403792ms)
+✔ BE-07: report requires completed run; diff between two reports (12.065084ms)
+✔ BE-08: deletion stays pending until stores advanced; restore blocked after purge (5.743833ms)
+✔ BE-08: restoreFromBackupSnapshot allowed only before purge receipts (4.171583ms)
+✔ BE-09: HTTP contract covers exactly 25 L1 operation IDs (48.33875ms)
+✔ P0 BE-02: mock IdP disabled by default outside ALLOW_MOCK_IDP (30.528334ms)
+✔ P0 BE-03: foreign user cannot read analysis/results/report of another subject (20.48975ms)
+✔ P0 BE-06: concurrent claim — only one worker owns a job; revoke before write fails closed (7.587708ms)
+✔ P0 BE-03: idempotency replay requires subject auth first (8.482875ms)
+✔ P0 BE-06: final write bound to live lease and purpose consent (6.057167ms)
+✔ P0 BE-03/10: analysis-bundle and claim provenance require subject auth (9.336375ms)
+✔ P0 BE-08: full inventory purge includes artifacts; restore blocked after receipts (7.157291ms)
+✔ BE-01: empty DB migrates all SQL files including 011+012 (11.055292ms)
+✔ BE-01: legacy 001-008 then upgrade 009+ succeeds (4.561125ms)
+✔ BE-01: legacy user_profiles rows survive upgrade through 013 (10.676125ms)
+✔ BE-01: harness legacy_then_upgrade still works with 013 (4.968708ms)
+✔ BE-01: outbox FK rejects orphan run_id after upgrade (5.4645ms)
+{"be09":"DONE_LOCAL","release_status":"HOLD","sample_size":26,"p50_ms":1,"p95_ms":3,"note":"Worker/D1 isolated SQLite only; staging/IdP/D1 provider NOT_CHECKED"}
+✔ BE-09: smoke 25 L1 operations on isolated Worker/D1 + migration paths (57.417375ms)
+✔ BE-10 Wave A–D: handlers respond; commerce WAITING_PROVIDER (53.371667ms)
+{"event":"analysis_outbox_drain","workerId":"cron-1795792130893","processed":1}
+✔ BE-06 scheduled consumer drains outbox (9.099292ms)
+✔ P0-T01: valid raw token gives 200 OK and response contains NO token_tail (30.707167ms)
+✔ P0-T02: passing raw SHA-256 digest directly as bearer returns 401 and does not update DB (7.19375ms)
+✔ P0-T03: expired, invalid, null expiry, or revoked sessions return 401 without updating last_seen_at (6.835208ms)
+✔ P0-T04: session/start with invalid/expired Authorization header returns 401 with 0 DB writes (5.433875ms)
+✔ P0-T05: life-code-data without session returns 401 with 0 DB writes (6.228375ms)
+✔ P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reject disallowed origin mutations (4.275542ms)
+✔ P0-T07: prepare-pages.sh enforces strict allowlist and excludes all forbidden internal files (238.844875ms)
+✔ LC-AUD-13: session/start preserves existing profile birth fields when omitted in subsequent calls (3.751208ms)
+✔ AF-04: legacy LCI and timeline endpoints disabled by default (2.894834ms)
+✔ NUM23: correctly computes 23 components, preserves master numbers, and handles dynamic Y policy (1.087125ms)
+✔ BAT_CUC: preserves 0 and 5 without global strip and maps 8 stars accurately (0.225625ms)
+✔ Method Registry: rejects prototype pollution and lists available canonical methods (0.238ms)
+✔ L1 Orchestrator: deterministically executes NUM23 + BAT_CUC and generates provenance hash (6.825459ms)
+✔ API v2: exercises all core operations of Level 1 OpenAPI slice (44.332167ms)
+✔ Wave 3 E2E: Full 8-step user journey, 14-section report, claim graph, and performance SLA (38.926666ms)
+✔ BaZi: accurately computes Four Pillars and 5-Element balance (0.687875ms)
+✔ Zi Wei: computes Cung Mệnh, Cung Thân and assigns governing main star (0.15225ms)
+✔ Mayan: computes Kin 1..260, Solar Seal and Galactic Tone (0.122833ms)
+✔ Human Design: computes Type, Strategy, Inner Authority and Profile (0.085542ms)
+✔ Method Registry Portfolio: provides 6 verified canonical methods via API (24.353167ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 369.83525
+EXIT:0

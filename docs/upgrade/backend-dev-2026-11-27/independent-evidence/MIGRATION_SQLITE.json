@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-11-27T10:58:09.912Z",
+  "migrations": [
+    "001_create_tables.sql",
+    "002_create_sessions.sql",
+    "003_add_profile_metadata.sql",
+    "004_profile_advanced_and_session_meta.sql",
+    "005_rate_limit_and_audit.sql",
+    "006_alert_dispatch_logs.sql",
+    "007_token_digest_index.sql",
+    "008_revoke_unverified_legacy_sessions.sql",
+    "009_l1_vertical_slice_schema.sql",
+    "010_queue_outbox_and_claims.sql",
+    "011_trust_jobs_deletion_auth.sql"
+  ],
+  "empty_full_migrate": {
+    "applied": [
+      "001_create_tables.sql",
+      "002_create_sessions.sql",
+      "003_add_profile_metadata.sql",
+      "004_profile_advanced_and_session_meta.sql",
+      "005_rate_limit_and_audit.sql",
+      "006_alert_dispatch_logs.sql",
+      "007_token_digest_index.sql",
+      "008_revoke_unverified_legacy_sessions.sql",
+      "009_l1_vertical_slice_schema.sql",
+      "010_queue_outbox_and_claims.sql",
+      "011_trust_jobs_deletion_auth.sql"
+    ],
+    "tables": [
+      "account_audit_logs",
+      "action_checkins",
+      "alert_dispatch_logs",
+      "analysis_job_locks",
+      "analysis_jobs_outbox",
+      "analysis_runs",
+      "auth_login_states",
+      "claim_graph_entries",
+      "deletion_job_stores",
+      "deletion_jobs",
+      "deletion_purge_receipts",
+      "l1_reports",
+      "life_code_results",
+      "principal_tenants",
+      "profile_versions",
+      "rate_limits",
+      "subject_action_plans",
+      "subject_consents",
+      "subject_hypotheses",
+      "subjects",
+      "user_grants",
+      "user_profiles",
+      "user_sessions"
+    ]
+  },
+  "legacy_then_upgrade": {
+    "legacy": [
+      "001_create_tables.sql",
+      "002_create_sessions.sql",
+      "003_add_profile_metadata.sql",
+      "004_profile_advanced_and_session_meta.sql",
+      "005_rate_limit_and_audit.sql",
+      "006_alert_dispatch_logs.sql",
+      "007_token_digest_index.sql",
+      "008_revoke_unverified_legacy_sessions.sql"
+    ],
+    "upgrade": [
+      "009_l1_vertical_slice_schema.sql",
+      "010_queue_outbox_and_claims.sql",
+      "011_trust_jobs_deletion_auth.sql"
+    ],
+    "tables": [
+      "account_audit_logs",
+      "action_checkins",
+      "alert_dispatch_logs",
+      "analysis_job_locks",
+      "analysis_jobs_outbox",
+      "analysis_runs",
+      "auth_login_states",
+      "claim_graph_entries",
+      "deletion_job_stores",
+      "deletion_jobs",
+      "deletion_purge_receipts",
+      "l1_reports",
+      "life_code_results",
+      "principal_tenants",
+      "profile_versions",
+      "rate_limits",
+      "subject_action_plans",
+      "subject_consents",
+      "subject_hypotheses",
+      "subjects",
+      "user_grants",
+      "user_profiles",
+      "user_sessions"
+    ]
+  },
+  "rollback_note": "Local SQLite rehearsal only. Production D1 rollback requires provider snapshot restore; release remains HOLD.",
+  "release_status": "HOLD"
+}

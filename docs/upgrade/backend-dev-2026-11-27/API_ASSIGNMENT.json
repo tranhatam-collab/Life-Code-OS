@@ -1,0 +1,1910 @@
+{
+  "date": "2026-11-27",
+  "planning_sha": "3b2c8a935edaf3761fbd815ba0af95e8a5c38f9f",
+  "runtime_candidate_sha": "031f7e0fdc84721dd828ebd390343bf2b6b8ab5d",
+  "typed_l1": 25,
+  "outside_l1": 74,
+  "assignments": [
+    {
+      "operation_id": "health",
+      "method": "get",
+      "path": "/health",
+      "assignee": null,
+      "work_package": "BE-01",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "catalog",
+      "method": "get",
+      "path": "/catalog",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "related_design_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Catalog locale chưa có bản dịch không tự ghép nội dung từ bản draft",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "methods",
+      "method": "get",
+      "path": "/methods",
+      "assignee": null,
+      "work_package": "BE-05",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "methodDetail",
+      "method": "get",
+      "path": "/methods/{methodId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "related_design_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "release_id không thuộc methodId bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "login",
+      "method": "get",
+      "path": "/auth/login",
+      "assignee": null,
+      "work_package": "BE-02",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "authCallback",
+      "method": "get",
+      "path": "/auth/callback",
+      "assignee": null,
+      "work_package": "BE-02",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "logout",
+      "method": "post",
+      "path": "/auth/logout",
+      "assignee": null,
+      "work_package": "BE-02",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "subjects",
+      "method": "get",
+      "path": "/subjects",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "createSubject",
+      "method": "post",
+      "path": "/subjects",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "subject",
+      "method": "get",
+      "path": "/subjects/{subjectId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Thu hồi grant giữa list và detail làm detail bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "overview",
+      "method": "get",
+      "path": "/subjects/{subjectId}/overview",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Thiếu dữ liệu không tự trở thành coverage 100 hoặc điểm tâm lý",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "newProfileVersion",
+      "method": "post",
+      "path": "/subjects/{subjectId}/profile-versions",
+      "assignee": null,
+      "work_package": "BE-04",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "profileVersion",
+      "method": "get",
+      "path": "/subjects/{subjectId}/profile-versions/{versionId}",
+      "assignee": null,
+      "work_package": "BE-04",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "newHypothesis",
+      "method": "post",
+      "path": "/subjects/{subjectId}/hypotheses",
+      "assignee": null,
+      "work_package": "BE-04",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "listHypotheses",
+      "method": "get",
+      "path": "/subjects/{subjectId}/hypotheses",
+      "assignee": null,
+      "work_package": "BE-04",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "consents",
+      "method": "get",
+      "path": "/subjects/{subjectId}/consents",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "consentDecision",
+      "method": "post",
+      "path": "/subjects/{subjectId}/consents",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "grants",
+      "method": "get",
+      "path": "/subjects/{subjectId}/grants",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "consent_and_policy",
+      "owner_role": "Privacy + Security + Backend",
+      "related_design_packages": [
+        "AF-07",
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Delegate không đọc được toàn bộ danh bạ người nhận nếu chỉ có quyền một trường",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "grant",
+      "method": "post",
+      "path": "/subjects/{subjectId}/grants",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "consent_and_policy",
+      "owner_role": "Privacy + Security + Backend",
+      "related_design_packages": [
+        "AF-07",
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Field wildcard, ngày hết hạn sai và quyền vượt grantor đều bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "revokeGrant",
+      "method": "delete",
+      "path": "/grants/{grantId}",
+      "assignee": null,
+      "work_package": "BE-03",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "observations",
+      "method": "get",
+      "path": "/subjects/{subjectId}/observations",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai quan sát mâu thuẫn vẫn được giữ cùng nguồn và thời điểm",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "observation",
+      "method": "post",
+      "path": "/subjects/{subjectId}/observations",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Client gửi verified_source flag không nâng cấp nguồn tự khai",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "questionnaireResponse",
+      "method": "post",
+      "path": "/subjects/{subjectId}/questionnaire-responses",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Item đảo chiều và item thiếu có expected score độc lập; sai locale release bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "createPlan",
+      "method": "post",
+      "path": "/subjects/{subjectId}/plans",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "plans",
+      "method": "get",
+      "path": "/subjects/{subjectId}/plans",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Report bị withdraw không xóa nhật ký hành động nhưng đánh dấu nguồn không còn hiệu lực",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "checkin",
+      "method": "post",
+      "path": "/actions/{actionId}/check-ins",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "timeline",
+      "method": "get",
+      "path": "/subjects/{subjectId}/timeline",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Ngày sinh không đầy đủ không tạo ngày sự kiện hoặc dự báo giả",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "analyze",
+      "method": "post",
+      "path": "/analysis-runs",
+      "assignee": null,
+      "work_package": "BE-06",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "analysisStatus",
+      "method": "get",
+      "path": "/analysis-runs/{runId}",
+      "assignee": null,
+      "work_package": "BE-06",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "cancelAnalysis",
+      "method": "post",
+      "path": "/analysis-runs/{runId}/cancel",
+      "assignee": null,
+      "work_package": "BE-06",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "analysisResults",
+      "method": "get",
+      "path": "/analysis-runs/{runId}/results",
+      "assignee": null,
+      "work_package": "BE-06",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "methodResult",
+      "method": "get",
+      "path": "/results/{resultId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Result thuộc subject B không được đọc bằng run của A",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "createReport",
+      "method": "post",
+      "path": "/reports",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "reports",
+      "method": "get",
+      "path": "/subjects/{subjectId}/reports",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Người được chia sẻ published không nhìn thấy draft mới chưa review",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "report",
+      "method": "get",
+      "path": "/reports/{reportId}",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "reportRevisions",
+      "method": "get",
+      "path": "/reports/{reportId}/revisions",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Revision trước revoke không trở thành đường vòng xem dữ liệu đã thu hồi",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "review",
+      "method": "post",
+      "path": "/reports/{reportId}/reviews",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Sửa snapshot sau review làm publish từ chối digest cũ",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "publish",
+      "method": "post",
+      "path": "/reports/{reportId}/publish",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Freeze method giữa review và publish làm publish bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "exportReport",
+      "method": "post",
+      "path": "/reports/{reportId}/exports",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Payload HTML/script trong note không thực thi khi render/export",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "downloadArtifact",
+      "method": "get",
+      "path": "/artifacts/{artifactId}/download",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Replay URL sau revoke, đổi artifactId và HEAD/Range đều chịu cùng policy",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "order",
+      "method": "post",
+      "path": "/orders",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Client gửi amount/currency/discount tùy ý bị từ chối hoặc không được dùng làm authority",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "orderStatus",
+      "method": "get",
+      "path": "/orders/{orderId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Return URL success giả không đổi pending thành paid",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "checkout",
+      "method": "post",
+      "path": "/orders/{orderId}/checkout",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Double-click không tạo hai payment intents; stale price order yêu cầu đặt lại",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "requestRefund",
+      "method": "post",
+      "path": "/orders/{orderId}/refund-requests",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai refund đồng thời không hoàn tiền vượt số đã thu; chargeback xử lý bằng trạng thái riêng",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "paymentWebhook",
+      "method": "post",
+      "path": "/webhooks/payments/{providerId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Duplicate, sai thứ tự, sai merchant, chữ ký sai và inbox commit fail không cấp entitlement sai",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "entitlements",
+      "method": "get",
+      "path": "/entitlements",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "commerce",
+      "owner_role": "Finance + Backend + Security",
+      "related_design_packages": [
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-09"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Có quyền sản phẩm nhưng không có subject grant vẫn không đọc report người khác",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "ticket",
+      "method": "post",
+      "path": "/support/tickets",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "related_design_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Ticket chứa token/DOB không bị ghi toàn bộ vào log hoặc analytics",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "ticketStatus",
+      "method": "get",
+      "path": "/support/tickets/{ticketId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "related_design_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Người dùng không đọc được internal notes qua include hoặc field selection",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "privacyExport",
+      "method": "post",
+      "path": "/subjects/{subjectId}/data-exports",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "related_design_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-04",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Export đang chờ gặp revoke phải recompute scope hoặc hủy",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "deleteSubject",
+      "method": "post",
+      "path": "/subjects/{subjectId}/deletion-jobs",
+      "assignee": null,
+      "work_package": "BE-08",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "deletionStatus",
+      "method": "get",
+      "path": "/deletion-jobs/{jobId}",
+      "assignee": null,
+      "work_package": "BE-08",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "jobStatus",
+      "method": "get",
+      "path": "/jobs/{jobId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Worker exception chứa DOB/SQL được thay bằng failure_code",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "newAutomation",
+      "method": "post",
+      "path": "/automations",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "related_design_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "DST fold không gửi hai lần ngoài policy; job quá hạn không phát hàng loạt khi resume",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "stopAutomation",
+      "method": "delete",
+      "path": "/automations/{automationId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "automation_and_support",
+      "owner_role": "Support + Backend + SRE",
+      "related_design_packages": [
+        "AF-14",
+        "AF-27",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Worker claim trước stop nhưng gửi sau stop phải recheck generation",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "cases",
+      "method": "get",
+      "path": "/practice/cases",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Expired case grant loại case khỏi list và chặn detail",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "caseDetail",
+      "method": "get",
+      "path": "/practice/cases/{caseId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Practitioner A không xem note riêng của B trên cùng subject",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "courses",
+      "method": "get",
+      "path": "/academy/courses",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Bản course draft và answer key không lọt vào catalog",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "assignment",
+      "method": "post",
+      "path": "/academy/assignments",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Retry upload/submit không tăng attempt; artifact của học viên khác bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "verifyCertificate",
+      "method": "get",
+      "path": "/certificates/{certificateId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Withdraw public display xóa tên khỏi verify response và cache",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "organizationOverview",
+      "method": "get",
+      "path": "/organizations/{organizationId}/overview",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai query chỉ khác một người không làm lộ giá trị cá nhân; nếu chưa có policy thì endpoint disabled",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "partner",
+      "method": "get",
+      "path": "/partners/{partnerId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "practice_academy_organization",
+      "owner_role": "Product + Education + Privacy",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Revoked credential không còn hiển thị như active dù cache còn bản trước",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "methodReleaseDraft",
+      "method": "post",
+      "path": "/admin/method-releases",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Client gửi state=released bị từ chối",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "countryPackReview",
+      "method": "post",
+      "path": "/admin/country-packs",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Nguồn pháp lý hết hạn hoặc thiếu scope giữ release gate blocked",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "quality",
+      "method": "get",
+      "path": "/admin/quality",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Không có test receipt thì quality là unknown, không 100%",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "operations",
+      "method": "get",
+      "path": "/admin/operations",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Caller support role không xem privileged runtime config",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "compareRuns",
+      "method": "post",
+      "path": "/analysis-runs/compare",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai method releases không tương thích trả incomparable thay vì một điểm chênh lệch",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "previewMethod",
+      "method": "post",
+      "path": "/methods/{methodId}/preview",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Đưa tên/DOB người thật vào extra field bị từ chối và không lưu",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "methodDependencies",
+      "method": "get",
+      "path": "/methods/{methodId}/dependencies",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Cycle hoặc missing release giữ blocked, không flatten làm mất node",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "methodTestVectors",
+      "method": "get",
+      "path": "/methods/{methodId}/test-vectors",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Fixture nhập từ nguồn hạn chế không được public dù method metadata public",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "resolveHypotheses",
+      "method": "post",
+      "path": "/subjects/{subjectId}/hypotheses/resolve",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "subject_and_observation",
+      "owner_role": "Data + Backend",
+      "related_design_packages": [
+        "AF-03",
+        "AF-08",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-04"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Concurrent resolution chỉ một CAS thắng, lần thua không tạo version mồ côi",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "runTrace",
+      "method": "get",
+      "path": "/analysis-runs/{runId}/trace",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Quyền result summary không tự cho xem mọi input trong trace",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "runDependencies",
+      "method": "get",
+      "path": "/analysis-runs/{runId}/dependencies",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Release bị freeze khiến node phụ thuộc hiện blocked, không chạy fallback khác variant",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "claimProvenance",
+      "method": "get",
+      "path": "/claims/{claimId}/provenance",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Reference bị xóa trả redacted/tombstone hợp lệ, không dereference tài nguyên khác tenant",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "reviewReportV2",
+      "method": "post",
+      "path": "/reports/{reportId}/review",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Cùng key gửi qua cả hai alias chỉ tạo một review event",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "withdrawReportV2",
+      "method": "post",
+      "path": "/reports/{reportId}/withdraw",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "reports_and_artifacts",
+      "owner_role": "Report + Security + Backend",
+      "related_design_packages": [
+        "AF-16",
+        "AF-18",
+        "AF-19",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-07"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Published link sau withdrawal trả trạng thái an toàn, không bản cache cũ",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "reportDiff",
+      "method": "get",
+      "path": "/reports/{reportId}/diff/{previousId}",
+      "assignee": null,
+      "work_package": "BE-07",
+      "contract_file": "docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+      "planning_status": "VERIFY_RUNTIME_CONFORMANCE"
+    },
+    {
+      "operation_id": "newDeletionV2",
+      "method": "post",
+      "path": "/privacy/deletion-requests",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "related_design_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-04",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Gọi hai route cho cùng subject/key không tạo hai purge graphs",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "deletionStatusV2",
+      "method": "get",
+      "path": "/privacy/deletion-requests/{requestId}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "related_design_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-04",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Request A không được dùng để đọc status job của B",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "countryEligibility",
+      "method": "get",
+      "path": "/country-packs/{countryId}/eligibility",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Unsupported currency/territory không tự chuyển quốc gia hay tỷ giá",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "releaseImpact",
+      "method": "get",
+      "path": "/operations/method-releases/{releaseId}/impact",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Freeze dependency cấp hai tìm được report phụ thuộc qua adapter",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "freezeMethod",
+      "method": "post",
+      "path": "/operations/method-releases/{releaseId}/freeze",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Concurrent publish/compute sau freeze commit bị từ chối theo authorization/release version",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "resonanceSummaryV2",
+      "method": "get",
+      "path": "/subjects/{subjectId}/resonance/summary",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Chỉ có symbolic outputs thì không xuất probability hoặc success_rate",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "syncOfflineBatch",
+      "method": "post",
+      "path": "/subjects/{subjectId}/offline-batches",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "privacy_and_offline",
+      "owner_role": "Privacy + Backend + SRE",
+      "related_design_packages": [
+        "AF-20",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-04",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Replay batch, local clock sai, stale version và revoke giữa batch đều có kết quả riêng không double-write",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "computeNumerologyFull",
+      "method": "post",
+      "path": "/numbers/numerology-full",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "all_digits và reduced_components của 1990-01-02 khác compound dưới master policy",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "computeBatCuc",
+      "method": "post",
+      "path": "/numbers/bat-cuc",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "12034 có coverage 2/4 trong base-pair mode; 150034 không âm thầm thành 134",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "computePsychomatrix",
+      "method": "post",
+      "path": "/numbers/psychomatrix",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Count zero và missing ngày sinh khác nhau; variant chưa đủ nguồn trả unavailable",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "compareNumberAssets",
+      "method": "post",
+      "path": "/numbers/compare",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Asset khác độ dài/coverage hiển thị hạn chế, không xếp hạng bằng tổng cặp thô",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "compareNameVariants",
+      "method": "post",
+      "path": "/names/compare",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Đổi dấu/Unicode tương đương không làm tăng điểm do lỗi normalization",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "composeLifetime",
+      "method": "post",
+      "path": "/lifetime/compose",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Thiếu span policy trả partial với lý do, không tạo đủ timeline bằng text AI",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "createAnalysisBundle",
+      "method": "post",
+      "path": "/analysis-bundles",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Một method không đủ quyền làm request bị từ chối toàn bộ trước enqueue",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "getAnalysisBundle",
+      "method": "get",
+      "path": "/analysis-bundles/{bundle_id}",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Một child thất bại không bị thay bằng output mẫu",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "cancelAnalysisBundle",
+      "method": "post",
+      "path": "/analysis-bundles/{bundle_id}/cancel",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "B",
+      "domain": "analysis_jobs_and_provenance",
+      "owner_role": "Method Engineer + Backend + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-14",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Retry cancel sau crash không enqueue thêm child hoặc tính phí lần hai",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "getMethodSourceConflicts",
+      "method": "get",
+      "path": "/methods/{method_id}/source-conflicts",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Hai edition khác nhau không bị gộp thành một rule không nguồn",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "getBatCucTable",
+      "method": "get",
+      "path": "/numbers/bat-cuc/table",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "symbolic_methods_and_comparison",
+      "owner_role": "Method Engineer + Method Council",
+      "related_design_packages": [
+        "AF-10",
+        "AF-11",
+        "AF-12",
+        "AF-23",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Toàn bộ 100 cặp chữ số có trạng thái defined/unmapped tường minh",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "getLifeDomains",
+      "method": "get",
+      "path": "/lifetime/domains",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "A",
+      "domain": "catalog",
+      "owner_role": "Knowledge + API",
+      "related_design_packages": [
+        "AF-09",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "So sánh hai session cho cùng catalog không phát sinh dữ liệu cá nhân",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "getScopedProductEligibility",
+      "method": "get",
+      "path": "/products/{product_id}/eligibility",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Người không có quyền subject không dùng endpoint để dò trường nhạy cảm đã tồn tại",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "createKnowledgeLegacyTransfer",
+      "method": "post",
+      "path": "/legacy-transfers",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Giả mạo thông báo mất liên lạc hoặc tử vong không kích hoạt chuyển giao",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "getTerritoryReleaseGates",
+      "method": "get",
+      "path": "/territories/{territory_id}/release-gates",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "D",
+      "domain": "territory_and_legacy_transfer",
+      "owner_role": "Legal reviewer + Product + Security",
+      "related_design_packages": [
+        "AF-24",
+        "AF-25",
+        "AF-26",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-03",
+        "BE-05",
+        "BE-08"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Một gate hết hạn làm eligibility unavailable dù các gate còn lại pass",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    },
+    {
+      "operation_id": "getMethodVersionHistory",
+      "method": "get",
+      "path": "/methods/{method_id}/versions",
+      "assignee": null,
+      "work_package": "BE-10",
+      "wave": "C",
+      "domain": "method_governance",
+      "owner_role": "Method Council + API + SRE",
+      "related_design_packages": [
+        "AF-09",
+        "AF-10",
+        "AF-12",
+        "AF-15",
+        "AF-22"
+      ],
+      "implementation_dependencies": [
+        "BE-05",
+        "BE-06"
+      ],
+      "contract_file": "docs/upgrade/2026-10-29-r2/backend/API_DOMAIN_CONTRACT_MATRIX.json",
+      "acceptance_case": "Frozen release vẫn có lịch sử nhưng không được coi usable",
+      "planning_status": "WIRE_SCHEMA_AND_IMPLEMENTATION_REVIEW_REQUIRED"
+    }
+  ]
+}

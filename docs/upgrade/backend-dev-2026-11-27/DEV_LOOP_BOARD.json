@@ -1,0 +1,440 @@
+{
+  "date": "2026-11-27",
+  "planning_sha": "3b2c8a935edaf3761fbd815ba0af95e8a5c38f9f",
+  "runtime_baseline_sha": "031f7e0fdc84721dd828ebd390343bf2b6b8ab5d",
+  "release_status": "HOLD",
+  "packages": {
+    "BE-01": {
+      "status": "DONE_LOCAL",
+      "owner_role": "Tech Lead + QA",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "test-harness.mjs",
+        "migration-rehearsal",
+        "l1-route-diff",
+        "be01-harness.test.mjs"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "BE-02": {
+      "status": "DONE_LOCAL",
+      "owner_role": "Backend Identity",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "auth login/callback verify mock IdP",
+        "be-acceptance BE-02"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "BE-03": {
+      "status": "DONE_LOCAL",
+      "owner_role": "Backend Policy",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "tenant from principal",
+        "grants+checkin",
+        "be-acceptance BE-03"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "BE-04": {
+      "status": "DONE_LOCAL",
+      "owner_role": "Backend Data",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "CAS head",
+        "strong ETag/If-Match",
+        "be-acceptance BE-04"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "BE-05": {
+      "status": "DONE_LOCAL",
+      "owner_role": "Method Engineer",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "formula-oracle-matrix.json",
+        "be-acceptance BE-05"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "BE-06": {
+      "status": "DONE_LOCAL",
+      "owner_role": "Backend Jobs",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "jobs.mjs drain",
+        "queued analyze",
+        "be-acceptance BE-06"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "BE-07": {
+      "status": "DONE_LOCAL",
+      "owner_role": "Backend Report",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "report/diff",
+        "milestones<=3",
+        "be-acceptance BE-07"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "BE-08": {
+      "status": "DONE_LOCAL",
+      "owner_role": "Privacy",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "pending deletion stores",
+        "restore blocked after purge",
+        "be-acceptance BE-08"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "BE-09": {
+      "status": "DONE_LOCAL",
+      "owner_role": "QA + SRE",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "be09-smoke",
+        "migration rehearsal",
+        "release HOLD"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "BE-10": {
+      "status": "SCHEMA_STUB_AND_WAITING",
+      "owner_role": "Domain owners",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local",
+      "evidence": [
+        "be10-schemas/OPENAPI_BE10_EXTENDED.json",
+        "BE10_RECEIPT.json"
+      ],
+      "updated_at": "2026-11-27T10:55:58Z"
+    }
+  },
+  "l1_operations": {
+    "health": {
+      "method": "get",
+      "path": "/health",
+      "work_package": "BE-01",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/health",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "methods": {
+      "method": "get",
+      "path": "/methods",
+      "work_package": "BE-05",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/methods",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "login": {
+      "method": "get",
+      "path": "/auth/login",
+      "work_package": "BE-02",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/auth/login",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "authCallback": {
+      "method": "get",
+      "path": "/auth/callback",
+      "work_package": "BE-02",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/auth/callback",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "logout": {
+      "method": "post",
+      "path": "/auth/logout",
+      "work_package": "BE-02",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/auth/logout",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "subjects": {
+      "method": "get",
+      "path": "/subjects",
+      "work_package": "BE-03",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "createSubject": {
+      "method": "post",
+      "path": "/subjects",
+      "work_package": "BE-03",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "newProfileVersion": {
+      "method": "post",
+      "path": "/subjects/{subjectId}/profile-versions",
+      "work_package": "BE-04",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects/{subjectId}/profile-versions",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "profileVersion": {
+      "method": "get",
+      "path": "/subjects/{subjectId}/profile-versions/{versionId}",
+      "work_package": "BE-04",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects/{subjectId}/profile-versions/{versionId}",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "newHypothesis": {
+      "method": "post",
+      "path": "/subjects/{subjectId}/hypotheses",
+      "work_package": "BE-04",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects/{subjectId}/hypotheses",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "listHypotheses": {
+      "method": "get",
+      "path": "/subjects/{subjectId}/hypotheses",
+      "work_package": "BE-04",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects/{subjectId}/hypotheses",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "consents": {
+      "method": "get",
+      "path": "/subjects/{subjectId}/consents",
+      "work_package": "BE-03",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects/{subjectId}/consents",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "consentDecision": {
+      "method": "post",
+      "path": "/subjects/{subjectId}/consents",
+      "work_package": "BE-03",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects/{subjectId}/consents",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "revokeGrant": {
+      "method": "delete",
+      "path": "/grants/{grantId}",
+      "work_package": "BE-03",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/grants/{grantId}",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "createPlan": {
+      "method": "post",
+      "path": "/subjects/{subjectId}/plans",
+      "work_package": "BE-07",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects/{subjectId}/plans",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "checkin": {
+      "method": "post",
+      "path": "/actions/{actionId}/check-ins",
+      "work_package": "BE-07",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/actions/{actionId}/check-ins",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "analyze": {
+      "method": "post",
+      "path": "/analysis-runs",
+      "work_package": "BE-06",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/analysis-runs",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "analysisStatus": {
+      "method": "get",
+      "path": "/analysis-runs/{runId}",
+      "work_package": "BE-06",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/analysis-runs/{runId}",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "cancelAnalysis": {
+      "method": "post",
+      "path": "/analysis-runs/{runId}/cancel",
+      "work_package": "BE-06",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/analysis-runs/{runId}/cancel",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "analysisResults": {
+      "method": "get",
+      "path": "/analysis-runs/{runId}/results",
+      "work_package": "BE-06",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/analysis-runs/{runId}/results",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "createReport": {
+      "method": "post",
+      "path": "/reports",
+      "work_package": "BE-07",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/reports",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "report": {
+      "method": "get",
+      "path": "/reports/{reportId}",
+      "work_package": "BE-07",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/reports/{reportId}",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "deleteSubject": {
+      "method": "post",
+      "path": "/subjects/{subjectId}/deletion-jobs",
+      "work_package": "BE-08",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/subjects/{subjectId}/deletion-jobs",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "deletionStatus": {
+      "method": "get",
+      "path": "/deletion-jobs/{jobId}",
+      "work_package": "BE-08",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/deletion-jobs/{jobId}",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    },
+    "reportDiff": {
+      "method": "get",
+      "path": "/reports/{reportId}/diff/{previousId}",
+      "work_package": "BE-07",
+      "status": "DONE_LOCAL",
+      "actual_route": "/api/v2/reports/{reportId}/diff/{previousId}",
+      "runtime_sha": "worktree dirty atop 031f7e0 \u2014 BE trust/jobs/deletion patches local"
+    }
+  },
+  "be10_waves": {
+    "A": {
+      "ops": [
+        "catalog",
+        "methodDetail",
+        "subject",
+        "overview",
+        "grants",
+        "grant",
+        "observations",
+        "observation",
+        "questionnaireResponse",
+        "plans",
+        "timeline",
+        "resolveHypotheses",
+        "getLifeDomains"
+      ],
+      "status": "SCHEMA_STUB",
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "B": {
+      "ops": [
+        "methodResult",
+        "reports",
+        "reportRevisions",
+        "review",
+        "publish",
+        "exportReport",
+        "downloadArtifact",
+        "privacyExport",
+        "jobStatus",
+        "compareRuns",
+        "runTrace",
+        "runDependencies",
+        "claimProvenance",
+        "reviewReportV2",
+        "withdrawReportV2",
+        "newDeletionV2",
+        "deletionStatusV2",
+        "syncOfflineBatch",
+        "createAnalysisBundle",
+        "getAnalysisBundle",
+        "cancelAnalysisBundle"
+      ],
+      "status": "SCHEMA_STUB",
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "C": {
+      "ops": [
+        "methodReleaseDraft",
+        "quality",
+        "operations",
+        "previewMethod",
+        "methodDependencies",
+        "methodTestVectors",
+        "releaseImpact",
+        "freezeMethod",
+        "resonanceSummaryV2",
+        "computeNumerologyFull",
+        "computeBatCuc",
+        "computePsychomatrix",
+        "compareNumberAssets",
+        "compareNameVariants",
+        "composeLifetime",
+        "getMethodSourceConflicts",
+        "getBatCucTable",
+        "getMethodVersionHistory"
+      ],
+      "status": "SCHEMA_STUB",
+      "updated_at": "2026-11-27T10:55:58Z"
+    },
+    "D": {
+      "ops": [
+        "order",
+        "orderStatus",
+        "checkout",
+        "requestRefund",
+        "paymentWebhook",
+        "entitlements",
+        "ticket",
+        "ticketStatus",
+        "newAutomation",
+        "stopAutomation",
+        "cases",
+        "caseDetail",
+        "courses",
+        "assignment",
+        "verifyCertificate",
+        "organizationOverview",
+        "partner",
+        "countryPackReview",
+        "countryEligibility",
+        "getScopedProductEligibility",
+        "createKnowledgeLegacyTransfer",
+        "getTerritoryReleaseGates"
+      ],
+      "status": "SCHEMA_STUB_WITH_WAITING_PROVIDER",
+      "updated_at": "2026-11-27T10:55:58Z",
+      "commerce_waiting_provider": 6
+    }
+  },
+  "loop_completed_at": "2026-11-27T10:55:58Z",
+  "test_summary": {
+    "total": 30,
+    "pass": 30,
+    "fail": 0,
+    "suites": [
+      "p0",
+      "wave2",
+      "wave3",
+      "wave4",
+      "be01",
+      "be-acceptance",
+      "be09"
+    ]
+  },
+  "limits": [
+    "No staging Worker/D1",
+    "No real IdP",
+    "No CI deploy SHA",
+    "BE-10 implementations beyond schema stubs pending"
+  ]
+}

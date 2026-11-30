@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-27",
+  "typed_ops": 74,
+  "by_wave": {
+    "A": 13,
+    "B": 21,
+    "C": 18,
+    "D": 22
+  },
+  "commerce_waiting_provider": 6,
+  "status": "SCHEMA_AND_WAITING_RECORDED",
+  "release_status": "HOLD"
+}

@@ -1,0 +1,23 @@
+{
+  "operation_id": "getMethodVersionHistory",
+  "method": "get",
+  "path": "/methods/{method_id}/versions",
+  "wave": "C",
+  "domain": "method_governance",
+  "valid_case": {
+    "note": "schema stub \u2014 implement against domain contract"
+  },
+  "error_cases": [
+    "401 unauthenticated",
+    "403 forbidden",
+    "400 invalid body"
+  ],
+  "status": "SCHEMA_STUB",
+  "waiting": null,
+  "request_schema": "see OPENAPI_BE10_EXTENDED.json",
+  "response_schema": [
+    "200/201/202 success",
+    "problem+json errors"
+  ],
+  "http_test_status": "PENDING_HANDLER"
+}

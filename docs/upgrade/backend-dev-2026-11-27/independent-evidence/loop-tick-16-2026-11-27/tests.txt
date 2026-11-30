@@ -1,0 +1,60 @@
+✔ BE-02: invalid callback rejected with zero session writes; valid one-time code passes once (18.068125ms)
+✔ BE-03: tenant from principal; grant required for foreign check-in (9.957167ms)
+✔ BE-04: concurrent head update — only one success, no orphan version (5.170667ms)
+✔ BE-04: mid-transaction throw rolls back — no orphan profile version (4.7875ms)
+✔ BE-05: formula oracle matrix asserts every expected field for A/B (1.095084ms)
+✔ BE-06: analyze queues outbox; drain completes; cancel while queued (5.843959ms)
+✔ BE-07: report requires completed run; diff between two reports (9.005917ms)
+✔ BE-08: deletion stays pending until stores advanced; restore blocked after purge (7.513583ms)
+✔ BE-08: restoreFromBackupSnapshot allowed only before purge receipts (3.893ms)
+✔ BE-09: HTTP contract covers exactly 25 L1 operation IDs (32.30275ms)
+✔ P0 BE-02: mock IdP disabled by default outside ALLOW_MOCK_IDP (18.702375ms)
+✔ P0 BE-03: foreign user cannot read analysis/results/report of another subject (12.246459ms)
+✔ P0 BE-03: foreign user cannot read jobs or compare runs of another subject (9.018667ms)
+✔ P0 BE-03: admin ops fail-closed; questionnaire/hypotheses owner-only; unscoped artifact denied (4.889666ms)
+✔ P0 BE-06: concurrent claim — only one worker owns a job; revoke before write fails closed (4.014416ms)
+✔ P0 BE-03: idempotency replay requires subject auth first (5.893709ms)
+✔ P0 BE-03: report lifecycle mutations and automation GET are owner-scoped (9.110417ms)
+✔ P0 BE-03: deletion-job and legacy-transfer reads are owner-scoped (4.125125ms)
+✔ P0 BE-06: final write bound to live lease and purpose consent (4.783166ms)
+✔ P0 BE-03/10: analysis-bundle and claim provenance require subject auth (4.870209ms)
+✔ P0 BE-08: full inventory purge includes artifacts; restore blocked after receipts (5.407709ms)
+✔ BE-01: empty DB migrates all SQL files including 011+012 (7.254084ms)
+✔ BE-01: legacy 001-008 then upgrade 009+ succeeds (3.90325ms)
+✔ BE-01: legacy user_profiles rows survive upgrade through 013 (7.482084ms)
+✔ BE-01: harness legacy_then_upgrade still works with 013 (2.971708ms)
+✔ BE-01: outbox FK rejects orphan run_id after upgrade (2.474ms)
+{"be09":"DONE_LOCAL","release_status":"HOLD","sample_size":26,"p50_ms":1,"p95_ms":1,"note":"Worker/D1 isolated SQLite only; staging/IdP/D1 provider NOT_CHECKED"}
+✔ BE-09: smoke 25 L1 operations on isolated Worker/D1 + migration paths (35.836209ms)
+✔ BE-10 Wave A–D: handlers respond; commerce WAITING_PROVIDER (36.883ms)
+{"event":"analysis_outbox_drain","workerId":"cron-1795795740892","processed":1}
+✔ BE-06 scheduled consumer drains outbox (5.368917ms)
+✔ P0-T01: valid raw token gives 200 OK and response contains NO token_tail (20.6ms)
+✔ P0-T02: passing raw SHA-256 digest directly as bearer returns 401 and does not update DB (4.345083ms)
+✔ P0-T03: expired, invalid, null expiry, or revoked sessions return 401 without updating last_seen_at (3.835333ms)
+✔ P0-T04: session/start with invalid/expired Authorization header returns 401 with 0 DB writes (2.745167ms)
+✔ P0-T05: life-code-data without session returns 401 with 0 DB writes (3.195667ms)
+✔ P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reject disallowed origin mutations (3.082333ms)
+✔ P0-T07: prepare-pages.sh enforces strict allowlist and excludes all forbidden internal files (242.562ms)
+✔ LC-AUD-13: session/start preserves existing profile birth fields when omitted in subsequent calls (3.526542ms)
+✔ AF-04: legacy LCI and timeline endpoints disabled by default (2.363ms)
+✔ NUM23: correctly computes 23 components, preserves master numbers, and handles dynamic Y policy (0.825833ms)
+✔ BAT_CUC: preserves 0 and 5 without global strip and maps 8 stars accurately (0.165625ms)
+✔ Method Registry: rejects prototype pollution and lists available canonical methods (0.182125ms)
+✔ L1 Orchestrator: deterministically executes NUM23 + BAT_CUC and generates provenance hash (4.646208ms)
+✔ API v2: exercises all core operations of Level 1 OpenAPI slice (29.267958ms)
+✔ Wave 3 E2E: Full 8-step user journey, 14-section report, claim graph, and performance SLA (28.292417ms)
+✔ BaZi: accurately computes Four Pillars and 5-Element balance (0.517291ms)
+✔ Zi Wei: computes Cung Mệnh, Cung Thân and assigns governing main star (0.131625ms)
+✔ Mayan: computes Kin 1..260, Solar Seal and Galactic Tone (0.088584ms)
+✔ Human Design: computes Type, Strategy, Inner Authority and Profile (0.072083ms)
+✔ Method Registry Portfolio: provides 6 verified canonical methods via API (17.547292ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 336.829959
+EXIT:0

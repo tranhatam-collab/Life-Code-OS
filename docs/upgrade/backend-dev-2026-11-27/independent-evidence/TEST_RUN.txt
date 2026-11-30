@@ -1,0 +1,44 @@
+Runtime HEAD 031f7e0fdc84721dd828ebd390343bf2b6b8ab5d plus dirty Worker files. Input hashes in RUNTIME_INPUTS.sha256.
+Lệnh node --test workers/life-code-api/tests/{p0-containment,wave2-l1-slice,wave3-e2e-suite,wave4-portfolio,be-acceptance,be01-harness,be09-smoke}.test.mjs
+Bản sao tạm. Gọi Worker handler với SQLite trong bộ nhớ.
+git version 2.54.0 (Apple Git-157)
+v24.22.1
+✔ BE-02: invalid callback rejected with zero session writes; valid one-time code passes once (32.420292ms)
+✔ BE-03: tenant from principal; grant required for foreign check-in (21.145167ms)
+✔ BE-04: concurrent head update — only one success, no orphan version (14.082541ms)
+✔ BE-05: formula oracle matrix (0.927542ms)
+✔ BE-06: analyze queues outbox; drain completes; cancel while queued (10.17875ms)
+✔ BE-07: report requires completed run; diff between two reports (4.11075ms)
+✔ BE-08: deletion stays pending until stores advanced; restore blocked after purge (2.646667ms)
+✔ BE-01: empty DB migrates all SQL files including 011 (4.05675ms)
+✔ BE-01: legacy 001-008 then upgrade 009+ succeeds (2.130041ms)
+{"be09":"DONE_LOCAL","release_status":"HOLD","sample_size":26,"p50_ms":1,"p95_ms":4,"note":"Worker/D1 isolated SQLite only; staging/IdP/D1 provider NOT_CHECKED"}
+✔ BE-09: smoke 25 L1 operations on isolated Worker/D1 + migration paths (58.174208ms)
+✔ P0-T01: valid raw token gives 200 OK and response contains NO token_tail (25.536875ms)
+✔ P0-T02: passing raw SHA-256 digest directly as bearer returns 401 and does not update DB (3.852042ms)
+✔ P0-T03: expired, invalid, null expiry, or revoked sessions return 401 without updating last_seen_at (13.546875ms)
+✔ P0-T04: session/start with invalid/expired Authorization header returns 401 with 0 DB writes (2.99725ms)
+✔ P0-T05: life-code-data without session returns 401 with 0 DB writes (2.999833ms)
+✔ P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reject disallowed origin mutations (2.337916ms)
+✔ P0-T07: prepare-pages.sh enforces strict allowlist and excludes all forbidden internal files (178.27ms)
+✔ LC-AUD-13: session/start preserves existing profile birth fields when omitted in subsequent calls (2.755292ms)
+✔ AF-04: legacy LCI and timeline endpoints disabled by default (1.595584ms)
+✔ NUM23: correctly computes 23 components, preserves master numbers, and handles dynamic Y policy (1.497833ms)
+✔ BAT_CUC: preserves 0 and 5 without global strip and maps 8 stars accurately (0.235958ms)
+✔ Method Registry: rejects prototype pollution and lists available canonical methods (0.22525ms)
+✔ L1 Orchestrator: deterministically executes NUM23 + BAT_CUC and generates provenance hash (5.263292ms)
+✔ API v2: exercises all core operations of Level 1 OpenAPI slice (50.230958ms)
+✔ Wave 3 E2E: Full 8-step user journey, 14-section report, claim graph, and performance SLA (41.05375ms)
+✔ BaZi: accurately computes Four Pillars and 5-Element balance (0.497583ms)
+✔ Zi Wei: computes Cung Mệnh, Cung Thân and assigns governing main star (0.128ms)
+✔ Mayan: computes Kin 1..260, Solar Seal and Galactic Tone (0.085708ms)
+✔ Human Design: computes Type, Strategy, Inner Authority and Profile (0.073ms)
+✔ Method Registry Portfolio: provides 6 verified canonical methods via API (15.94575ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.103833

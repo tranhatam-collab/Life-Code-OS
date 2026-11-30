@@ -1,0 +1,8 @@
+checked_at=2026-11-28T09:40:10Z
+runtime_worktree=.worktree/runtime
+runtime_head=031f7e0fdc84721dd828ebd390343bf2b6b8ab5d
+runtime_branch=feat/runtime-trust-core-l1
+planning_head=3b2c8a935edaf3761fbd815ba0af95e8a5c38f9f
+suite=119/119
+v2_extended_sha256=45d8f4ea114f51591a18d1d18e88141768a4b3ea7d147f55186bbf71e7487843
+be_p0_test_sha256=271007e392eab2aeb278c63c1223a424a73b4a47c77b39319ea60b1afeb8b7d0

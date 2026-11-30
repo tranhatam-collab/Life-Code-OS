@@ -1,0 +1,53 @@
+✔ BE-02: invalid callback rejected with zero session writes; valid one-time code passes once (24.890875ms)
+✔ BE-03: tenant from principal; grant required for foreign check-in (11.429042ms)
+✔ BE-04: concurrent head update — only one success, no orphan version (6.011667ms)
+✔ BE-04: mid-transaction throw rolls back — no orphan profile version (4.728625ms)
+✔ BE-05: formula oracle matrix asserts every expected field for A/B (0.810084ms)
+✔ BE-06: analyze queues outbox; drain completes; cancel while queued (6.276375ms)
+✔ BE-07: report requires completed run; diff between two reports (6.464583ms)
+✔ BE-08: deletion stays pending until stores advanced; restore blocked after purge (3.694166ms)
+✔ BE-09: HTTP contract covers exactly 25 L1 operation IDs (37.52475ms)
+✔ P0 BE-02: mock IdP disabled by default outside ALLOW_MOCK_IDP (21.290125ms)
+✔ P0 BE-03: foreign user cannot read analysis/results/report of another subject (14.853917ms)
+✔ P0 BE-06: concurrent claim — only one worker owns a job; revoke before write fails closed (5.639583ms)
+✔ P0 BE-03: idempotency replay requires subject auth first (5.493334ms)
+✔ P0 BE-06: final write bound to live lease and purpose consent (3.977292ms)
+✔ P0 BE-08: full inventory purge includes artifacts; restore blocked after receipts (5.8575ms)
+✔ BE-01: empty DB migrates all SQL files including 011+012 (9.422833ms)
+✔ BE-01: legacy 001-008 then upgrade 009+ succeeds (4.628208ms)
+✔ BE-01: legacy user_profiles rows survive upgrade through 013 (9.315458ms)
+✔ BE-01: harness legacy_then_upgrade still works with 013 (3.037666ms)
+{"be09":"DONE_LOCAL","release_status":"HOLD","sample_size":26,"p50_ms":1,"p95_ms":1,"note":"Worker/D1 isolated SQLite only; staging/IdP/D1 provider NOT_CHECKED"}
+✔ BE-09: smoke 25 L1 operations on isolated Worker/D1 + migration paths (40.532833ms)
+✔ BE-10 Wave A–D: handlers respond; commerce WAITING_PROVIDER (30.410375ms)
+{"event":"analysis_outbox_drain","workerId":"cron-1795782230203","processed":1}
+✔ BE-06 scheduled consumer drains outbox (7.947875ms)
+✔ P0-T01: valid raw token gives 200 OK and response contains NO token_tail (21.670875ms)
+✔ P0-T02: passing raw SHA-256 digest directly as bearer returns 401 and does not update DB (6.022ms)
+✔ P0-T03: expired, invalid, null expiry, or revoked sessions return 401 without updating last_seen_at (3.957458ms)
+✔ P0-T04: session/start with invalid/expired Authorization header returns 401 with 0 DB writes (2.767ms)
+✔ P0-T05: life-code-data without session returns 401 with 0 DB writes (3.794417ms)
+✔ P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reject disallowed origin mutations (2.974917ms)
+✔ P0-T07: prepare-pages.sh enforces strict allowlist and excludes all forbidden internal files (225.114291ms)
+✔ LC-AUD-13: session/start preserves existing profile birth fields when omitted in subsequent calls (3.312666ms)
+✔ AF-04: legacy LCI and timeline endpoints disabled by default (2.448584ms)
+✔ NUM23: correctly computes 23 components, preserves master numbers, and handles dynamic Y policy (1.054ms)
+✔ BAT_CUC: preserves 0 and 5 without global strip and maps 8 stars accurately (0.403375ms)
+✔ Method Registry: rejects prototype pollution and lists available canonical methods (0.367291ms)
+✔ L1 Orchestrator: deterministically executes NUM23 + BAT_CUC and generates provenance hash (6.239833ms)
+✔ API v2: exercises all core operations of Level 1 OpenAPI slice (29.81175ms)
+✔ Wave 3 E2E: Full 8-step user journey, 14-section report, claim graph, and performance SLA (28.878417ms)
+✔ BaZi: accurately computes Four Pillars and 5-Element balance (0.551708ms)
+✔ Zi Wei: computes Cung Mệnh, Cung Thân and assigns governing main star (0.155916ms)
+✔ Mayan: computes Kin 1..260, Solar Seal and Galactic Tone (0.103875ms)
+✔ Human Design: computes Type, Strategy, Inner Authority and Profile (0.083208ms)
+✔ Method Registry Portfolio: provides 6 verified canonical methods via API (18.284209ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 346.630083
+EXIT:0
