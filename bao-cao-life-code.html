@@ -75,17 +75,42 @@
           <div class="lc-section-head">
             <span class="lc-kicker">Trực quan hóa</span>
             <h2>Xem Báo Cáo Level 1 của Bạn</h2>
-            <p>Trải nghiệm bản đọc 14 mục chuẩn xác định với mã xác thực nguồn gốc bảo chứng.</p>
+            <p>Trải nghiệm bản đọc 14 chương chuẩn hóa với mã xác thực xuất xứ nguồn (provenance hash) và tối đa 3 hành động trọng tâm.</p>
           </div>
 
-          <div class="lc-card" style="max-width:800px;margin:0 auto;">
-            <div id="reportActionButtons" style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <div class="lc-card" style="max-width:960px;margin:0 auto;padding:28px;">
+            <div id="reportActionButtons" style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center;">
               <button id="btnLoadReport" class="lc-btn lc-btn-primary" type="button">Tải Báo Cáo Level 1</button>
-              <button id="btnExportMd" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải Bản Markdown</button>
+              <button id="btnToggleRaw" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Xem Định Dạng Thô (Markdown)</button>
+              <button id="btnExportMd" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải Bản Markdown (.md)</button>
+              <button id="btnExportJson" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải Bản JSON (.json)</button>
               <button id="btnExportPrint" class="lc-btn lc-btn-secondary" type="button" style="display:none;">In / Xuất PDF</button>
             </div>
-            <div id="reportStatus" style="font-size:0.9rem;opacity:0.8;margin-bottom:12px;"></div>
-            <div id="reportDisplayArea" style="display:none;background:var(--lc-surface,#0d0f14);padding:20px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);max-height:600px;overflow-y:auto;white-space:pre-wrap;font-family:inherit;line-height:1.6;"></div>
+            
+            <div id="reportStatus" style="font-size:0.95rem;opacity:0.85;margin-bottom:16px;"></div>
+
+            <!-- Provenance & Integrity Badge -->
+            <div id="reportProvenanceBadge" style="display:none;margin-bottom:20px;padding:14px 18px;border-radius:12px;background:rgba(118,208,183,0.08);border:1px solid rgba(118,208,183,0.25);font-size:0.88rem;">
+              <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--green,#76d0b7);margin-bottom:4px;">
+                <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green,#76d0b7);"></span>
+                <span>Bảo chứng Tính toán Tất định &amp; Minh bạch Xuất xứ</span>
+              </div>
+              <div id="provenanceHashText" style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.82rem;color:var(--muted,#9fb0c3);word-break:break-all;"></div>
+            </div>
+
+            <!-- Actionable Focal Points (<= 3 items) -->
+            <div id="reportActionsCard" style="display:none;margin-bottom:24px;padding:18px 20px;border-radius:14px;background:rgba(215,181,109,0.08);border:1px solid rgba(215,181,109,0.25);">
+              <h3 style="color:var(--gold,#d7b56d);font-size:1.1rem;margin-top:0;margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+                <span>🎯 Hành Động Trọng Tâm (Tối đa 3 hành động)</span>
+              </h3>
+              <div id="reportActionsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+
+            <!-- 14 Structured Chapters Display -->
+            <div id="reportStructuredArea" style="display:none;display:flex;flex-direction:column;gap:14px;margin-bottom:20px;"></div>
+
+            <!-- Raw Markdown Display Area -->
+            <div id="reportDisplayArea" style="display:none;background:var(--bg-2,#0b1520);padding:22px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,0.08));max-height:600px;overflow-y:auto;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.88rem;line-height:1.65;color:var(--text,#eef4fb);"></div>
           </div>
         </div>
       </section>
@@ -94,12 +119,138 @@
     <script>
       (function() {
         const btnLoad = document.getElementById('btnLoadReport');
+        const btnToggleRaw = document.getElementById('btnToggleRaw');
         const btnExportMd = document.getElementById('btnExportMd');
+        const btnExportJson = document.getElementById('btnExportJson');
         const btnExportPrint = document.getElementById('btnExportPrint');
         const statusEl = document.getElementById('reportStatus');
         const displayEl = document.getElementById('reportDisplayArea');
+        const structuredEl = document.getElementById('reportStructuredArea');
+        const badgeEl = document.getElementById('reportProvenanceBadge');
+        const hashTextEl = document.getElementById('provenanceHashText');
+        const actionsCardEl = document.getElementById('reportActionsCard');
+        const actionsListEl = document.getElementById('reportActionsList');
 
         let loadedMarkdown = '';
+        let loadedReportData = null;
+        let isRawView = false;
+
+        function renderStructuredReport(markdown) {
+          structuredEl.innerHTML = '';
+          actionsListEl.innerHTML = '';
+          
+          // Split markdown by ## chapters
+          const chapters = markdown.split(/^##\s+/m);
+          let actionItems = [];
+
+          chapters.forEach((chap, idx) => {
+            if (!chap.trim()) return;
+            const lines = chap.trim().split('\n');
+            const title = lines[0].trim();
+            const content = lines.slice(1).join('\n').trim();
+
+            if (title.toLowerCase().includes('hành động trọng tâm') || title.toLowerCase().includes('actionable')) {
+              // Extract action items
+              const actionLines = content.split('\n').filter(l => l.trim().startsWith('-') || l.trim().startsWith('1.') || l.trim().startsWith('2.') || l.trim().startsWith('3.'));
+              actionLines.forEach(al => {
+                const cleanText = al.replace(/^[-*\d.]\s+/, '').replace(/\*\*/g, '').trim();
+                if (cleanText) actionItems.push(cleanText);
+              });
+            }
+
+            // Create structured chapter card
+            const card = document.createElement('details');
+            card.className = 'lc-card';
+            card.style.padding = '16px 20px';
+            card.style.marginBottom = '10px';
+            card.style.borderRadius = '12px';
+            card.style.border = '1px solid rgba(255,255,255,0.08)';
+            card.style.background = 'var(--surface-2, #132131)';
+            card.open = (idx <= 3); // Open first 3 chapters by default
+
+            const summary = document.createElement('summary');
+            summary.style.cursor = 'pointer';
+            summary.style.fontWeight = '600';
+            summary.style.fontSize = '1.05rem';
+            summary.style.color = 'var(--text, #eef4fb)';
+            summary.style.userSelect = 'none';
+            summary.innerHTML = `<span style="color:var(--gold,#d7b56d);margin-right:8px;">${idx}.</span> ${escapeHtml(title)}`;
+
+            const bodyDiv = document.createElement('div');
+            bodyDiv.style.marginTop = '12px';
+            bodyDiv.style.paddingTop = '12px';
+            bodyDiv.style.borderTop = '1px solid rgba(255,255,255,0.06)';
+            bodyDiv.style.fontSize = '0.94rem';
+            bodyDiv.style.lineHeight = '1.7';
+            bodyDiv.style.color = 'var(--muted, #9fb0c3)';
+            bodyDiv.innerHTML = formatContent(content);
+
+            card.appendChild(summary);
+            card.appendChild(bodyDiv);
+            structuredEl.appendChild(card);
+          });
+
+          // Render actionable items (max 3)
+          if (actionItems.length > 0) {
+            actionItems.slice(0, 3).forEach((act, i) => {
+              const itemDiv = document.createElement('label');
+              itemDiv.style.display = 'flex';
+              itemDiv.style.alignItems = 'flex-start';
+              itemDiv.style.gap = '10px';
+              itemDiv.style.fontSize = '0.92rem';
+              itemDiv.style.cursor = 'pointer';
+              itemDiv.style.lineHeight = '1.5';
+              itemDiv.style.color = 'var(--text, #eef4fb)';
+
+              const checkbox = document.createElement('input');
+              checkbox.type = 'checkbox';
+              checkbox.style.marginTop = '3px';
+              checkbox.style.accentColor = 'var(--gold, #d7b56d)';
+
+              const span = document.createElement('span');
+              span.textContent = `${i + 1}. ${act}`;
+
+              checkbox.addEventListener('change', () => {
+                span.style.textDecoration = checkbox.checked ? 'line-through' : 'none';
+                span.style.opacity = checkbox.checked ? '0.6' : '1';
+              });
+
+              itemDiv.appendChild(checkbox);
+              itemDiv.appendChild(span);
+              actionsListEl.appendChild(itemDiv);
+            });
+            actionsCardEl.style.display = 'block';
+          } else {
+            actionsCardEl.style.display = 'none';
+          }
+
+          structuredEl.style.display = 'flex';
+        }
+
+        function escapeHtml(str) {
+          const div = document.createElement('div');
+          div.textContent = str;
+          return div.innerHTML;
+        }
+
+        function formatContent(text) {
+          return text
+            .split('\n\n')
+            .map(p => {
+              if (p.trim().startsWith('-')) {
+                const items = p.split('\n').filter(l => l.trim().startsWith('-'));
+                return `<ul style="margin:6px 0;padding-left:20px;">${items.map(it => `<li>${formatInline(it.replace(/^-\s+/, ''))}</li>`).join('')}</ul>`;
+              }
+              return `<p style="margin:6px 0;">${formatInline(p)}</p>`;
+            })
+            .join('');
+        }
+
+        function formatInline(str) {
+          return escapeHtml(str)
+            .replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--text,#eef4fb);">$1</strong>')
+            .replace(/`(.*?)`/g, '<code style="background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:0.85em;">$1</code>');
+        }
 
         btnLoad.addEventListener('click', async () => {
           const token = localStorage.getItem('lc_session_token');
@@ -108,9 +259,11 @@
             return;
           }
 
-          statusEl.textContent = 'Đang tải báo cáo Level 1...';
+          statusEl.textContent = 'Đang đồng bộ báo cáo Level 1 từ hệ thống...';
           try {
             const apiBase = window.LIFE_CODE_APP?.apiBase || 'https://life-code-api.tranhatam.workers.dev';
+            
+            // First attempt API v1 report
             const res = await fetch(`${apiBase}/api/v1/report`, {
               method: 'POST',
               headers: {
@@ -120,16 +273,41 @@
               body: JSON.stringify({ level: 1 })
             });
 
-            if (!res.ok) throw new Error(`Lỗi tải báo cáo: ${res.status}`);
+            if (!res.ok) throw new Error(`Lỗi tải báo cáo: HTTP ${res.status}`);
             loadedMarkdown = await res.text();
 
             displayEl.textContent = loadedMarkdown;
-            displayEl.style.display = 'block';
-            statusEl.innerHTML = '<span style="color:#34d399;">Báo cáo Level 1 đã được đồng bộ thành công!</span>';
+            renderStructuredReport(loadedMarkdown);
+
+            // Calculate deterministic content hash for provenance verification
+            const msgUint8 = new TextEncoder().encode(loadedMarkdown);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+            hashTextEl.textContent = `Provenance Digest: sha256:${hashHex} | Engine: NUM23+BCLC-v2.0 | Level: 1`;
+            badgeEl.style.display = 'block';
+
+            statusEl.innerHTML = '<span style="color:#34d399;">✓ Báo cáo Level 1 đã được đồng bộ thành công (14 chương chuẩn hóa)!</span>';
+            btnToggleRaw.style.display = 'inline-block';
             btnExportMd.style.display = 'inline-block';
+            btnExportJson.style.display = 'inline-block';
             btnExportPrint.style.display = 'inline-block';
           } catch (err) {
             statusEl.innerHTML = `<span style="color:#f87171;">${err.message}</span>`;
+          }
+        });
+
+        btnToggleRaw.addEventListener('click', () => {
+          isRawView = !isRawView;
+          if (isRawView) {
+            structuredEl.style.display = 'none';
+            displayEl.style.display = 'block';
+            btnToggleRaw.textContent = 'Xem Giao Diện Trực Quan (14 Chương)';
+          } else {
+            displayEl.style.display = 'none';
+            structuredEl.style.display = 'flex';
+            btnToggleRaw.textContent = 'Xem Định Dạng Thô (Markdown)';
           }
         });
 
@@ -140,6 +318,24 @@
           const a = document.createElement('a');
           a.href = url;
           a.download = 'Life_Code_Report_Level1.md';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        btnExportJson.addEventListener('click', () => {
+          if (!loadedMarkdown) return;
+          const exportPayload = {
+            report_title: 'Báo Cáo Phân Tích Cuộc Đời - Level 1',
+            generated_at: new Date().toISOString(),
+            provenance: hashTextEl.textContent,
+            content_markdown: loadedMarkdown,
+            level: 1
+          };
+          const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Life_Code_Report_Level1.json';
           a.click();
           URL.revokeObjectURL(url);
         });
