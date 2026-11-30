@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-11-30T19:21:34.404Z",
+  "openapi_source": "/Users/tranhatam/Documents/Devnewproject/Life-Code-OS/docs/upgrade/2026-10-30-r3/backend/OPENAPI_L1_COMPLETE_SLICE.json",
+  "total": 25,
+  "present": 25,
+  "missing": [],
+  "rows": [
+    {
+      "operation_id": "createSubject",
+      "method": "post",
+      "path": "/subjects",
+      "in_router": true
+    },
+    {
+      "operation_id": "subjects",
+      "method": "get",
+      "path": "/subjects",
+      "in_router": true
+    },
+    {
+      "operation_id": "newProfileVersion",
+      "method": "post",
+      "path": "/subjects/{subjectId}/profile-versions",
+      "in_router": true
+    },
+    {
+      "operation_id": "profileVersion",
+      "method": "get",
+      "path": "/subjects/{subjectId}/profile-versions/{versionId}",
+      "in_router": true
+    },
+    {
+      "operation_id": "newHypothesis",
+      "method": "post",
+      "path": "/subjects/{subjectId}/hypotheses",
+      "in_router": true
+    },
+    {
+      "operation_id": "listHypotheses",
+      "method": "get",
+      "path": "/subjects/{subjectId}/hypotheses",
+      "in_router": true
+    },
+    {
+      "operation_id": "createPlan",
+      "method": "post",
+      "path": "/subjects/{subjectId}/plans",
+      "in_router": true
+    },
+    {
+      "operation_id": "checkin",
+      "method": "post",
+      "path": "/actions/{actionId}/check-ins",
+      "in_router": true
+    },
+    {
+      "operation_id": "analyze",
+      "method": "post",
+      "path": "/analysis-runs",
+      "in_router": true
+    },
+    {
+      "operation_id": "analysisStatus",
+      "method": "get",
+      "path": "/analysis-runs/{runId}",
+      "in_router": true
+    },
+    {
+      "operation_id": "analysisResults",
+      "method": "get",
+      "path": "/analysis-runs/{runId}/results",
+      "in_router": true
+    },
+    {
+      "operation_id": "createReport",
+      "method": "post",
+      "path": "/reports",
+      "in_router": true
+    },
+    {
+      "operation_id": "report",
+      "method": "get",
+      "path": "/reports/{reportId}",
+      "in_router": true
+    },
+    {
+      "operation_id": "reportDiff",
+      "method": "get",
+      "path": "/reports/{reportId}/diff/{previousId}",
+      "in_router": true
+    },
+    {
+      "operation_id": "health",
+      "method": "get",
+      "path": "/health",
+      "in_router": true
+    },
+    {
+      "operation_id": "login",
+      "method": "get",
+      "path": "/auth/login",
+      "in_router": true
+    },
+    {
+      "operation_id": "authCallback",
+      "method": "get",
+      "path": "/auth/callback",
+      "in_router": true
+    },
+    {
+      "operation_id": "logout",
+      "method": "post",
+      "path": "/auth/logout",
+      "in_router": true
+    },
+    {
+      "operation_id": "methods",
+      "method": "get",
+      "path": "/methods",
+      "in_router": true
+    },
+    {
+      "operation_id": "consents",
+      "method": "get",
+      "path": "/subjects/{subjectId}/consents",
+      "in_router": true
+    },
+    {
+      "operation_id": "consentDecision",
+      "method": "post",
+      "path": "/subjects/{subjectId}/consents",
+      "in_router": true
+    },
+    {
+      "operation_id": "revokeGrant",
+      "method": "delete",
+      "path": "/grants/{grantId}",
+      "in_router": true
+    },
+    {
+      "operation_id": "cancelAnalysis",
+      "method": "post",
+      "path": "/analysis-runs/{runId}/cancel",
+      "in_router": true
+    },
+    {
+      "operation_id": "deleteSubject",
+      "method": "post",
+      "path": "/subjects/{subjectId}/deletion-jobs",
+      "in_router": true
+    },
+    {
+      "operation_id": "deletionStatus",
+      "method": "get",
+      "path": "/deletion-jobs/{jobId}",
+      "in_router": true
+    }
+  ]
+}

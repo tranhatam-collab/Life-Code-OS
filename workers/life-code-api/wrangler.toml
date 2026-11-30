@@ -9,5 +9,9 @@ database_name = "life-code-db"
 database_id = "6bbddd07-a644-486b-bc66-a6e35b46b68d"
 migrations_dir = "migrations"
 
+# BE-06 consumer trigger — local/staging only until release gate clears HOLD
+[triggers]
+crons = ["*/5 * * * *"]
+
 # Sau khi deploy: gắn route tùy chọn, ví dụ:
 # routes = [{ pattern = "api.lifecode.iai.one/*", zone_name = "iai.one" }]

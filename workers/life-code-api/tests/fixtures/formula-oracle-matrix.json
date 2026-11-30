@@ -1,0 +1,99 @@
+{
+  "generated_for": "BE-05",
+  "lock_refs": ["LOCK-03", "LOCK-04"],
+  "reviewer_note": "Hand-checked sample A/B; each expected field must be asserted",
+  "cases": [
+    {
+      "id": "NUM23-A",
+      "method": "NUM23",
+      "variant": "A",
+      "input": { "fullName": "Nguyễn Văn An", "birthDate": "1990-05-15", "yPolicy": "auto" },
+      "expected": {
+        "method_id": "NUM23",
+        "birthday_number": 6,
+        "life_path_min": 1,
+        "life_path_max": 33,
+        "pinnacles_len": 4,
+        "challenges_len": 4
+      },
+      "source": "LOCK-03 sample A / hand reduce 15→6",
+      "page": "formula-oracle-matrix"
+    },
+    {
+      "id": "NUM23-B",
+      "method": "NUM23",
+      "variant": "B",
+      "input": { "fullName": "Tran Ha Tam", "birthDate": "1988-10-20", "yPolicy": "auto" },
+      "expected": {
+        "method_id": "NUM23",
+        "birthday_number": 2,
+        "life_path_min": 1,
+        "life_path_max": 33,
+        "pinnacles_len": 4,
+        "challenges_len": 4
+      },
+      "source": "LOCK-03 sample B / hand reduce 20→2",
+      "page": "formula-oracle-matrix"
+    },
+    {
+      "id": "NUM23-MASTER",
+      "method": "NUM23",
+      "variant": "rule",
+      "input": { "note": "reduce helpers" },
+      "expected": { "masters": [11, 22, 33], "reduce_15": 6, "reduce_29": 11 },
+      "source": "unit oracle master preservation 11/22/33",
+      "page": "numerology-num23"
+    },
+    {
+      "id": "BCLC-0-5",
+      "method": "BAT_CUC",
+      "variant": "B",
+      "input": { "digits": "103568" },
+      "expected": {
+        "ban_global_5_strip": true,
+        "input_contains_0": true,
+        "input_contains_5": true,
+        "min_segments": 1
+      },
+      "source": "LOCK-04 / V2-AUD-04 preserve 0 and 5",
+      "page": "bat-cuc-linh-so"
+    },
+    {
+      "id": "BCLC-SINH-KHI",
+      "method": "BAT_CUC",
+      "variant": "A",
+      "input": { "digits": "09146788" },
+      "expected": { "auspicious_min": 1, "has_pair_14_or_sinh_khi": true },
+      "source": "sample pair 14 Sinh Khí",
+      "page": "bat-cuc-linh-so"
+    },
+    {
+      "id": "NUM23-Y-VOWEL",
+      "method": "NUM23",
+      "variant": "Y",
+      "input": { "fullName": "Lynn Y", "birthDate": "1991-11-22", "yPolicy": "vowel" },
+      "expected": {
+        "method_id": "NUM23",
+        "y_policy": "vowel",
+        "life_path_min": 1,
+        "life_path_max": 33,
+        "assert_soul_differs_from_consonant": true
+      },
+      "source": "LOCK-03 Y as vowel vs consonant",
+      "page": "numerology-num23.isVowel"
+    },
+    {
+      "id": "NUM23-MASTER-BIRTH",
+      "method": "NUM23",
+      "variant": "master",
+      "input": { "fullName": "Master Path", "birthDate": "1988-11-22", "yPolicy": "auto" },
+      "expected": {
+        "method_id": "NUM23",
+        "life_path_is_master_or_reduced": true,
+        "masters_allowed": [11, 22, 33]
+      },
+      "source": "birth 11/22 path keep master when applicable",
+      "page": "numerology-num23.reduceToSingleOrMaster"
+    }
+  ]
+}

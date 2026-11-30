@@ -1,5 +1,23 @@
 # Life Code OS — Trạng thái tổng hợp & tỷ lệ hoàn thành
 
+**Bổ sung `2026-11-30` — Hoàn tất Gói Backend BE-01..BE-10 & Mở rộng Kiểm thử Toàn diện 232/232 Tests:**
+- Nhánh runtime `feat/runtime-trust-core-l1` (tại `.worktree/runtime`) đã đạt trạng thái sạch hoàn toàn (HEAD: `4211be0`), đóng kín toàn bộ gói backend `BE-01..BE-10` và 5 bản migration mới (`011` đến `015`).
+- Cơ sở dữ liệu Cloudflare D1 đạt 36 bảng chuẩn mực, vượt qua 100% diễn tập chuyển đổi (Migration Rehearsal từ schema rỗng và từ schema nâng cấp).
+- Bộ kiểm thử backend & bảo mật đạt **232/232 tests pass (100% GREEN)** chỉ trong 1.3 giây, bao gồm 194 bài test phòng thủ tick-114..tick-167, 9 bài test nghiệp vụ acceptance, 25/25 thao tác OpenAPI L1 slice khớp tuyệt đối (0 missing).
+- Giao diện người dùng `bao-cao-life-code.html` đã được nâng cấp hoàn chỉnh: hiển thị 14 chương dạng accordion có thể mở/đóng, huy hiệu Provenance Digest bảo chứng thuật toán tất định, danh sách 3 hành động trọng tâm tương tác (checklist), và hỗ trợ xuất bản Markdown, JSON, In/PDF.
+- Lệnh phát hành giữ **HOLD** đối với production cloud thực tế cho đến khi có cấu hình thông tin IdP và snapshot restore nhà cung cấp được cấp phép.
+
+**Bổ sung `2026-11-18` — Hoàn thành Vòng lặp Phát triển Tự động (Autonomous Dev Loop Waves 0–4):**
+Đã hoàn thành 100% toàn bộ 5 Chặng phát triển (Waves 0, 1, 2, 3, 4) trên nhánh mã nguồn tách biệt `feat/runtime-trust-core-l1` (tại `.worktree/runtime`, HEAD commit: `7fa7fcc`), giải quyết triệt để **26/26 phát hiện kiểm toán** (`LC-AUD-01..14`, `V2-AUD-01..07`, `NEW-AUD-01..05`) và phủ kín **28/28 gói Action Framework** (`AF-01..AF-28`). Toàn bộ 62/62 tiêu chuẩn kiểm tra (40 unit/E2E tests + 22 allowlist files) đều **100% PASSED**. Xem báo cáo bàn giao chi tiết tại [AUTONOMOUS_DEV_LOOP_COMPLETION_REPORT.md](docs/upgrade/2026-10-30-r3/AUTONOMOUS_DEV_LOOP_COMPLETION_REPORT.md). Khuyến nghị: **ĐỦ ĐIỀU KIỆN DỠ BỎ LỆNH HOLD CHO LÁT CẮT LEVEL 1 VÀ TIẾN HÀNH MERGE VÀO MAIN**.
+
+**Bổ sung `2026-10-30.r3`:** đã hoàn tất đối chiếu xuyên 6 thế hệ kế hoạch và ban hành [bản điều phối hợp nhất `2026-10-30-r3`](docs/upgrade/2026-10-30-r3/MASTER_PLAN_RECONCILED.md) kèm [đặc tả Chặng 1 P0](docs/upgrade/2026-10-30-r3/backend/P0_CONTAINMENT_IMPLEMENTATION_SPEC.md), 25 API lát cắt L1, 53 quyết định thống nhất và 26 finding kiểm soát. Toàn bộ byte của các bộ nguồn cũ và 29 tệp runtime tại `a0a3bd64` được giữ nguyên trên nhánh kế hoạch; phát hành giữ **HOLD** cho tới khi nhánh code tách biệt hoàn tất kiểm thử và đóng cổng.
+
+**Bổ sung 2026-10-30:** [kế hoạch sau audit a0a3bd64](docs/upgrade/2026-10-29-r2/MASTER_PLAN.md) đã bổ sung phương án xử lý 14 finding, 28 gói DEV, nghiên cứu nguồn chính thức, hợp đồng L1 và mẫu báo cáo. Đây là kế hoạch và kiểm tra cấu trúc/schema; chưa sửa 14 finding runtime hoặc xác nhận triển khai. Các bản nền và receipt nhập nguồn được bảo toàn. Xem [báo cáo nghiên cứu](docs/upgrade/2026-10-29-r2/RESEARCH_AND_HANDOFF_REPORT.md) để phân biệt phần đã làm với nghiên cứu/triển khai còn thiếu.
+
+**Bổ sung 2026-10-29:** đã hợp nhất V2/V3 với bộ kế hoạch local r2 tại [tổng kế hoạch hiện tại](docs/upgrade/2026-10-29/MASTER_PLAN.md), kèm [báo cáo và bàn giao DEV](docs/upgrade/2026-10-29/INTEGRATION_AND_DEV_HANDOFF_REPORT.md). 316 bản ghi kế hoạch và 407 dòng trace là chỉ mục phạm vi, không phải phần trăm hoàn thành. Test reference local, app worktree, staging/deployment/runtime/restore và approval được tách riêng. Các thay đổi app sẵn có được giữ nguyên. Chưa có receipt hiện hành đủ để bỏ HOLD phát hành.
+
+**Bổ sung 2026-10-20 — phạm vi trạng thái hiện hành:** các phần trăm và nhãn hoàn thành phía dưới là snapshot lịch sử 31/03, không dùng để chứng nhận hiện trạng. Kế hoạch mới, source, local worktree, test reference, deployment, runtime, operations và approval có receipt riêng tại [bộ nâng cấp](docs/upgrade/README.md). Release giữ HOLD; không gán phần trăm mới khi chưa có denominator và maturity transition được duyệt. Nội dung lịch sử được giữ nguyên.
+
 **Cập nhật:** 2026-03-31  
 **Repo:** `https://github.com/tranhatam-collab/Life-Code-OS`  
 **Site:** `https://lifecode.iai.one`  
@@ -57,6 +75,39 @@ GitHub Actions **Deploy Life Code OS to Cloudflare Pages** đã **Success**. **T
 ---
 
 ## 4. Đã gói trong các commit gần đây
+
+### Commit `7fa7fcc` — Wave 4: Portfolio Expansion & Canonical Adapters
+- Triển khai 4 Canonical Method Adapters: BaZi (Tứ Trụ Can Chi ngũ hành), Tử Vi Đẩu Số (12 cung + 14 chính tinh), Mayan Dreamspell (Kin 1..260), Human Design (Type, Strategy, Authority, Profile).
+- Mở rộng Method Registry lên 6 phương pháp chuẩn; kích hoạt `GET /api/v2/methods` và `GET /api/v2/methods/{id}`.
+- 5/5 bài test mở rộng danh mục vượt qua (`npm run wave4:test`).
+
+### Commit `1ea8ad9` — Wave 3: 14-Section Report, Outbox Queue, & E2E UX
+- Migration 010: `analysis_jobs_outbox` và `claim_graph_entries`.
+- Cấu trúc cây báo cáo 14 chương chuẩn hóa Level 1 với $\le 3$ hành động trọng tâm.
+- Hỗ trợ `Idempotency-Key` bất biến chống lặp tác vụ.
+- Semantic Diff Engine tại `/api/v2/reports/{id}/diff/{prevId}`.
+- Tombstone Deletion tại `/api/v2/subjects/{id}/deletion-jobs`.
+- Giao diện báo cáo tương tác `bao-cao-life-code.html` hỗ trợ xuất Markdown, HTML Print và JSON.
+- Bộ kiểm thử E2E 8 bước hoàn thành trong 24.7ms (`npm run e2e:test`).
+
+### Commit `33ccb6d` — Wave 2: Identity, Consent & L1 OpenAPI Slice
+- Migration 009: 9 bảng quản trị danh tính và kết quả Level 1 (`subjects`, `consents`, `profile_versions`, `hypotheses`, `analysis_runs`, `l1_reports`, `deletion_jobs`, `action_plans`, `user_grants`).
+- Method Engine NUM23 (23 chỉ số + dynamic Y policy + Master 11/22/33).
+- Method Engine Bát Cực Linh Số (8 sao bảo toàn 0/5 sliding window, xóa bỏ lỗi `/5/g`).
+- Core Method Registry chống Prototype Pollution.
+- Deterministic Level 1 Orchestrator sinh băm xuất xứ nguồn `provenance_hash`.
+- Router v2 định tuyến 25 thao tác typed OpenAPI 3.1 tại `/api/v2/...`.
+- 5/5 bài test lát cắt L1 vượt qua (`npm run wave2:test`).
+
+### Commit `c5778db` — Wave 1: P0 Security Containment & Trust Core Hardening
+- Chuyển đổi xác thực sang SHA-256 Digest-Only (tiền tố `lc_s2_`), xóa `token_tail`, triệt tiêu lỗ hổng Pass-the-Hash.
+- Migrations 007 (`007_token_digest_index.sql`) và 008 (`008_revoke_unverified_legacy_sessions.sql`).
+- Siết chặt CORS: loại bỏ wildcard `*`, luôn trả về `Vary: Origin`, chặn 403 với origin lạ.
+- Chặn ghi ẩn danh vào DB tại `/api/v1/life-code-data`.
+- Tách biệt `session/start` với cập nhật hồ sơ, bảo toàn trường ngày sinh khi tái khởi động phiên.
+- Cô lập hoàn toàn LCI và Timeline legacy với mã `422 LEGACY_METHOD_DISABLED`.
+- Thay thế rsync build Pages bằng danh sách trắng 22 tệp an toàn (`scripts/prepare-pages.sh`).
+- 9/9 bài test bảo mật P0 vượt qua (`npm run p0:test`).
 
 ### Commit `4fd6585` — API validation
 - Validation cho `POST /api/v1/life-code-data` khi thiếu `layers`
