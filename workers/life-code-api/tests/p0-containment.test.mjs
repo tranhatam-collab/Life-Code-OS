@@ -54,6 +54,11 @@ function createTestDatabase() {
     env: {
       LIFE_CODE_DB: d1Mock,
       ENABLE_EXPERIMENTAL_LEGACY: "false",
+      IDP_MODE: "mock",
+      ALLOW_MOCK_IDP: "1",
+      OPS_TOKEN: "test-ops-token",
+      TEST_DRAIN: "1",
+      ALLOW_USER_TEST_DRAIN: "1",
     },
   };
 }
@@ -286,7 +291,7 @@ test("P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reje
   const noOriginReq = new Request("https://api.local/health", { method: "GET" });
   const noOriginRes = await worker.fetch(noOriginReq, env);
   assert.equal(noOriginRes.headers.get("Access-Control-Allow-Origin"), null, "Never return wildcard * for missing origin");
-  assert.equal(noOriginRes.headers.get("Vary"), "Origin", "Always return Vary: Origin");
+  assert.match(noOriginRes.headers.get("Vary") || "", /\bOrigin\b/, "Always return Vary: Origin");
 
   // 2. GET /health with disallowed origin
   const evilOriginReq = new Request("https://api.local/health", {
@@ -295,7 +300,7 @@ test("P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reje
   });
   const evilOriginRes = await worker.fetch(evilOriginReq, env);
   assert.equal(evilOriginRes.headers.get("Access-Control-Allow-Origin"), null, "Disallowed origin must NOT get ACAO header");
-  assert.equal(evilOriginRes.headers.get("Vary"), "Origin", "Always return Vary: Origin");
+  assert.match(evilOriginRes.headers.get("Vary") || "", /\bOrigin\b/, "Always return Vary: Origin");
 
   // 3. POST mutation with disallowed origin -> 403 ORIGIN_DENIED
   const evilPostReq = new Request("https://api.local/api/v1/session/start", {
@@ -318,7 +323,8 @@ test("P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reje
   });
   const goodOriginRes = await worker.fetch(goodOriginReq, env);
   assert.equal(goodOriginRes.headers.get("Access-Control-Allow-Origin"), "https://lifecode.iai.one");
-  assert.equal(goodOriginRes.headers.get("Vary"), "Origin");
+  assert.match(goodOriginRes.headers.get("Vary") || "", /\bOrigin\b/);
+  assert.match(goodOriginRes.headers.get("Vary") || "", /\bAuthorization\b/);
 });
 
 // ==============================================================================

@@ -17,13 +17,16 @@ export function buildClaimGraph({ num23, batCuc }) {
   const bc = batCuc.summary;
   const claims = [];
 
+  // Deterministic computed components: confidence=1.0 (exact calc), not interpretive 0.7
   claims.push({
     claim_id: "claim-lp",
     source_method: "NUM23",
     component_key: "life_path",
     value: c.life_path,
-    statement: `Đường đời số ${c.life_path} định hình phương hướng phát triển và bài học nhân sinh cốt lõi.`,
+    statement: `NUM23.components.life_path = ${c.life_path}`,
     confidence: 1.0,
+    evidence_ref: "NUM23.components.life_path",
+    interpretive: false,
   });
 
   claims.push({
@@ -31,8 +34,10 @@ export function buildClaimGraph({ num23, batCuc }) {
     source_method: "NUM23",
     component_key: "destiny_expression",
     value: c.destiny_expression,
-    statement: `Chỉ số sứ mệnh ${c.destiny_expression} phản ánh tài năng bẩm sinh và mục tiêu hiện thực hóa.`,
+    statement: `NUM23.components.destiny_expression = ${c.destiny_expression}`,
     confidence: 1.0,
+    evidence_ref: "NUM23.components.destiny_expression",
+    interpretive: false,
   });
 
   claims.push({
@@ -40,8 +45,10 @@ export function buildClaimGraph({ num23, batCuc }) {
     source_method: "NUM23",
     component_key: "soul_urge",
     value: c.soul_urge,
-    statement: `Động lực thỏa mãn nội tâm và khát vọng linh hồn ở rung động ${c.soul_urge}.`,
+    statement: `NUM23.components.soul_urge = ${c.soul_urge}`,
     confidence: 1.0,
+    evidence_ref: "NUM23.components.soul_urge",
+    interpretive: false,
   });
 
   claims.push({
@@ -49,8 +56,10 @@ export function buildClaimGraph({ num23, batCuc }) {
     source_method: "NUM23",
     component_key: "personality",
     value: c.personality,
-    statement: `Phong thái thể hiện ra bên ngoài và ấn tượng giao tiếp mang rung động ${c.personality}.`,
+    statement: `NUM23.components.personality = ${c.personality}`,
     confidence: 1.0,
+    evidence_ref: "NUM23.components.personality",
+    interpretive: false,
   });
 
   claims.push({
@@ -58,8 +67,10 @@ export function buildClaimGraph({ num23, batCuc }) {
     source_method: "BAT_CUC",
     component_key: "energy_balance_ratio",
     value: bc.energy_balance_ratio,
-    statement: `Trường năng lượng dãy số đạt ${Math.round(bc.energy_balance_ratio * 100)}% Cát Tinh.`,
+    statement: `BAT_CUC.summary.energy_balance_ratio = ${bc.energy_balance_ratio}`,
     confidence: 1.0,
+    evidence_ref: "BAT_CUC.summary.energy_balance_ratio",
+    interpretive: false,
   });
 
   return claims;
@@ -101,13 +112,13 @@ export function generate14SectionReportMarkdown({ profile, num23, batCuc, claims
 - **Trưởng Thành (Maturity Number):** **${c.maturity_number}**
 
 ## 2. Năng Lượng Bản Thể & Tâm Hồn (Soul Urge)
-Chỉ số Linh hồn mang năng lượng rung động **${c.soul_urge}**. Đây là nguồn cảm hứng sâu kín thúc đẩy những quyết định trọng đại nhất trong cuộc sống của chủ thể khi đối diện với các ngã rẽ cuộc đời.
+Chỉ số tính được: **${c.soul_urge}** (nguồn: NUM23.components.soul_urge). Không suy diễn tính cách hoặc quyết định ngoài số liệu này.
 
 ## 3. Biểu Đạt & Sứ Mệnh Cuộc Đời (Destiny / Expression)
-Chỉ số Biểu đạt mang rung động **${c.destiny_expression}**, thể hiện phương tiện và năng lực bẩm sinh được trao gửi để thực hiện hóa con đường đời ${c.life_path}.
+Chỉ số tính được: **${c.destiny_expression}** (nguồn: NUM23.components.destiny_expression). Life path liên quan: **${c.life_path}** (nguồn: NUM23.components.life_path).
 
 ## 4. Nhân Cách & Tác Phong Đối Ngoại (Personality)
-Chỉ số Nhân cách đạt rung động **${c.personality}**, phản ánh phong cách đối ngoại, cách tiếp cận đối tác và trường hào quang cảm nhận đầu tiên của người xung quanh.
+Chỉ số tính được: **${c.personality}** (nguồn: NUM23.components.personality).
 
 ## 5. Năng Lực Tiềm Ẩn & Bài Học Nghiệp (Karmic Lessons & Debts)
 - **Nợ Nghiệp:** ${c.karmic_debts.length > 0 ? c.karmic_debts.map((k) => `Số ${k}`).join(", ") : "Không phát hiện nợ nghiệp trọng yếu."}
@@ -147,10 +158,10 @@ Chỉ số Nhân cách đạt rung động **${c.personality}**, phản ánh pho
   - Lục Sát: ${bc.star_distribution.LUC_SAT} | Ngũ Quỷ: ${bc.star_distribution.NGU_QUY}
 
 ## 11. Tương Tác Mối Quan Hệ & Đồng Nhịp Xã Hội
-Dựa trên Chỉ số Thái độ **${c.attitude_number}** và Chỉ số Cân bằng **${c.balance_number}**, phong cách hòa nhập cộng đồng đạt tính ổn định cao khi duy trì sự chủ động và thấu cảm.
+Chỉ số Thái độ tính được: **${c.attitude_number}** (nguồn: NUM23.components.attitude_number). Chỉ số Cân bằng tính được: **${c.balance_number}** (nguồn: NUM23.components.balance_number). Không suy luận ổn định quan hệ ngoài hai số liệu này.
 
-## 12. Dự Báo Cửa Sổ Biến Đổi & Cơ Hội
-Chu kỳ năm cá nhân ${c.cycles.personal_year} mở ra giai đoạn tích lũy và chuyển dịch năng lượng quan trọng trước khi bước vào đỉnh cao tiếp theo.
+## 12. Chu Kỳ Thời Gian Quan Sát (không dự báo chắc chắn)
+Chỉ số năm cá nhân tính được là **${c.cycles.personal_year}** (nguồn: NUM23.cycles.personal_year). Diễn giải cửa sổ cơ hội ngoài số liệu này cần nguồn bổ sung và không được suy ra chắc chắn từ một mình chỉ số.
 
 ## 13. Hành Động Trọng Tâm (Tối đa 3 hành động)
 ${actions.join("\n")}

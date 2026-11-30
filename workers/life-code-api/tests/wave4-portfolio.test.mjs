@@ -57,6 +57,11 @@ function createTestDatabase() {
     env: {
       LIFE_CODE_DB: d1Mock,
       ENABLE_EXPERIMENTAL_LEGACY: "false",
+      IDP_MODE: "mock",
+      ALLOW_MOCK_IDP: "1",
+      OPS_TOKEN: "test-ops-token",
+      TEST_DRAIN: "1",
+      ALLOW_USER_TEST_DRAIN: "1",
     },
   };
 }

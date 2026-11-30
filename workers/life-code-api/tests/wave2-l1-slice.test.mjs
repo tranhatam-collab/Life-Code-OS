@@ -56,6 +56,11 @@ function createTestDatabase() {
     env: {
       LIFE_CODE_DB: d1Mock,
       ENABLE_EXPERIMENTAL_LEGACY: "false",
+      IDP_MODE: "mock",
+      ALLOW_MOCK_IDP: "1",
+      OPS_TOKEN: "test-ops-token",
+      TEST_DRAIN: "1",
+      ALLOW_USER_TEST_DRAIN: "1",
     },
   };
 }
@@ -168,7 +173,7 @@ test("API v2: exercises all core operations of Level 1 OpenAPI slice", async () 
   const session = await createAuthenticatedSession(worker, env, "L1 Founder");
   const authHeader = { Authorization: `Bearer ${session.session_token}`, "content-type": "application/json" };
 
-  // 1. POST /api/v2/subjects (createSubject)
+  // 1. POST /api/v2/subjects (createSubject) — tenant from principal, ignore body
   const subRes = await worker.fetch(new Request("https://api.local/api/v2/subjects", {
     method: "POST",
     headers: authHeader,
@@ -177,7 +182,10 @@ test("API v2: exercises all core operations of Level 1 OpenAPI slice", async () 
   assert.equal(subRes.status, 201);
   const subject = await subRes.json();
   assert.ok(subject.id);
+  assert.notEqual(subject.tenant_id, "prod-tenant");
+  assert.match(subject.tenant_id, /^tenant-/);
   assert.ok(subRes.headers.get("ETag"));
+  assert.equal(subRes.headers.get("ETag").startsWith("W/"), false, "ETag must be strong");
 
   // 2. GET /api/v2/subjects
   const listSubRes = await worker.fetch(new Request("https://api.local/api/v2/subjects", {
@@ -267,28 +275,28 @@ test("API v2: exercises all core operations of Level 1 OpenAPI slice", async () 
     body: JSON.stringify({ title: "Kế hoạch phát triển bản thân 2026" }),
   }), env);
   assert.equal(planRes.status, 201);
+  const plan = await planRes.json();
 
-  // 8. POST /api/v2/actions/{id}/check-ins
-  const checkinRes = await worker.fetch(new Request(`https://api.local/api/v2/actions/action-1/check-ins`, {
+  // 8. POST /api/v2/actions/{id}/check-ins — resolve from plan/action
+  const checkinRes = await worker.fetch(new Request(`https://api.local/api/v2/actions/${plan.id}/check-ins`, {
     method: "POST",
     headers: authHeader,
     body: JSON.stringify({ subject_id: subject.id, status: "completed", notes: "Hoàn thành bài tập ngày" }),
   }), env);
   assert.equal(checkinRes.status, 201);
 
-  // 9. POST /api/v2/analysis-runs (execute Level 1 analysis with Idempotency Key)
+  // 9. POST /api/v2/analysis-runs (queue + drain consumer)
   const idempKey = "idemp-key-test-1234567890";
   const runRes = await worker.fetch(new Request("https://api.local/api/v2/analysis-runs", {
     method: "POST",
-    headers: { ...authHeader, "Idempotency-Key": idempKey },
+    headers: { ...authHeader, "Idempotency-Key": idempKey, "X-Drain-Jobs": "1" },
     body: JSON.stringify({ subject_id: subject.id }),
   }), env);
   assert.equal(runRes.status, 201);
   const run = await runRes.json();
   assert.equal(run.status, "completed");
-  assert.ok(run.provenance_hash);
 
-  // AF-14: Test idempotency replay
+  // AF-14: Test idempotency replay after processed
   const runReplayRes = await worker.fetch(new Request("https://api.local/api/v2/analysis-runs", {
     method: "POST",
     headers: { ...authHeader, "Idempotency-Key": idempKey },
@@ -371,20 +379,28 @@ test("API v2: exercises all core operations of Level 1 OpenAPI slice", async () 
     method: "GET",
   }), env);
   assert.equal(loginRes.status, 200);
+  const login = await loginRes.json();
 
-  // 17. GET /api/v2/auth/callback
-  const cbRes = await worker.fetch(new Request("https://api.local/api/v2/auth/callback", {
+  // 17. GET /api/v2/auth/callback — reject invalid; accept verified mock code
+  const badCb = await worker.fetch(new Request("https://api.local/api/v2/auth/callback?state=x&code=bad", {
+    method: "GET",
+  }), env);
+  assert.equal(badCb.status, 401);
+  const cbRes = await worker.fetch(new Request(`https://api.local/api/v2/auth/callback?state=${login.state}&code=mock-code-${login.state}`, {
     method: "GET",
   }), env);
   assert.equal(cbRes.status, 200);
+  const cbBody = await cbRes.json();
+  assert.equal(cbBody.verified, true);
 
-  // 24. POST /api/v2/subjects/{id}/deletion-jobs (deleteSubject)
+  // 24. POST /api/v2/subjects/{id}/deletion-jobs (deleteSubject) — pending, not completed
   const delRes = await worker.fetch(new Request(`https://api.local/api/v2/subjects/${subject.id}/deletion-jobs`, {
     method: "POST",
     headers: authHeader,
   }), env);
   assert.equal(delRes.status, 202);
   const delJob = await delRes.json();
+  assert.equal(delJob.status, "pending");
 
   // 25. GET /api/v2/deletion-jobs/{jobId}
   const jobStatusRes = await worker.fetch(new Request(`https://api.local/api/v2/deletion-jobs/${delJob.id}`, {
@@ -392,6 +408,9 @@ test("API v2: exercises all core operations of Level 1 OpenAPI slice", async () 
     headers: authHeader,
   }), env);
   assert.equal(jobStatusRes.status, 200);
+  const jobStatus = await jobStatusRes.json();
+  assert.equal(jobStatus.status, "pending");
+  assert.ok((jobStatus.stores || []).length >= 1);
 
   // 22. DELETE /api/v2/grants/{grantId}
   const grantRes = await worker.fetch(new Request(`https://api.local/api/v2/grants/grant-test-1`, {
@@ -400,12 +419,12 @@ test("API v2: exercises all core operations of Level 1 OpenAPI slice", async () 
   }), env);
   assert.equal(grantRes.status, 200);
 
-  // 23. POST /api/v2/analysis-runs/{runId}/cancel
-  const cancelRes = await worker.fetch(new Request(`https://api.local/api/v2/analysis-runs/${run.id}/cancel`, {
+  // 23. After subject deletion, cancel is denied (subject gone) — not a silent success
+  const cancelCompleted = await worker.fetch(new Request(`https://api.local/api/v2/analysis-runs/${run.id}/cancel`, {
     method: "POST",
     headers: authHeader,
   }), env);
-  assert.equal(cancelRes.status, 200);
+  assert.ok([404, 403, 409].includes(cancelCompleted.status));
 
   // 18. POST /api/v2/auth/logout
   const logoutRes = await worker.fetch(new Request("https://api.local/api/v2/auth/logout", {

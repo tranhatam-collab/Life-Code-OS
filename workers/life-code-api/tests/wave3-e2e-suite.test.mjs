@@ -52,6 +52,11 @@ function createTestDatabase() {
     env: {
       LIFE_CODE_DB: d1Mock,
       ENABLE_EXPERIMENTAL_LEGACY: "false",
+      IDP_MODE: "mock",
+      ALLOW_MOCK_IDP: "1",
+      OPS_TOKEN: "test-ops-token",
+      TEST_DRAIN: "1",
+      ALLOW_USER_TEST_DRAIN: "1",
     },
   };
 }
@@ -86,6 +91,8 @@ test("Wave 3 E2E: Full 8-step user journey, 14-section report, claim graph, and 
   }), env);
   assert.equal(subRes.status, 201);
   const subject = await subRes.json();
+  assert.notEqual(subject.tenant_id, "vietnam-enterprise");
+  assert.match(subject.tenant_id, /^tenant-/);
 
   // Step 3: Record Informed Consent
   const consentRes = await worker.fetch(new Request(`https://api.local/api/v2/subjects/${subject.id}/consents`, {
@@ -112,7 +119,7 @@ test("Wave 3 E2E: Full 8-step user journey, 14-section report, claim graph, and 
   // Step 5: Execute Level 1 Analysis Run
   const runRes = await worker.fetch(new Request("https://api.local/api/v2/analysis-runs", {
     method: "POST",
-    headers: { ...authHeader, "Idempotency-Key": "e2e-run-token-12345" },
+    headers: { ...authHeader, "Idempotency-Key": "e2e-run-token-12345", "X-Drain-Jobs": "1" },
     body: JSON.stringify({ subject_id: subject.id, profile_version_id: version1.id }),
   }), env);
   assert.equal(runRes.status, 201);

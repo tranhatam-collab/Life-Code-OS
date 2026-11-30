@@ -34,6 +34,12 @@ export const METHOD_REGISTRY = {
     description: "23-component Pythagorean system covering life path, pinnacles, challenges, and cycles.",
     required_inputs: ["full_name", "birth_date"],
     optional_inputs: ["y_policy", "reference_date"],
+    dependencies: [],
+    test_vectors: [
+      { id: "NUM23-A", input: { full_name: "Nguyễn Văn An", birth_date: "1990-05-15" }, expect: { birthday_number: 6 } },
+      { id: "NUM23-Y", input: { full_name: "Lynn Y", birth_date: "1991-11-22", y_policy: "vowel" }, expect: { y_policy: "vowel" } },
+    ],
+    source_conflicts: [],
     execute(input) {
       checkPrototypePollution(input);
       if (!input.full_name || typeof input.full_name !== "string") {
@@ -58,6 +64,9 @@ export const METHOD_REGISTRY = {
     description: "Canonical 8-star energy evaluation with sliding window and strict 0/5 preservation.",
     required_inputs: ["digits"],
     optional_inputs: ["label"],
+    dependencies: [],
+    test_vectors: [{ id: "BCLC-0-5", input: { digits: "103568" }, expect: { preserve_0_5: true } }],
+    source_conflicts: [],
     execute(input) {
       checkPrototypePollution(input);
       if (!input.digits || typeof input.digits !== "string") {
@@ -145,6 +154,10 @@ export function listAvailableMethods() {
     required_inputs: m.required_inputs,
     optional_inputs: m.optional_inputs,
   }));
+}
+
+export function getMethodRecord(methodId) {
+  return METHOD_REGISTRY[methodId] || null;
 }
 
 export function executeMethod(methodId, input) {
