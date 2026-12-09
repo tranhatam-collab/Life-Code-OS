@@ -19,22 +19,6 @@ async function consentAllowsAnalysis(db, subjectId) {
   return Boolean(await latestAnalysisConsent(db, subjectId));
 }
 
-function begin(db) {
-  if (db.raw?.exec) db.raw.exec("BEGIN IMMEDIATE");
-}
-function commit(db) {
-  if (db.raw?.exec) db.raw.exec("COMMIT");
-}
-function rollback(db) {
-  if (db.raw?.exec) {
-    try {
-      db.raw.exec("ROLLBACK");
-    } catch {
-      /* ignore */
-    }
-  }
-}
-
 /**
  * Claim up to `limit` queued outbox rows with exclusive lease.
  */
@@ -200,39 +184,38 @@ export async function processClaimedOutbox(db, outboxId, { workerId } = {}) {
     consent_purpose: consent2.purpose,
   };
 
-  try {
-    begin(db);
-    const write = await db
+  const completedAt = runResult.executed_at || writeNow;
+  const methodIdsJson = JSON.stringify(runResult.executed_methods || ["NUM23", "BAT_CUC"]);
+  const batchStatements = [
+    // 1. Atomically claim-complete outbox only while lease is owned by this worker AND run is still running
+    db
+      .prepare(
+        `UPDATE analysis_jobs_outbox
+         SET status = 'processed', payload_json = ?, processed_at = ?, lease_owner = NULL, lease_expires_at = NULL
+         WHERE id = ? AND lease_owner = ? AND lease_expires_at >= ? AND status = 'queued'
+           AND EXISTS (SELECT 1 FROM analysis_runs WHERE id = ? AND status = 'running')`
+      )
+      .bind(JSON.stringify(responsePayload), completedAt, row.outbox_id, workerId, writeNow, row.run_id),
+    // 2. Complete analysis_run only if step 1 succeeded in this exact batch
+    db
       .prepare(
         `UPDATE analysis_runs
          SET status = 'completed', results_json = ?, completed_at = ?, method_ids_json = ?
-         WHERE id = ? AND status = 'running'`
+         WHERE id = ? AND status = 'running'
+           AND EXISTS (SELECT 1 FROM analysis_jobs_outbox WHERE id = ? AND status = 'processed' AND processed_at = ?)`
       )
-      .bind(
-        JSON.stringify(runResult),
-        runResult.executed_at || writeNow,
-        JSON.stringify(["NUM23", "BAT_CUC"]),
-        row.run_id
-      )
-      .run();
+      .bind(JSON.stringify(runResult), completedAt, methodIdsJson, row.run_id, row.outbox_id, completedAt),
+  ];
 
-    if (!write?.meta?.changes) {
-      rollback(db);
-      await db
-        .prepare(
-          "UPDATE analysis_jobs_outbox SET status = 'failed', processed_at = ?, lease_owner = NULL, lease_expires_at = NULL WHERE id = ?"
-        )
-        .bind(writeNow, row.outbox_id)
-        .run();
-      return { failed: true, reason: "run_status_race" };
-    }
-
-    if (Array.isArray(runResult.claim_graph)) {
-      for (const cl of runResult.claim_graph) {
-        await db
+  // 3. Insert claim graph entries only if run transitioned to completed in step 2
+  if (Array.isArray(runResult.claim_graph)) {
+    for (const cl of runResult.claim_graph) {
+      batchStatements.push(
+        db
           .prepare(
             `INSERT INTO claim_graph_entries (id, run_id, claim_type, source_method, component_key, statement, confidence, created_at, evidence_ref)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+             SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?
+             WHERE EXISTS (SELECT 1 FROM analysis_runs WHERE id = ? AND status = 'completed' AND completed_at = ?)`
           )
           .bind(
             generateId(),
@@ -243,32 +226,30 @@ export async function processClaimedOutbox(db, outboxId, { workerId } = {}) {
             cl.statement,
             cl.confidence,
             writeNow,
-            cl.evidence_ref || null
+            cl.evidence_ref || null,
+            row.run_id,
+            completedAt
           )
-          .run();
-      }
+      );
     }
+  }
 
-    // Commit outbox only while lease still owned by this worker
-    const outboxWrite = await db
+  const batchResults = await db.batch(batchStatements);
+  const outboxUpdated = batchResults[0]?.meta?.changes || 0;
+  const runUpdated = batchResults[1]?.meta?.changes || 0;
+
+  if (!outboxUpdated) {
+    await failRun(db, row, writeNow, "lease_lost_at_commit");
+    return { failed: true, reason: "lease_lost_at_commit" };
+  }
+  if (!runUpdated) {
+    await db
       .prepare(
-        `UPDATE analysis_jobs_outbox
-         SET status = 'processed', payload_json = ?, processed_at = ?, lease_owner = NULL, lease_expires_at = NULL
-         WHERE id = ? AND lease_owner = ? AND lease_expires_at >= ? AND status = 'queued'`
+        "UPDATE analysis_jobs_outbox SET status = 'failed', processed_at = ?, lease_owner = NULL, lease_expires_at = NULL WHERE id = ?"
       )
-      .bind(JSON.stringify(responsePayload), runResult.executed_at || writeNow, row.outbox_id, workerId, writeNow)
+      .bind(writeNow, row.outbox_id)
       .run();
-
-    if (!outboxWrite?.meta?.changes) {
-      rollback(db);
-      await failRun(db, row, writeNow, "lease_lost_at_commit");
-      return { failed: true, reason: "lease_lost_at_commit" };
-    }
-
-    commit(db);
-  } catch (err) {
-    rollback(db);
-    throw err;
+    return { failed: true, reason: "run_status_race" };
   }
 
   return responsePayload;

@@ -1,65 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DatabaseSync } from "node:sqlite";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import worker from "../src/index.js";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const MIGRATIONS_DIR = path.resolve(__dirname, "../migrations");
-
-function createTestDatabase() {
-  const sqlite = new DatabaseSync(":memory:");
-  const migrationFiles = fs.readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort();
-  for (const f of migrationFiles) {
-    const sql = fs.readFileSync(path.join(MIGRATIONS_DIR, f), "utf8");
-    sqlite.exec(sql);
-  }
-
-  const d1Mock = {
-    raw: sqlite,
-    prepare(sql) {
-      return {
-        _params: [],
-        bind(...params) {
-          this._params = params.map((p) => (p === undefined ? null : p));
-          return this;
-        },
-        async first() {
-          const stmt = sqlite.prepare(sql);
-          const row = stmt.get(...this._params);
-          return row || null;
-        },
-        async all() {
-          const stmt = sqlite.prepare(sql);
-          const results = stmt.all(...this._params);
-          return { results: results || [] };
-        },
-        async run() {
-          const stmt = sqlite.prepare(sql);
-          const res = stmt.run(...this._params);
-          return { success: true, meta: { changes: res.changes } };
-        },
-      };
-    },
-  };
-
-  return {
-    sqlite,
-    d1Mock,
-    env: {
-      LIFE_CODE_DB: d1Mock,
-      ENABLE_EXPERIMENTAL_LEGACY: "false",
-      IDP_MODE: "mock",
-      ALLOW_MOCK_IDP: "1",
-      OPS_TOKEN: "test-ops-token",
-      TEST_DRAIN: "1",
-      ALLOW_USER_TEST_DRAIN: "1",
-    },
-  };
-}
+import { createStrictD1Database as createTestDatabase } from "../src/test-harness.mjs";
 
 test("Wave 3 E2E: Full 8-step user journey, 14-section report, claim graph, and performance SLA", async () => {
   const startTime = Date.now();

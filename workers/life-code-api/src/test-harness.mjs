@@ -120,3 +120,21 @@ export function createLegacyThenUpgradeDatabase() {
 export function createTestDatabase() {
   return createEmptyMigratedDatabase();
 }
+
+/**
+ * Strict Cloudflare D1 simulator WITHOUT `.raw` escape hatch.
+ * Proves all production Worker paths use D1-native `prepare/batch` exclusively.
+ */
+export function createStrictD1Database() {
+  const base = createEmptyMigratedDatabase();
+  const { raw: _omitted, ...strictD1 } = base.d1Mock;
+  return {
+    ...base,
+    mode: "strict_d1_no_raw",
+    d1Mock: strictD1,
+    env: {
+      ...base.env,
+      LIFE_CODE_DB: strictD1,
+    },
+  };
+}

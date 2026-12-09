@@ -38,61 +38,6 @@ function problemResponse(request, status, title, detail, corsHeaders, extraHeade
     "x-dns-prefetch-control": "off",
     "x-robots-tag": "noindex, nofollow",
     "x-release-status": "HOLD",
-    "x-release-gate": "BLOCKED",
-    "x-hold-gate": "ACTIVE",
-    "x-audit-gate": "BLOCKED",
-    "x-inventory-gate": "BLOCKED",
-    "x-be-gate": "BLOCKED",
-    "x-api-gate": "BLOCKED",
-    "x-candidate-gate": "BLOCKED",
-    "x-evidence-gate": "BLOCKED",
-    "x-decision-gate": "BLOCKED",
-    "x-maturity-gate": "BLOCKED",
-    "x-worktree-gate": "BLOCKED",
-    "x-content-gate": "BLOCKED",
-    "x-cost-gate": "BLOCKED",
-    "x-ops-gate": "BLOCKED",
-    "x-domain-gate": "BLOCKED",
-    "x-privacy-gate": "BLOCKED",
-    "x-email-gate": "BLOCKED",
-    "x-secret-gate": "BLOCKED",
-    "x-method-gate": "BLOCKED",
-    "x-migration-gate": "BLOCKED",
-    "x-l1-gate": "BLOCKED",
-    "x-finding-gate": "BLOCKED",
-    "x-ownership-gate": "BLOCKED",
-    "x-gates-gate": "BLOCKED",
-    "x-extended-gate": "BLOCKED",
-    "x-abuse-gate": "BLOCKED",
-    "x-backlog-gate": "BLOCKED",
-    "x-demo-gate": "BLOCKED",
-    "x-af-gate": "BLOCKED",
-    "x-p0-gate": "BLOCKED",
-    "x-openapi-gate": "BLOCKED",
-    "x-signoff-gate": "BLOCKED",
-    "x-release12-gate": "BLOCKED",
-    "x-commerce6-gate": "BLOCKED",
-    "x-reqlink-gate": "BLOCKED",
-    "x-proposal-gate": "BLOCKED",
-    "x-p1-gate": "BLOCKED",
-    "x-method62-gate": "BLOCKED",
-    "x-surface-gate": "BLOCKED",
-    "x-provider-staging": "NOT_CHECKED",
-    "x-provider-gate": "BLOCKED",
-    "x-staging-gate": "BLOCKED",
-    "x-restore-gate": "BLOCKED",
-    "x-idp-gate": "BLOCKED",
-    "x-d1-gate": "BLOCKED",
-    "x-commerce-status": "WAITING_PROVIDER",
-    "x-commerce-gate": "BLOCKED",
-    "x-assignee-gate": "BLOCKED",
-    "x-reviewer-gate": "BLOCKED",
-    "x-founder-gate": "BLOCKED",
-    "x-immutable-gate": "BLOCKED",
-    "x-assignees": "null",
-    "x-reviewers": "null",
-    "x-founder-signoff": "NOT_CHECKED",
-    "x-immutable-candidate": "NOT_CHECKED",
     ...corsHeaders(request),
     ...extraHeaders,
   };
@@ -133,61 +78,6 @@ function jsonV2Response(request, status, data, corsHeaders, extraHeaders = {}) {
       "x-dns-prefetch-control": "off",
       "x-robots-tag": "noindex, nofollow",
       "x-release-status": "HOLD",
-      "x-release-gate": "BLOCKED",
-      "x-hold-gate": "ACTIVE",
-      "x-audit-gate": "BLOCKED",
-      "x-inventory-gate": "BLOCKED",
-      "x-be-gate": "BLOCKED",
-      "x-api-gate": "BLOCKED",
-      "x-candidate-gate": "BLOCKED",
-      "x-evidence-gate": "BLOCKED",
-      "x-decision-gate": "BLOCKED",
-      "x-maturity-gate": "BLOCKED",
-      "x-worktree-gate": "BLOCKED",
-      "x-content-gate": "BLOCKED",
-      "x-cost-gate": "BLOCKED",
-      "x-ops-gate": "BLOCKED",
-      "x-domain-gate": "BLOCKED",
-      "x-privacy-gate": "BLOCKED",
-      "x-email-gate": "BLOCKED",
-      "x-secret-gate": "BLOCKED",
-      "x-method-gate": "BLOCKED",
-      "x-migration-gate": "BLOCKED",
-      "x-l1-gate": "BLOCKED",
-      "x-finding-gate": "BLOCKED",
-      "x-ownership-gate": "BLOCKED",
-      "x-gates-gate": "BLOCKED",
-      "x-extended-gate": "BLOCKED",
-      "x-abuse-gate": "BLOCKED",
-      "x-backlog-gate": "BLOCKED",
-      "x-demo-gate": "BLOCKED",
-      "x-af-gate": "BLOCKED",
-      "x-p0-gate": "BLOCKED",
-      "x-openapi-gate": "BLOCKED",
-      "x-signoff-gate": "BLOCKED",
-      "x-release12-gate": "BLOCKED",
-      "x-commerce6-gate": "BLOCKED",
-      "x-reqlink-gate": "BLOCKED",
-      "x-proposal-gate": "BLOCKED",
-      "x-p1-gate": "BLOCKED",
-      "x-method62-gate": "BLOCKED",
-      "x-surface-gate": "BLOCKED",
-      "x-provider-staging": "NOT_CHECKED",
-      "x-provider-gate": "BLOCKED",
-      "x-staging-gate": "BLOCKED",
-      "x-restore-gate": "BLOCKED",
-      "x-idp-gate": "BLOCKED",
-      "x-d1-gate": "BLOCKED",
-      "x-commerce-status": "WAITING_PROVIDER",
-      "x-commerce-gate": "BLOCKED",
-      "x-assignee-gate": "BLOCKED",
-      "x-reviewer-gate": "BLOCKED",
-      "x-founder-gate": "BLOCKED",
-      "x-immutable-gate": "BLOCKED",
-      "x-assignees": "null",
-      "x-reviewers": "null",
-      "x-founder-signoff": "NOT_CHECKED",
-      "x-immutable-candidate": "NOT_CHECKED",
       ...corsHeaders(request),
       ...extraHeaders,
     },
@@ -1320,69 +1210,42 @@ export async function handleV2Request(request, env, authResult, helpers) {
       const expectedPrior = body.base_version_id || subject.head_version_id || null;
       const baseVersion = expectedPrior;
 
-      // BE-04: single transaction — insert version + conditional head update
-      const raw = db.raw;
-      const runTx = () => {
-        if (raw?.exec) raw.exec("BEGIN IMMEDIATE");
-      };
-      const commitTx = () => {
-        if (raw?.exec) raw.exec("COMMIT");
-      };
-      const rollbackTx = () => {
-        if (raw?.exec) {
-          try {
-            raw.exec("ROLLBACK");
-          } catch {
-            /* ignore */
-          }
-        }
-      };
-
-      try {
-        runTx();
-        await db
-          .prepare(
-            `INSERT INTO profile_versions (id, subject_id, version_num, base_version_id, full_name, birth_date, birth_time, birth_place, timezone, gender, metadata_json, created_at, created_by)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-          )
-          .bind(
-            versionId,
-            subjectId,
-            versionNum,
-            baseVersion,
-            name.value,
-            body.birth_date,
-            birthTime,
-            birthPlace,
-            tz.value,
-            gender.value,
-            metadataJson,
-            now,
-            callerUserId
-          )
-          .run();
-
-        let headUpdate;
-        if (expectedPrior) {
-          headUpdate = await db
+      // BE-04: Cloudflare D1-native atomic CAS via db.batch() — zero dependency on db.raw
+      const updateHeadStmt = expectedPrior
+        ? db
             .prepare(`UPDATE subjects SET head_version_id = ?, updated_at = ? WHERE id = ? AND head_version_id = ?`)
             .bind(versionId, now, subjectId, expectedPrior)
-            .run();
-        } else {
-          headUpdate = await db
+        : db
             .prepare(`UPDATE subjects SET head_version_id = ?, updated_at = ? WHERE id = ? AND head_version_id IS NULL`)
-            .bind(versionId, now, subjectId)
-            .run();
-        }
+            .bind(versionId, now, subjectId);
 
-        if (!headUpdate?.meta?.changes) {
-          rollbackTx();
-          return problemResponse(request, 409, "Conflict", "concurrent head update rejected", corsHeaders);
-        }
-        commitTx();
-      } catch (err) {
-        rollbackTx();
-        throw err;
+      const insertVersionStmt = db
+        .prepare(
+          `INSERT INTO profile_versions (id, subject_id, version_num, base_version_id, full_name, birth_date, birth_time, birth_place, timezone, gender, metadata_json, created_at, created_by)
+           SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+           WHERE EXISTS (SELECT 1 FROM subjects WHERE id = ? AND head_version_id = ?)`
+        )
+        .bind(
+          versionId,
+          subjectId,
+          versionNum,
+          baseVersion,
+          name.value,
+          body.birth_date,
+          birthTime,
+          birthPlace,
+          tz.value,
+          gender.value,
+          metadataJson,
+          now,
+          callerUserId,
+          subjectId,
+          versionId
+        );
+
+      const batchResults = await db.batch([updateHeadStmt, insertVersionStmt]);
+      if (!batchResults[0]?.meta?.changes) {
+        return problemResponse(request, 409, "Conflict", "concurrent head update rejected", corsHeaders);
       }
 
       const createdVersion = {
@@ -2529,61 +2392,6 @@ export async function handleV2Request(request, env, authResult, helpers) {
       "x-dns-prefetch-control": "off",
       "x-robots-tag": "noindex, nofollow",
       "x-release-status": "HOLD",
-      "x-release-gate": "BLOCKED",
-      "x-hold-gate": "ACTIVE",
-      "x-audit-gate": "BLOCKED",
-      "x-inventory-gate": "BLOCKED",
-      "x-be-gate": "BLOCKED",
-      "x-api-gate": "BLOCKED",
-      "x-candidate-gate": "BLOCKED",
-      "x-evidence-gate": "BLOCKED",
-      "x-decision-gate": "BLOCKED",
-      "x-maturity-gate": "BLOCKED",
-      "x-worktree-gate": "BLOCKED",
-      "x-content-gate": "BLOCKED",
-      "x-cost-gate": "BLOCKED",
-      "x-ops-gate": "BLOCKED",
-      "x-domain-gate": "BLOCKED",
-      "x-privacy-gate": "BLOCKED",
-      "x-email-gate": "BLOCKED",
-      "x-secret-gate": "BLOCKED",
-      "x-method-gate": "BLOCKED",
-      "x-migration-gate": "BLOCKED",
-      "x-l1-gate": "BLOCKED",
-      "x-finding-gate": "BLOCKED",
-      "x-ownership-gate": "BLOCKED",
-      "x-gates-gate": "BLOCKED",
-      "x-extended-gate": "BLOCKED",
-      "x-abuse-gate": "BLOCKED",
-      "x-backlog-gate": "BLOCKED",
-      "x-demo-gate": "BLOCKED",
-      "x-af-gate": "BLOCKED",
-      "x-p0-gate": "BLOCKED",
-      "x-openapi-gate": "BLOCKED",
-      "x-signoff-gate": "BLOCKED",
-      "x-release12-gate": "BLOCKED",
-      "x-commerce6-gate": "BLOCKED",
-      "x-reqlink-gate": "BLOCKED",
-      "x-proposal-gate": "BLOCKED",
-      "x-p1-gate": "BLOCKED",
-      "x-method62-gate": "BLOCKED",
-      "x-surface-gate": "BLOCKED",
-      "x-provider-staging": "NOT_CHECKED",
-      "x-provider-gate": "BLOCKED",
-      "x-staging-gate": "BLOCKED",
-      "x-restore-gate": "BLOCKED",
-      "x-idp-gate": "BLOCKED",
-      "x-d1-gate": "BLOCKED",
-      "x-commerce-status": "WAITING_PROVIDER",
-      "x-commerce-gate": "BLOCKED",
-      "x-assignee-gate": "BLOCKED",
-      "x-reviewer-gate": "BLOCKED",
-      "x-founder-gate": "BLOCKED",
-      "x-immutable-gate": "BLOCKED",
-      "x-assignees": "null",
-      "x-reviewers": "null",
-      "x-founder-signoff": "NOT_CHECKED",
-      "x-immutable-candidate": "NOT_CHECKED",
     };
 
     const boundedMarkdown =
