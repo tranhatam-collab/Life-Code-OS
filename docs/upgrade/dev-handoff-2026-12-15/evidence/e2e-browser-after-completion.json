@@ -1,0 +1,164 @@
+{
+  "ok": true,
+  "report": {
+    "baseUrl": "http://127.0.0.1:61778",
+    "engines": {
+      "chrome": {
+        "status": "PASS",
+        "viewports": [
+          {
+            "viewport": "320x700",
+            "imgOk": true,
+            "overflow": 0,
+            "menuChecked": true,
+            "levelSwitchOk": true,
+            "viEnToggleOk": true,
+            "failedRequests": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "390x844",
+            "imgOk": true,
+            "overflow": 0,
+            "menuChecked": true,
+            "levelSwitchOk": true,
+            "viEnToggleOk": true,
+            "failedRequests": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "768x1024",
+            "imgOk": true,
+            "overflow": 0,
+            "menuChecked": true,
+            "levelSwitchOk": true,
+            "viEnToggleOk": true,
+            "failedRequests": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "1440x960",
+            "imgOk": true,
+            "overflow": 0,
+            "menuChecked": false,
+            "levelSwitchOk": true,
+            "viEnToggleOk": true,
+            "failedRequests": 0,
+            "errors": 0
+          }
+        ],
+        "e2e_api_v2_flow": {
+          "apiCallsCount": 18,
+          "allRealSecurityHeaders": true,
+          "zeroPhantomGateHeaders": true,
+          "chaptersA": 14,
+          "methodCardsA": 6,
+          "timelineCellsA": 12,
+          "profileA_vs_B_distinct": true,
+          "semanticDiffOk": true,
+          "userCanDisagreeOk": true,
+          "revokeAndDeleteClearedState": true,
+          "errors": 0
+        },
+        "report_viewports": [
+          {
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "viewport": "1440x960",
+            "overflow": 0
+          }
+        ]
+      },
+      "webkit": {
+        "status": "PASS",
+        "viewports": [
+          {
+            "viewport": "320x700",
+            "imgOk": true,
+            "overflow": 0,
+            "menuChecked": true,
+            "levelSwitchOk": true,
+            "viEnToggleOk": true,
+            "failedRequests": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "390x844",
+            "imgOk": true,
+            "overflow": 0,
+            "menuChecked": true,
+            "levelSwitchOk": true,
+            "viEnToggleOk": true,
+            "failedRequests": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "768x1024",
+            "imgOk": true,
+            "overflow": 0,
+            "menuChecked": true,
+            "levelSwitchOk": true,
+            "viEnToggleOk": true,
+            "failedRequests": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "1440x960",
+            "imgOk": true,
+            "overflow": 0,
+            "menuChecked": false,
+            "levelSwitchOk": true,
+            "viEnToggleOk": true,
+            "failedRequests": 0,
+            "errors": 0
+          }
+        ],
+        "e2e_api_v2_flow": {
+          "apiCallsCount": 18,
+          "allRealSecurityHeaders": true,
+          "zeroPhantomGateHeaders": true,
+          "chaptersA": 14,
+          "methodCardsA": 6,
+          "timelineCellsA": 12,
+          "profileA_vs_B_distinct": true,
+          "semanticDiffOk": true,
+          "userCanDisagreeOk": true,
+          "revokeAndDeleteClearedState": true,
+          "errors": 0
+        },
+        "report_viewports": [
+          {
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "viewport": "1440x960",
+            "overflow": 0
+          }
+        ]
+      },
+      "firefox": {
+        "status": "NOT_CHECKED",
+        "reason": "page.evaluate: Execution context was destroyed, most likely because of a navigation."
+      }
+    }
+  }
+}

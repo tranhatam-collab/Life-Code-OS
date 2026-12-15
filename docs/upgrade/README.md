@@ -1,5 +1,7 @@
 # Life Code OS Bộ kế hoạch nâng cấp
 
+**Bàn giao hiện hành ngày 15/12/2026.** [Kiểm duyệt và kế hoạch hai đội](dev-handoff-2026-12-15/README.md) · [Team 1](dev-handoff-2026-12-15/TEAM_1_BACKEND_METHODS.md) · [Team 2](dev-handoff-2026-12-15/TEAM_2_PRODUCT_UI.md) · [Ma trận công việc](dev-handoff-2026-12-15/DELIVERY_MATRIX.json) · [Hoàn thiện & tái kiểm định](dev-handoff-2026-12-15/COMPLETION_AND_VERIFICATION_2026-12-15.md) · [Hợp đồng Universe.iai.one](dev-handoff-2026-12-15/UNIVERSE_FEDERATION_CONTRACT_V1.md). Trạng thái phát hành HOLD.
+
 **Điều phối backend sau kiểm tra độc lập ngày 27/11/2026.** [Kết luận và giao việc](backend-dev-2026-11-27/INDEPENDENT_AUDIT_AND_ASSIGNMENT.md) · [Board theo dõi BE-01…BE-10 và 99 API](backend-dev-2026-11-27/INDEPENDENT_COMPLETION_BOARD.json). Trạng thái phát hành HOLD.
 
 **Giao việc backend ngày 27/11/2026.** Mở [kế hoạch nhận việc và nghiệm thu](BACKEND_DEV_HANDOFF_2026-11-27.md), [ma trận 99 API](backend-dev-2026-11-27/API_ASSIGNMENT.json), [audit verdict](backend-dev-2026-11-27/AUDIT_VERDICT_2026-11-27.md) và [dev-loop](backend-dev-2026-11-27/DEV_LOOP_PLAN.md). Chặng đầu tập trung khép Level 1 trên nhánh runtime hiện có. Release vẫn HOLD.
