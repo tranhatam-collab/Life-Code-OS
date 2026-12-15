@@ -1,6 +1,14 @@
-// BE-10 extended API handlers (Waves A–D). Commerce returns WAITING_PROVIDER.
+// BE-10 extended API handlers (Waves A–D) + Unified Synthesis & Universe.iai.one Federation
 import { listAvailableMethods, executeMethod, getMethodRecord } from "./methods/method-registry.mjs";
-import { assertSubjectAccess, requireOpsCredential } from "./policy.mjs";
+import { assertSubjectAccess, requireOpsCredential, latestAnalysisConsent } from "./policy.mjs";
+import { synthesizeFullLifeCode, computeMultiSubjectSynastry } from "./synthesis/life-code-synthesizer.mjs";
+import {
+  buildUniverseBlueprint,
+  buildUniverseCycleVector,
+  buildCloudEvent,
+  MCP_TOOLS_CATALOG,
+  dispatchMcpTool,
+} from "./federation/universe-bridge.mjs";
 
 function problem(request, status, title, detail, corsHeaders, extraHeaders = {}) {
   return new Response(
@@ -2726,6 +2734,191 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
         },
         corsHeaders
       );
+    }
+  }
+
+  // ============================================================================
+  // Unified Life Code Synthesis, Real Timeline 0–99, Synastry & Universe.iai.one Federation
+  // ============================================================================
+  if (method === "POST" && path === "/synthesis/full") {
+    let body;
+    try {
+      body = await readJsonBody(request);
+    } catch (e) {
+      return problem(request, e?.status || 400, "Bad Request", jsonBodyErrorDetail(e, "invalid JSON"), corsHeaders);
+    }
+    const fn = body.full_name || body.fullName;
+    const bd = body.birth_date || body.birthDate;
+    const errMsg = requireNameDate(fn, bd);
+    if (errMsg) return problem(request, 400, "Bad Request", errMsg, corsHeaders);
+    try {
+      const synthesis = await synthesizeFullLifeCode({
+        fullName: fn.trim(),
+        birthDate: bd,
+        birthTime: body.birth_time ?? null,
+        timezone: typeof body.timezone === "string" ? body.timezone : "Asia/Ho_Chi_Minh",
+        latitude: Number.isFinite(body.latitude) ? body.latitude : 21.0285,
+        longitude: Number.isFinite(body.longitude) ? body.longitude : 105.8542,
+        coordsProvided: Number.isFinite(body.latitude) && Number.isFinite(body.longitude),
+        gender: typeof body.gender === "string" ? body.gender : "male",
+        digits: typeof body.digits === "string" ? body.digits : null,
+        yPolicy: typeof body.y_policy === "string" ? body.y_policy : "auto",
+        lifePathVariant: typeof body.life_path_variant === "string" ? body.life_path_variant : "all_digits",
+        ipipResponses: body.ipip_responses && typeof body.ipip_responses === "object" ? body.ipip_responses : null,
+        resonanceScores: body.resonance_scores && typeof body.resonance_scores === "object" ? body.resonance_scores : null,
+        pastEvents: Array.isArray(body.past_events) ? body.past_events.slice(0, 30) : [],
+      });
+      return json(request, 200, synthesis, corsHeaders);
+    } catch (e) {
+      return problem(request, 400, "Bad Request", e?.message || "synthesis failed", corsHeaders);
+    }
+  }
+
+  if (method === "POST" && path === "/timeline/0-99") {
+    let body;
+    try {
+      body = await readJsonBody(request);
+    } catch (e) {
+      return problem(request, e?.status || 400, "Bad Request", jsonBodyErrorDetail(e, "invalid JSON"), corsHeaders);
+    }
+    const fn = body.full_name || body.fullName || "Subject";
+    const bd = body.birth_date || body.birthDate;
+    const errMsg = requireNameDate(fn, bd);
+    if (errMsg) return problem(request, 400, "Bad Request", errMsg, corsHeaders);
+    try {
+      const synthesis = await synthesizeFullLifeCode({
+        fullName: fn.trim(),
+        birthDate: bd,
+        birthTime: body.birth_time ?? null,
+        timezone: typeof body.timezone === "string" ? body.timezone : "Asia/Ho_Chi_Minh",
+        gender: typeof body.gender === "string" ? body.gender : "male",
+        pastEvents: Array.isArray(body.past_events) ? body.past_events.slice(0, 30) : [],
+      });
+      return json(
+        request,
+        200,
+        {
+          provenance_hash: synthesis.provenance_hash,
+          timeline_0_99: synthesis.timeline_0_99,
+          event_calibration: synthesis.event_calibration,
+        },
+        corsHeaders
+      );
+    } catch (e) {
+      return problem(request, 400, "Bad Request", e?.message || "timeline computation failed", corsHeaders);
+    }
+  }
+
+  if (method === "POST" && path === "/synastry/compare") {
+    let body;
+    try {
+      body = await readJsonBody(request);
+    } catch (e) {
+      return problem(request, e?.status || 400, "Bad Request", jsonBodyErrorDetail(e, "invalid JSON"), corsHeaders);
+    }
+    if (!body.subject_a || !body.subject_b) {
+      return problem(request, 400, "Bad Request", "subject_a and subject_b are required", corsHeaders);
+    }
+    try {
+      const synastry = await computeMultiSubjectSynastry({
+        subjectA: {
+          fullName: body.subject_a.full_name || body.subject_a.fullName,
+          birthDate: body.subject_a.birth_date || body.subject_a.birthDate,
+          birthTime: body.subject_a.birth_time ?? null,
+          gender: body.subject_a.gender || "male",
+        },
+        subjectB: {
+          fullName: body.subject_b.full_name || body.subject_b.fullName,
+          birthDate: body.subject_b.birth_date || body.subject_b.birthDate,
+          birthTime: body.subject_b.birth_time ?? null,
+          gender: body.subject_b.gender || "female",
+        },
+      });
+      return json(request, 200, synastry, corsHeaders);
+    } catch (e) {
+      return problem(request, 400, "Bad Request", e?.message || "synastry failed", corsHeaders);
+    }
+  }
+
+  // Universe.iai.one Federation — Consent-gated Blueprint & CycleVector endpoints
+  const uniBp = path.match(/^\/universe\/blueprint\/([^/]+)$/);
+  if (method === "GET" && uniBp) {
+    const subjectId = uniBp[1];
+    if (!isPathId(subjectId)) return problem(request, 400, "Bad Request", "subject_id invalid", corsHeaders);
+    const acc = await assertSubjectAccess(db, { callerUserId, subjectId, resource: "subject", action: "read" });
+    if (!acc.ok) return problem(request, acc.status, acc.title, acc.detail, corsHeaders);
+    const consent = await latestAnalysisConsent(db, subjectId);
+    if (!consent) return problem(request, 403, "Consent Required", "Active analysis consent is required for Universe blueprint", corsHeaders);
+    const pv = await db
+      .prepare("SELECT * FROM profile_versions WHERE subject_id = ? ORDER BY version_num DESC LIMIT 1")
+      .bind(subjectId)
+      .first();
+    if (!pv) return problem(request, 404, "Profile Missing", "Subject has no profile version", corsHeaders);
+    const fed = await db.prepare("SELECT iai_account_id FROM iai_federated_identities WHERE local_user_id = ? AND revoked_at IS NULL LIMIT 1").bind(callerUserId).first();
+    const synthesis = await synthesizeFullLifeCode({
+      fullName: pv.full_name,
+      birthDate: pv.birth_date,
+      birthTime: pv.birth_time ?? null,
+      timezone: pv.timezone || "Asia/Ho_Chi_Minh",
+      gender: pv.gender || "male",
+    });
+    const blueprint = buildUniverseBlueprint({ subjectId, iaiAccountId: fed?.iai_account_id || null, synthesis });
+    const ev = buildCloudEvent({ type: "one.iai.lifecode.blueprint.exported", subjectId, data: { provenance_hash: synthesis.provenance_hash } });
+    return json(request, 200, { blueprint, cloud_event: ev }, corsHeaders);
+  }
+
+  const uniCv = path.match(/^\/universe\/cycle-vector\/([^/]+)$/);
+  if (method === "GET" && uniCv) {
+    const subjectId = uniCv[1];
+    if (!isPathId(subjectId)) return problem(request, 400, "Bad Request", "subject_id invalid", corsHeaders);
+    const acc = await assertSubjectAccess(db, { callerUserId, subjectId, resource: "subject", action: "read" });
+    if (!acc.ok) return problem(request, acc.status, acc.title, acc.detail, corsHeaders);
+    const consent = await latestAnalysisConsent(db, subjectId);
+    if (!consent) return problem(request, 403, "Consent Required", "Active analysis consent is required for Universe cycle vector", corsHeaders);
+    const pv = await db
+      .prepare("SELECT * FROM profile_versions WHERE subject_id = ? ORDER BY version_num DESC LIMIT 1")
+      .bind(subjectId)
+      .first();
+    if (!pv) return problem(request, 404, "Profile Missing", "Subject has no profile version", corsHeaders);
+    const urlObj = new URL(request.url);
+    const targetYear = Number(urlObj.searchParams.get("year")) || new Date().getUTCFullYear();
+    const synthesis = await synthesizeFullLifeCode({
+      fullName: pv.full_name,
+      birthDate: pv.birth_date,
+      birthTime: pv.birth_time ?? null,
+      timezone: pv.timezone || "Asia/Ho_Chi_Minh",
+      gender: pv.gender || "male",
+    });
+    const cycleVector = buildUniverseCycleVector({ subjectId, synthesis, targetYear });
+    return json(request, 200, { cycle_vector: cycleVector }, corsHeaders);
+  }
+
+  // Universe.iai.one MCP Tool Server (Deterministic, Consent-Gated)
+  if (method === "GET" && path === "/mcp/tools") {
+    return json(request, 200, { protocol: "mcp-lifecode-v1", tools: MCP_TOOLS_CATALOG }, corsHeaders);
+  }
+
+  if (method === "POST" && path === "/mcp/call") {
+    let body;
+    try {
+      body = await readJsonBody(request);
+    } catch (e) {
+      return problem(request, e?.status || 400, "Bad Request", jsonBodyErrorDetail(e, "invalid JSON"), corsHeaders);
+    }
+    const toolDef = MCP_TOOLS_CATALOG.find((t) => t.name === body.tool);
+    if (!toolDef) return problem(request, 404, "Unknown Tool", `MCP tool "${body.tool}" not registered`, corsHeaders);
+    const args = body.arguments && typeof body.arguments === "object" ? body.arguments : {};
+    if (toolDef.requires_subject_consent && args.subject_id) {
+      const acc = await assertSubjectAccess(db, { callerUserId, subjectId: args.subject_id, resource: "subject", action: "read" });
+      if (!acc.ok) return problem(request, acc.status, acc.title, acc.detail, corsHeaders);
+      const consent = await latestAnalysisConsent(db, args.subject_id);
+      if (!consent) return problem(request, 403, "Consent Required", "Subject consent required before AI tool access", corsHeaders);
+    }
+    try {
+      const result = await dispatchMcpTool({ toolName: toolDef.name, args });
+      return json(request, 200, result, corsHeaders);
+    } catch (e) {
+      return problem(request, 400, "Tool Execution Error", e?.message || "MCP call failed", corsHeaders);
     }
   }
 

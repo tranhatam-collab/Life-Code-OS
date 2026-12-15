@@ -175,6 +175,9 @@ export async function processClaimedOutbox(db, outboxId, { workerId } = {}) {
   const responsePayload = {
     id: row.run_id,
     subject_id: row.subject_id,
+    actor_user_id: payload.actor_user_id || null,
+    tenant_id: payload.tenant_id || null,
+    request_digest: payload.request_digest || null,
     status: "completed",
     provenance_hash: runResult.provenance_hash,
     claims_count: runResult.claim_graph?.length || 0,
@@ -187,15 +190,34 @@ export async function processClaimedOutbox(db, outboxId, { workerId } = {}) {
   const completedAt = runResult.executed_at || writeNow;
   const methodIdsJson = JSON.stringify(runResult.executed_methods || ["NUM23", "BAT_CUC"]);
   const batchStatements = [
-    // 1. Atomically claim-complete outbox only while lease is owned by this worker AND run is still running
+    // 1. Atomically claim-complete outbox ONLY while:
+    //    (a) lease is still owned & live by this worker,
+    //    (b) analysis_run is still 'running',
+    //    (c) subject is NOT deleted, AND
+    //    (d) active purpose consent is still granted and unrevoked (closes DEC15-03 race condition!)
     db
       .prepare(
         `UPDATE analysis_jobs_outbox
          SET status = 'processed', payload_json = ?, processed_at = ?, lease_owner = NULL, lease_expires_at = NULL
          WHERE id = ? AND lease_owner = ? AND lease_expires_at >= ? AND status = 'queued'
-           AND EXISTS (SELECT 1 FROM analysis_runs WHERE id = ? AND status = 'running')`
+           AND EXISTS (SELECT 1 FROM analysis_runs WHERE id = ? AND status = 'running')
+           AND EXISTS (SELECT 1 FROM subjects WHERE id = ? AND status != 'deleted')
+           AND EXISTS (
+             SELECT 1 FROM subject_consents
+             WHERE subject_id = ? AND id = ? AND granted = 1 AND revoked_at IS NULL
+           )`
       )
-      .bind(JSON.stringify(responsePayload), completedAt, row.outbox_id, workerId, writeNow, row.run_id),
+      .bind(
+        JSON.stringify(responsePayload),
+        completedAt,
+        row.outbox_id,
+        workerId,
+        writeNow,
+        row.run_id,
+        row.subject_id,
+        row.subject_id,
+        consent2.id
+      ),
     // 2. Complete analysis_run only if step 1 succeeded in this exact batch
     db
       .prepare(
@@ -224,7 +246,7 @@ export async function processClaimedOutbox(db, outboxId, { workerId } = {}) {
             cl.source_method,
             cl.component_key,
             cl.statement,
-            cl.confidence,
+            Number.isFinite(cl.confidence) ? cl.confidence : 0,
             writeNow,
             cl.evidence_ref || null,
             row.run_id,
@@ -302,6 +324,9 @@ export async function verifySubjectInventoryEmpty(db, subjectId) {
     grants: await countForSubject(db, "SELECT COUNT(*) AS c FROM user_grants WHERE subject_id = ?", subjectId),
     offline_batches: await countForSubject(db, "SELECT COUNT(*) AS c FROM offline_batches WHERE subject_id = ?", subjectId),
     bundles: await countForSubject(db, "SELECT COUNT(*) AS c FROM analysis_bundles WHERE subject_id = ?", subjectId),
+    life_events: await countForSubject(db, "SELECT COUNT(*) AS c FROM life_events_calibration WHERE subject_id = ?", subjectId),
+    psychometrics: await countForSubject(db, "SELECT COUNT(*) AS c FROM psychometric_assessments WHERE subject_id = ?", subjectId),
+    universe_events: await countForSubject(db, "SELECT COUNT(*) AS c FROM universe_federation_events WHERE subject_id = ?", subjectId),
   };
   const residual = Object.values(checks).reduce((a, b) => a + b, 0);
   return { residual, checks };
@@ -321,11 +346,15 @@ export async function purgeStore(db, { jobId, subjectId, storeName }) {
     await db.prepare("DELETE FROM subject_observations WHERE subject_id = ?").bind(subjectId).run();
     await db.prepare("DELETE FROM subject_questionnaire_responses WHERE subject_id = ?").bind(subjectId).run();
     await db.prepare("DELETE FROM offline_batches WHERE subject_id = ?").bind(subjectId).run();
+    await db.prepare("DELETE FROM life_events_calibration WHERE subject_id = ?").bind(subjectId).run();
+    await db.prepare("DELETE FROM psychometric_assessments WHERE subject_id = ?").bind(subjectId).run();
     residual =
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM profile_versions WHERE subject_id = ?", subjectId)) +
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_hypotheses WHERE subject_id = ?", subjectId)) +
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_consents WHERE subject_id = ?", subjectId)) +
-      (await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_observations WHERE subject_id = ?", subjectId));
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_observations WHERE subject_id = ?", subjectId)) +
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM life_events_calibration WHERE subject_id = ?", subjectId)) +
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM psychometric_assessments WHERE subject_id = ?", subjectId));
     actions = ["deleted_primary_subject_tables"];
   } else if (storeName === "outbox") {
     // Set-based purge — avoid materializing unbounded run id lists into memory.
@@ -343,8 +372,11 @@ export async function purgeStore(db, { jobId, subjectId, storeName }) {
       .run();
     await db.prepare("DELETE FROM analysis_runs WHERE subject_id = ?").bind(subjectId).run();
     await db.prepare("DELETE FROM analysis_bundles WHERE subject_id = ?").bind(subjectId).run();
-    residual = await countForSubject(db, "SELECT COUNT(*) AS c FROM analysis_runs WHERE subject_id = ?", subjectId);
-    actions = ["deleted_outbox_runs_claims_locks_bundles"];
+    await db.prepare("DELETE FROM universe_federation_events WHERE subject_id = ?").bind(subjectId).run();
+    residual =
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM analysis_runs WHERE subject_id = ?", subjectId)) +
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM universe_federation_events WHERE subject_id = ?", subjectId));
+    actions = ["deleted_outbox_runs_claims_locks_bundles_universe_events"];
   } else if (storeName === "artifacts" || storeName === "reports") {
     await db
       .prepare("DELETE FROM report_exports WHERE report_id IN (SELECT id FROM l1_reports WHERE subject_id = ?)")

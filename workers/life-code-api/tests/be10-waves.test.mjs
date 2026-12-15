@@ -39,7 +39,7 @@ test("BE-10 Wave A–D: handlers respond; commerce WAITING_PROVIDER", async () =
   const ver = await (
     await worker.fetch(new Request("https://api.local/api/v2/methods/NUM23/versions", { headers: h }), env)
   ).json();
-  assert.equal(ver.versions[0].id, "2026.1.0");
+  assert.equal(ver.versions[0].id, "2026.2.0");
   const cmp = await worker.fetch(
     new Request("https://api.local/api/v2/numbers/compare", {
       method: "POST",

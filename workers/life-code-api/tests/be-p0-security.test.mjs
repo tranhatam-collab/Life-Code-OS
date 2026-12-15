@@ -2417,12 +2417,13 @@ test("P0 hardening: analysis create/replay shapes; check-in status; failed-run e
   assert.equal(Object.prototype.hasOwnProperty.call(created, "tenant_id"), false);
   assert.equal(Object.prototype.hasOwnProperty.call(created, "options"), false);
 
+  // Same Idempotency-Key with SAME canonical payload -> idempotent replay with shaped envelope
   const replay = await (
     await worker.fetch(
       new Request("https://api.local/api/v2/analysis-runs", {
         method: "POST",
         headers: { ...h, "Idempotency-Key": "shape-key-1" },
-        body: JSON.stringify({ subject_id: sub.id }),
+        body: JSON.stringify({ subject_id: sub.id, options: { debug_secret: "x" } }),
       }),
       env
     )
@@ -2432,6 +2433,17 @@ test("P0 hardening: analysis create/replay shapes; check-in status; failed-run e
   assert.equal(Object.prototype.hasOwnProperty.call(replay, "actor_user_id"), false);
   assert.equal(Object.prototype.hasOwnProperty.call(replay, "options"), false);
   assert.equal(Object.prototype.hasOwnProperty.call(replay, "consent_id"), false);
+
+  // Same Idempotency-Key with DIFFERENT payload -> 409 Conflict (DEC15-03)
+  const mismatch = await worker.fetch(
+    new Request("https://api.local/api/v2/analysis-runs", {
+      method: "POST",
+      headers: { ...h, "Idempotency-Key": "shape-key-1" },
+      body: JSON.stringify({ subject_id: sub.id, options: { debug_secret: "DIFFERENT" } }),
+    }),
+    env
+  );
+  assert.equal(mismatch.status, 409);
 
   const planRes = await worker.fetch(
     new Request(`https://api.local/api/v2/subjects/${sub.id}/plans`, {

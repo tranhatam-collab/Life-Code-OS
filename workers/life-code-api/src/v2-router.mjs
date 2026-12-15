@@ -3,6 +3,7 @@
 // ==============================================================================
 
 import { listAvailableMethods } from "./methods/method-registry.mjs";
+import { computeProvenanceHash } from "./orchestrator/level1-orchestrator.mjs";
 import { drainAnalysisOutbox, advanceDeletionJob, restoreSubjectIfAllowed, restoreFromBackupSnapshot } from "./jobs.mjs";
 import {
   isGrantActive,
@@ -1934,6 +1935,13 @@ export async function handleV2Request(request, env, authResult, helpers) {
           clientIdempotencyKey,
         ].join(":")
       : null;
+    const requestDigest = await computeProvenanceHash({
+      subject_id: subject.id,
+      profile_version_id: body.profile_version_id || null,
+      hypothesis_id: body.hypothesis_id || null,
+      options: body.options && typeof body.options === "object" && !Array.isArray(body.options) ? body.options : {},
+    });
+
     if (idempotencyKey) {
       const existing = await db
         .prepare("SELECT payload_json, status FROM analysis_jobs_outbox WHERE idempotency_key = ? LIMIT 1")
@@ -1951,6 +1959,16 @@ export async function handleV2Request(request, env, authResult, helpers) {
         }
         if (parsed.actor_user_id && parsed.actor_user_id !== callerUserId) {
           return problemResponse(request, 403, "Forbidden", "idempotency key bound to another actor", corsHeaders);
+        }
+        // DEC15-03: Same Idempotency-Key reused with DIFFERENT canonical payload MUST fail 409 Conflict
+        if (parsed.request_digest && parsed.request_digest !== requestDigest) {
+          return problemResponse(
+            request,
+            409,
+            "Idempotency Payload Mismatch",
+            "Idempotency-Key was previously used with a different request payload",
+            corsHeaders
+          );
         }
         const status = existing.status === "processed" ? 200 : 202;
         return jsonV2Response(
@@ -2068,6 +2086,7 @@ export async function handleV2Request(request, env, authResult, helpers) {
       ...responsePayload,
       actor_user_id: callerUserId,
       tenant_id: callerTenantId || null,
+      request_digest: requestDigest,
       options: optionsSan.value,
       created_at: now,
     };

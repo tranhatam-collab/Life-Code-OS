@@ -121,12 +121,16 @@ test("Human Design: computes Type, Strategy, Inner Authority and Profile", () =>
 // ==============================================================================
 // 5. Portfolio Method Registry Integration
 // ==============================================================================
-test("Method Registry Portfolio: provides 6 verified canonical methods via API", async () => {
+test("Method Registry Portfolio: provides all 16 verified canonical methods via API", async () => {
   const { env } = createTestDatabase();
   const methods = listAvailableMethods();
-  assert.equal(methods.length, 6, "Registry must register all 6 canonical methods");
+  assert.ok(methods.length >= 16, `Registry must register all 16 canonical methods, got ${methods.length}`);
 
-  const expectedIds = ["NUM23", "BAT_CUC", "BAZI", "ZI_WEI", "MAYAN", "HUMAN_DESIGN"];
+  const expectedIds = [
+    "NUM23", "BAT_CUC", "PSYCHO17", "TAIL80", "NAME_LINGUISTICS", "ICHING",
+    "BAZI", "ZI_WEI", "ASTROLOGY", "JYOTISH", "MAYAN", "HUMAN_DESIGN",
+    "QI_MEN", "FENGSHUI", "SYMBOLIC_REFLECTION", "PSYCHOMETRICS_IPIP",
+  ];
   for (const id of expectedIds) {
     assert.ok(methods.some((m) => m.id === id), `Method ${id} must be in registry`);
   }
@@ -135,5 +139,5 @@ test("Method Registry Portfolio: provides 6 verified canonical methods via API",
   const res = await worker.fetch(new Request("https://api.local/api/v2/methods", { method: "GET" }), env);
   assert.equal(res.status, 200);
   const data = await res.json();
-  assert.equal(data.methods.length, 6);
+  assert.ok(data.methods.length >= 16);
 });

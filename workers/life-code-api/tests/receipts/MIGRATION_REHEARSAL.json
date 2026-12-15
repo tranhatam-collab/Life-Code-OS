@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:22:19.325Z",
+  "generated_at": "2026-12-15T05:02:10.152Z",
   "migrations": [
     "001_create_tables.sql",
     "002_create_sessions.sql",
@@ -15,7 +15,8 @@
     "012_outbox_lease_and_ops.sql",
     "013_be10_extended_resources.sql",
     "014_claim_evidence_ref.sql",
-    "015_report_lifecycle_status.sql"
+    "015_report_lifecycle_status.sql",
+    "016_universe_federation_and_synthesis.sql"
   ],
   "empty_full_migrate": {
     "applied": [
@@ -33,7 +34,8 @@
       "012_outbox_lease_and_ops.sql",
       "013_be10_extended_resources.sql",
       "014_claim_evidence_ref.sql",
-      "015_report_lifecycle_status.sql"
+      "015_report_lifecycle_status.sql",
+      "016_universe_federation_and_synthesis.sql"
     ],
     "tables": [
       "account_audit_logs",
@@ -51,14 +53,17 @@
       "deletion_job_stores",
       "deletion_jobs",
       "deletion_purge_receipts",
+      "iai_federated_identities",
       "l1_reports",
       "legacy_transfers",
       "life_code_results",
+      "life_events_calibration",
       "offline_batches",
       "ops_principals",
       "principal_tenants",
       "privacy_deletion_requests",
       "profile_versions",
+      "psychometric_assessments",
       "rate_limits",
       "report_exports",
       "report_reviews",
@@ -69,6 +74,7 @@
       "subject_questionnaire_responses",
       "subjects",
       "support_tickets",
+      "universe_federation_events",
       "user_grants",
       "user_profiles",
       "user_sessions"
@@ -92,7 +98,8 @@
       "012_outbox_lease_and_ops.sql",
       "013_be10_extended_resources.sql",
       "014_claim_evidence_ref.sql",
-      "015_report_lifecycle_status.sql"
+      "015_report_lifecycle_status.sql",
+      "016_universe_federation_and_synthesis.sql"
     ],
     "tables": [
       "account_audit_logs",
@@ -110,14 +117,17 @@
       "deletion_job_stores",
       "deletion_jobs",
       "deletion_purge_receipts",
+      "iai_federated_identities",
       "l1_reports",
       "legacy_transfers",
       "life_code_results",
+      "life_events_calibration",
       "offline_batches",
       "ops_principals",
       "principal_tenants",
       "privacy_deletion_requests",
       "profile_versions",
+      "psychometric_assessments",
       "rate_limits",
       "report_exports",
       "report_reviews",
@@ -128,6 +138,7 @@
       "subject_questionnaire_responses",
       "subjects",
       "support_tickets",
+      "universe_federation_events",
       "user_grants",
       "user_profiles",
       "user_sessions"
