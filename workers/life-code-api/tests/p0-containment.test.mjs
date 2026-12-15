@@ -351,9 +351,10 @@ test("P0-T07: prepare-pages.sh enforces strict allowlist and excludes all forbid
     assert.equal(fs.existsSync(path.join(distDir, "workers")), false);
     assert.equal(fs.existsSync(path.join(distDir, "scripts")), false);
 
-    // Verify exact count of 22 allowlisted files
+    // Verify exact count of 25 allowlisted files (22 core + armillary.jpg, lc-home.css, lc-v2.js)
     const distFiles = fs.readdirSync(distDir);
-    assert.equal(distFiles.length, 22, `dist/ must contain exactly 22 allowlisted files, found: ${distFiles.length}`);
+    assert.equal(distFiles.length, 25, `dist/ must contain exactly 25 allowlisted files, found: ${distFiles.length}`);
+    assert.ok(distFiles.includes("armillary.jpg") && distFiles.includes("lc-home.css") && distFiles.includes("lc-v2.js"));
   } finally {
     if (fs.existsSync(dummyLeak)) fs.unlinkSync(dummyLeak);
     if (fs.existsSync(dummyEnv)) fs.unlinkSync(dummyEnv);

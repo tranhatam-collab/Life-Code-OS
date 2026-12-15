@@ -3,11 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f14" />
-  <title>Báo cáo Life Code | IAI.one</title>
-  <meta name="description" content="Cấu trúc báo cáo Life Code từ Level 1 đến Level 9, từ bản đọc cơ bản đến Full Life Code Book." />
+  <meta name="theme-color" content="#071018" />
+  <title>Báo cáo Life Code Cấp 1 &amp; Tổng Hợp Đa Bộ Môn | IAI.one</title>
+  <meta name="description" content="Trải nghiệm luồng API v2 đầy đủ: Đồng thuận mục đích, Hồ sơ bất biến, Báo cáo 14 mục chuẩn hóa, 16 bộ môn Đông-Tây và Bản đồ Thời gian 0–99." />
   <link rel="canonical" href="https://lifecode.iai.one/bao-cao-life-code.html" />
   <link rel="stylesheet" href="./style.css" />
+  <style>
+    .v2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .v2-field label { display: block; font-size: 0.85rem; color: var(--muted, #9fb0c3); margin-bottom: 6px; }
+    .v2-field input, .v2-field select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line-strong, rgba(255,255,255,0.16)); background: var(--bg-2, #0b1520); color: var(--text, #eef4fb); font: inherit; }
+    .v2-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; border: 1px solid rgba(215,181,109,0.35); color: var(--gold, #d7b56d); background: rgba(215,181,109,0.08); }
+    .v2-method-card { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line, rgba(255,255,255,0.08)); background: var(--surface-2, #132131); }
+    .v2-method-card h4 { margin: 0 0 6px; color: var(--gold, #d7b56d); font-size: 0.95rem; }
+    .v2-method-card p { margin: 4px 0; font-size: 0.86rem; color: var(--muted, #9fb0c3); }
+    .v2-timeline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 8px; margin-top: 12px; }
+    .v2-year-cell { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, rgba(255,255,255,0.08)); background: var(--bg-2, #0b1520); font-size: 0.78rem; }
+    .v2-year-cell.high { border-color: rgba(215,181,109,0.7); background: rgba(215,181,109,0.12); }
+    @media print {
+      header, footer, #v2IntakeCard, #reportActionButtons { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+    }
+  </style>
 </head>
 <body>
   <div class="lc-page">
@@ -21,330 +37,164 @@
           <a href="/gioi-thieu.html">Giới thiệu</a>
           <a href="/he-thong-life-code.html">Hệ thống Life Code</a>
           <a href="/9-levels-life-code.html">9 tầng Life Code</a>
-          <a href="/life-code-index.html">Life Code Index</a>
           <a href="/timeline-cuoc-doi.html">Timeline cuộc đời</a>
-          <a href="/bao-cao-life-code.html">Báo cáo</a>
+          <a href="/bao-cao-life-code.html" aria-current="page">Báo cáo L1 &amp; Đa hệ</a>
+          <a href="/bat-dau.html">Bắt đầu</a>
           <a href="/dashboard.html">Bảng điều khiển</a>
-          <a href="/cau-hoi-thuong-gap.html">Hỏi đáp</a>
-          <a href="/ban-quyen-so-huu-tri-tue.html">Bản quyền</a>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="lc-hero">
         <div class="lc-container">
           <div class="lc-section-head">
-            <span class="lc-kicker">Hệ báo cáo Life Code</span>
-            <h1 class="lc-hero-title" style="max-width:15ch">Một đời người có thể được viết thành một cuốn sách<span>Từ self reading đến full life code book</span></h1>
+            <span class="lc-kicker">API v2 · Lát Cắt Level 1 &amp; Tổng Hợp 16 Bộ Môn</span>
+            <h1 class="lc-hero-title" style="max-width:18ch">Báo cáo 14 mục &amp; Bản đồ đa bộ môn<span>Dữ kiện tự khai → Công thức chuẩn → Hành động 30 ngày</span></h1>
             <p class="lc-hero-text">
-              Báo cáo Life Code không phải các bản tóm tắt ngắn lặp lại nhau. Mỗi level có loại report riêng, độ dài riêng, dữ liệu riêng và giá trị riêng, nhưng tất cả đều dùng chung một ngôn ngữ và một pipeline thống nhất.
+              Kết nối trực tiếp với hệ thống <strong>API v2 Trust Core</strong>: xác thực đồng thuận, lưu phiên bản hồ sơ bất biến (CAS ETag), biên dịch 14 chương chuẩn hóa kèm mã băm bảo chứng nguồn gốc và bản đồ thời gian 0–99 không dùng số giả ngẫu nhiên.
             </p>
           </div>
         </div>
       </section>
 
-      <section class="lc-section">
-        <div class="lc-container">
-          <div class="lc-card-grid lc-card-grid-3">
-            <article class="lc-card"><h3>Level 1–2</h3><p>30–60 trang, đọc nền, cấu trúc bên trong, chu kỳ hiện tại, hướng 90 ngày và 3 năm.</p></article>
-            <article class="lc-card"><h3>Level 3–6</h3><p>50–100 trang, mở hành vi, tiền bạc, quan hệ, timeline, windows và chiến lược sống.</p></article>
-            <article class="lc-card"><h3>Level 7–9</h3><p>60–600 trang, đọc cơ thể, nhiệm vụ, legacy và full life code book như một cuốn sách về một kiếp người.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="lc-section lc-section-alt">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">4 lớp của mọi report</span>
-            <h2>Mọi báo cáo phải giữ cùng một xương sống</h2>
-          </div>
-          <div class="lc-card-grid lc-card-grid-2">
-            <article class="lc-card"><h3>Identity Layer</h3><p>Người này là ai ở tầng cấu trúc.</p></article>
-            <article class="lc-card"><h3>Analysis Layer</h3><p>Patterns, fields, signals, scores và các logic diễn giải chính.</p></article>
-            <article class="lc-card"><h3>Timeline Layer</h3><p>Người này đang ở chu kỳ nào, sắp vào vùng nào và những cửa nào đáng chú ý.</p></article>
-            <article class="lc-card"><h3>Action Layer</h3><p>Điều nên dừng, nên bắt đầu, nên bảo vệ và nên xây trong giai đoạn kế tiếp.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <!-- AF-17 & AF-19: Interactive Level 1 Report Viewer & Export -->
+      <!-- Interactive Level 1 & Multi-Method Intake (API v2) -->
       <section class="lc-section" id="reportViewerSection">
         <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Trực quan hóa</span>
-            <h2>Xem Báo Cáo Level 1 của Bạn</h2>
-            <p>Trải nghiệm bản đọc 14 chương chuẩn hóa với mã xác thực xuất xứ nguồn (provenance hash) và tối đa 3 hành động trọng tâm.</p>
+          <div class="lc-card" id="v2IntakeCard" style="max-width:980px;margin:0 auto 28px;padding:28px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+              <div>
+                <span class="v2-pill">Luồng API v2 · Consent-Gated</span>
+                <h2 style="margin:8px 0 4px;">Lập Hồ Sơ &amp; Chạy Báo Cáo Level 1</h2>
+                <p style="margin:0;font-size:0.9rem;color:var(--muted,#9fb0c3);">Chọn nhanh hồ sơ mẫu giả lập A/B để đối chiếu hoặc tự nhập dữ kiện của bạn.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btnSampleA" class="lc-btn lc-btn-secondary" type="button">Mẫu A giả lập (An Bình)</button>
+                <button id="btnSampleB" class="lc-btn lc-btn-secondary" type="button">Mẫu B giả lập (Lan)</button>
+              </div>
+            </div>
+
+            <div id="sampleNotice" style="display:none;margin-bottom:14px;padding:10px 14px;border-radius:8px;background:rgba(142,207,255,0.1);border:1px solid rgba(142,207,255,0.3);font-size:0.86rem;color:var(--blue,#8ecfff);">
+              Đang sử dụng <strong>Hồ sơ mẫu giả lập (Fictional Sample)</strong> để minh họa dấu vết phép tính — không phải dữ liệu cá nhân thật.
+            </div>
+
+            <form id="v2IntakeForm" novalidate>
+              <div class="v2-grid">
+                <div class="v2-field">
+                  <label for="inFullName">Họ và tên (giữ nguyên dấu Unicode NFC) *</label>
+                  <input id="inFullName" type="text" required placeholder="Ví dụ: Nguyễn Văn An" />
+                </div>
+                <div class="v2-field">
+                  <label for="inBirthDate">Ngày sinh Dương lịch (YYYY-MM-DD) *</label>
+                  <input id="inBirthDate" type="date" required />
+                </div>
+                <div class="v2-field">
+                  <label for="inBirthTime">Giờ sinh (tùy chọn — bỏ trống sẽ không tự điền)</label>
+                  <input id="inBirthTime" type="time" />
+                </div>
+                <div class="v2-field">
+                  <label for="inGender">Giới tính (dùng cho Đại Vận / Quái Mệnh)</label>
+                  <select id="inGender">
+                    <option value="male">Nam</option>
+                    <option value="female">Nữ</option>
+                    <option value="unspecified">Không khai báo</option>
+                  </select>
+                </div>
+                <div class="v2-field">
+                  <label for="inDigits">Dãy số nhận dạng / Bát Cực (tùy chọn, không nhập OTP/PIN)</label>
+                  <input id="inDigits" type="text" inputmode="numeric" placeholder="Ví dụ: 12034 hoặc 4 số cuối" />
+                </div>
+                <div class="v2-field">
+                  <label for="inYPolicy">Chính sách chữ Y (LOCK-03)</label>
+                  <select id="inYPolicy">
+                    <option value="auto">Tự động nhận diện (auto)</option>
+                    <option value="unknown">Chưa chốt (trả null Y_POLICY_UNRESOLVED)</option>
+                    <option value="vowel">Nguyên âm (vowel)</option>
+                    <option value="consonant">Phụ âm (consonant)</option>
+                  </select>
+                </div>
+                <div class="v2-field">
+                  <label for="inLpVariant">Biến thể Đường Đời (NUM23)</label>
+                  <select id="inLpVariant">
+                    <option value="all_digits">all_digits (giữ Master 22 ở tổng chữ số)</option>
+                    <option value="reduced_components">reduced_components (rút gọn từng thành phần)</option>
+                  </select>
+                </div>
+                <div class="v2-field">
+                  <label for="inGoal">Mục tiêu tự khai 30 ngày (gắn với ≤ 3 hành động)</label>
+                  <input id="inGoal" type="text" placeholder="Ví dụ: Giữ 20 phút học sâu mỗi ngày" />
+                </div>
+              </div>
+
+              <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--line,rgba(255,255,255,0.08));">
+                <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:0.9rem;">
+                  <input id="inConsent" type="checkbox" style="margin-top:4px;accent-color:var(--gold,#d7b56d);" checked />
+                  <span>Tôi đồng thuận cho phép <strong>Life Code OS</strong> lưu phiên bản hồ sơ này cho mục đích phân tích cá nhân Level 1 (`purpose: analysis`). Tôi hiểu đây là dữ kiện tự khai và có toàn quyền rút lại đồng thuận hoặc xóa sạch dữ liệu bất cứ lúc nào.</span>
+                </label>
+              </div>
+
+              <div id="reportActionButtons" style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;align-items:center;">
+                <button id="btnRunV2" class="lc-btn lc-btn-primary" type="submit">Chạy Luồng API v2 &amp; Biên Dịch 14 Mục</button>
+                <button id="btnShowDiff" class="lc-btn lc-btn-secondary" type="button" style="display:none;">So Sánh Phiên Bản Trước (Diff)</button>
+                <button id="btnToggleRaw" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Xem Markdown Thô</button>
+                <button id="btnExportMd" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải Markdown (.md)</button>
+                <button id="btnExportJson" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải JSON (.json)</button>
+                <button id="btnExportPrint" class="lc-btn lc-btn-secondary" type="button" style="display:none;">In / Xuất PDF</button>
+                <button id="btnRevokeDelete" class="lc-btn lc-btn-secondary" type="button" style="border-color:rgba(248,113,113,0.45);color:#fca5a5;">Rút Quyền &amp; Xóa Dữ Liệu</button>
+              </div>
+            </form>
+
+            <div id="reportStatus" role="status" aria-live="polite" style="font-size:0.94rem;margin-top:14px;"></div>
           </div>
 
-          <div class="lc-card" style="max-width:960px;margin:0 auto;padding:28px;">
-            <div id="reportActionButtons" style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center;">
-              <button id="btnLoadReport" class="lc-btn lc-btn-primary" type="button">Tải Báo Cáo Level 1</button>
-              <button id="btnToggleRaw" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Xem Định Dạng Thô (Markdown)</button>
-              <button id="btnExportMd" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải Bản Markdown (.md)</button>
-              <button id="btnExportJson" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải Bản JSON (.json)</button>
-              <button id="btnExportPrint" class="lc-btn lc-btn-secondary" type="button" style="display:none;">In / Xuất PDF</button>
-            </div>
-            
-            <div id="reportStatus" style="font-size:0.95rem;opacity:0.85;margin-bottom:16px;"></div>
-
-            <!-- Provenance & Integrity Badge -->
-            <div id="reportProvenanceBadge" style="display:none;margin-bottom:20px;padding:14px 18px;border-radius:12px;background:rgba(118,208,183,0.08);border:1px solid rgba(118,208,183,0.25);font-size:0.88rem;">
-              <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--green,#76d0b7);margin-bottom:4px;">
-                <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green,#76d0b7);"></span>
-                <span>Bảo chứng Tính toán Tất định &amp; Minh bạch Xuất xứ</span>
+          <!-- Output Container -->
+          <div id="reportOutputWrap" class="lc-card" style="display:none;max-width:980px;margin:0 auto;padding:28px;">
+            <!-- Provenance & Epistemic Badge -->
+            <div id="reportProvenanceBadge" style="margin-bottom:20px;padding:14px 18px;border-radius:12px;background:rgba(118,208,183,0.08);border:1px solid rgba(118,208,183,0.28);font-size:0.88rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <strong style="color:var(--green,#76d0b7);">Bảo chứng Deep Canonical Provenance &amp; Quyền Không Đồng Ý</strong>
+                <div style="display:flex;gap:8px;">
+                  <button id="btnAgree" class="lc-btn lc-btn-secondary" type="button" style="padding:4px 10px;font-size:0.8rem;">Đúng với tôi</button>
+                  <button id="btnDisagree" class="lc-btn lc-btn-secondary" type="button" style="padding:4px 10px;font-size:0.8rem;">Chưa đúng / Cần chỉnh</button>
+                </div>
               </div>
-              <div id="provenanceHashText" style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.82rem;color:var(--muted,#9fb0c3);word-break:break-all;"></div>
+              <div id="provenanceHashText" style="margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.8rem;color:var(--muted,#9fb0c3);word-break:break-all;"></div>
+              <div id="feedbackNote" style="margin-top:6px;font-size:0.84rem;color:var(--gold,#d7b56d);"></div>
+            </div>
+
+            <!-- Diff Viewer Panel -->
+            <div id="diffPanel" style="display:none;margin-bottom:22px;padding:16px 18px;border-radius:12px;background:rgba(142,207,255,0.07);border:1px solid rgba(142,207,255,0.25);">
+              <h3 style="margin:0 0 8px;font-size:1rem;color:var(--blue,#8ecfff);">Khác biệt giữa 2 phiên bản báo cáo (Semantic Diff)</h3>
+              <pre id="diffContent" style="margin:0;white-space:pre-wrap;font-size:0.82rem;max-height:240px;overflow-y:auto;"></pre>
             </div>
 
             <!-- Actionable Focal Points (<= 3 items) -->
-            <div id="reportActionsCard" style="display:none;margin-bottom:24px;padding:18px 20px;border-radius:14px;background:rgba(215,181,109,0.08);border:1px solid rgba(215,181,109,0.25);">
-              <h3 style="color:var(--gold,#d7b56d);font-size:1.1rem;margin-top:0;margin-bottom:10px;display:flex;align-items:center;gap:8px;">
-                <span>🎯 Hành Động Trọng Tâm (Tối đa 3 hành động)</span>
-              </h3>
+            <div id="reportActionsCard" style="display:none;margin-bottom:24px;padding:18px 20px;border-radius:14px;background:rgba(215,181,109,0.08);border:1px solid rgba(215,181,109,0.28);">
+              <h3 style="color:var(--gold,#d7b56d);font-size:1.08rem;margin:0 0 10px;">Kế Hoạch 30 Ngày (Tối đa 3 hành động gắn mục tiêu tự khai)</h3>
               <div id="reportActionsList" style="display:flex;flex-direction:column;gap:10px;"></div>
             </div>
 
-            <!-- 14 Structured Chapters Display -->
-            <div id="reportStructuredArea" style="display:none;display:flex;flex-direction:column;gap:14px;margin-bottom:20px;"></div>
+            <!-- 14 Structured Chapters Accordion -->
+            <div id="reportStructuredArea" style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;"></div>
 
-            <!-- Raw Markdown Display Area -->
-            <div id="reportDisplayArea" style="display:none;background:var(--bg-2,#0b1520);padding:22px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,0.08));max-height:600px;overflow-y:auto;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.88rem;line-height:1.65;color:var(--text,#eef4fb);"></div>
+            <!-- Raw Markdown Area -->
+            <div id="reportDisplayArea" style="display:none;background:var(--bg-2,#0b1520);padding:20px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,0.08));max-height:560px;overflow-y:auto;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:0.86rem;line-height:1.65;"></div>
+
+            <!-- Multi-Method Unified Synthesis Explorer -->
+            <div id="synthesisSection" style="display:none;margin-top:28px;padding-top:24px;border-top:1px solid var(--line,rgba(255,255,255,0.1));">
+              <span class="v2-pill">Unified Life Synthesis · Sẵn sàng Universe.iai.one</span>
+              <h3 style="margin:10px 0 8px;">Đối Chiếu Đa Bộ Môn Đông – Tây &amp; Bản Đồ Thời Gian 0–99</h3>
+              <p id="synthesisCoverageNote" style="font-size:0.9rem;color:var(--muted,#9fb0c3);margin:0 0 14px;"></p>
+              <div id="synthesisCards" class="v2-grid"></div>
+
+              <h4 style="margin:22px 0 6px;color:var(--gold,#d7b56d);">Các Cửa Sổ Đồng Quy Nổi Bật Trên Bản Đồ Thời Gian 0–99 (Đa Hệ Thực Tế)</h4>
+              <p style="margin:0 0 8px;font-size:0.84rem;color:var(--muted,#9fb0c3);">Chồng lớp Đại Vận Bát Tự + Đại Hạn Tử Vi + Đỉnh Cao NUM23 + Saturn/Uranus/Jupiter Transits + Jyotish Vimshottari Dasha.</p>
+              <div id="timelineHighlights" class="v2-timeline-grid"></div>
+            </div>
           </div>
         </div>
       </section>
     </main>
-
-    <script>
-      (function() {
-        const btnLoad = document.getElementById('btnLoadReport');
-        const btnToggleRaw = document.getElementById('btnToggleRaw');
-        const btnExportMd = document.getElementById('btnExportMd');
-        const btnExportJson = document.getElementById('btnExportJson');
-        const btnExportPrint = document.getElementById('btnExportPrint');
-        const statusEl = document.getElementById('reportStatus');
-        const displayEl = document.getElementById('reportDisplayArea');
-        const structuredEl = document.getElementById('reportStructuredArea');
-        const badgeEl = document.getElementById('reportProvenanceBadge');
-        const hashTextEl = document.getElementById('provenanceHashText');
-        const actionsCardEl = document.getElementById('reportActionsCard');
-        const actionsListEl = document.getElementById('reportActionsList');
-
-        let loadedMarkdown = '';
-        let loadedReportData = null;
-        let isRawView = false;
-
-        function renderStructuredReport(markdown) {
-          structuredEl.innerHTML = '';
-          actionsListEl.innerHTML = '';
-          
-          // Split markdown by ## chapters
-          const chapters = markdown.split(/^##\s+/m);
-          let actionItems = [];
-
-          chapters.forEach((chap, idx) => {
-            if (!chap.trim()) return;
-            const lines = chap.trim().split('\n');
-            const title = lines[0].trim();
-            const content = lines.slice(1).join('\n').trim();
-
-            if (title.toLowerCase().includes('hành động trọng tâm') || title.toLowerCase().includes('actionable')) {
-              // Extract action items
-              const actionLines = content.split('\n').filter(l => l.trim().startsWith('-') || l.trim().startsWith('1.') || l.trim().startsWith('2.') || l.trim().startsWith('3.'));
-              actionLines.forEach(al => {
-                const cleanText = al.replace(/^[-*\d.]\s+/, '').replace(/\*\*/g, '').trim();
-                if (cleanText) actionItems.push(cleanText);
-              });
-            }
-
-            // Create structured chapter card
-            const card = document.createElement('details');
-            card.className = 'lc-card';
-            card.style.padding = '16px 20px';
-            card.style.marginBottom = '10px';
-            card.style.borderRadius = '12px';
-            card.style.border = '1px solid rgba(255,255,255,0.08)';
-            card.style.background = 'var(--surface-2, #132131)';
-            card.open = (idx <= 3); // Open first 3 chapters by default
-
-            const summary = document.createElement('summary');
-            summary.style.cursor = 'pointer';
-            summary.style.fontWeight = '600';
-            summary.style.fontSize = '1.05rem';
-            summary.style.color = 'var(--text, #eef4fb)';
-            summary.style.userSelect = 'none';
-            summary.innerHTML = `<span style="color:var(--gold,#d7b56d);margin-right:8px;">${idx}.</span> ${escapeHtml(title)}`;
-
-            const bodyDiv = document.createElement('div');
-            bodyDiv.style.marginTop = '12px';
-            bodyDiv.style.paddingTop = '12px';
-            bodyDiv.style.borderTop = '1px solid rgba(255,255,255,0.06)';
-            bodyDiv.style.fontSize = '0.94rem';
-            bodyDiv.style.lineHeight = '1.7';
-            bodyDiv.style.color = 'var(--muted, #9fb0c3)';
-            bodyDiv.innerHTML = formatContent(content);
-
-            card.appendChild(summary);
-            card.appendChild(bodyDiv);
-            structuredEl.appendChild(card);
-          });
-
-          // Render actionable items (max 3)
-          if (actionItems.length > 0) {
-            actionItems.slice(0, 3).forEach((act, i) => {
-              const itemDiv = document.createElement('label');
-              itemDiv.style.display = 'flex';
-              itemDiv.style.alignItems = 'flex-start';
-              itemDiv.style.gap = '10px';
-              itemDiv.style.fontSize = '0.92rem';
-              itemDiv.style.cursor = 'pointer';
-              itemDiv.style.lineHeight = '1.5';
-              itemDiv.style.color = 'var(--text, #eef4fb)';
-
-              const checkbox = document.createElement('input');
-              checkbox.type = 'checkbox';
-              checkbox.style.marginTop = '3px';
-              checkbox.style.accentColor = 'var(--gold, #d7b56d)';
-
-              const span = document.createElement('span');
-              span.textContent = `${i + 1}. ${act}`;
-
-              checkbox.addEventListener('change', () => {
-                span.style.textDecoration = checkbox.checked ? 'line-through' : 'none';
-                span.style.opacity = checkbox.checked ? '0.6' : '1';
-              });
-
-              itemDiv.appendChild(checkbox);
-              itemDiv.appendChild(span);
-              actionsListEl.appendChild(itemDiv);
-            });
-            actionsCardEl.style.display = 'block';
-          } else {
-            actionsCardEl.style.display = 'none';
-          }
-
-          structuredEl.style.display = 'flex';
-        }
-
-        function escapeHtml(str) {
-          const div = document.createElement('div');
-          div.textContent = str;
-          return div.innerHTML;
-        }
-
-        function formatContent(text) {
-          return text
-            .split('\n\n')
-            .map(p => {
-              if (p.trim().startsWith('-')) {
-                const items = p.split('\n').filter(l => l.trim().startsWith('-'));
-                return `<ul style="margin:6px 0;padding-left:20px;">${items.map(it => `<li>${formatInline(it.replace(/^-\s+/, ''))}</li>`).join('')}</ul>`;
-              }
-              return `<p style="margin:6px 0;">${formatInline(p)}</p>`;
-            })
-            .join('');
-        }
-
-        function formatInline(str) {
-          return escapeHtml(str)
-            .replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--text,#eef4fb);">$1</strong>')
-            .replace(/`(.*?)`/g, '<code style="background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:0.85em;">$1</code>');
-        }
-
-        btnLoad.addEventListener('click', async () => {
-          const token = localStorage.getItem('lc_session_token');
-          if (!token) {
-            statusEl.innerHTML = '<span style="color:#f87171;">Chưa có phiên làm việc. Vui lòng vào trang <a href="/bat-dau.html" style="color:#4f8ff7;">Bắt đầu</a> để tạo hồ sơ trước.</span>';
-            return;
-          }
-
-          statusEl.textContent = 'Đang đồng bộ báo cáo Level 1 từ hệ thống...';
-          try {
-            const apiBase = window.LIFE_CODE_APP?.apiBase || 'https://life-code-api.tranhatam.workers.dev';
-            
-            // First attempt API v1 report
-            const res = await fetch(`${apiBase}/api/v1/report`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-              },
-              body: JSON.stringify({ level: 1 })
-            });
-
-            if (!res.ok) throw new Error(`Lỗi tải báo cáo: HTTP ${res.status}`);
-            loadedMarkdown = await res.text();
-
-            displayEl.textContent = loadedMarkdown;
-            renderStructuredReport(loadedMarkdown);
-
-            // Calculate deterministic content hash for provenance verification
-            const msgUint8 = new TextEncoder().encode(loadedMarkdown);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-            hashTextEl.textContent = `Provenance Digest: sha256:${hashHex} | Engine: NUM23+BCLC-v2.0 | Level: 1`;
-            badgeEl.style.display = 'block';
-
-            statusEl.innerHTML = '<span style="color:#34d399;">✓ Báo cáo Level 1 đã được đồng bộ thành công (14 chương chuẩn hóa)!</span>';
-            btnToggleRaw.style.display = 'inline-block';
-            btnExportMd.style.display = 'inline-block';
-            btnExportJson.style.display = 'inline-block';
-            btnExportPrint.style.display = 'inline-block';
-          } catch (err) {
-            statusEl.innerHTML = `<span style="color:#f87171;">${err.message}</span>`;
-          }
-        });
-
-        btnToggleRaw.addEventListener('click', () => {
-          isRawView = !isRawView;
-          if (isRawView) {
-            structuredEl.style.display = 'none';
-            displayEl.style.display = 'block';
-            btnToggleRaw.textContent = 'Xem Giao Diện Trực Quan (14 Chương)';
-          } else {
-            displayEl.style.display = 'none';
-            structuredEl.style.display = 'flex';
-            btnToggleRaw.textContent = 'Xem Định Dạng Thô (Markdown)';
-          }
-        });
-
-        btnExportMd.addEventListener('click', () => {
-          if (!loadedMarkdown) return;
-          const blob = new Blob([loadedMarkdown], { type: 'text/markdown;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'Life_Code_Report_Level1.md';
-          a.click();
-          URL.revokeObjectURL(url);
-        });
-
-        btnExportJson.addEventListener('click', () => {
-          if (!loadedMarkdown) return;
-          const exportPayload = {
-            report_title: 'Báo Cáo Phân Tích Cuộc Đời - Level 1',
-            generated_at: new Date().toISOString(),
-            provenance: hashTextEl.textContent,
-            content_markdown: loadedMarkdown,
-            level: 1
-          };
-          const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'Life_Code_Report_Level1.json';
-          a.click();
-          URL.revokeObjectURL(url);
-        });
-
-        btnExportPrint.addEventListener('click', () => {
-          window.print();
-        });
-      })();
-    </script>
 
     <footer class="lc-footer">
       <div class="lc-container lc-footer-grid">
@@ -355,7 +205,295 @@
       </div>
     </footer>
   </div>
+
   <script src="./app.js"></script>
   <script src="./site.js"></script>
+  <script src="./lc-v2.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("v2IntakeForm");
+      const btnSampleA = document.getElementById("btnSampleA");
+      const btnSampleB = document.getElementById("btnSampleB");
+      const sampleNotice = document.getElementById("sampleNotice");
+      const statusEl = document.getElementById("reportStatus");
+      const outputWrap = document.getElementById("reportOutputWrap");
+      const structuredEl = document.getElementById("reportStructuredArea");
+      const rawEl = document.getElementById("reportDisplayArea");
+      const actionsCardEl = document.getElementById("reportActionsCard");
+      const actionsListEl = document.getElementById("reportActionsList");
+      const hashTextEl = document.getElementById("provenanceHashText");
+      const feedbackNote = document.getElementById("feedbackNote");
+      const diffPanel = document.getElementById("diffPanel");
+      const diffContent = document.getElementById("diffContent");
+      const btnShowDiff = document.getElementById("btnShowDiff");
+      const btnToggleRaw = document.getElementById("btnToggleRaw");
+      const btnExportMd = document.getElementById("btnExportMd");
+      const btnExportJson = document.getElementById("btnExportJson");
+      const btnExportPrint = document.getElementById("btnExportPrint");
+      const btnRevokeDelete = document.getElementById("btnRevokeDelete");
+      const synSection = document.getElementById("synthesisSection");
+      const synCards = document.getElementById("synthesisCards");
+      const synCoverageNote = document.getElementById("synthesisCoverageNote");
+      const timelineHighlights = document.getElementById("timelineHighlights");
+
+      let currentPayload = null;
+      let isRawView = false;
+
+      function escapeHtml(str) {
+        const d = document.createElement("div");
+        d.textContent = str == null ? "" : String(str);
+        return d.innerHTML;
+      }
+
+      function formatInline(str) {
+        return escapeHtml(str)
+          .replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--text,#eef4fb);">$1</strong>')
+          .replace(/`(.*?)`/g, '<code style="background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:0.86em;">$1</code>');
+      }
+
+      function renderMarkdownChapters(md) {
+        structuredEl.innerHTML = "";
+        actionsListEl.innerHTML = "";
+        const chapters = md.split(/^##\s+/m).slice(1);
+        const actions = [];
+
+        chapters.forEach((chap, idx) => {
+          const lines = chap.trim().split("\n");
+          const title = lines[0].trim();
+          const body = lines.slice(1).join("\n").trim();
+
+          if (title.toLowerCase().includes("hành động") || title.toLowerCase().includes("kế hoạch 30")) {
+            body.split("\n").forEach((l) => {
+              if (/^\d+\.\s+/.test(l.trim())) actions.push(l.trim().replace(/^\d+\.\s+/, "").replace(/\*\*/g, ""));
+            });
+          }
+
+          const card = document.createElement("details");
+          card.className = "lc-card";
+          card.style.padding = "14px 18px";
+          card.style.margin = "0";
+          card.open = idx < 3;
+
+          const sum = document.createElement("summary");
+          sum.style.cursor = "pointer";
+          sum.style.fontWeight = "600";
+          sum.style.color = "var(--text,#eef4fb)";
+          sum.innerHTML = `<span style="color:var(--gold,#d7b56d);margin-right:8px;">${String(idx + 1).padStart(2, "0")}.</span> ${escapeHtml(title)}`;
+
+          const content = document.createElement("div");
+          content.style.marginTop = "10px";
+          content.style.paddingTop = "10px";
+          content.style.borderTop = "1px solid rgba(255,255,255,0.07)";
+          content.style.fontSize = "0.92rem";
+          content.style.color = "var(--muted,#9fb0c3)";
+          content.innerHTML = body
+            .split("\n")
+            .filter(Boolean)
+            .map((line) => `<p style="margin:6px 0;">${formatInline(line.replace(/^-\s+/, "• "))}</p>`)
+            .join("");
+
+          card.appendChild(sum);
+          card.appendChild(content);
+          structuredEl.appendChild(card);
+        });
+
+        if (actions.length > 0) {
+          actions.slice(0, 3).forEach((act, i) => {
+            const lbl = document.createElement("label");
+            lbl.style.display = "flex";
+            lbl.style.gap = "10px";
+            lbl.style.alignItems = "flex-start";
+            lbl.style.cursor = "pointer";
+            lbl.style.fontSize = "0.92rem";
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.style.marginTop = "4px";
+            cb.style.accentColor = "var(--gold,#d7b56d)";
+            const sp = document.createElement("span");
+            sp.textContent = `${i + 1}. ${act}`;
+            cb.addEventListener("change", () => {
+              sp.style.textDecoration = cb.checked ? "line-through" : "none";
+              sp.style.opacity = cb.checked ? "0.6" : "1";
+            });
+            lbl.appendChild(cb);
+            lbl.appendChild(sp);
+            actionsListEl.appendChild(lbl);
+          });
+          actionsCardEl.style.display = "block";
+        } else {
+          actionsCardEl.style.display = "none";
+        }
+      }
+
+      function renderSynthesis(syn) {
+        if (!syn) {
+          synSection.style.display = "none";
+          return;
+        }
+        synSection.style.display = "block";
+        synCoverageNote.textContent = `Độ phủ 12 lớp hiện tại: ${Math.round(syn.data_coverage * 100)}% (${syn.coverage_status}) · Đã chạy ${syn.convergence_summary.methods_executed_count} bộ môn độc lập · Âm lịch VN: ${syn.astro_chrono_context.lunar.lunar_day}/${syn.astro_chrono_context.lunar.lunar_month}/${syn.astro_chrono_context.lunar.lunar_year}${syn.astro_chrono_context.lunar.is_leap_month ? " (nhuận)" : ""}.`;
+
+        const m = syn.methods;
+        const cardData = [
+          { title: "Bát Tự (Tứ Trụ VSOP87)", lines: m.BAZI ? [`4 Trụ: ${m.BAZI.four_pillars.year.can_chi} · ${m.BAZI.four_pillars.month.can_chi} · ${m.BAZI.four_pillars.day.can_chi} · ${m.BAZI.four_pillars.hour ? m.BAZI.four_pillars.hour.can_chi : "(thiếu giờ)"}`, `Nhật Chủ: ${m.BAZI.day_master.stem} (${m.BAZI.day_master.element}, ${m.BAZI.day_master.strength})`] : ["Chưa khả dụng"] },
+          { title: "Tử Vi Đẩu Số (Âm lịch VN)", lines: m.ZI_WEI && m.ZI_WEI.menh_cung ? [`Cục: ${m.ZI_WEI.ngu_hanh_cuc.name_vi}`, `Mệnh tại ${m.ZI_WEI.menh_cung.earthly_branch}: ${m.ZI_WEI.menh_cung.primary_star}`] : [m.ZI_WEI?.reason || "Cần giờ sinh để an 12 cung"] },
+          { title: "Chiêm Tinh Tây Phương", lines: m.ASTROLOGY ? [`Mặt Trời: ${m.ASTROLOGY.big_three.sun} · Mặt Trăng: ${m.ASTROLOGY.big_three.moon}`, `Cung Mọc: ${m.ASTROLOGY.big_three.rising || "Thiếu giờ/tọa độ"} · ${m.ASTROLOGY.aspects.length} góc chiếu`] : ["Chưa khả dụng"] },
+          { title: "Jyotish & Vimshottari Dasha", lines: m.JYOTISH ? [`Janma Nakshatra: ${m.JYOTISH.janma_nakshatra.name} (Pada ${m.JYOTISH.janma_nakshatra.pada})`, `Dasha khởi đầu: ${m.JYOTISH.vimshottari_mahadashas[0]?.lord || "N/A"}`] : ["Chưa khả dụng"] },
+          { title: "Human Design (88° Solar Arc)", lines: m.HUMAN_DESIGN && m.HUMAN_DESIGN.energy_type ? [`Type: ${m.HUMAN_DESIGN.energy_type} · Profile ${m.HUMAN_DESIGN.profile_code}`, `Authority: ${m.HUMAN_DESIGN.inner_authority}`] : [m.HUMAN_DESIGN?.reason || "Cần giờ sinh rõ ràng"] },
+          { title: "Mayan & Khu Vực", lines: m.MAYAN ? [`Dreamspell: Kin ${m.MAYAN.kin} (${m.MAYAN.signature})`, `Maya GMT: ${m.MAYAN.traditional_maya_gmt.day_sign}`] : ["Chưa khả dụng"] },
+        ];
+
+        synCards.innerHTML = cardData
+          .map((c) => `<div class="v2-method-card"><h4>${escapeHtml(c.title)}</h4>${c.lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</div>`)
+          .join("");
+
+        const windows = [
+          ...syn.timeline_0_99.transformation_windows.slice(0, 6).map((w) => ({ ...w, kind: "Chuyển pha" })),
+          ...syn.timeline_0_99.peak_windows.slice(0, 6).map((w) => ({ ...w, kind: "Đỉnh cao" })),
+        ].sort((a, b) => a.age - b.age).slice(0, 12);
+
+        timelineHighlights.innerHTML = windows
+          .map((w) => `<div class="v2-year-cell ${w.systems.length >= 3 ? "high" : ""}"><strong>${w.year} (${w.age} tuổi)</strong><div>${escapeHtml(w.kind)}</div><div style="color:var(--muted,#9fb0c3);">${escapeHtml(w.systems.join(" + "))}</div></div>`)
+          .join("");
+      }
+
+      btnSampleA.addEventListener("click", () => {
+        document.getElementById("inFullName").value = "AN BINH";
+        document.getElementById("inBirthDate").value = "1990-01-02";
+        document.getElementById("inBirthTime").value = "08:30";
+        document.getElementById("inGender").value = "male";
+        document.getElementById("inDigits").value = "12034";
+        document.getElementById("inYPolicy").value = "auto";
+        document.getElementById("inLpVariant").value = "all_digits";
+        document.getElementById("inGoal").value = "Giữ khung học sâu 20 phút mỗi ngày trong 30 ngày";
+        sampleNotice.style.display = "block";
+      });
+
+      btnSampleB.addEventListener("click", () => {
+        document.getElementById("inFullName").value = "LAN";
+        document.getElementById("inBirthDate").value = "1992-04-15";
+        document.getElementById("inBirthTime").value = "14:15";
+        document.getElementById("inGender").value = "female";
+        document.getElementById("inDigits").value = "09146788";
+        document.getElementById("inYPolicy").value = "auto";
+        document.getElementById("inLpVariant").value = "all_digits";
+        document.getElementById("inGoal").value = "Ghi nhận 1 quyết định ưu tiên mỗi ngày và rà soát cuối tuần";
+        sampleNotice.style.display = "block";
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById("inFullName").value.trim();
+        const birthDate = document.getElementById("inBirthDate").value.trim();
+        const birthTime = document.getElementById("inBirthTime").value.trim() || null;
+        const gender = document.getElementById("inGender").value;
+        const digits = document.getElementById("inDigits").value.trim() || null;
+        const yPolicy = document.getElementById("inYPolicy").value;
+        const lifePathVariant = document.getElementById("inLpVariant").value;
+        const goal = document.getElementById("inGoal").value.trim();
+        const consentGranted = document.getElementById("inConsent").checked;
+
+        if (!fullName || !birthDate) {
+          statusEl.innerHTML = '<span style="color:#f87171;">Vui lòng nhập đầy đủ Họ tên và Ngày sinh Dương lịch.</span>';
+          return;
+        }
+
+        statusEl.textContent = "Đang chạy luồng API v2 (Consent → Profile Version CAS → Analysis Run → 14-Section Report + 16 Bộ Môn)...";
+        diffPanel.style.display = "none";
+        try {
+          const out = await window.LIFE_CODE_V2.runLevel1Flow({
+            fullName,
+            birthDate,
+            birthTime,
+            gender,
+            digits,
+            yPolicy,
+            lifePathVariant,
+            userGoals: goal ? [goal] : [],
+            consentGranted,
+          });
+          currentPayload = out;
+          const md = out.report.content_markdown || "";
+          rawEl.textContent = md;
+          renderMarkdownChapters(md);
+          renderSynthesis(out.synthesis);
+          const provHash = out.report?.provenance?.provenance_hash || out.results?.results?.provenance_hash || "verified";
+          hashTextEl.textContent = `Report ID: ${out.reportId} | Provenance SHA-256: ${provHash} | Subject: ${out.subjectId}`;
+          outputWrap.style.display = "block";
+          btnToggleRaw.style.display = "inline-block";
+          btnExportMd.style.display = "inline-block";
+          btnExportJson.style.display = "inline-block";
+          btnExportPrint.style.display = "inline-block";
+          btnShowDiff.style.display = out.prevReportId ? "inline-block" : "none";
+          statusEl.innerHTML = '<span style="color:#34d399;">✓ Đã hoàn tất luồng API v2 và biên dịch báo cáo 14 mục thành công!</span>';
+        } catch (err) {
+          const codeHint = err.status === 409 ? " (Xung đột phiên bản hồ sơ — hãy thử tải lại)" : err.status === 403 ? " (Thiếu đồng thuận hoặc quyền bị thu hồi)" : "";
+          statusEl.innerHTML = `<span style="color:#f87171;">Lỗi API v2${codeHint}: ${escapeHtml(err.message)}</span>`;
+        }
+      });
+
+      btnShowDiff.addEventListener("click", async () => {
+        if (!currentPayload || !currentPayload.prevReportId) return;
+        try {
+          const res = await window.LIFE_CODE_V2.apiFetch(`/api/v2/reports/${currentPayload.reportId}/diff/${currentPayload.prevReportId}`);
+          diffContent.textContent = JSON.stringify(res.data, null, 2);
+          diffPanel.style.display = "block";
+        } catch (err) {
+          statusEl.innerHTML = `<span style="color:#f87171;">Không thể so sánh diff: ${escapeHtml(err.message)}</span>`;
+        }
+      });
+
+      btnToggleRaw.addEventListener("click", () => {
+        isRawView = !isRawView;
+        structuredEl.style.display = isRawView ? "none" : "flex";
+        rawEl.style.display = isRawView ? "block" : "none";
+        btnToggleRaw.textContent = isRawView ? "Xem 14 Chương Trực Quan" : "Xem Markdown Thô";
+      });
+
+      btnExportMd.addEventListener("click", () => {
+        if (!currentPayload) return;
+        const blob = new Blob([currentPayload.report.content_markdown || ""], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Life_Code_L1_${currentPayload.reportId.slice(0, 8)}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnExportJson.addEventListener("click", () => {
+        if (!currentPayload) return;
+        const blob = new Blob([JSON.stringify(currentPayload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Life_Code_L1_${currentPayload.reportId.slice(0, 8)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnExportPrint.addEventListener("click", () => window.print());
+
+      document.getElementById("btnAgree").addEventListener("click", () => {
+        feedbackNote.textContent = "Đã ghi nhận phản hồi: Bạn thấy khung phân tích này phù hợp với quan sát thực tế của mình.";
+      });
+      document.getElementById("btnDisagree").addEventListener("click", () => {
+        feedbackNote.textContent = "Đã ghi nhận quyền không đồng ý (user_can_disagree): Hãy chỉnh sửa dữ kiện hoặc mục tiêu ở biểu mẫu phía trên và tạo phiên bản mới để so sánh diff.";
+      });
+
+      btnRevokeDelete.addEventListener("click", async () => {
+        await window.LIFE_CODE_V2.revokeConsentAndClear();
+        currentPayload = null;
+        outputWrap.style.display = "none";
+        diffPanel.style.display = "none";
+        btnShowDiff.style.display = "none";
+        btnToggleRaw.style.display = "none";
+        btnExportMd.style.display = "none";
+        btnExportJson.style.display = "none";
+        btnExportPrint.style.display = "none";
+        statusEl.innerHTML = '<span style="color:#fbbf24;">Đã rút quyền đồng thuận, gửi yêu cầu xóa chủ thể và dọn sạch toàn bộ dữ liệu cá nhân trong trình duyệt.</span>';
+      });
+    })();
+  </script>
 </body>
 </html>

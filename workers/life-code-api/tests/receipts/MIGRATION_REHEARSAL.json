@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:02:10.152Z",
+  "generated_at": "2026-12-15T05:13:01.765Z",
   "migrations": [
     "001_create_tables.sql",
     "002_create_sessions.sql",

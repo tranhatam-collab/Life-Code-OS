@@ -1604,11 +1604,20 @@ export default {
         message: "Accept-Charset is not accepted; responses are UTF-8",
       });
     }
-    const priorityHdr = request.headers.get("Priority") || request.headers.get("HTTP2-Settings");
-    if (priorityHdr != null && priorityHdr !== "") {
+    // RFC 9218 `Priority` is sent natively by Safari/WebKit, Firefox, and HTTP/3 browsers — validate length/charset only.
+    // Still reject `HTTP2-Settings` (h2c upgrade smuggling vector).
+    const priorityHdr = request.headers.get("Priority");
+    if (priorityHdr != null && priorityHdr !== "" && (priorityHdr.length > 128 || /[\u0000-\u001f\u007f]/.test(priorityHdr))) {
+      return jsonResponse(request, 400, {
+        error: "PRIORITY_HEADER_INVALID",
+        message: "Priority header is invalid",
+      });
+    }
+    const h2SettingsHdr = request.headers.get("HTTP2-Settings");
+    if (h2SettingsHdr != null && h2SettingsHdr !== "") {
       return jsonResponse(request, 400, {
         error: "PRIORITY_HEADER_NOT_ACCEPTED",
-        message: "Priority/HTTP2-Settings request headers are not accepted",
+        message: "HTTP2-Settings request header is not accepted",
       });
     }
     // Bearer-only auth; CSRF token headers are not a substitute session signal.

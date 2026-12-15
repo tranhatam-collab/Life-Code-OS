@@ -9227,14 +9227,23 @@ test("P0 tick-131: Accept-Charset/Priority/CSRF/prefix/middleware; JSON number b
   assert.equal(charset.status, 400);
   assert.equal((await charset.json()).error, "ACCEPT_CHARSET_NOT_ACCEPTED");
 
-  const priority = await worker.fetch(
+  // Standard RFC 9218 Priority header (sent natively by Safari/WebKit & Firefox) is accepted; HTTP2-Settings is rejected.
+  const priorityValid = await worker.fetch(
     new Request("https://api.local/health", {
-      headers: { Priority: "u=0, i" },
+      headers: { Priority: "u=3, i" },
     }),
     env
   );
-  assert.equal(priority.status, 400);
-  assert.equal((await priority.json()).error, "PRIORITY_HEADER_NOT_ACCEPTED");
+  assert.equal(priorityValid.status, 200);
+
+  const h2Settings = await worker.fetch(
+    new Request("https://api.local/health", {
+      headers: { "HTTP2-Settings": "AAMAAABkAAQAAP__" },
+    }),
+    env
+  );
+  assert.equal(h2Settings.status, 400);
+  assert.equal((await h2Settings.json()).error, "PRIORITY_HEADER_NOT_ACCEPTED");
 
   const csrf = await worker.fetch(
     new Request("https://api.local/health", {
