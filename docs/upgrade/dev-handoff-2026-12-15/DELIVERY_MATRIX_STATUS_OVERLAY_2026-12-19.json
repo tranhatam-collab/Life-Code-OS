@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-19",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "preserves_baseline_matrix": "DELIVERY_MATRIX.json",
+  "start_here": "START_HERE_DEV_TEAMS.md",
+  "runtime_branch": "feat/runtime-trust-core-l1",
+  "runtime_head": "94e750f7a21e82418c8b3828c8f6e46bed580fe3",
+  "release_status": "HOLD",
+  "dev_handoff_readiness": "TURNKEY_READY_FOR_IMMEDIATE_EXECUTION",
+  "review_findings": {
+    "DEC15-01": { "status": "LOCAL_VERIFIED", "commit": "175f18cda2d3679dd783732d8ad94fbcd6857fc1", "next_ticket": "T1-07" },
+    "DEC15-02": { "status": "LOCAL_VERIFIED", "commit": "175f18cda2d3679dd783732d8ad94fbcd6857fc1", "next_ticket": "T1-08" },
+    "DEC15-03": { "status": "LOCAL_VERIFIED_NEEDS_STAGING_D1", "commit": "175f18cda2d3679dd783732d8ad94fbcd6857fc1", "next_ticket": "T1-04" },
+    "DEC15-04": { "status": "LOCAL_VERIFIED_NEEDS_EDITORIAL", "commit": "175f18cda2d3679dd783732d8ad94fbcd6857fc1", "next_ticket": "T2-05" },
+    "DEC15-05": { "status": "LOCAL_VERIFIED_CHROME_AND_WEBKIT", "commit": "a5fb15f93dae0441cb60d3fba1948b10e0a6129d", "next_ticket": "T2-02,T2-03,T2-04" },
+    "DEC15-06": { "status": "HOLD", "commit": "94e750f7a21e82418c8b3828c8f6e46bed580fe3", "next_ticket": "T1-01,T1-02,T1-03,T1-05,T1-06,T2-01" }
+  },
+  "sprints": [
+    {
+      "id": "SPRINT_0",
+      "name": "Remote Sync, CI Activation, Isolated Staging & Founder Fast-Track",
+      "duration_target": "Days 1-2",
+      "team_1_tickets": ["T1-01", "T1-02"],
+      "team_2_tickets": ["T2-01"],
+      "founder_actions": ["Fill Roster in SUBMISSION_AND_ROSTER_TEMPLATE.md", "Approve 8 Group-B decisions in FOUNDER_DECISION_FASTTRACK.md"]
+    },
+    {
+      "id": "SPRINT_1",
+      "name": "L1 Staging Closure, Real OIDC, D1 Drills, WCAG 2.2, Real Devices & 11 Demos",
+      "duration_target": "Weeks 1-2",
+      "team_1_tickets": ["T1-03", "T1-04", "T1-05", "T1-06", "T1-07"],
+      "team_2_tickets": ["T2-02", "T2-03", "T2-04", "T2-05", "T2-06", "T2-07", "T2-08", "T2-09"],
+      "gate_outcome": "Candidate eligible for Founder L1 Closed Pilot HOLD review (non-paid)"
+    },
+    {
+      "id": "SPRINT_2",
+      "name": "Commerce Sandbox (D12), JPL/HKO Oracles, Signed Exports, PWA & L2-L5 Products",
+      "duration_target": "Weeks 3-6",
+      "team_1_tickets": ["T1-08", "T1-09", "T1-10", "T1-11", "T1-12"],
+      "team_2_tickets": ["T2-10", "T2-11", "T2-12"],
+      "gate_outcome": "Closes G09 Commerce Sandbox + upgrades astronomical/calendar verification + launches L2-L5 & K17-K19"
+    },
+    {
+      "id": "SPRINT_3",
+      "name": "L6-L9 Full Portfolio, 46 Research Methods Admission & Live Universe.iai.one Federation",
+      "duration_target": "Weeks 7-12",
+      "team_1_tickets": ["T1-13", "T1-14", "T1-15"],
+      "team_2_tickets": ["T2-13", "T2-14"],
+      "gate_outcome": "28 products / 69 screens / 62 methods governance / live Universe.iai.one MCP + CloudEvents"
+    }
+  ],
+  "tickets_summary": {
+    "team_1": {
+      "total": 15,
+      "runbook": "TEAM_1_RUNBOOK_AND_TICKETS.md",
+      "ids": ["T1-01", "T1-02", "T1-03", "T1-04", "T1-05", "T1-06", "T1-07", "T1-08", "T1-09", "T1-10", "T1-11", "T1-12", "T1-13", "T1-14", "T1-15"]
+    },
+    "team_2": {
+      "total": 14,
+      "runbook": "TEAM_2_RUNBOOK_AND_TICKETS.md",
+      "ids": ["T2-01", "T2-02", "T2-03", "T2-04", "T2-05", "T2-06", "T2-07", "T2-08", "T2-09", "T2-10", "T2-11", "T2-12", "T2-13", "T2-14"]
+    }
+  },
+  "be_packages_overlay": {
+    "BE-01": { "status": "LOCAL_VERIFIED", "remaining_ticket": "T1-02" },
+    "BE-02": { "status": "BLOCKED_OIDC_ADAPTER_501", "remaining_ticket": "T1-03" },
+    "BE-03": { "status": "LOCAL_VERIFIED", "remaining_ticket": "T1-04" },
+    "BE-04": { "status": "LOCAL_VERIFIED", "remaining_ticket": "T1-04" },
+    "BE-05": { "status": "LOCAL_VERIFIED", "remaining_ticket": "T1-08" },
+    "BE-06": { "status": "LOCAL_VERIFIED", "remaining_ticket": "T1-04" },
+    "BE-07": { "status": "LOCAL_VERIFIED_TECH", "remaining_ticket": "T2-05" },
+    "BE-08": { "status": "LOCAL_VERIFIED", "remaining_ticket": "T1-05" },
+    "BE-09": { "status": "LOCAL_VERIFIED", "remaining_ticket": "T2-01,T2-02" },
+    "BE-10": { "status": "PARTIAL_LOCAL_WAITING_PROVIDER_6_APIS", "remaining_ticket": "T1-09,T1-11" }
+  },
+  "demos_overlay": {
+    "D01": { "local": "PASS_CHROME_WEBKIT", "staging": "PENDING_T2-08" },
+    "D02": { "local": "PASS_UNIT_AND_ORACLE", "staging": "PENDING_T1-07" },
+    "D03": { "local": "PASS_SECURITY_SUITE", "staging": "PENDING_T1-07" },
+    "D04": { "local": "PASS_P0_CONTAINMENT", "staging": "PENDING_T1-07" },
+    "D05": { "local": "PASS_SECURITY_SUITE", "staging": "PENDING_T1-07" },
+    "D06": { "local": "PASS_ASYNC_QUEUE_202_POLL", "staging": "PENDING_T1-04,T1-07" },
+    "D07": { "local": "PASS_BAT_CUC_64_PLUS_36", "staging": "PENDING_T1-07" },
+    "D08": { "local": "PASS_API_CAS_NEEDS_UI_MODAL", "staging": "PENDING_T2-06,T2-08" },
+    "D09": { "local": "PASS_CHROME_WEBKIT_NEEDS_FIREFOX_AND_PWA", "staging": "PENDING_T2-03,T2-08,T2-11" },
+    "D10": { "local": "PASS_LOCAL_EXPORT_NEEDS_SIGNED_URL", "staging": "PENDING_T1-10,T2-08" },
+    "D11": { "local": "PASS_25_FILE_ALLOWLIST_AND_CI_HARDENED", "staging": "PENDING_T1-01,T1-07" },
+    "D12": { "local": "WAITING_PROVIDER", "staging": "PENDING_SPRINT_2_T1-09" }
+  }
+}
