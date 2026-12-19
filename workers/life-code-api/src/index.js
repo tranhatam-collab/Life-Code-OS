@@ -1446,9 +1446,12 @@ export default {
         message: "TE header is not accepted",
       });
     }
+    // Cloudflare edge injects `X-Forwarded-Proto` (always overwritten to the real scheme)
+    // and `X-Real-IP` (always overwritten to CF-Connecting-IP); both are normalized upstream
+    // and must be allowed or every edge request fails closed. All other forwarding headers
+    // remain rejected because clients can spoof them end-to-end.
     const fwdHost =
       request.headers.get("x-forwarded-host") ||
-      request.headers.get("x-forwarded-proto") ||
       request.headers.get("x-forwarded-scheme") ||
       request.headers.get("x-forwarded-port") ||
       request.headers.get("x-forwarded-server") ||
@@ -1462,7 +1465,6 @@ export default {
     // Only CF-Connecting-IP is consulted for client IP; refuse spoofable client IP headers.
     const spoofIp =
       request.headers.get("x-forwarded-for") ||
-      request.headers.get("x-real-ip") ||
       request.headers.get("true-client-ip") ||
       request.headers.get("x-client-ip") ||
       request.headers.get("fastly-client-ip") ||
@@ -1502,7 +1504,9 @@ export default {
         });
       }
       const tokens = connectionHdr.split(",").map((t) => t.trim().toLowerCase()).filter(Boolean);
-      const blockedConn = new Set(["upgrade", "te", "transfer-encoding", "keep-alive", "http2-settings"]);
+      // "keep-alive" is a benign hop-by-hop token that Cloudflare edge adds on every request;
+      // upgrade/te/transfer-encoding/http2-settings remain blocked as smuggling vectors.
+      const blockedConn = new Set(["upgrade", "te", "transfer-encoding", "http2-settings"]);
       if (tokens.some((t) => blockedConn.has(t))) {
         return jsonResponse(request, 400, {
           error: "CONNECTION_TOKEN_NOT_ACCEPTED",

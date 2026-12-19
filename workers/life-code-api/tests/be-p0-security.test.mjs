@@ -9321,6 +9321,16 @@ test("P0 tick-130: Keep-Alive/Connection; W3C trace; host-spoof; correlation; Ac
   assert.equal(connTe.status, 400);
   assert.equal((await connTe.json()).error, "CONNECTION_TOKEN_NOT_ACCEPTED");
 
+  // Cloudflare edge adds `Connection: Keep-Alive` on every request — the bare keep-alive
+  // token is benign and must pass; smuggling tokens remain rejected above.
+  const connKeepAlive = await worker.fetch(
+    new Request("https://api.local/health", {
+      headers: { Connection: "keep-alive" },
+    }),
+    env
+  );
+  assert.equal(connKeepAlive.status, 200);
+
   const trace = await worker.fetch(
     new Request("https://api.local/health", {
       headers: { traceparent: "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01" },
@@ -10120,12 +10130,13 @@ test("P0 tick-115: client-IP/Proxy-Connection/Early-Data rejected; v2 COOP", asy
   assert.equal(xff.status, 400);
   assert.equal((await xff.json()).error, "CLIENT_IP_HEADER_NOT_ACCEPTED");
 
+  // X-Real-IP is injected/overwritten by the Cloudflare edge (verified: client value is
+  // discarded upstream), so it is allowed; CF-Connecting-IP remains the sole IP source.
   const xri = await worker.fetch(
     new Request("https://api.local/health", { headers: { "X-Real-IP": "9.9.9.9" } }),
     env
   );
-  assert.equal(xri.status, 400);
-  assert.equal((await xri.json()).error, "CLIENT_IP_HEADER_NOT_ACCEPTED");
+  assert.equal(xri.status, 200);
 
   const pc = await worker.fetch(
     new Request("https://api.local/health", { headers: { "Proxy-Connection": "keep-alive" } }),
@@ -10190,12 +10201,13 @@ test("P0 tick-114: Via/Trailer/TE/X-Forwarded-Host rejected; COOP header present
   assert.equal(xfhBody.error, "FORWARD_HOST_NOT_ACCEPTED");
   assert.equal(xfhBody.release_status, "HOLD");
 
+  // X-Forwarded-Proto is normalized by the Cloudflare edge (client value overwritten),
+  // so edge requests must not fail closed on it; other forwarding headers stay rejected.
   const xfp = await worker.fetch(
     new Request("https://api.local/health", { headers: { "X-Forwarded-Proto": "http" } }),
     env
   );
-  assert.equal(xfp.status, 400);
-  assert.equal((await xfp.json()).error, "FORWARD_HOST_NOT_ACCEPTED");
+  assert.equal(xfp.status, 200);
 
   const ok = await worker.fetch(new Request("https://api.local/health"), env);
   assert.equal(ok.status, 200);
