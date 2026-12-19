@@ -8,6 +8,15 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      target_branch:
+        description: "Pages deploy branch (preview for staging QA, main for production)"
+        required: true
+        default: "preview"
+        type: choice
+        options:
+          - preview
+          - main
 
 permissions:
   contents: read
@@ -24,23 +33,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Pages bundle via allowlist
+      - name: Build Pages bundle via strict 25-file allowlist
         run: npm run build:pages
 
-      - name: Verify build integrity and zero leaks
+      - name: Verify build integrity, ported UI assets, and zero leaks
         run: |
           test -d dist
           test -f dist/index.html
+          test -f dist/bao-cao-life-code.html
+          test -f dist/armillary.jpg
+          test -f dist/lc-home.css
+          test -f dist/lc-v2.js
           test -f dist/_headers
+          COUNT=$(find dist -maxdepth 1 -type f | wc -l | tr -d ' ')
+          test "$COUNT" -eq 25
           ! ls dist/engine-lab.html 2>/dev/null
           ! ls dist/monitor.html 2>/dev/null
           ! ls dist/.env* 2>/dev/null
@@ -56,10 +71,13 @@ jobs:
 
   deploy:
     needs: validate-and-build
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && inputs.target_branch == 'preview') ||
+      (github.event_name == 'workflow_dispatch' && inputs.target_branch == 'main' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     name: Deploy to Cloudflare Pages
-    environment: production
+    environment: ${{ github.event_name == 'workflow_dispatch' && inputs.target_branch == 'preview' && 'staging' || 'production' }}
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: f3f9e76222dcb488d5e303e29e8ba192
@@ -67,10 +85,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -87,7 +105,8 @@ jobs:
 
       - name: Deploy to Cloudflare Pages (clean git tree)
         run: |
+          DEPLOY_BRANCH="${{ github.event_name == 'workflow_dispatch' && inputs.target_branch || 'main' }}"
           wrangler pages deploy dist \
             --project-name=life-code-os \
-            --branch=main \
+            --branch="${DEPLOY_BRANCH}" \
             --commit-hash="${GITHUB_SHA}"
