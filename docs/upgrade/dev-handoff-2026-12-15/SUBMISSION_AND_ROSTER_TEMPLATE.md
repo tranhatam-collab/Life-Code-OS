@@ -74,5 +74,5 @@ Sao chép khối dưới đây vào phần mô tả PR hoặc tệp `evidence/SU
 | **G09 / AF-26** | Commerce Sandbox 6 API + Demo `D12` | Team 1 (`T1-09`) | `HOLD_UNTIL_SPRINT_2` | *(Được phép hoãn cho L1 Closed Pilot miễn phí; bắt buộc trước khi thu tiền)* |
 | **G10 / RG4 / RG9** | Staging Worker + Pages Deployment ID, digest `dist/`, rollback drill | Team 1 + Team 2 (`T1-02`, `T2-01`) | `NOT_CHECKED` | Cloudflare Deployment IDs + `artifact_sha256.txt` |
 | **G11 / RG8** | Quét Semgrep / Gitleaks / Trivy + Live Probe đóng IDOR `/api/v1/profile` | Team 1 (`T1-06`) | `NOT_CHECKED` | Báo cáo 3 scanner + transcript HTTP staging (`401`/`422`/`403`) |
-| **G12 / DEC15-05** | Firefox + iOS Safari + Android Chrome thật + WCAG 2.2 AA + 11 Demos `D01–D11` | Team 2 (`T2-03`, `T2-04`, `T2-08`) | `CHROME_WEBKIT_LOCAL_ONLY` | Ma trận thiết bị thật + Axe/WCAG receipt + trace `D01–D11` |
+| **G12 / DEC15-05** | Firefox + iOS Safari + Android Chrome thật + WCAG 2.2 AA + 11 Demos `D01–D11` | Team 2 (`T2-03`, `T2-04`, `T2-08`) | `CHROME_WEBKIT_FIREFOX_LOCAL_PASS` (desktop engines `2026-12-19`, chưa có thiết bị thật) | Ma trận thiết bị thật + Axe/WCAG receipt + trace `D01–D11` |
 | **RG10 / RG13** | Phê duyệt mở `HOLD` trên đúng SHA/Digest Staging & Production | Founder | **`HOLD`** | Chữ ký phê duyệt của Founder trên hồ sơ ứng viên cuối |
