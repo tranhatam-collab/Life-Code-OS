@@ -64,15 +64,15 @@ Sao chép khối dưới đây vào phần mô tả PR hoặc tệp `evidence/SU
 
 | Cổng | Hạng mục nghiệm thu bắt buộc | Chủ trì | Trạng thái hiện tại (`2026-12-19`) | Bằng chứng yêu cầu để chuyển `VERIFIED` |
 |---|---|---|---|---|
-| **G01 / RG0 / RG5** | Remote đồng bộ SHA + GitHub Actions CI xanh 100% | Team 1 (`T1-01`) | `PENDING_PUSH` | URL PR + CI Run ID xanh trên `94e750f`+ |
+| **G01 / RG0 / RG5** | Remote đồng bộ SHA + GitHub Actions CI xanh 100% | Team 1 (`T1-01`) | `BLOCKED_BILLING` (Actions khóa do billing 2026-12-19) | URL PR + CI Run ID xanh trên `94e750f`+ |
 | **G02 / BE-02** | Real OIDC Token Exchange & JWKS xác thực thật trên Staging | Team 1 (`T1-03`) | `BLOCKED_OIDC_501` | Log đăng nhập OIDC thật + test sai chữ ký/replay `401` |
-| **G03 / BE-03,04,06** | D1 Staging thật: CAS, Cron `*/5 * * * *`, Revoke giữa job, Idempotency `409` | Team 1 (`T1-04`) | `LOCAL_VERIFIED_ONLY` | Log `wrangler tail` + bảng đếm dòng D1 staging |
+| **G03 / BE-03,04,06** | D1 Staging thật: CAS, Cron `*/5 * * * *`, Revoke giữa job, Idempotency `409` | Team 1 (`T1-04`) | `PARTIAL_VERIFIED` (D1 staging thật + restore drill PASS 2026-12-19) | Log `wrangler tail` + bảng đếm dòng D1 staging |
 | **G04 / RG1** | Pháp nhân, Data Controller & Disclaimer chốt trên trang pháp lý | Founder + Team 2 (`Q14`, `Q1`) | `PENDING_FOUNDER` | Bản ký `FOUNDER_DECISION_FASTTRACK.md` |
-| **G05 / G07 / BE-08** | Xóa sạch 40 bảng + Diễn tập Cloudflare D1 Time-Travel Restore thật | Team 1 (`T1-05`) | `LOCAL_VERIFIED_ONLY` | Bookmark Time Travel + log 0 dòng dư + RTO đo được |
+| **G05 / G07 / BE-08** | Xóa sạch 40 bảng + Diễn tập Cloudflare D1 Time-Travel Restore thật | Team 1 (`T1-05`) | `VERIFIED_STAGING` (Time-Travel restore drill PASS trên D1 thật 2026-12-19) | Bookmark Time Travel + log 0 dòng dư + RTO đo được |
 | **G06 / DEC15-01,02** | Bát Cực `0/5`, NUM23, 16 bộ môn chuẩn, cấm tự điền `12:00` | Team 1 (`T1-07`) | `LOCAL_VERIFIED` | Demo `D02`, `D07` chạy PASS trên Staging |
 | **G08 / BE-07** | Thẩm định nội dung 14 mục A/B + `user_can_disagree` bởi biên tập viên | Team 2 (`T2-05`) | `LOCAL_VERIFIED_TECH` | Ký duyệt Editorial Reviewer + diff A/B |
 | **G09 / AF-26** | Commerce Sandbox 6 API + Demo `D12` | Team 1 (`T1-09`) | `HOLD_UNTIL_SPRINT_2` | *(Được phép hoãn cho L1 Closed Pilot miễn phí; bắt buộc trước khi thu tiền)* |
-| **G10 / RG4 / RG9** | Staging Worker + Pages Deployment ID, digest `dist/`, rollback drill | Team 1 + Team 2 (`T1-02`, `T2-01`) | `NOT_CHECKED` | Cloudflare Deployment IDs + `artifact_sha256.txt` |
-| **G11 / RG8** | Quét Semgrep / Gitleaks / Trivy + Live Probe đóng IDOR `/api/v1/profile` | Team 1 (`T1-06`) | `NOT_CHECKED` | Báo cáo 3 scanner + transcript HTTP staging (`401`/`422`/`403`) |
+| **G10 / RG4 / RG9** | Staging Worker + Pages Deployment ID, digest `dist/`, rollback drill | Team 1 + Team 2 (`T1-02`, `T2-01`) | `PARTIAL_VERIFIED` (Worker `f7418438`, Pages `e4a3e60b` 2026-12-19) | Cloudflare Deployment IDs + `artifact_sha256.txt` |
+| **G11 / RG8** | Quét Semgrep / Gitleaks / Trivy + Live Probe đóng IDOR `/api/v1/profile` | Team 1 (`T1-06`) | `PARTIAL` (Gitleaks 0 leaks; Semgrep/Trivy + live probe còn lại) | Báo cáo 3 scanner + transcript HTTP staging (`401`/`422`/`403`) |
 | **G12 / DEC15-05** | Firefox + iOS Safari + Android Chrome thật + WCAG 2.2 AA + 11 Demos `D01–D11` | Team 2 (`T2-03`, `T2-04`, `T2-08`) | `CHROME_WEBKIT_FIREFOX_LOCAL_PASS` (desktop engines `2026-12-19`, chưa có thiết bị thật) | Ma trận thiết bị thật + Axe/WCAG receipt + trace `D01–D11` |
 | **RG10 / RG13** | Phê duyệt mở `HOLD` trên đúng SHA/Digest Staging & Production | Founder | **`HOLD`** | Chữ ký phê duyệt của Founder trên hồ sơ ứng viên cuối |
