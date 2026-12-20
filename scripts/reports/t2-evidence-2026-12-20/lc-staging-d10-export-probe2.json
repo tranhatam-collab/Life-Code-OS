@@ -1,0 +1,83 @@
+{
+  "steps": {
+    "session": {
+      "status": 200,
+      "hasToken": true
+    },
+    "subject": {
+      "status": 201,
+      "id": "26bf791b-c69e-44d9-93b4-3b856d518fc9"
+    },
+    "consent": {
+      "status": 201
+    },
+    "profile": {
+      "status": 201,
+      "id": "f9464013-85c5-443d-9879-0d7d7584a3f3"
+    },
+    "runCreate": {
+      "status": 202,
+      "id": "b0e4c1e0-c96d-4f27-a514-e40ee667b3c0",
+      "runStatus": "queued"
+    },
+    "runPoll": {
+      "status": "completed",
+      "elapsedSeconds": 208
+    },
+    "reportCreate": {
+      "status": 201,
+      "id": "0abb0015-b3fe-412b-870d-4f46cced2785"
+    },
+    "reportRead": {
+      "status": 200,
+      "markdownChars": 5879,
+      "markdownSha256": "06e162c71fe5573bf159bb98dc6f407440fadfa56fdeb6dd003c690191019bfa"
+    },
+    "exportCreate": {
+      "status": 201,
+      "response": {
+        "keys": [
+          "artifact_id",
+          "bytes",
+          "format",
+          "id",
+          "release_status",
+          "status"
+        ],
+        "id": "9fe9d130-4e96-48f5-a759-cfe818e02ad4",
+        "artifact_id": "23a8a939-d3fb-416a-8dd0-58522d6df71b",
+        "expires_at": null,
+        "ttl_seconds": null,
+        "has_token": false,
+        "has_signed_url": false,
+        "has_download_url": false,
+        "has_artifact_download_url": false,
+        "has_export_download_url": false,
+        "status": "ready",
+        "format": "markdown",
+        "bytes": 5879,
+        "release_status": "HOLD",
+        "url_host": null
+      }
+    },
+    "signedOrProvidedDownload": {
+      "skipped": "export response contained no signed/download URL"
+    },
+    "withdraw": {
+      "status": 200,
+      "responseStatus": "withdrawn",
+      "keys": [
+        "release_status",
+        "report_id",
+        "status"
+      ]
+    },
+    "expiryNote": "Not naturally waited: backend hard-caps signed-token TTL at 15 minutes in the local implementation; this staging response first has to expose a signed URL/token."
+  },
+  "cleanup": {
+    "deletionStatus": 202,
+    "jobId": "a10451bd-a96a-4db9-affa-7f6a3cd4cab4",
+    "jobStatus": "pending"
+  },
+  "error": null
+}

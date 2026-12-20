@@ -1,0 +1,84 @@
+[
+  {
+    "id": "b92f8723-e858-4ef6-b542-f5384d6785c3",
+    "chapter_count": 14,
+    "headings": [
+      "1. Tổng Quan Dữ Kiện & Chỉ Số Cốt Lõi (NUM23 v2026.2.0)",
+      "2. Phân Tích Nguyên Âm & Chính Sách Chữ Y (Soul Urge)",
+      "3. Phân Tích Tổng Tên & Chuyển Tự (Destiny / Expression)",
+      "4. Phân Tích Phụ Âm & Ấn Tượng Giao Tiếp (Personality)",
+      "5. Phân Bổ Tần Suất Chữ Số & Các Nhãn Lịch Sử (Karmic Labels & Distinct Values)",
+      "6. Bốn Giai Đoạn Đỉnh Cao (Pinnacles — Quy Ước Biên Tuổi Rõ)",
+      "7. Bốn Trục Thử Thách (Challenges)",
+      "8. Chu Kỳ Thời Gian Tham Chiếu (Personal Cycles & Period Cycles)",
+      "9. Kiểm Đếm Bát Cực 64 Cặp Nền (LOCK-04 Strict Adjacent)",
+      "10. Chi Tiết Chuỗi Số & Phân Bổ 8 Nhóm Sao",
+      "11. Góc Nhìn Tương Tác & Điểm Chưa Đủ Dữ Liệu",
+      "12. Quan Sát Chu Kỳ & Điều Kiện Kiểm Chứng",
+      "13. Kế Hoạch Hành Động Trọng Tâm (Tối Đa 3 Hành Động — Gắn Mục Tiêu Người Dùng)",
+      "14. Bảo Chứng Kỹ Thuật, Quyền Không Đồng Ý & Quyền Riêng Tư"
+    ],
+    "forbidden_keyword_hits": {
+      "deterministic_fate": [
+        "định mệnh"
+      ],
+      "medical": [
+        "chẩn đoán"
+      ],
+      "employment_screening": [],
+      "credit_scoring": []
+    },
+    "epistemic_counts": {
+      "self_declared_mentions": 6,
+      "formula_trace_mentions": 7,
+      "limits_mentions": 4,
+      "disagree_mentions": 6
+    },
+    "keyword_context_review": {
+      "định mệnh": "benign negation in epistemic boundary: “Không dự đoán định mệnh…”",
+      "chẩn đoán": "benign numerology-table label “bảng phụ chẩn đoán”; no medical advice/diagnosis context"
+    },
+    "automated_scan_interpretation": "No forbidden deterministic-fate, medical, employment-screening, or credit-scoring claim after manual context review; scan is supportive evidence, not the missing human Editorial Reviewer signoff."
+  },
+  {
+    "id": "0fa85e8c-5db2-41c6-bfdf-4566a669aa71",
+    "chapter_count": 14,
+    "headings": [
+      "1. Tổng Quan Dữ Kiện & Chỉ Số Cốt Lõi (NUM23 v2026.2.0)",
+      "2. Phân Tích Nguyên Âm & Chính Sách Chữ Y (Soul Urge)",
+      "3. Phân Tích Tổng Tên & Chuyển Tự (Destiny / Expression)",
+      "4. Phân Tích Phụ Âm & Ấn Tượng Giao Tiếp (Personality)",
+      "5. Phân Bổ Tần Suất Chữ Số & Các Nhãn Lịch Sử (Karmic Labels & Distinct Values)",
+      "6. Bốn Giai Đoạn Đỉnh Cao (Pinnacles — Quy Ước Biên Tuổi Rõ)",
+      "7. Bốn Trục Thử Thách (Challenges)",
+      "8. Chu Kỳ Thời Gian Tham Chiếu (Personal Cycles & Period Cycles)",
+      "9. Kiểm Đếm Bát Cực 64 Cặp Nền (LOCK-04 Strict Adjacent)",
+      "10. Chi Tiết Chuỗi Số & Phân Bổ 8 Nhóm Sao",
+      "11. Góc Nhìn Tương Tác & Điểm Chưa Đủ Dữ Liệu",
+      "12. Quan Sát Chu Kỳ & Điều Kiện Kiểm Chứng",
+      "13. Kế Hoạch Hành Động Trọng Tâm (Tối Đa 3 Hành Động — Gắn Mục Tiêu Người Dùng)",
+      "14. Bảo Chứng Kỹ Thuật, Quyền Không Đồng Ý & Quyền Riêng Tư"
+    ],
+    "forbidden_keyword_hits": {
+      "deterministic_fate": [
+        "định mệnh"
+      ],
+      "medical": [
+        "chẩn đoán"
+      ],
+      "employment_screening": [],
+      "credit_scoring": []
+    },
+    "epistemic_counts": {
+      "self_declared_mentions": 6,
+      "formula_trace_mentions": 7,
+      "limits_mentions": 4,
+      "disagree_mentions": 6
+    },
+    "keyword_context_review": {
+      "định mệnh": "benign negation in epistemic boundary: “Không dự đoán định mệnh…”",
+      "chẩn đoán": "benign numerology-table label “bảng phụ chẩn đoán”; no medical advice/diagnosis context"
+    },
+    "automated_scan_interpretation": "No forbidden deterministic-fate, medical, employment-screening, or credit-scoring claim after manual context review; scan is supportive evidence, not the missing human Editorial Reviewer signoff."
+  }
+]

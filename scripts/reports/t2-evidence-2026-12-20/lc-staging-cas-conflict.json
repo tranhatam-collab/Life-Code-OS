@@ -1,0 +1,28 @@
+{
+  "steps": {
+    "setup": {
+      "subjectId": "6cec279c-e092-4db5-bfaa-3c1987e97544"
+    },
+    "conflict": {
+      "delayEntered": true,
+      "modalVisible": true,
+      "text": "Hồ sơ vừa thay đổi ở một phiên khác Kiểm tra compare-and-swap đã từ chối lượt lưu vì một thẻ hoặc thiết bị khác vừa cập nhật hồ sơ trước. Dữ kiện bạn nhập trong thẻ này vẫn còn nguyên. Hãy tải phiên bản mới nhất, gắn chỉnh sửa của bạn lên phiên bản đó và lưu l"
+    },
+    "recovery": {
+      "modalClosed": true,
+      "analysisRunStatus": 202
+    },
+    "p2Visible": {
+      "reportEventuallyVisible": false
+    }
+  },
+  "apiErrors": [],
+  "pageErrors": [],
+  "cleanup": {
+    "consentStatus": 201,
+    "deletionStatus": 202,
+    "deletionJobId": "da22bebb-986a-43bd-82c0-e24d21da8ffa",
+    "deletionJobStatus": "pending"
+  },
+  "mainError": null
+}

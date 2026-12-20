@@ -1,0 +1,17 @@
+✔ P0-T01: valid raw token gives 200 OK and response contains NO token_tail (21.427416ms)
+✔ P0-T02: passing raw SHA-256 digest directly as bearer returns 401 and does not update DB (4.629666ms)
+✔ P0-T03: expired, invalid, null expiry, or revoked sessions return 401 without updating last_seen_at (4.48075ms)
+✔ P0-T04: session/start with invalid/expired Authorization header returns 401 with 0 DB writes (3.409834ms)
+✔ P0-T05: life-code-data without session returns 401 with 0 DB writes (3.879791ms)
+✔ P0-T06: CORS headers never emit * wildcard, always emit Vary: Origin, reject disallowed origin mutations (3.788792ms)
+✔ P0-T07: prepare-pages.sh enforces strict allowlist and excludes all forbidden internal files (212.012458ms)
+✔ LC-AUD-13: session/start preserves existing profile birth fields when omitted in subsequent calls (4.883667ms)
+✔ AF-04: legacy LCI and timeline endpoints disabled by default (3.60525ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 310.9985

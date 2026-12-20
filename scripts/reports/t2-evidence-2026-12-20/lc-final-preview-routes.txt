@@ -1,0 +1,6 @@
+/ 200
+/bat-dau 200
+/bao-cao-life-code 200
+/dashboard 200
+/account 200
+/timeline-cuoc-doi 200

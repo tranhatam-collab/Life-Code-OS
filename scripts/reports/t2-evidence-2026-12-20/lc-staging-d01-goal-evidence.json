@@ -1,0 +1,26 @@
+[
+  {
+    "id": "b92f8723-e858-4ef6-b542-f5384d6785c3",
+    "bytes": 5879,
+    "an_binh_pos": 389,
+    "lan_pos": -1,
+    "life_path_22_trace": true,
+    "life_path_31_trace": false,
+    "fallback_goal_text_present": true,
+    "submitted_goal_a_present": false,
+    "submitted_goal_b_present": false,
+    "actions_excerpt": "1. **Chọn 1 mục tiêu tự khai cho 30 ngày:** Vì hồ sơ chưa ghi nhận mục tiêu cá nhân, hãy xác định 1 trọng tâm cụ thể (học tập, công việc, sức khỏe hoặc tài chính) để liên kết với khung quan sát chu kỳ (năm tham chiếu 2026).\n2. **Câu hỏi tự quan sát (từ nhóm số vắng mặt 3, 4, 6, 7):** Ghi lại 1 tình huống trong tuần mà bạn cảm thấy cần thêm cấu trúc hoặc kỹ năng bổ trợ; kiểm chứng bằng trải nghiệm thực tế, không mặc định là khuyết điểm.\n3. **Kiểm chứng định kỳ sau 14 ngày:** Đối chiếu nhật ký hành vi thật với chu kỳ quan sát hiện tại (Personal Year 4, Bát Cực strict coverage 29%) và đánh dấu điểm Đúng / Chưa đúng với bản thân.\n"
+  },
+  {
+    "id": "0fa85e8c-5db2-41c6-bfdf-4566a669aa71",
+    "bytes": 5835,
+    "an_binh_pos": -1,
+    "lan_pos": 389,
+    "life_path_22_trace": false,
+    "life_path_31_trace": true,
+    "fallback_goal_text_present": true,
+    "submitted_goal_a_present": false,
+    "submitted_goal_b_present": false,
+    "actions_excerpt": "1. **Chọn 1 mục tiêu tự khai cho 30 ngày:** Vì hồ sơ chưa ghi nhận mục tiêu cá nhân, hãy xác định 1 trọng tâm cụ thể (học tập, công việc, sức khỏe hoặc tài chính) để liên kết với khung quan sát chu kỳ (năm tham chiếu 2026).\n2. **Câu hỏi tự quan sát (từ nhóm số vắng mặt 2, 4, 6, 7, 8, 9):** Ghi lại 1 tình huống trong tuần mà bạn cảm thấy cần thêm cấu trúc hoặc kỹ năng bổ trợ; kiểm chứng bằng trải nghiệm thực tế, không mặc định là khuyết điểm.\n3. **Kiểm chứng định kỳ sau 14 ngày:** Đối chiếu nhật ký hành vi thật với chu kỳ quan sát hiện tại (Personal Year 11, Bát Cực strict coverage 57%) và đánh dấu điểm Đúng / Chưa đúng với bản thân.\n"
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "steps": {
+    "session": {
+      "status": 200,
+      "hasToken": true
+    },
+    "subject": {
+      "status": 201,
+      "id": "26e2f910-74ab-4265-b795-27dbfaf193fc"
+    },
+    "plan": {
+      "status": 201,
+      "id": "a626fbce-2254-4a60-a2fa-39c57a6a20cc",
+      "keys": [
+        "id",
+        "subject_id",
+        "title",
+        "milestones",
+        "created_at",
+        "release_status"
+      ]
+    },
+    "checkinWrite": {
+      "status": 201,
+      "id": "6e7bd1ba-d46c-44c3-aa4a-17b8c019ff49",
+      "actionId": "a626fbce-2254-4a60-a2fa-39c57a6a20cc",
+      "subjectId": "26e2f910-74ab-4265-b795-27dbfaf193fc",
+      "writeReturnedStatus": "completed"
+    },
+    "planRead": {
+      "status": 200,
+      "targetKeys": [
+        "id",
+        "subject_id",
+        "title",
+        "status",
+        "milestones",
+        "created_at"
+      ],
+      "hasCheckins": false,
+      "target": {
+        "id": "a626fbce-2254-4a60-a2fa-39c57a6a20cc",
+        "subject_id": "26e2f910-74ab-4265-b795-27dbfaf193fc",
+        "title": "L1 check-in persistence probe",
+        "status": "active",
+        "milestones": [
+          {
+            "title": "Mốc hành động kiểm chứng check-in staging"
+          }
+        ],
+        "created_at": "2026-12-20T08:29:57.451Z"
+      }
+    }
+  },
+  "cleanup": {
+    "status": 202,
+    "jobId": "cc871da8-62b8-4e25-9eb0-4362a1d9179f",
+    "jobStatus": "pending",
+    "response": {
+      "id": "cc871da8-62b8-4e25-9eb0-4362a1d9179f",
+      "subject_id": "26e2f910-74ab-4265-b795-27dbfaf193fc",
+      "status": "pending",
+      "created_at": "2026-12-20T08:29:58.066Z",
+      "stores": [
+        "d1_primary",
+        "outbox",
+        "artifacts",
+        "grants_locks"
+      ],
+      "release_status": "HOLD"
+    }
+  },
+  "error": null
+}

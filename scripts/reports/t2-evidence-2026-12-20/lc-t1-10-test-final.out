@@ -1,0 +1,11 @@
+✔ T1-10: signed export links are minted, bounded to 15 minutes, and revalidate access (30.659708ms)
+✔ T1-10: expired signed export links are rejected at download time (7.3315ms)
+✔ T1-10: consent revocation and report withdrawal revoke otherwise-valid signed links (9.85ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.936959
