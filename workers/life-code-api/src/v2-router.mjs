@@ -89,6 +89,358 @@ function generateId() {
   return crypto.randomUUID();
 }
 
+const SESSION_TTL_DAYS = 30;
+const OIDC_JWKS_CACHE_TTL_MS = 60 * 60 * 1000;
+const OIDC_MAX_JWT_LENGTH = 16384;
+const oidcJwksCache = new Map();
+
+function base64EncodeBytes(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+function base64UrlEncodeBytes(bytes) {
+  return base64EncodeBytes(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function base64EncodeUtf8(value) {
+  return base64EncodeBytes(new TextEncoder().encode(value));
+}
+
+function base64UrlDecodeBytes(value) {
+  if (typeof value !== "string" || !value || !/^[A-Za-z0-9_-]+$/.test(value) || value.length % 4 === 1) {
+    return null;
+  }
+  const base64 = value.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (value.length % 4)) % 4);
+  let binary;
+  try {
+    binary = atob(base64);
+  } catch {
+    return null;
+  }
+  const out = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+  return out;
+}
+
+function generateBase64UrlSecret(byteLength = 32) {
+  return base64UrlEncodeBytes(crypto.getRandomValues(new Uint8Array(byteLength)));
+}
+
+async function sha256Base64Url(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return base64UrlEncodeBytes(new Uint8Array(digest));
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function generateSessionToken() {
+  const randomBytes = crypto.getRandomValues(new Uint8Array(32));
+  const hex = Array.from(randomBytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return `lc_s2_${hex}`;
+}
+
+function sessionExpiryIso() {
+  const d = new Date();
+  d.setDate(d.getDate() + SESSION_TTL_DAYS);
+  return d.toISOString();
+}
+
+function oauthPercentEncode(value) {
+  // RFC 6749 Appendix B form encoding for client_secret_basic credentials.
+  let out = "";
+  for (const byte of new TextEncoder().encode(value)) {
+    if (
+      (byte >= 0x30 && byte <= 0x39) ||
+      (byte >= 0x41 && byte <= 0x5a) ||
+      (byte >= 0x61 && byte <= 0x7a) ||
+      byte === 0x2a ||
+      byte === 0x2d ||
+      byte === 0x2e ||
+      byte === 0x5f
+    ) {
+      out += String.fromCharCode(byte);
+    } else if (byte === 0x20) {
+      out += "+";
+    } else {
+      out += `%${byte.toString(16).toUpperCase().padStart(2, "0")}`;
+    }
+  }
+  return out;
+}
+
+function requestUserAgentV2(request) {
+  const raw = request.headers.get("User-Agent") || "unknown";
+  if (raw.length > 256 || /[\u0000-\u001f\u007f]/.test(raw)) return "unknown";
+  return raw;
+}
+
+function decodeJwtJsonSegment(segment) {
+  const bytes = base64UrlDecodeBytes(segment);
+  if (!bytes || bytes.length > 8192) return null;
+  try {
+    const parsed = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function jwkMatchesAlgorithm(jwk, alg, kid) {
+  if (!jwk || typeof jwk !== "object" || Array.isArray(jwk)) return false;
+  if (jwk.kid != null && typeof jwk.kid !== "string") return false;
+  // kid is a key-selection hint, not a trust boundary. Some valid providers omit it
+  // on the JWK even when the JWT carries one; only mismatching explicit kids are rejected.
+  if (kid && typeof jwk.kid === "string" && jwk.kid !== kid) return false;
+  if (jwk.use != null && jwk.use !== "sig") return false;
+  if (Array.isArray(jwk.key_ops) && !jwk.key_ops.includes("verify")) return false;
+  if (jwk.alg != null && jwk.alg !== alg) return false;
+  if (alg === "RS256") {
+    return jwk.kty === "RSA" && typeof jwk.n === "string" && typeof jwk.e === "string";
+  }
+  if (alg === "ES256") {
+    return (
+      jwk.kty === "EC" &&
+      jwk.crv === "P-256" &&
+      typeof jwk.x === "string" &&
+      typeof jwk.y === "string"
+    );
+  }
+  return false;
+}
+
+async function verifyJwtSignature(idToken, keys) {
+  if (typeof idToken !== "string" || idToken.length > OIDC_MAX_JWT_LENGTH) {
+    return { ok: false, reason: "malformed" };
+  }
+  const parts = idToken.split(".");
+  if (parts.length !== 3 || parts.some((part) => !part || part.length > 12288)) {
+    return { ok: false, reason: "malformed" };
+  }
+  const header = decodeJwtJsonSegment(parts[0]);
+  const claims = decodeJwtJsonSegment(parts[1]);
+  const signature = base64UrlDecodeBytes(parts[2]);
+  if (!header || !claims || !signature) return { ok: false, reason: "malformed" };
+  if (header.crit !== undefined) return { ok: false, reason: "unsupported_header" };
+  const alg = header.alg;
+  if (alg !== "RS256" && alg !== "ES256") return { ok: false, reason: "unsupported_alg" };
+  if (alg === "ES256" && signature.length !== 64) return { ok: false, reason: "bad_signature" };
+  const kid = header.kid;
+  if (kid !== undefined && (typeof kid !== "string" || !kid || kid.length > 256 || /[\u0000-\u001f\u007f]/.test(kid))) {
+    return { ok: false, reason: "malformed" };
+  }
+  const candidates = (Array.isArray(keys) ? keys : []).filter((jwk) => jwkMatchesAlgorithm(jwk, alg, kid || null));
+  if (!candidates.length) return { ok: false, reason: "no_key" };
+  const signedBytes = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+  for (const jwk of candidates.slice(0, 10)) {
+    try {
+      const importParams =
+        alg === "RS256"
+          ? { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }
+          : { name: "ECDSA", namedCurve: "P-256" };
+      const verifyParams =
+        alg === "RS256" ? { name: "RSASSA-PKCS1-v1_5" } : { name: "ECDSA", hash: "SHA-256" };
+      const key = await crypto.subtle.importKey("jwk", jwk, importParams, false, ["verify"]);
+      const verified = await crypto.subtle.verify(verifyParams, key, signature, signedBytes);
+      if (verified) return { ok: true, header, claims };
+    } catch {
+      // Try the next admissible JWKS key; all key/signature failures fail closed below.
+    }
+  }
+  return { ok: false, reason: "bad_signature" };
+}
+
+async function fetchOidcJwks(env, { refresh = false } = {}) {
+  const cacheKey = `${env.OIDC_JWKS_URL}|${env.OIDC_ISSUER}|${env.OIDC_CLIENT_ID}`;
+  const now = Date.now();
+  const cached = oidcJwksCache.get(cacheKey);
+  if (!refresh && cached && cached.expires_at > now) return cached.keys;
+
+  const response = await fetch(env.OIDC_JWKS_URL, {
+    method: "GET",
+    headers: { accept: "application/json, application/jwk-set+json" },
+  });
+  if (!response.ok) throw new Error("jwks_fetch_failed");
+  const contentType = response.headers.get("content-type") || "";
+  if (!/json/i.test(contentType)) throw new Error("jwks_content_type_invalid");
+  const body = await response.json();
+  if (!body || typeof body !== "object" || Array.isArray(body) || !Array.isArray(body.keys)) {
+    throw new Error("jwks_malformed");
+  }
+  const keys = body.keys.filter((key) => key && typeof key === "object" && !Array.isArray(key)).slice(0, 100);
+  if (!keys.length) throw new Error("jwks_empty");
+  oidcJwksCache.set(cacheKey, { keys, expires_at: now + OIDC_JWKS_CACHE_TTL_MS });
+  return keys;
+}
+
+async function exchangeOidcAuthorizationCode(env, { code, codeVerifier, redirectUri }) {
+  const body = new URLSearchParams();
+  body.set("grant_type", "authorization_code");
+  body.set("code", code);
+  body.set("redirect_uri", redirectUri);
+  body.set("client_id", env.OIDC_CLIENT_ID);
+  body.set("code_verifier", codeVerifier);
+
+  const headers = {
+    accept: "application/json",
+    "content-type": "application/x-www-form-urlencoded",
+  };
+  if (env.OIDC_CLIENT_SECRET) {
+    const credentials = `${oauthPercentEncode(env.OIDC_CLIENT_ID)}:${oauthPercentEncode(env.OIDC_CLIENT_SECRET)}`;
+    headers.authorization = `Basic ${base64EncodeUtf8(credentials)}`;
+  }
+
+  let response;
+  try {
+    response = await fetch(env.OIDC_TOKEN_URL, { method: "POST", headers, body });
+  } catch {
+    return null;
+  }
+  if (!response.ok) return null;
+  const contentType = response.headers.get("content-type") || "";
+  if (!/json/i.test(contentType)) return null;
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    return null;
+  }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
+  if (typeof payload.id_token !== "string" || payload.id_token.length < 32 || payload.id_token.length > OIDC_MAX_JWT_LENGTH) {
+    return null;
+  }
+  return payload.id_token;
+}
+
+function validOidcSubject(value) {
+  return typeof value === "string" && value.length >= 1 && value.length <= 255 && !/[\u0000-\u001f\u007f]/.test(value);
+}
+
+async function verifyOidcIdToken(env, idToken, expectedNonce) {
+  try {
+    let keys = await fetchOidcJwks(env);
+    let verified = await verifyJwtSignature(idToken, keys);
+    if (!verified.ok && verified.reason === "no_key") {
+      keys = await fetchOidcJwks(env, { refresh: true });
+      verified = await verifyJwtSignature(idToken, keys);
+    }
+    if (!verified.ok) return { ok: false };
+
+    const claims = verified.claims;
+    const nowSeconds = Math.floor(Date.now() / 1000);
+    if (claims.iss !== env.OIDC_ISSUER) return { ok: false };
+    if (claims.aud !== env.OIDC_CLIENT_ID) return { ok: false };
+    if (!Number.isFinite(claims.exp) || !Number.isFinite(claims.iat)) return { ok: false };
+    if (claims.exp < 0 || claims.iat < 0) return { ok: false };
+    if (claims.exp + 60 < nowSeconds) return { ok: false };
+    if (claims.iat - 60 > nowSeconds) return { ok: false };
+    if (claims.iat > claims.exp) return { ok: false };
+    if (typeof claims.nonce !== "string" || claims.nonce !== expectedNonce) return { ok: false };
+    if (!validOidcSubject(claims.sub)) return { ok: false };
+    return { ok: true, claims };
+  } catch {
+    return { ok: false };
+  }
+}
+
+function oidcDisplayName(claims) {
+  for (const value of [claims.name, claims.preferred_username]) {
+    if (typeof value !== "string") continue;
+    const trimmed = value.trim();
+    if (trimmed && trimmed.length <= 200 && !/[\u0000-\u001f\u007f]/.test(trimmed)) return trimmed;
+  }
+  return "Universe User";
+}
+
+async function issueOidcSession(db, request, claims, requestIp) {
+  const accountId = claims.sub;
+  const issuer = claims.iss;
+  const now = new Date().toISOString();
+  const identity = await db
+    .prepare("SELECT * FROM iai_federated_identities WHERE iai_account_id = ? LIMIT 1")
+    .bind(accountId)
+    .first();
+  if (identity && (identity.issuer !== issuer || identity.revoked_at)) return { ok: false };
+
+  let userId = identity?.local_user_id || null;
+  const setupStatements = [];
+  if (identity) {
+    const profile = await db.prepare("SELECT id FROM user_profiles WHERE id = ? LIMIT 1").bind(userId).first();
+    if (!profile) return { ok: false };
+  } else {
+    userId = generateId();
+    setupStatements.push(
+      db
+        .prepare(
+          `INSERT INTO user_profiles (id, full_name, locale, notification_prefs_json, profile_metadata_json, created_at, updated_at)
+           VALUES (?, ?, 'vi-VN', '{}', '{}', ?, ?)`
+        )
+        .bind(userId, oidcDisplayName(claims), now, now),
+      db
+        .prepare(
+          `INSERT INTO iai_federated_identities (id, iai_account_id, local_user_id, issuer, linked_at, revoked_at)
+           VALUES (?, ?, ?, ?, ?, NULL)`
+        )
+        .bind(generateId(), accountId, userId, issuer, now)
+    );
+  }
+
+  const sessionId = generateId();
+  const rawSessionToken = generateSessionToken();
+  const tokenHash = await sha256Hex(rawSessionToken);
+  const expiresAt = sessionExpiryIso();
+  const userAgent = requestUserAgentV2(request);
+  const deviceLabel = userAgent === "unknown" ? "OIDC browser" : userAgent.slice(0, 120);
+  const buildSessionStatement = (sessionUserId) =>
+    db
+      .prepare(
+        `INSERT INTO user_sessions (id, user_id, session_token, device_label, ip_address, user_agent, created_at, expires_at, last_seen_at, revoked_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)`
+      )
+      .bind(
+        sessionId,
+        sessionUserId,
+        tokenHash,
+        deviceLabel,
+        typeof requestIp === "function" ? requestIp(request) : "unknown",
+        userAgent,
+        now,
+        expiresAt,
+        now
+      );
+
+  if (setupStatements.length) {
+    try {
+      await db.batch([...setupStatements, buildSessionStatement(userId)]);
+    } catch (error) {
+      // Concurrent first logins for the same federated account can race the UNIQUE mapping.
+      // Re-read the winner and issue only against that already-committed identity.
+      const raced = await db
+        .prepare("SELECT * FROM iai_federated_identities WHERE iai_account_id = ? LIMIT 1")
+        .bind(accountId)
+        .first();
+      if (!raced || raced.issuer !== issuer || raced.revoked_at) throw error;
+      userId = raced.local_user_id;
+      await buildSessionStatement(userId).run();
+    }
+  } else {
+    await buildSessionStatement(userId).run();
+  }
+
+  return {
+    ok: true,
+    user_id: userId,
+    session_id: sessionId,
+    session_token: rawSessionToken,
+    expires_at: expiresAt,
+  };
+}
+
 async function rejectIfRateLimited(db, rateLimitHit, bucket, limit, windowSeconds, request, corsHeaders) {
   if (typeof rateLimitHit !== "function") return null;
   const hit = await rateLimitHit(db, bucket, limit, windowSeconds);
@@ -345,11 +697,6 @@ async function resolveTenantForPrincipal(db, userId) {
     .bind(userId, tenantId, now)
     .run();
   return tenantId;
-}
-
-async function countSessionWrites(db) {
-  const row = await db.prepare("SELECT COUNT(*) AS c FROM user_sessions").first();
-  return Number(row?.c || 0);
 }
 
 export async function handleV2Request(request, env, authResult, helpers) {
@@ -634,19 +981,44 @@ export async function handleV2Request(request, env, authResult, helpers) {
     const nonce = generateId();
     const now = new Date();
     const expires = new Date(now.getTime() + 10 * 60 * 1000).toISOString();
+    let authorizationUrl = `https://lifecode.iai.one/auth/authorize?state=${state}&nonce=${nonce}`;
+    let codeVerifier = null;
+    let codeChallenge = null;
+    let oidcRedirectUri = null;
+
+    if (idpMode === "oidc") {
+      try {
+        codeVerifier = generateBase64UrlSecret(32);
+        codeChallenge = await sha256Base64Url(codeVerifier);
+        oidcRedirectUri = `${url.origin}/api/v2/auth/callback`;
+        const oidcAuthorizationUrl = new URL(env.OIDC_AUTH_URL);
+        oidcAuthorizationUrl.searchParams.set("response_type", "code");
+        oidcAuthorizationUrl.searchParams.set("client_id", env.OIDC_CLIENT_ID);
+        oidcAuthorizationUrl.searchParams.set("redirect_uri", oidcRedirectUri);
+        oidcAuthorizationUrl.searchParams.set("scope", "openid");
+        oidcAuthorizationUrl.searchParams.set("state", state);
+        oidcAuthorizationUrl.searchParams.set("nonce", nonce);
+        oidcAuthorizationUrl.searchParams.set("code_challenge", codeChallenge);
+        oidcAuthorizationUrl.searchParams.set("code_challenge_method", "S256");
+        authorizationUrl = oidcAuthorizationUrl.toString();
+      } catch {
+        return problemResponse(request, 503, "IdP Config Invalid", "OIDC authorization endpoint is invalid", corsHeaders);
+      }
+    }
+
     await db
       .prepare(
-        `INSERT INTO auth_login_states (state, nonce, created_at, expires_at, consumed_at, redirect_uri)
-         VALUES (?, ?, ?, ?, NULL, ?)`
+        `INSERT INTO auth_login_states (state, nonce, created_at, expires_at, consumed_at, redirect_uri, code_verifier, code_challenge, oidc_redirect_uri)
+         VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?)`
       )
-      .bind(state, nonce, now.toISOString(), expires, redirectUri || null)
+      .bind(state, nonce, now.toISOString(), expires, redirectUri || null, codeVerifier, codeChallenge, oidcRedirectUri)
       .run();
 
     return jsonV2Response(
       request,
       200,
       {
-        authorization_url: `https://lifecode.iai.one/auth/authorize?state=${state}&nonce=${nonce}`,
+        authorization_url: authorizationUrl,
         state,
         nonce,
         supported_methods: idpMode === "oidc" ? ["oidc"] : ["oidc", "passwordless"],
@@ -674,7 +1046,6 @@ export async function handleV2Request(request, env, authResult, helpers) {
 
     const state = url.searchParams.get("state");
     const code = url.searchParams.get("code");
-    const sessionsBefore = await countSessionWrites(db);
 
     if (!state || !code) {
       return problemResponse(request, 401, "Invalid Callback", "state and code are required", corsHeaders);
@@ -699,41 +1070,73 @@ export async function handleV2Request(request, env, authResult, helpers) {
       );
     }
 
-    // Mock adapter verification
+    const invalidCallback = (detail = "IdP code verification failed") =>
+      problemResponse(request, 401, "Invalid Callback", detail, corsHeaders);
+
+    const loginState = await db
+      .prepare("SELECT * FROM auth_login_states WHERE state = ? LIMIT 1")
+      .bind(state)
+      .first();
+    if (
+      !loginState ||
+      loginState.consumed_at ||
+      !Number.isFinite(Date.parse(loginState.expires_at)) ||
+      Date.parse(loginState.expires_at) < Date.now()
+    ) {
+      return invalidCallback("state unknown, expired, or already consumed");
+    }
+
+    let oidcClaims = null;
     if (idpMode === "mock") {
       const expectedCode = `mock-code-${state}`;
       if (code !== expectedCode) {
-        const sessionsAfter = await countSessionWrites(db);
-        if (sessionsAfter !== sessionsBefore) {
-          return problemResponse(request, 500, "Invariant Broken", "callback rejection must not write sessions", corsHeaders);
-        }
-        return problemResponse(request, 401, "Invalid Callback", "IdP code verification failed", corsHeaders);
+        return invalidCallback();
       }
     } else if (idpMode === "oidc") {
-      // Placeholder: real token exchange/JWKS must be wired before verified=true
-      return problemResponse(
-        request,
-        501,
-        "Oidc Adapter Incomplete",
-        "OIDC credentials present but token verification adapter not implemented; refusing verified success",
-        corsHeaders
-      );
+      if (!loginState.code_verifier || !loginState.oidc_redirect_uri) {
+        return invalidCallback("OIDC login state is incomplete");
+      }
+      const idToken = await exchangeOidcAuthorizationCode(env, {
+        code,
+        codeVerifier: loginState.code_verifier,
+        redirectUri: loginState.oidc_redirect_uri,
+      });
+      if (!idToken) {
+        return invalidCallback("OIDC token exchange failed");
+      }
+      const verification = await verifyOidcIdToken(env, idToken, loginState.nonce);
+      if (!verification.ok) {
+        return invalidCallback("OIDC token verification failed");
+      }
+      oidcClaims = verification.claims;
     } else {
       return problemResponse(request, 503, "IdP Not Verifiable", "no verifying adapter", corsHeaders);
     }
 
     const now = new Date().toISOString();
-    // One-time consume: conditional update only
+    // One-time consume: conditional update only. `state` is this schema's primary key.
     const consumed = await db
       .prepare(
         `UPDATE auth_login_states
-         SET consumed_at = ?
+         SET consumed_at = ?, code_verifier = NULL
          WHERE state = ? AND consumed_at IS NULL AND expires_at >= ?`
       )
       .bind(now, state, now)
       .run();
     if (!consumed?.meta?.changes) {
-      return problemResponse(request, 401, "Invalid Callback", "state unknown, expired, or already consumed", corsHeaders);
+      return invalidCallback("state unknown, expired, or already consumed");
+    }
+
+    let issuedSession = null;
+    if (idpMode === "oidc") {
+      try {
+        issuedSession = await issueOidcSession(db, request, oidcClaims, requestIp);
+      } catch {
+        return problemResponse(request, 503, "Session Issuance Failed", "session could not be persisted", corsHeaders);
+      }
+      if (!issuedSession?.ok) {
+        return invalidCallback("federated identity cannot be linked");
+      }
     }
 
     return jsonV2Response(
@@ -745,6 +1148,14 @@ export async function handleV2Request(request, env, authResult, helpers) {
         state,
         idp_mode: idpMode,
         adapter: idpMode === "mock" ? "mock" : "oidc",
+        ...(issuedSession
+          ? {
+              user_id: issuedSession.user_id,
+              session_id: issuedSession.session_id,
+              session_token: issuedSession.session_token,
+              expires_at: issuedSession.expires_at,
+            }
+          : {}),
         release_status: "HOLD",
         provider_staging: "NOT_CHECKED",
       },
@@ -1067,13 +1478,27 @@ export async function handleV2Request(request, env, authResult, helpers) {
       const now = new Date().toISOString();
       const granted = body.granted === false ? 0 : 1;
       const purpose = String(body.purpose).trim();
-      await db
+      const insertStmt = db
         .prepare(
           `INSERT INTO subject_consents (id, subject_id, purpose, granted, granted_at, revoked_at, evidence_ref)
            VALUES (?, ?, ?, ?, ?, NULL, ?)`
         )
-        .bind(consentId, subjectId, purpose, granted, now, evidenceRef)
-        .run();
+        .bind(consentId, subjectId, purpose, granted, now, evidenceRef);
+      if (granted === 0) {
+        // A denial is a revocation: atomically tombstone every active grant for this
+        // purpose or the analysis gate keeps honoring the original grant row (privacy-critical).
+        await db.batch([
+          db
+            .prepare(
+              `UPDATE subject_consents SET revoked_at = ?
+               WHERE subject_id = ? AND purpose = ? AND granted = 1 AND revoked_at IS NULL`
+            )
+            .bind(now, subjectId, purpose),
+          insertStmt,
+        ]);
+      } else {
+        await insertStmt.run();
+      }
 
       return jsonV2Response(
         request,

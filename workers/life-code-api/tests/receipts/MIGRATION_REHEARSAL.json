@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:34:17.864Z",
+  "generated_at": "2026-12-20T08:37:12.342Z",
   "migrations": [
     "001_create_tables.sql",
     "002_create_sessions.sql",
@@ -16,7 +16,9 @@
     "013_be10_extended_resources.sql",
     "014_claim_evidence_ref.sql",
     "015_report_lifecycle_status.sql",
-    "016_universe_federation_and_synthesis.sql"
+    "016_universe_federation_and_synthesis.sql",
+    "017_oidc_login_pkce.sql",
+    "018_signed_report_exports.sql"
   ],
   "empty_full_migrate": {
     "applied": [
@@ -35,7 +37,9 @@
       "013_be10_extended_resources.sql",
       "014_claim_evidence_ref.sql",
       "015_report_lifecycle_status.sql",
-      "016_universe_federation_and_synthesis.sql"
+      "016_universe_federation_and_synthesis.sql",
+      "017_oidc_login_pkce.sql",
+      "018_signed_report_exports.sql"
     ],
     "tables": [
       "account_audit_logs",
@@ -99,7 +103,9 @@
       "013_be10_extended_resources.sql",
       "014_claim_evidence_ref.sql",
       "015_report_lifecycle_status.sql",
-      "016_universe_federation_and_synthesis.sql"
+      "016_universe_federation_and_synthesis.sql",
+      "017_oidc_login_pkce.sql",
+      "018_signed_report_exports.sql"
     ],
     "tables": [
       "account_audit_logs",

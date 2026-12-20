@@ -2,6 +2,8 @@
 import { listAvailableMethods, executeMethod, getMethodRecord } from "./methods/method-registry.mjs";
 import { assertSubjectAccess, requireOpsCredential, latestAnalysisConsent } from "./policy.mjs";
 import { synthesizeFullLifeCode, computeMultiSubjectSynastry } from "./synthesis/life-code-synthesizer.mjs";
+import { computeIpipBigFive, IPIP_MINI_20_SPEC } from "./methods/empirical-psychometrics.mjs";
+import { mintReportExportToken, verifyReportExportToken, REPORT_EXPORT_TOKEN_TTL_SECONDS } from "./export-tokens.mjs";
 import {
   buildUniverseBlueprint,
   buildUniverseCycleVector,
@@ -281,6 +283,114 @@ function jsonBodyErrorDetail(err, fallback) {
   if (err?.status === 413) return "JSON body exceeds size limit";
   if (err?.status === 400 || err?.code === "INVALID_JSON") return "Request body is not valid JSON";
   return fallback;
+}
+
+function artifactDownloadResponse(request, artifactId, artifact, corsHeaders) {
+  const kind = typeof artifact.kind === "string" ? artifact.kind : "txt";
+  const contentType =
+    kind === "html"
+      ? "text/html; charset=utf-8"
+      : kind === "markdown"
+        ? "text/markdown; charset=utf-8"
+        : "text/plain; charset=utf-8";
+  const body = typeof artifact.body === "string" ? artifact.body.slice(0, 524288) : "";
+  const ext = kind === "html" ? "html" : kind === "markdown" ? "md" : "txt";
+  const safeName = String(artifactId).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64) || "artifact";
+  return new Response(body, {
+    status: 200,
+    headers: {
+      "content-type": contentType,
+      "content-disposition": `attachment; filename="${safeName}.${ext}"`,
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "x-frame-options": "DENY",
+      "content-security-policy":
+        kind === "html"
+          ? "default-src 'none'; style-src 'self'; img-src 'none'; script-src 'none'; base-uri 'none'"
+          : "default-src 'none'; sandbox",
+      "cross-origin-resource-policy": "same-site",
+      "cross-origin-opener-policy": "same-origin",
+      "cross-origin-embedder-policy": "require-corp",
+      "x-robots-tag": "noindex, nofollow",
+      "x-release-status": "HOLD",
+      ...corsHeaders(request),
+    },
+  });
+}
+
+function timestampExpired(value, nowMs = Date.now()) {
+  if (typeof value !== "string" || !value) return true;
+  const ms = Date.parse(value);
+  return Number.isNaN(ms) || ms <= nowMs;
+}
+
+/**
+ * Re-check the live authorization and withdrawal/revocation/deletion state of a
+ * report artifact immediately before streaming it. This is deliberately done at
+ * download time rather than trusting the state at export creation time.
+ */
+async function authorizeArtifactDownload(db, request, callerUserId, artifact, corsHeaders) {
+  if (!artifact.subject_id) {
+    return { ok: false, response: problem(request, 403, "Forbidden", "artifact missing subject scope", corsHeaders) };
+  }
+  let report = null;
+  if (artifact.report_id) {
+    report = await db.prepare("SELECT * FROM l1_reports WHERE id = ?").bind(artifact.report_id).first();
+    if (!report) {
+      return { ok: false, response: problem(request, 410, "Gone", "artifact report is no longer available", corsHeaders) };
+    }
+    if (["withdrawn", "revoked", "deleted"].includes(String(report.status || ""))) {
+      return { ok: false, response: problem(request, 410, "Gone", `report is ${report.status}`, corsHeaders) };
+    }
+  }
+  const access = await assertSubjectAccess(db, {
+    callerUserId,
+    subjectId: artifact.subject_id,
+    resource: "report",
+    action: "read",
+  });
+  if (!access.ok) {
+    return { ok: false, response: problem(request, access.status, access.title, access.detail, corsHeaders) };
+  }
+  if (access.subject.status === "deleted") {
+    return { ok: false, response: problem(request, 404, "Subject Not Found", "subject unavailable", corsHeaders) };
+  }
+  if (report) {
+    const consent = await latestAnalysisConsent(db, artifact.subject_id);
+    if (!consent) {
+      return { ok: false, response: problem(request, 403, "Consent Required", "active analysis consent is required for report export download", corsHeaders) };
+    }
+  }
+  return { ok: true, report, access };
+}
+
+function exportRowUnavailable(request, exportRow, corsHeaders) {
+  if (!exportRow) return problem(request, 404, "Not Found", "report export", corsHeaders);
+  if (exportRow.revoked_at || exportRow.status === "revoked" || exportRow.status !== "ready") {
+    return problem(request, 410, "Gone", "report export has been revoked", corsHeaders);
+  }
+  if (timestampExpired(exportRow.expires_at)) {
+    return problem(request, 410, "Gone", "signed export link has expired", corsHeaders);
+  }
+  return null;
+}
+
+async function validateSignedTokenForArtifact(request, env, token, artifact, corsHeaders) {
+  const verified = await verifyReportExportToken(env, token);
+  if (!verified.ok) {
+    if (verified.reason === "expired") {
+      return { ok: false, response: problem(request, 410, "Gone", "signed export link has expired", corsHeaders) };
+    }
+    if (verified.reason === "signing_unavailable") {
+      return { ok: false, response: problem(request, 503, "Signing Unavailable", "export signing key is not configured", corsHeaders) };
+    }
+    return { ok: false, response: problem(request, 401, "Invalid Export Token", "signed export token is invalid", corsHeaders) };
+  }
+  if (verified.payload.rid !== artifact.report_id || verified.payload.sid !== artifact.subject_id) {
+    return { ok: false, response: problem(request, 401, "Invalid Export Token", "signed export token does not match artifact", corsHeaders) };
+  }
+  return { ok: true, payload: verified.payload };
 }
 
 const COMMERCE_PATHS = [
@@ -1974,7 +2084,12 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
       );
     }
     const now = new Date().toISOString();
-    await db.prepare(`UPDATE l1_reports SET status = 'withdrawn', updated_at = ? WHERE id = ?`).bind(now, withdraw[1]).run();
+    await db.batch([
+      db.prepare(`UPDATE l1_reports SET status = 'withdrawn', updated_at = ? WHERE id = ?`).bind(now, withdraw[1]),
+      db
+        .prepare(`UPDATE report_exports SET status = 'revoked', revoked_at = ? WHERE report_id = ? AND revoked_at IS NULL`)
+        .bind(now, withdraw[1]),
+    ]);
     return json(
       request,
       200,
@@ -2019,10 +2134,6 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
     if (!allowedFormats.has(format)) {
       return problem(request, 400, "Bad Request", "format must be markdown|html|txt", corsHeaders);
     }
-    await db
-      .prepare(`INSERT INTO report_exports (id, report_id, format, status, created_at) VALUES (?, ?, ?, 'ready', ?)`)
-      .bind(eid, exports[1], format, now)
-      .run();
     const art = id();
     let exportBody = typeof report.content_markdown === "string" ? report.content_markdown.slice(0, 262144) : "";
     if (format === "html") {
@@ -2034,10 +2145,30 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
     if (exportBody.length > 524288) {
       return problem(request, 413, "Payload Too Large", "export body exceeds 512KiB", corsHeaders);
     }
-    await db
-      .prepare(`INSERT INTO artifacts (id, report_id, subject_id, kind, body, created_at) VALUES (?, ?, ?, ?, ?, ?)`)
-      .bind(art, exports[1], report.subject_id, format, exportBody, now)
-      .run();
+    const minted = await mintReportExportToken(env, {
+      reportId: exports[1],
+      subjectId: report.subject_id,
+      nowMs: Date.now(),
+      ttlSeconds: REPORT_EXPORT_TOKEN_TTL_SECONDS,
+    });
+    if (!minted?.token) {
+      return problem(request, 503, "Signing Unavailable", "export signing key is not configured", corsHeaders);
+    }
+    await db.batch([
+      db
+        .prepare(
+          `INSERT INTO report_exports (id, report_id, format, status, created_at, artifact_id, expires_at, revoked_at, created_by)
+           VALUES (?, ?, ?, 'ready', ?, ?, ?, NULL, ?)`
+        )
+        .bind(eid, exports[1], format, now, art, minted.expires_at, callerUserId),
+      db
+        .prepare(`INSERT INTO artifacts (id, report_id, subject_id, kind, body, created_at) VALUES (?, ?, ?, ?, ?, ?)`)
+        .bind(art, exports[1], report.subject_id, format, exportBody, now),
+    ]);
+    const origin = new URL(request.url).origin;
+    const encodedToken = encodeURIComponent(minted.token);
+    const signedArtifactUrl = `${origin}/api/v2/artifacts/${art}/download?token=${encodedToken}`;
+    const strictExportUrl = `${origin}/api/v2/reports/${exports[1]}/exports/${eid}/download?token=${encodedToken}`;
     return json(
       request,
       201,
@@ -2047,11 +2178,45 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
         status: "ready",
         bytes: exportBody.length,
         format,
+        expires_at: minted.expires_at,
+        ttl_seconds: minted.ttl_seconds,
+        token: minted.token,
+        signed_url: signedArtifactUrl,
+        download_url: signedArtifactUrl,
+        artifact_download_url: signedArtifactUrl,
+        export_download_url: strictExportUrl,
         release_status: "HOLD",
       },
       corsHeaders
     );
   }
+  const exportDownload = path.match(/^\/reports\/([^/]+)\/exports\/([^/]+)\/download$/);
+  if (method === "GET" && exportDownload) {
+    if (!isPathId(exportDownload[1], { min: 8, max: 64 }) || !isPathId(exportDownload[2], { min: 8, max: 64 })) {
+      return problem(request, 400, "Bad Request", "report/export id invalid", corsHeaders);
+    }
+    const exportRow = await db
+      .prepare("SELECT * FROM report_exports WHERE id = ? AND report_id = ?")
+      .bind(exportDownload[2], exportDownload[1])
+      .first();
+    if (!exportRow?.artifact_id) return problem(request, 404, "Not Found", "report export", corsHeaders);
+    const artifact = await db.prepare("SELECT * FROM artifacts WHERE id = ?").bind(exportRow.artifact_id).first();
+    if (!artifact || artifact.report_id !== exportDownload[1]) {
+      return problem(request, 404, "Not Found", "report export artifact", corsHeaders);
+    }
+    const authorized = await authorizeArtifactDownload(db, request, callerUserId, artifact, corsHeaders);
+    if (!authorized.ok) return authorized.response;
+    const unavailable = exportRowUnavailable(request, exportRow, corsHeaders);
+    if (unavailable) return unavailable;
+    const token = new URL(request.url).searchParams.get("token") || "";
+    if (!token) {
+      return problem(request, 401, "Invalid Export Token", "signed export token is required", corsHeaders);
+    }
+    const validToken = await validateSignedTokenForArtifact(request, env, token, artifact, corsHeaders);
+    if (!validToken.ok) return validToken.response;
+    return artifactDownloadResponse(request, exportRow.artifact_id, artifact, corsHeaders);
+  }
+
   const revisions = path.match(/^\/reports\/([^/]+)\/revisions$/);
   if (method === "GET" && revisions) {
     if (!isPathId(revisions[1], { min: 8, max: 64 })) {
@@ -2088,47 +2253,33 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
     }
     const art = await db.prepare("SELECT * FROM artifacts WHERE id = ?").bind(download[1]).first();
     if (!art) return problem(request, 404, "Not Found", "artifact", corsHeaders);
-    if (!art.subject_id) {
-      return problem(request, 403, "Forbidden", "artifact missing subject scope", corsHeaders);
+    const authorized = await authorizeArtifactDownload(db, request, callerUserId, art, corsHeaders);
+    if (!authorized.ok) return authorized.response;
+
+    const exportRow = art.report_id
+      ? await db
+          .prepare("SELECT * FROM report_exports WHERE artifact_id = ? ORDER BY created_at DESC LIMIT 1")
+          .bind(download[1])
+          .first()
+      : null;
+    if (exportRow) {
+      const unavailable = exportRowUnavailable(request, exportRow, corsHeaders);
+      if (unavailable) return unavailable;
     }
-    const access = await assertSubjectAccess(db, {
-      callerUserId,
-      subjectId: art.subject_id,
-      resource: "report",
-      action: "read",
-    });
-    if (!access.ok) return problem(request, access.status, access.title, access.detail, corsHeaders);
-    const kind = typeof art.kind === "string" ? art.kind : "txt";
-    const contentType =
-      kind === "html"
-        ? "text/html; charset=utf-8"
-        : kind === "markdown"
-          ? "text/markdown; charset=utf-8"
-          : "text/plain; charset=utf-8";
-    const body = typeof art.body === "string" ? art.body.slice(0, 524288) : "";
-    const ext = kind === "html" ? "html" : kind === "markdown" ? "md" : "txt";
-    const safeName = String(download[1]).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64) || "artifact";
-    return new Response(body, {
-      status: 200,
-      headers: {
-        "content-type": contentType,
-        "content-disposition": `attachment; filename="${safeName}.${ext}"`,
-        "cache-control": "no-store",
-        "x-content-type-options": "nosniff",
-        "referrer-policy": "no-referrer",
-        "x-frame-options": "DENY",
-        "content-security-policy":
-          kind === "html"
-            ? "default-src 'none'; style-src 'self'; img-src 'none'; script-src 'none'; base-uri 'none'"
-            : "default-src 'none'; sandbox",
-        "cross-origin-resource-policy": "same-site",
-        "cross-origin-opener-policy": "same-origin",
-        "cross-origin-embedder-policy": "require-corp",
-        "x-robots-tag": "noindex, nofollow",
-        "x-release-status": "HOLD",
-        ...corsHeaders(request),
-      },
-    });
+
+    // A token is mandatory on the strict /reports/{id}/exports/{exportId}/download
+    // route. This artifact route remains backward-compatible for authenticated
+    // report readers, but when a signed token is supplied it is fully validated
+    // and bound to the same report/subject tuple.
+    const token = new URL(request.url).searchParams.get("token");
+    if (token) {
+      if (!exportRow) {
+        return problem(request, 401, "Invalid Export Token", "signed export token does not match an export artifact", corsHeaders);
+      }
+      const validToken = await validateSignedTokenForArtifact(request, env, token, art, corsHeaders);
+      if (!validToken.ok) return validToken.response;
+    }
+    return artifactDownloadResponse(request, download[1], art, corsHeaders);
   }
 
   // Subject-scoped Wave A/B routes
@@ -2411,6 +2562,293 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
         .run();
       return json(request, 201, { id: qid, release_status: "HOLD" }, corsHeaders);
     }
+    if ((method === "POST" || method === "GET") && subpath === "/psychometrics") {
+      const { rateLimitHit: psychRate } = helpers;
+      if (typeof psychRate === "function") {
+        const hit = await psychRate(db, `v2_psychometrics:${callerUserId}`, 30, 60);
+        if (hit) return rateLimitedProblem(request, hit, "psychometrics rate limit exceeded", corsHeaders);
+      }
+      if (!accessRead.ok || accessRead.subject.owner_user_id !== callerUserId) {
+        return problem(request, 403, "Forbidden", "only owner may access psychometric assessments", corsHeaders);
+      }
+
+      if (method === "GET") {
+        const rows = await db
+          .prepare(
+            `SELECT id, subject_id, instrument_id, instrument_version, results_json, completion_ratio, created_at, created_by
+             FROM psychometric_assessments WHERE subject_id = ? ORDER BY created_at DESC LIMIT 100`
+          )
+          .bind(subjectId)
+          .all();
+        const assessments = (rows.results || []).map((row) => {
+          let results = null;
+          try {
+            results = JSON.parse(row.results_json || "null");
+          } catch {
+            results = null;
+          }
+          return {
+            id: row.id,
+            subject_id: row.subject_id,
+            instrument_id: row.instrument_id,
+            instrument_version: row.instrument_version,
+            completion_ratio: typeof row.completion_ratio === "number" ? row.completion_ratio : Number(row.completion_ratio || 0),
+            results: projectBoundedJson(results, { depth: 6, maxKeys: 64, maxString: 2048, maxItems: 64 }),
+            created_at: row.created_at || null,
+            created_by: typeof row.created_by === "string" ? row.created_by.slice(0, 64) : null,
+          };
+        });
+        return json(request, 200, { assessments, release_status: "HOLD" }, corsHeaders);
+      }
+
+      const body = await readJsonBody(request);
+      const unknownPsych = rejectUnknownKeys(body, new Set(["instrument_id", "instrument_version", "responses", "answers"]));
+      if (unknownPsych) return problem(request, 400, "Bad Request", unknownPsych, corsHeaders);
+      if (body.responses != null && body.answers != null) {
+        return problem(request, 400, "Bad Request", "use either responses or answers, not both", corsHeaders);
+      }
+      const rawResponses = body.responses ?? body.answers;
+      if (!rawResponses || typeof rawResponses !== "object" || Array.isArray(rawResponses)) {
+        return problem(request, 400, "Bad Request", "responses object mapping IPIP item ids to integer 1..5 is required", corsHeaders);
+      }
+      const ipipItemIds = new Set(IPIP_MINI_20_SPEC.map((item) => item.id));
+      const responseKeys = Object.keys(rawResponses);
+      if (responseKeys.length > IPIP_MINI_20_SPEC.length) {
+        return problem(request, 400, "Bad Request", `responses exceed ${IPIP_MINI_20_SPEC.length} IPIP items`, corsHeaders);
+      }
+      const responses = {};
+      for (const key of responseKeys) {
+        if (!ipipItemIds.has(key)) {
+          return problem(request, 400, "Bad Request", `unknown IPIP item id: ${key}`, corsHeaders);
+        }
+        const value = rawResponses[key];
+        if (value == null) {
+          responses[key] = null;
+          continue;
+        }
+        if (!Number.isInteger(value) || value < 1 || value > 5) {
+          return problem(request, 400, "Bad Request", `response ${key} must be integer 1..5`, corsHeaders);
+        }
+        responses[key] = value;
+      }
+
+      let instrumentId = "PSYCHOMETRICS_IPIP";
+      if (body.instrument_id != null && body.instrument_id !== "") {
+        if (typeof body.instrument_id !== "string" || !/^[a-zA-Z0-9_.:-]{1,64}$/.test(body.instrument_id)) {
+          return problem(request, 400, "Bad Request", "instrument_id must be 1–64 chars of [A-Za-z0-9_.:-]", corsHeaders);
+        }
+        const normalized = body.instrument_id.trim().toUpperCase().replace(/[.:-]+/g, "_");
+        if (!["PSYCHOMETRICS_IPIP", "IPIP", "IPIP_MINI_20"].includes(normalized)) {
+          return problem(request, 400, "Bad Request", "only the K17 IPIP Mini-20 instrument is supported", corsHeaders);
+        }
+      }
+      let instrumentVersion = "ipip-mini-20-v1";
+      if (body.instrument_version != null && body.instrument_version !== "") {
+        if (typeof body.instrument_version !== "string" || !/^[a-zA-Z0-9_.:-]{1,64}$/.test(body.instrument_version)) {
+          return problem(request, 400, "Bad Request", "instrument_version must be 1–64 chars of [A-Za-z0-9_.:-]", corsHeaders);
+        }
+        if (body.instrument_version !== "ipip-mini-20-v1") {
+          return problem(request, 400, "Bad Request", "unsupported instrument_version; only ipip-mini-20-v1 is locally verified", corsHeaders);
+        }
+      }
+
+      let scored;
+      try {
+        scored = computeIpipBigFive({ responses, instrumentVersion });
+      } catch (e) {
+        return problem(request, 400, "Bad Request", e?.message || "invalid IPIP responses", corsHeaders);
+      }
+      const resultsJson = JSON.stringify(scored);
+      if (resultsJson.length > 65536) {
+        return problem(request, 413, "Payload Too Large", "psychometric results exceed 64KiB", corsHeaders);
+      }
+      const assessmentId = id();
+      const now = new Date().toISOString();
+      await db
+        .prepare(
+          `INSERT INTO psychometric_assessments
+           (id, subject_id, instrument_id, instrument_version, results_json, completion_ratio, created_at, created_by)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+        .bind(assessmentId, subjectId, instrumentId, instrumentVersion, resultsJson, scored.completion_ratio, now, callerUserId)
+        .run();
+      return json(
+        request,
+        201,
+        {
+          id: assessmentId,
+          subject_id: subjectId,
+          instrument_id: instrumentId,
+          instrument_version: instrumentVersion,
+          completion_ratio: scored.completion_ratio,
+          results: scored,
+          created_at: now,
+          release_status: "HOLD",
+        },
+        corsHeaders
+      );
+    }
+
+    if ((method === "POST" || method === "GET" || method === "DELETE") && subpath === "/life-events") {
+      const { rateLimitHit: lifeEventRate } = helpers;
+      if (typeof lifeEventRate === "function") {
+        const hit = await lifeEventRate(db, `v2_life_events:${callerUserId}`, 30, 60);
+        if (hit) return rateLimitedProblem(request, hit, "life events rate limit exceeded", corsHeaders);
+      }
+      if (!accessRead.ok || accessRead.subject.owner_user_id !== callerUserId) {
+        return problem(request, 403, "Forbidden", "only owner may access life-event calibration", corsHeaders);
+      }
+
+      if (method === "GET") {
+        const rows = await db
+          .prepare(
+            `SELECT id, subject_id, event_year, event_age, category, label, intensity, created_at, created_by
+             FROM life_events_calibration WHERE subject_id = ? ORDER BY event_year ASC, created_at ASC LIMIT 100`
+          )
+          .bind(subjectId)
+          .all();
+        return json(
+          request,
+          200,
+          {
+            life_events: (rows.results || []).map((row) => ({
+              id: row.id,
+              subject_id: row.subject_id,
+              event_year: row.event_year,
+              event_age: row.event_age ?? null,
+              category: typeof row.category === "string" ? row.category.slice(0, 64) : null,
+              label: typeof row.label === "string" ? row.label.slice(0, 200) : null,
+              intensity: row.intensity ?? null,
+              created_at: row.created_at || null,
+              created_by: typeof row.created_by === "string" ? row.created_by.slice(0, 64) : null,
+            })),
+            release_status: "HOLD",
+          },
+          corsHeaders
+        );
+      }
+
+      const body = await readJsonBody(request);
+      if (method === "POST") {
+        const unknownEvent = rejectUnknownKeys(body, new Set(["event_year", "event_age", "year", "age", "category", "label", "intensity"]));
+        if (unknownEvent) return problem(request, 400, "Bad Request", unknownEvent, corsHeaders);
+        const rawYear = body.event_year ?? body.year;
+        if (!Number.isInteger(rawYear) || rawYear < 1800 || rawYear > 2200) {
+          return problem(request, 400, "Bad Request", "event_year must be an integer between 1800 and 2200", corsHeaders);
+        }
+        const rawAge = body.event_age ?? body.age;
+        let eventAge = null;
+        if (rawAge != null) {
+          if (!Number.isInteger(rawAge) || rawAge < 0 || rawAge > 99) {
+            return problem(request, 400, "Bad Request", "event_age must be an integer between 0 and 99", corsHeaders);
+          }
+          eventAge = rawAge;
+        }
+        if (body.category != null && typeof body.category !== "string") {
+          return problem(request, 400, "Bad Request", "category must be a string", corsHeaders);
+        }
+        const category = typeof body.category === "string" && body.category.trim() ? body.category.trim() : "change";
+        if (category.length > 64 || /[\u0000-\u001f\u007f]/.test(category)) {
+          return problem(request, 400, "Bad Request", "category must be 1–64 chars without control characters", corsHeaders);
+        }
+        if (typeof body.label !== "string" || !body.label.trim()) {
+          return problem(request, 400, "Bad Request", "label is required", corsHeaders);
+        }
+        const label = body.label.trim();
+        if (label.length > 200 || /[\u0000-\u001f\u007f]/.test(label)) {
+          return problem(request, 400, "Bad Request", "label must be 1–200 chars without control characters", corsHeaders);
+        }
+        let intensity = 3;
+        if (body.intensity != null) {
+          if (!Number.isInteger(body.intensity) || body.intensity < 1 || body.intensity > 5) {
+            return problem(request, 400, "Bad Request", "intensity must be an integer between 1 and 5", corsHeaders);
+          }
+          intensity = body.intensity;
+        }
+        const eventId = id();
+        const now = new Date().toISOString();
+        await db
+          .prepare(
+            `INSERT INTO life_events_calibration
+             (id, subject_id, event_year, event_age, category, label, intensity, created_at, created_by)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+          .bind(eventId, subjectId, rawYear, eventAge, category, label, intensity, now, callerUserId)
+          .run();
+        return json(
+          request,
+          201,
+          {
+            id: eventId,
+            subject_id: subjectId,
+            event_year: rawYear,
+            event_age: eventAge,
+            category,
+            label,
+            intensity,
+            created_at: now,
+            release_status: "HOLD",
+          },
+          corsHeaders
+        );
+      }
+
+      const unknownDelete = rejectUnknownKeys(body, new Set(["id", "event_id"]));
+      if (unknownDelete) return problem(request, 400, "Bad Request", unknownDelete, corsHeaders);
+      const urlObj = new URL(request.url);
+      const rawDeleteId = body.event_id || body.id || urlObj.searchParams.get("event_id") || urlObj.searchParams.get("id");
+      if (rawDeleteId != null && (typeof rawDeleteId !== "string" || !/^[a-zA-Z0-9_-]{8,128}$/.test(rawDeleteId))) {
+        return problem(request, 400, "Bad Request", "event_id must be an id string", corsHeaders);
+      }
+      let deleted;
+      if (rawDeleteId) {
+        deleted = await db
+          .prepare("DELETE FROM life_events_calibration WHERE id = ? AND subject_id = ?")
+          .bind(rawDeleteId, subjectId)
+          .run();
+      } else {
+        deleted = await db.prepare("DELETE FROM life_events_calibration WHERE subject_id = ?").bind(subjectId).run();
+      }
+      return json(
+        request,
+        200,
+        {
+          subject_id: subjectId,
+          event_id: rawDeleteId || null,
+          deleted_count: Number(deleted?.meta?.changes || 0),
+          status: "deleted",
+          release_status: "HOLD",
+        },
+        corsHeaders
+      );
+    }
+
+    const lifeEventOne = subpath.match(/^\/life-events\/([^/]+)$/);
+    if (method === "DELETE" && lifeEventOne) {
+      if (!isPathId(lifeEventOne[1], { min: 8, max: 64 })) {
+        return problem(request, 400, "Bad Request", "life_event_id invalid", corsHeaders);
+      }
+      if (!accessRead.ok || accessRead.subject.owner_user_id !== callerUserId) {
+        return problem(request, 403, "Forbidden", "only owner may delete life-event calibration", corsHeaders);
+      }
+      const deleted = await db
+        .prepare("DELETE FROM life_events_calibration WHERE id = ? AND subject_id = ?")
+        .bind(lifeEventOne[1], subjectId)
+        .run();
+      return json(
+        request,
+        200,
+        {
+          subject_id: subjectId,
+          event_id: lifeEventOne[1],
+          deleted_count: Number(deleted?.meta?.changes || 0),
+          status: "deleted",
+          release_status: "HOLD",
+        },
+        corsHeaders
+      );
+    }
+
     if (method === "GET" && subpath === "/plans") {
       if (!accessRead.ok) return problem(request, accessRead.status, accessRead.title, accessRead.detail, corsHeaders);
       const rows = await db
@@ -2781,18 +3219,75 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
     } catch (e) {
       return problem(request, e?.status || 400, "Bad Request", jsonBodyErrorDetail(e, "invalid JSON"), corsHeaders);
     }
-    const fn = body.full_name || body.fullName || "Subject";
-    const bd = body.birth_date || body.birthDate;
+    const requestedSubjectId = body.subject_id || body.subjectId || null;
+    let subjectProfile = null;
+    if (requestedSubjectId != null) {
+      if (!isPathId(requestedSubjectId, { min: 8, max: 64 })) {
+        return problem(request, 400, "Bad Request", "subject_id invalid", corsHeaders);
+      }
+      const eventAccess = await assertSubjectAccess(db, {
+        callerUserId,
+        subjectId: requestedSubjectId,
+        resource: "subject",
+        action: "read",
+      });
+      if (!eventAccess.ok || eventAccess.subject.owner_user_id !== callerUserId) {
+        return problem(request, 403, "Forbidden", "only owner may use stored life-event calibration", corsHeaders);
+      }
+      subjectProfile = eventAccess.subject.head_version_id
+        ? await db.prepare("SELECT * FROM profile_versions WHERE id = ?").bind(eventAccess.subject.head_version_id).first()
+        : null;
+    }
+    const fn = body.full_name || body.fullName || subjectProfile?.full_name || "Subject";
+    const bd = body.birth_date || body.birthDate || subjectProfile?.birth_date;
     const errMsg = requireNameDate(fn, bd);
     if (errMsg) return problem(request, 400, "Bad Request", errMsg, corsHeaders);
     try {
+      const explicitEvents = Array.isArray(body.past_events) ? body.past_events.slice(0, 30) : [];
+      let storedEvents = [];
+      if (requestedSubjectId != null) {
+        const rows = await db
+          .prepare(
+            `SELECT event_year, event_age, category, label, intensity
+             FROM life_events_calibration WHERE subject_id = ? ORDER BY event_year ASC, created_at ASC LIMIT 30`
+          )
+          .bind(requestedSubjectId)
+          .all();
+        storedEvents = (rows.results || []).map((row) => ({
+          year: row.event_year,
+          age: Number.isInteger(row.event_age) ? row.event_age : null,
+          category: typeof row.category === "string" ? row.category : "change",
+          label: typeof row.label === "string" ? row.label : "",
+          intensity: row.intensity ?? null,
+        }));
+      }
+      const seenEvents = new Set();
+      const pastEvents = [...storedEvents, ...explicitEvents]
+        .filter((ev) => ev && typeof ev === "object" && !Array.isArray(ev))
+        .filter((ev) => {
+          const key = `${ev.year}|${ev.age}|${String(ev.category || "").toLowerCase()}|${String(ev.label || "").toLowerCase()}`;
+          if (seenEvents.has(key)) return false;
+          seenEvents.add(key);
+          return true;
+        })
+        .slice(0, 30);
       const synthesis = await synthesizeFullLifeCode({
         fullName: fn.trim(),
         birthDate: bd,
-        birthTime: body.birth_time ?? null,
-        timezone: typeof body.timezone === "string" ? body.timezone : "Asia/Ho_Chi_Minh",
-        gender: typeof body.gender === "string" ? body.gender : "male",
-        pastEvents: Array.isArray(body.past_events) ? body.past_events.slice(0, 30) : [],
+        birthTime: body.birth_time ?? subjectProfile?.birth_time ?? null,
+        timezone:
+          typeof body.timezone === "string"
+            ? body.timezone
+            : typeof subjectProfile?.timezone === "string"
+              ? subjectProfile.timezone
+              : "Asia/Ho_Chi_Minh",
+        gender:
+          typeof body.gender === "string"
+            ? body.gender
+            : typeof subjectProfile?.gender === "string"
+              ? subjectProfile.gender
+              : "male",
+        pastEvents,
       });
       return json(
         request,
@@ -2801,6 +3296,8 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
           provenance_hash: synthesis.provenance_hash,
           timeline_0_99: synthesis.timeline_0_99,
           event_calibration: synthesis.event_calibration,
+          subject_id: requestedSubjectId || null,
+          stored_life_events_loaded: storedEvents.length,
         },
         corsHeaders
       );

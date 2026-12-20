@@ -594,35 +594,34 @@ async function rateLimitHit(db, bucketKey, limit, windowSeconds) {
   if (id.length > 256) return null;
   const createdAt = new Date(windowStart * 1000).toISOString();
 
-  const row = await db
-    .prepare("SELECT request_count FROM rate_limits WHERE id = ? LIMIT 1")
-    .bind(id)
+  // Atomic fixed-window increment: INSERT OR IGNORE creates the bucket at zero,
+  // then a single guarded UPDATE claims exactly one request slot. This avoids
+  // first-request unique-constraint failures and lost updates under concurrency.
+  await db
+    .prepare(
+      `INSERT OR IGNORE INTO rate_limits (id, bucket_key, window_start, window_seconds, request_count, created_at)
+       VALUES (?, ?, ?, ?, 0, ?)`
+    )
+    .bind(id, bucketKey, windowStart, safeWindow, createdAt)
+    .run();
+
+  const incremented = await db
+    .prepare(
+      `UPDATE rate_limits
+       SET request_count = request_count + 1
+       WHERE id = ? AND request_count < ?
+       RETURNING request_count`
+    )
+    .bind(id, safeLimit)
     .first();
 
-  if (!row) {
-    await db
-      .prepare(
-        `INSERT INTO rate_limits (id, bucket_key, window_start, window_seconds, request_count, created_at)
-         VALUES (?, ?, ?, ?, ?, ?)`
-      )
-      .bind(id, bucketKey, windowStart, safeWindow, 1, createdAt)
-      .run();
-    return null;
-  }
-
-  const current = Number(row.request_count || 0);
-  if (current >= safeLimit) {
+  if (!incremented) {
     return {
       retry_after_seconds: safeWindow - (now - windowStart),
       limit: safeLimit,
       window_seconds: safeWindow,
     };
   }
-
-  await db
-    .prepare("UPDATE rate_limits SET request_count = ? WHERE id = ?")
-    .bind(current + 1, id)
-    .run();
   return null;
 }
 
@@ -2527,6 +2526,15 @@ export default {
         }
         throw e;
       }
+    }
+
+    // Legacy endpoints are disabled regardless of HTTP method — a GET must not fall
+    // through to 404 as if the route never existed (probe-verified on staging 2026-12-19).
+    if ((url.pathname === "/api/v1/lci" || url.pathname === "/api/v1/timeline") && env?.ENABLE_EXPERIMENTAL_LEGACY !== "true") {
+      return jsonResponse(request, 422, {
+        error: "LEGACY_METHOD_DISABLED",
+        message: `Legacy ${url.pathname.endsWith("lci") ? "LCI" : "timeline"} endpoint is disabled`,
+      });
     }
 
     if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/api/v1/me") {

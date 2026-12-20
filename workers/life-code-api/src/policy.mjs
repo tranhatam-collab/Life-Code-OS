@@ -21,9 +21,33 @@ export function mockIdpEnabled(env) {
   return resolveIdpMode(env) === "mock" && env?.ALLOW_MOCK_IDP === "1";
 }
 
-/** Real OIDC adapter is only ready when issuer + client id are configured. */
+function validOidcEndpoint(value) {
+  if (typeof value !== "string" || !value || value.length > 2048 || /[\u0000-\u001f\u007f]/.test(value)) {
+    return false;
+  }
+  try {
+    const parsed = new URL(value);
+    if (parsed.username || parsed.password || parsed.hash) return false;
+    if (parsed.protocol === "https:") return true;
+    return (
+      parsed.protocol === "http:" &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** Real OIDC adapter is only ready when issuer, endpoints, and confidential client credentials are configured. */
 export function oidcAdapterReady(env) {
-  return Boolean(env?.OIDC_ISSUER && env?.OIDC_CLIENT_ID);
+  return Boolean(
+    env?.OIDC_CLIENT_ID &&
+      env?.OIDC_CLIENT_SECRET &&
+      validOidcEndpoint(env?.OIDC_ISSUER) &&
+      validOidcEndpoint(env?.OIDC_AUTH_URL) &&
+      validOidcEndpoint(env?.OIDC_TOKEN_URL) &&
+      validOidcEndpoint(env?.OIDC_JWKS_URL)
+  );
 }
 
 export function idpCanVerify(env) {

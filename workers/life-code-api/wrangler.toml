@@ -23,8 +23,11 @@ crons = ["*/5 * * * *"]
 #   1. npx wrangler d1 create life-code-db-staging
 #   2. Paste the returned database_id into [[env.staging.d1_databases]] below
 #   3. npx wrangler d1 migrations apply life-code-db-staging --remote --config workers/life-code-api/wrangler.toml --env staging
-#   4. Set secrets: OPS_TOKEN, MONITOR_KEY, OIDC_CLIENT_ID (and OIDC_ISSUER/JWKS once T1-02 lands)
+#   4. Set secrets: OPS_TOKEN, MONITOR_KEY, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET
 #      npx wrangler secret put OPS_TOKEN --config workers/life-code-api/wrangler.toml --env staging
+#      npx wrangler secret put MONITOR_KEY --config workers/life-code-api/wrangler.toml --env staging
+#      npx wrangler secret put OIDC_CLIENT_ID --config workers/life-code-api/wrangler.toml --env staging
+#      npx wrangler secret put OIDC_CLIENT_SECRET --config workers/life-code-api/wrangler.toml --env staging
 #   5. npx wrangler deploy --config workers/life-code-api/wrangler.toml --env staging
 # ==============================================================================
 [env.staging]
@@ -34,6 +37,17 @@ name = "life-code-api-staging"
 ENABLE_EXPERIMENTAL_LEGACY = "false"
 ALLOW_MOCK_IDP = "0"
 IDP_MODE = "oidc"
+# OIDC endpoint configuration for the real federated IdP adapter (T1-03).
+# Fill these with the provider's exact issuer and HTTPS endpoints before staging verification.
+# The authorization callback redirect_uri is derived as:
+#   https://<worker-host>/api/v2/auth/callback
+# Register that exact callback URL with the OIDC provider for the staging client.
+OIDC_ISSUER = ""
+OIDC_AUTH_URL = ""
+OIDC_TOKEN_URL = ""
+OIDC_JWKS_URL = ""
+# OIDC_CLIENT_ID and OIDC_CLIENT_SECRET are Cloudflare Worker secrets, never vars.
+# Set them with the wrangler secret commands documented above.
 
 [env.staging.triggers]
 crons = ["*/5 * * * *"]

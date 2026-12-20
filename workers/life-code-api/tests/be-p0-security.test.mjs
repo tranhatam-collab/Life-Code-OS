@@ -10215,3 +10215,73 @@ test("P0 tick-114: Via/Trailer/TE/X-Forwarded-Host rejected; COOP header present
   assert.equal(ok.headers.get("x-release-status"), "HOLD");
   assert.equal((await ok.json()).release_status, "HOLD");
 });
+
+test("P0 consent: API-level revocation (POST granted=false) tombstones active grants and fails queued run closed", async () => {
+  const { env, sqlite } = createTestDatabase();
+  const s = await session(env, "RevokeApi");
+  const h = auth(s.session_token);
+  const sub = await (await worker.fetch(new Request("https://api.local/api/v2/subjects", { method: "POST", headers: h, body: "{}" }), env)).json();
+  await worker.fetch(
+    new Request(`https://api.local/api/v2/subjects/${sub.id}/consents`, {
+      method: "POST",
+      headers: h,
+      body: JSON.stringify({ purpose: "analysis", granted: true }),
+    }),
+    env
+  );
+  await worker.fetch(
+    new Request(`https://api.local/api/v2/subjects/${sub.id}/profile-versions`, {
+      method: "POST",
+      headers: h,
+      body: JSON.stringify({ full_name: "A", birth_date: "1990-01-01" }),
+    }),
+    env
+  );
+  const queued = await (
+    await worker.fetch(
+      new Request("https://api.local/api/v2/analysis-runs", {
+        method: "POST",
+        headers: h,
+        body: JSON.stringify({ subject_id: sub.id, options: { lease: 1 } }),
+      }),
+      env
+    )
+  ).json();
+  assert.equal(queued.status, "queued");
+
+  // Revoke through the PUBLIC API the same way the UI does — granted: false.
+  const revokeRes = await worker.fetch(
+    new Request(`https://api.local/api/v2/subjects/${sub.id}/consents`, {
+      method: "POST",
+      headers: h,
+      body: JSON.stringify({ purpose: "analysis", granted: false, evidence_ref: "api-revoke-regression" }),
+    }),
+    env
+  );
+  assert.equal(revokeRes.status, 201);
+
+  // The original grant row must be tombstoned, not merely shadowed.
+  const active = sqlite
+    .prepare("SELECT COUNT(*) AS c FROM subject_consents WHERE subject_id = ? AND granted = 1 AND revoked_at IS NULL")
+    .get(sub.id);
+  assert.equal(active.c, 0, "no active grant rows may survive an API revocation");
+
+  await drainAnalysisOutbox(env.LIFE_CODE_DB, { workerId: "w-revoke-api" });
+  const run = sqlite.prepare("SELECT status, error_json FROM analysis_runs WHERE id = ?").get(queued.id);
+  assert.equal(run.status, "failed");
+  assert.match(run.error_json || "", /consent|revoked/);
+
+  // Re-granting after revocation must restore analysis ability (fresh grant row).
+  await worker.fetch(
+    new Request(`https://api.local/api/v2/subjects/${sub.id}/consents`, {
+      method: "POST",
+      headers: h,
+      body: JSON.stringify({ purpose: "analysis", granted: true }),
+    }),
+    env
+  );
+  const activeAgain = sqlite
+    .prepare("SELECT COUNT(*) AS c FROM subject_consents WHERE subject_id = ? AND granted = 1 AND revoked_at IS NULL")
+    .get(sub.id);
+  assert.equal(activeAgain.c, 1);
+});

@@ -1,0 +1,7 @@
+# Test fixtures only — not real credentials:
+#  - wave2-l1-slice.test.mjs:232  "idemp-key-test-1234567890" (test idempotency key)
+#  - be-p0-security.test.mjs:6976 "mon-tick91-key" (fake MONITOR_KEY in test env)
+#  - be-p0-security.test.mjs:10079 "dGhlIHNhbXBsZSBub25jZQ==" (RFC 6455 public sample nonce)
+workers/life-code-api/tests/wave2-l1-slice.test.mjs:generic-api-key:232
+workers/life-code-api/tests/be-p0-security.test.mjs:generic-api-key:6976
+workers/life-code-api/tests/be-p0-security.test.mjs:generic-api-key:10079

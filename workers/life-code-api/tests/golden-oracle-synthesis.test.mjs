@@ -5,13 +5,21 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
+import * as Astronomy from "astronomy-engine";
 import worker from "../src/index.js";
 import { createStrictD1Database } from "../src/test-harness.mjs";
 import {
   resolveLocalDateTimeToUtc,
   solarToLunarVN,
   getSolarTermContext,
+  computePlanetaryEphemeris,
+  computeAngles,
+  getLahiriAyanamsa,
+  findSolarTermUtc,
+  findDesignTime88Deg,
+  getTropicalLongitude,
 } from "../src/kernels/astro-chrono-kernel.mjs";
 import { computeNUM23 } from "../src/methods/numerology-num23.mjs";
 import { computeBatCucLinhSo } from "../src/methods/bat-cuc-linh-so.mjs";
@@ -45,6 +53,28 @@ const auth = (token) => ({
   Authorization: `Bearer ${token}`,
   Origin: "https://lifecode.iai.one",
 });
+
+const ephemerisGoldenFixture = JSON.parse(
+  readFileSync(new URL("./fixtures/ephemeris-golden-vectors.json", import.meta.url), "utf8")
+);
+const goldenVectors = ephemerisGoldenFixture.vectors;
+const vectorsOfType = (type) => goldenVectors.filter((vector) => vector.vector_type === type);
+
+function circularDiffDeg(actualDeg, expectedDeg) {
+  let diff = actualDeg - expectedDeg;
+  while (diff > 180) diff -= 360;
+  while (diff < -180) diff += 360;
+  return diff;
+}
+
+function assertCircularLongitudeClose(actualDeg, expectedDeg, toleranceDeg, label) {
+  const diff = circularDiffDeg(actualDeg, expectedDeg);
+  assert.ok(
+    Math.abs(diff) <= toleranceDeg,
+    `${label}: |${actualDeg} - ${expectedDeg}| circular diff ${diff} deg exceeds ${toleranceDeg} deg`
+  );
+  return diff;
+}
 
 // 1. K01 Astro-Chrono Kernel Golden Oracles
 test("Oracle K01: Vietnamese Lunar Calendar (incl. leap months & VN vs CN 1985-01-21) + DST Gap/Fold + Li Chun", () => {
@@ -85,6 +115,240 @@ test("Oracle K01: Vietnamese Lunar Calendar (incl. leap months & VN vs CN 1985-0
   assert.equal(pre.bazi_year, 2023);
   assert.equal(post.bazi_year, 2024);
   assert.equal(post.bazi_month_index, 1);
+});
+
+// 1A. T1-08 independent ephemeris/calendar golden vectors loaded from fixtures
+// (JPL Horizons DE441, published Vietnamese lunar calendars, Astrodienst Swiss Ephemeris, and HKO).
+test("Golden vector fixture T1-08: schema, metadata, counts, and strict ephemeris tolerance contract", () => {
+  assert.equal(ephemerisGoldenFixture.schema_version, "ephemeris-golden-vectors/v1");
+  assert.equal(goldenVectors.length, ephemerisGoldenFixture.vector_counts.total);
+  for (const [type, count] of Object.entries(ephemerisGoldenFixture.vector_counts)) {
+    if (type !== "total") {
+      assert.equal(vectorsOfType(type).length, count, `vector_counts.${type} must match the actual vectors`);
+    }
+  }
+  assert.ok(vectorsOfType("ephemeris_timestamp").length >= 20, "T1-08 requires at least 20 independent ephemeris timestamps");
+  assert.ok(vectorsOfType("vietnamese_lunar_conversion").length >= 5, "must cover the required Vietnamese lunar years and boundary");
+  assert.ok(vectorsOfType("tropical_angle_ayanamsa").length >= 2, "must cover independent Ascendant/Lahiri references");
+  assert.ok(vectorsOfType("solar_arc_88deg").length >= 1, "must cover the 88-degree Solar Arc check");
+  assert.ok(vectorsOfType("solar_term_boundary").length >= 2, "must cover solar-term boundaries");
+
+  const ids = new Set();
+  for (const vector of goldenVectors) {
+    assert.ok(vector.id, "every vector must have an id");
+    assert.equal(ids.has(vector.id), false, `duplicate vector id ${vector.id}`);
+    ids.add(vector.id);
+    for (const key of ["source_url", "frame", "time_scale", "expected", "tolerance"]) {
+      assert.ok(Object.prototype.hasOwnProperty.call(vector, key), `${vector.id} missing required metadata ${key}`);
+    }
+    assert.match(vector.source_url, /^https:\/\//, `${vector.id} source_url must be an HTTPS citation`);
+    assert.equal(typeof vector.frame, "string");
+    assert.equal(typeof vector.time_scale, "string");
+    assert.equal(typeof vector.expected, "object");
+    assert.equal(typeof vector.tolerance, "object");
+  }
+
+  // Cover both readings of "eight planets": the astrological non-Earth sequence Mercury..Pluto
+  // and the physical planet Earth (the kernel's exact solar-opposition point).
+  const requiredBodies = ["SUN", "MOON", "MERCURY", "VENUS", "EARTH", "MARS", "JUPITER", "SATURN", "URANUS", "NEPTUNE", "PLUTO"];
+  for (const vector of vectorsOfType("ephemeris_timestamp")) {
+    assert.ok(vector.tolerance.longitude_deg < 0.01, `${vector.id} ephemeris tolerance must be strictly below 0.01 deg`);
+    for (const body of requiredBodies) {
+      assert.ok(vector.expected.bodies[body], `${vector.id} missing required body ${body}`);
+      assert.equal(typeof vector.expected.bodies[body].longitude_deg, "number");
+      assert.match(vector.expected.bodies[body].source_url, /^https:\/\/ssd\.jpl\.nasa\.gov\/api\/horizons\.api\?/);
+    }
+  }
+});
+
+test("Golden vectors T1-08: JPL Horizons DE441 solar/lunar/planetary longitudes", (t) => {
+  const vectors = vectorsOfType("ephemeris_timestamp");
+  let comparisons = 0;
+  let maxAbsDiffDeg = 0;
+  let maxLabel = "none";
+
+  for (const vector of vectors) {
+    const ephemeris = computePlanetaryEphemeris(new Date(vector.timestamp_utc));
+    for (const [body, expected] of Object.entries(vector.expected.bodies)) {
+      assert.ok(ephemeris.planets[body], `${vector.id}: kernel missing ${body}`);
+      const diff = assertCircularLongitudeClose(
+        ephemeris.planets[body].tropical_lon,
+        expected.longitude_deg,
+        vector.tolerance.longitude_deg,
+        `${vector.id} ${body}`
+      );
+      if (Math.abs(diff) > maxAbsDiffDeg) {
+        maxAbsDiffDeg = Math.abs(diff);
+        maxLabel = `${vector.id} ${body}`;
+      }
+      comparisons += 1;
+    }
+  }
+
+  assert.equal(comparisons, vectors.length * 11); // Sun+Moon+8 astrological planets+physical Earth opposition
+  assert.ok(comparisons >= 20 * 10, "must cover at least Sun+Moon+8 planets across 20+ timestamps");
+  t.diagnostic(`JPL longitude comparisons=${comparisons}; max circular residual=${maxAbsDiffDeg.toFixed(7)} deg at ${maxLabel}`);
+});
+
+test("Golden vectors T1-08: published Vietnamese lunar leap years and 1985 Tet boundary", () => {
+  const vectors = vectorsOfType("vietnamese_lunar_conversion");
+  assert.ok(vectors.length >= 14);
+  const inputDates = new Set(vectors.map((vector) => vector.input_date));
+  for (const requiredDate of [
+    "1985-01-21", // Tết/giao thừa edge
+    "1985-03-21", // leap month 2, Ất Sửu
+    "2020-05-23", // leap month 4, Canh Tý
+    "2023-03-22", // leap month 2, Quý Mão
+    "2025-07-25", // leap month 6, Ất Tỵ
+  ]) {
+    assert.ok(inputDates.has(requiredDate), `missing required Vietnamese lunar vector ${requiredDate}`);
+  }
+
+  let checked = 0;
+  for (const vector of vectors) {
+    const expected = vector.expected;
+    const actual = solarToLunarVN(
+      expected.gregorian_year,
+      expected.gregorian_month,
+      expected.gregorian_day,
+      expected.timezone_offset_hours
+    );
+    assert.deepEqual(
+      {
+        lunar_year: actual.lunar_year,
+        lunar_month: actual.lunar_month,
+        lunar_day: actual.lunar_day,
+        is_leap_month: actual.is_leap_month,
+        month_length_days: actual.month_length_days,
+        timezone_offset_hours: actual.timezone_offset_hours,
+      },
+      {
+        lunar_year: expected.lunar_year,
+        lunar_month: expected.lunar_month,
+        lunar_day: expected.lunar_day,
+        is_leap_month: expected.is_leap_month,
+        month_length_days: expected.month_length_days,
+        timezone_offset_hours: expected.timezone_offset_hours,
+      },
+      vector.id
+    );
+    assert.equal(actual.calendar, "VIETNAMESE_LUNAR_UTC7");
+    checked += 1;
+  }
+  assert.equal(checked, vectors.length);
+});
+
+test("Golden vectors T1-08: Astrodienst/Swiss-Ephemeris Lahiri ayanamsa and Ascendant references", (t) => {
+  const vectors = vectorsOfType("tropical_angle_ayanamsa");
+  assert.ok(vectors.length >= 8);
+  let maxAscArcsec = 0;
+  let maxMeanAyanamsaArcsec = 0;
+  let maxTrueMeanSeparationArcsec = 0;
+
+  for (const vector of vectors) {
+    const utc = new Date(vector.timestamp_utc);
+    const angles = computeAngles(utc, {
+      latitude: vector.observer.latitude_deg,
+      longitude: vector.observer.longitude_deg,
+    });
+    const ascDiff = assertCircularLongitudeClose(
+      angles.ascendant,
+      vector.expected.ascendant_deg,
+      vector.tolerance.ascendant_deg,
+      `${vector.id} ascendant`
+    );
+    assertCircularLongitudeClose(
+      angles.midheaven,
+      vector.expected.midheaven_deg,
+      vector.tolerance.midheaven_deg,
+      `${vector.id} midheaven`
+    );
+    maxAscArcsec = Math.max(maxAscArcsec, Math.abs(ascDiff) * 3600);
+
+    const kernelAyanamsa = getLahiriAyanamsa(utc);
+    const ayanamsaDiff = kernelAyanamsa - vector.expected.lahiri_ayanamsa_deg;
+    assert.ok(
+      Math.abs(ayanamsaDiff) <= vector.tolerance.ayanamsa_deg,
+      `${vector.id}: Lahiri diff ${ayanamsaDiff} deg exceeds ${vector.tolerance.ayanamsa_deg}`
+    );
+    maxMeanAyanamsaArcsec = Math.max(maxMeanAyanamsaArcsec, Math.abs(ayanamsaDiff) * 3600);
+    maxTrueMeanSeparationArcsec = Math.max(
+      maxTrueMeanSeparationArcsec,
+      Math.abs(kernelAyanamsa - vector.expected.lahiri_ayanamsa_with_nutation_deg) * 3600
+    );
+  }
+  t.diagnostic(
+    `Swiss Ephemeris angle vectors=${vectors.length}; max Ascendant residual=${maxAscArcsec.toFixed(3)} arcsec; ` +
+    `max mean-Lahiri residual=${maxMeanAyanamsaArcsec.toFixed(6)} arcsec; ` +
+    `max nutation-frame separation=${maxTrueMeanSeparationArcsec.toFixed(3)} arcsec`
+  );
+});
+
+test("Golden vectors T1-08: independent 88-degree Solar Arc design-time checks", (t) => {
+  const vectors = vectorsOfType("solar_arc_88deg");
+  assert.ok(vectors.length >= 5);
+  let maxTimeDiffSeconds = 0;
+
+  for (const vector of vectors) {
+    const actual = findDesignTime88Deg(new Date(vector.timestamp_utc));
+    const timeDiffSeconds = Math.abs(actual.design_utc_date.getTime() - Date.parse(vector.expected.design_utc_iso)) / 1000;
+    assert.ok(
+      timeDiffSeconds <= vector.tolerance.design_time_seconds,
+      `${vector.id}: design time differs by ${timeDiffSeconds}s (limit ${vector.tolerance.design_time_seconds}s)`
+    );
+    maxTimeDiffSeconds = Math.max(maxTimeDiffSeconds, timeDiffSeconds);
+
+    const designSunLongitude = getTropicalLongitude(Astronomy.Body.Sun, actual.design_utc_date);
+    const solarArc = circularDiffDeg(actual.birth_sun_lon, designSunLongitude);
+    assert.ok(
+      Math.abs(solarArc - vector.expected.arc_degrees) <= vector.tolerance.arc_deg,
+      `${vector.id}: solar arc ${solarArc} deg is not within ${vector.tolerance.arc_deg} deg of 88`
+    );
+    assertCircularLongitudeClose(
+      designSunLongitude,
+      vector.expected.target_sun_longitude_deg,
+      vector.tolerance.target_longitude_deg,
+      `${vector.id} solar-arc target longitude`
+    );
+  }
+  t.diagnostic(`88-degree solar-arc vectors=${vectors.length}; max design-time residual=${maxTimeDiffSeconds.toFixed(3)} seconds`);
+});
+
+test("Golden vectors T1-08: HKO 24-solar-term minute boundaries incl. Lap Xuan cutovers", (t) => {
+  const vectors = vectorsOfType("solar_term_boundary");
+  assert.ok(vectors.length >= 48);
+  let maxAbsSeconds = 0;
+  let worstLabel = "none";
+  let liChunCount = 0;
+
+  for (const vector of vectors) {
+    const actualUtc = findSolarTermUtc(vector.expected.year, vector.expected.longitude_deg);
+    const referenceMs = Date.parse(vector.expected.utc_iso_minute_resolution);
+    const diffSeconds = (actualUtc.getTime() - referenceMs) / 1000;
+    assert.ok(
+      Math.abs(diffSeconds) <= vector.tolerance.boundary_seconds,
+      `${vector.id}: ${vector.expected.term_key} differs by ${diffSeconds}s (limit ${vector.tolerance.boundary_seconds}s)`
+    );
+    if (Math.abs(diffSeconds) > maxAbsSeconds) {
+      maxAbsSeconds = Math.abs(diffSeconds);
+      worstLabel = vector.id;
+    }
+
+    if (vector.expected.term_key === "LI_CHUN") {
+      liChunCount += 1;
+      // The published HKO instant is minute-resolution. One minute on either side must straddle
+      // the BaZi year/month boundary even after rounding of the cited reference minute.
+      const before = getSolarTermContext(new Date(referenceMs - 60_000));
+      const after = getSolarTermContext(new Date(referenceMs + 60_000));
+      assert.equal(before.bazi_year, vector.expected.year - 1, `${vector.id} pre-boundary BaZi year`);
+      assert.equal(after.bazi_year, vector.expected.year, `${vector.id} post-boundary BaZi year`);
+      assert.equal(after.bazi_month_index, 1, `${vector.id} post-boundary month must be Dần/month 1`);
+      assert.equal(after.current_term.key, "LI_CHUN", `${vector.id} post-boundary current term`);
+    }
+  }
+
+  assert.ok(liChunCount >= 2, "Lập Xuân/Li Chun must be boundary-checked for at least two years");
+  t.diagnostic(`HKO solar-term vectors=${vectors.length}; max minute-table residual=${maxAbsSeconds.toFixed(3)} seconds at ${worstLabel}`);
 });
 
 // 2. DEC15-01 Exhaustive Bat Cuc 00..99 (64 base + 36 unresolved) + Bridge outside coverage
