@@ -1,0 +1,399 @@
+{
+  "base": "https://life-code-api-staging.tranhatam.workers.dev",
+  "at": "2026-12-20T07:54:06.931Z",
+  "pass": 7,
+  "fail": 0,
+  "results": [
+    {
+      "name": "d02.missing_birth_time_no_fabrication",
+      "pass": true,
+      "detail": "run completed; fabricated-12:00 pattern absent"
+    },
+    {
+      "name": "d03.malicious_input_rejected",
+      "pass": true,
+      "detail": "constructor_key:400 array_payload:400 time_99_99:400 unknown_field:400"
+    },
+    {
+      "name": "d04.raw_digest_bearer_401",
+      "pass": true,
+      "detail": "digest-as-bearer -> 401"
+    },
+    {
+      "name": "d04.revoked_session_401",
+      "pass": true,
+      "detail": "revoked token -> 401"
+    },
+    {
+      "name": "d05.cross_subject_isolation",
+      "pass": true,
+      "detail": "read 403/403, write 403"
+    },
+    {
+      "name": "d06.cancel_before_drain",
+      "pass": true,
+      "detail": "cancel 200, final cancelled (post-drain)"
+    },
+    {
+      "name": "d07.bclc_conflict_honesty",
+      "pass": true,
+      "detail": "150034 unresolved=true coverage=0.2 empty->400"
+    }
+  ],
+  "transcript": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session/start",
+      "status": 200,
+      "bodyPreview": [
+        "ok",
+        "user_id",
+        "session_id",
+        "session_token",
+        "expires_at",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/subjects",
+      "status": 201,
+      "bodyPreview": [
+        "id",
+        "tenant_id",
+        "owner_user_id",
+        "head_version_id",
+        "status",
+        "created_at",
+        "updated_at",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/subjects/7c1b9e83-e33b-4e41-b93f-6d6f843ecd4d/consents",
+      "status": 201,
+      "bodyPreview": [
+        "id",
+        "subject_id",
+        "purpose",
+        "granted",
+        "granted_at",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/subjects/7c1b9e83-e33b-4e41-b93f-6d6f843ecd4d/profile-versions",
+      "status": 201,
+      "bodyPreview": [
+        "id",
+        "subject_id",
+        "version_num",
+        "base_version_id",
+        "full_name",
+        "birth_date",
+        "birth_time",
+        "timezone",
+        "created_at",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/subjects/7c1b9e83-e33b-4e41-b93f-6d6f843ecd4d/profile-versions",
+      "status": 428,
+      "bodyPreview": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/analysis-runs",
+      "status": 202,
+      "bodyPreview": [
+        "id",
+        "subject_id",
+        "status",
+        "created_at",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/internal/drain-analysis",
+      "status": 200,
+      "bodyPreview": [
+        "processed",
+        "runs",
+        "release_status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/analysis-runs/c640cf59-b7aa-4a45-b565-d638e7fc251b",
+      "status": 200,
+      "bodyPreview": [
+        "id",
+        "subject_id",
+        "profile_version_id",
+        "status",
+        "created_at",
+        "completed_at",
+        "error",
+        "release_status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/analysis-runs/c640cf59-b7aa-4a45-b565-d638e7fc251b/results",
+      "status": 200,
+      "bodyPreview": [
+        "run_id",
+        "results",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session/start",
+      "status": 400,
+      "bodyPreview": [
+        "error",
+        "message",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session/start",
+      "status": 400,
+      "bodyPreview": [
+        "error",
+        "message",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/subjects/7c1b9e83-e33b-4e41-b93f-6d6f843ecd4d/profile-versions",
+      "status": 400,
+      "bodyPreview": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/subjects/7c1b9e83-e33b-4e41-b93f-6d6f843ecd4d/profile-versions",
+      "status": 400,
+      "bodyPreview": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "release_status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/subjects",
+      "status": 401,
+      "bodyPreview": [
+        "error",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session/start",
+      "status": 200,
+      "bodyPreview": [
+        "ok",
+        "user_id",
+        "session_id",
+        "session_token",
+        "expires_at",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/auth/logout",
+      "status": 200,
+      "bodyPreview": [
+        "ok",
+        "revoked",
+        "release_status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/subjects",
+      "status": 401,
+      "bodyPreview": [
+        "error",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session/start",
+      "status": 200,
+      "bodyPreview": [
+        "ok",
+        "user_id",
+        "session_id",
+        "session_token",
+        "expires_at",
+        "release_status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/subjects/7c1b9e83-e33b-4e41-b93f-6d6f843ecd4d",
+      "status": 403,
+      "bodyPreview": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "release_status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/subjects/7c1b9e83-e33b-4e41-b93f-6d6f843ecd4d/consents",
+      "status": 403,
+      "bodyPreview": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/subjects/7c1b9e83-e33b-4e41-b93f-6d6f843ecd4d/consents",
+      "status": 403,
+      "bodyPreview": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/analysis-runs",
+      "status": 202,
+      "bodyPreview": [
+        "id",
+        "subject_id",
+        "status",
+        "created_at",
+        "deduped",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/analysis-runs/c640cf59-b7aa-4a45-b565-d638e7fc251b/cancel",
+      "status": 409,
+      "bodyPreview": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/analysis-runs",
+      "status": 202,
+      "bodyPreview": [
+        "id",
+        "subject_id",
+        "status",
+        "created_at",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/analysis-runs/7f949fea-3ac0-401c-b80a-f49a8c4c796d/cancel",
+      "status": 200,
+      "bodyPreview": [
+        "ok",
+        "id",
+        "status",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/internal/drain-analysis",
+      "status": 200,
+      "bodyPreview": [
+        "processed",
+        "runs",
+        "release_status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/analysis-runs/7f949fea-3ac0-401c-b80a-f49a8c4c796d",
+      "status": 200,
+      "bodyPreview": [
+        "id",
+        "subject_id",
+        "profile_version_id",
+        "status",
+        "created_at",
+        "completed_at",
+        "error",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/numbers/bat-cuc",
+      "status": 200,
+      "bodyPreview": [
+        "result",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/numbers/bat-cuc",
+      "status": 200,
+      "bodyPreview": [
+        "result",
+        "release_status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/numbers/bat-cuc",
+      "status": 400,
+      "bodyPreview": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "release_status"
+      ]
+    }
+  ]
+}
