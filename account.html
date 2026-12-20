@@ -3,381 +3,413 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Account | Life Code OS</title>
+  <meta name="theme-color" content="#071018" />
+  <title>Tài khoản &amp; quyền riêng tư | Life Code OS · IAI.one</title>
+  <meta name="description" content="Quản lý phiên đăng nhập, lịch sử đồng thuận, đăng xuất mọi thiết bị và xóa dữ liệu qua API v2." />
   <link rel="canonical" href="https://lifecode.iai.one/account.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071018'/%3E%3Ctext x='32' y='41' font-family='system-ui,sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='%23d7b56d'%3ELC%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <a class="lc-skip-link" href="#main" data-en="Skip to content">Đến nội dung</a>
   <div class="lc-page">
+    <div class="lc-noise"></div>
+    <div class="lc-orb lc-orb-2"></div>
+
     <header class="lc-header">
       <div class="lc-container lc-header-row">
         <a class="lc-brand" href="/">
           <span class="lc-brand-mark">LC</span>
-          <span class="lc-brand-text"><strong>Life Code</strong><small>Account Center</small></span>
+          <span class="lc-brand-text"><strong>Life Code</strong><small data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</small></span>
         </a>
-        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav" aria-label="Mở menu">
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="lc-nav" id="lcNav">
-          <a href="/">Trang chủ</a>
-          <a href="/dashboard.html">Bảng điều khiển</a>
-          <a href="/account.html" aria-current="page">Account</a>
-          <a href="/monitor.html">Monitor</a>
-          <a href="/bat-dau.html">Bắt đầu</a>
+        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav" aria-label="Mở menu" data-en-aria-label="Open menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+        <nav class="lc-nav" id="lcNav" aria-label="Life Code">
+          <a href="/" data-en="Home">Trang chủ</a>
+          <a href="/bat-dau.html" data-en="Start">Bắt đầu</a>
+          <a href="/bao-cao-life-code.html" data-en="L1 report">Báo cáo L1</a>
+          <a href="/timeline-cuoc-doi.html" data-en="Life timeline">Timeline cuộc đời</a>
+          <a href="/dashboard.html" data-en="Dashboard">Bảng điều khiển</a>
+          <a href="/account.html" aria-current="page" data-en="Account">Tài khoản</a>
+          <button class="lc-language-toggle" type="button" data-locale-toggle>EN</button>
         </nav>
-        <div class="lc-header-actions">
-          <a class="lc-btn lc-btn-header" href="/bat-dau.html">Bắt đầu</a>
-        </div>
       </div>
     </header>
 
-    <main class="lc-section">
-      <div class="lc-container">
-        <div class="lc-section-head">
-          <span class="lc-kicker">Account</span>
-          <h1>Hồ sơ, metadata theo level và quản lý phiên</h1>
-          <p>Trang này quản lý tài khoản thật, tách riêng khỏi dashboard.</p>
-          <p><a class="lc-btn lc-btn-secondary" href="/monitor.html">Mở Ops Monitor</a></p>
+    <main id="main">
+      <section class="lc-hero">
+        <div class="lc-container">
+          <div class="lc-section-head">
+            <span class="lc-kicker" data-en="ACCOUNT · SESSIONS · CONSENT · ERASURE">TÀI KHOẢN · PHIÊN · ĐỒNG THUẬN · XÓA DỮ LIỆU</span>
+            <h1 class="lc-hero-title" style="max-width:16ch">
+              <span data-en="Privacy controls you can verify.">Quyền riêng tư bạn có thể kiểm chứng.</span>
+              <span data-en="See consent history, manage sessions, or revoke and delete everything.">Xem lịch sử đồng thuận, quản lý phiên, hoặc rút quyền và xóa toàn bộ.</span>
+            </h1>
+            <p class="lc-hero-text" data-en="Sensitive actions use API v2 and explicit confirmation. Local browser caches, IndexedDB, and Web Storage are wiped when you revoke and delete data.">Các thao tác nhạy cảm dùng API v2 và xác nhận rõ ràng. Bộ đệm trình duyệt, IndexedDB và Web Storage cục bộ sẽ được xóa sạch khi bạn rút quyền và xóa dữ liệu.</p>
+          </div>
         </div>
+      </section>
 
-        <article class="lc-card" id="accCompletenessCard" style="margin-bottom:16px;display:none;">
-          <h2>Mức độ hoàn thiện hồ sơ</h2>
-          <div id="accCompletenessBar" style="background:var(--lc-border,#2a2f3a);border-radius:8px;height:12px;overflow:hidden;margin:10px 0;">
-            <div id="accCompletenessBarFill" style="height:100%;border-radius:8px;background:var(--lc-accent,#6c6cff);transition:width .5s;width:0%;"></div>
+      <section class="lc-section" style="padding-top:0;" aria-labelledby="account-title">
+        <div class="lc-container flow-narrow">
+          <div class="flow-card">
+            <div style="display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+              <div>
+                <span class="flow-pill flow-pill-blue" data-en="API v2 trust controls">Điều khiển tin cậy API v2</span>
+                <h2 id="account-title" style="margin:10px 0 6px;" data-en="Account control center">Trung tâm tài khoản</h2>
+                <p class="flow-muted" data-en="The current subject is used for consent history and deletion scope.">Chủ thể hiện tại được dùng cho lịch sử đồng thuận và phạm vi xóa dữ liệu.</p>
+              </div>
+              <button id="refreshAccount" class="lc-btn lc-btn-secondary" type="button" data-en="Refresh">Làm mới</button>
+            </div>
+            <div id="accountStatus" class="flow-status" role="status" aria-live="polite"></div>
+            <div id="accountError" class="flow-alert" role="alert" aria-live="polite"></div>
+            <div id="subjectPicker" class="flow-actions-inline" style="margin-top:14px;"></div>
           </div>
-          <div id="accCompletenessInfo" style="font-size:0.9rem;opacity:0.85;"></div>
-        </article>
 
-        <article class="lc-card" style="margin-bottom:16px;">
-          <h2>Profile Settings</h2>
-          <form id="lcAccountForm" style="display:grid;gap:10px;max-width:760px;">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <input id="accFullName" type="text" placeholder="Họ tên" required style="padding:10px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;" />
-              <input id="accNickname" type="text" placeholder="Mật danh" style="padding:10px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;" />
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <input id="accAvatarUrl" type="url" placeholder="Avatar URL" style="padding:10px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;" />
-              <input id="accLocale" type="text" placeholder="Locale (vd: vi-VN, en-US)" style="padding:10px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;" />
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <input id="accBirthPlace" type="text" placeholder="Nơi sinh" style="padding:10px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;" />
-              <input id="accCurrentLocation" type="text" placeholder="Nơi ở hiện tại" style="padding:10px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;" />
-            </div>
-            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-              <label><input id="accNotifEmail" type="checkbox" /> Email</label>
-              <label><input id="accNotifSms" type="checkbox" /> SMS</label>
-              <label><input id="accNotifPush" type="checkbox" /> Push</label>
-              <label><input id="accNotifWeekly" type="checkbox" /> Weekly report</label>
-            </div>
-            <h3 style="margin:6px 0 0;">Profile Metadata theo level</h3>
-            <div id="accLevelMetadata" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="lc-btn lc-btn-primary" type="submit">Lưu Profile</button>
-              <a class="lc-btn lc-btn-secondary" href="/dashboard.html">Về Dashboard</a>
-            </div>
-          </form>
-          <p id="accMsg" style="margin-top:10px;"></p>
-        </article>
+          <div class="flow-grid" style="margin-top:18px;">
+            <section class="flow-card" aria-labelledby="sessions-title" style="margin:0;">
+              <h2 id="sessions-title" data-en="Sign-in sessions">Phiên đăng nhập</h2>
+              <p class="flow-muted" data-en="Review active sessions and close them when needed.">Xem các phiên đang hoạt động và đóng khi cần.</p>
+              <div id="sessionList" class="flow-card-list"></div>
+              <div class="flow-actions-inline" style="margin-top:14px;">
+                <button id="logoutCurrent" class="lc-btn lc-btn-secondary" type="button" data-en="Log out this device">Đăng xuất thiết bị này</button>
+                <button id="logoutAll" class="lc-btn lc-btn-secondary" type="button" data-en="Log out all devices">Đăng xuất tất cả thiết bị</button>
+              </div>
+            </section>
 
-        <article class="lc-card">
-          <h2>Sessions</h2>
-          <p>Danh sách phiên đang hoạt động và revoke từng phiên.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-            <button id="btnReloadSessions" class="lc-btn lc-btn-secondary" type="button">Tải lại sessions</button>
-            <button id="btnLogoutCurrent" class="lc-btn lc-btn-secondary" type="button">Logout phiên hiện tại</button>
-            <button id="btnLogoutAll" class="lc-btn lc-btn-secondary" type="button">Logout tất cả phiên</button>
+            <section class="flow-card" aria-labelledby="consents-title" style="margin:0;">
+              <h2 id="consents-title" data-en="Consent history">Lịch sử đồng thuận</h2>
+              <p class="flow-muted" data-en="Purpose-bound consent records for the selected subject.">Các bản ghi đồng thuận theo mục đích của chủ thể đang chọn.</p>
+              <div id="consentList" class="flow-card-list"></div>
+            </section>
           </div>
-          <div id="accSessions"></div>
-        </article>
 
-        <article class="lc-card" style="margin-top:16px;">
-          <h2>Audit Logs</h2>
-          <p>Theo dõi các hành động account gần nhất (update profile, session, logout).</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-            <button id="btnReloadAudit" class="lc-btn lc-btn-secondary" type="button">Tải lại audit logs</button>
-          </div>
-          <div id="accAuditLogs"></div>
-        </article>
-      </div>
+          <section class="flow-card" aria-labelledby="delete-title" style="margin-top:18px;border-color:rgba(255,144,120,.35);">
+            <span class="flow-pill flow-pill-red" data-en="Destructive privacy action">Thao tác riêng tư có tính hủy</span>
+            <h2 id="delete-title" style="margin:10px 0 8px;" data-en="Revoke consent &amp; delete all subject data">Rút đồng thuận &amp; xóa toàn bộ dữ liệu chủ thể</h2>
+            <p class="flow-muted" data-en="This creates a deletion job across the backend inventory, tombstones the subject, wipes Cache Storage, IndexedDB and Web Storage in this browser, and removes cached reports.">Thao tác này tạo tiến trình xóa trên toàn bộ kho dữ liệu backend, đánh dấu chủ thể đã xóa, xóa Cache Storage, IndexedDB và Web Storage trong trình duyệt này cùng mọi báo cáo đã lưu.</p>
+            <div class="flow-actions">
+              <button id="openDeleteModal" class="lc-btn lc-btn-secondary" type="button" style="border-color:rgba(255,144,120,.5);color:#ffc0b3;" data-en="Revoke &amp; delete all data">Rút quyền &amp; xóa toàn bộ dữ liệu</button>
+            </div>
+            <div id="deletionStatus" class="flow-status" role="status" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
     </main>
+
+    <footer class="lc-footer">
+      <div class="lc-container lc-footer-grid">
+        <div class="lc-footer-brand"><div class="lc-footer-logo">LC</div><div><strong>Life Code</strong><p data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</p></div></div>
+        <div class="lc-footer-col"><h3 data-en="Product">Sản phẩm</h3><a href="/bat-dau.html" data-en="Start">Bắt đầu</a><a href="/bao-cao-life-code.html" data-en="L1 report">Báo cáo L1</a><a href="/timeline-cuoc-doi.html" data-en="Life timeline">Timeline cuộc đời</a></div>
+        <div class="lc-footer-col"><h3 data-en="Trust">Tin cậy</h3><a href="/dashboard.html" data-en="Dashboard">Bảng điều khiển</a><a href="/account.html" data-en="Account & privacy">Tài khoản &amp; quyền riêng tư</a><a href="/chinh-sach-bao-mat.html" data-en="Privacy">Bảo mật</a></div>
+        <div class="lc-footer-col"><h3 data-en="Learn">Tìm hiểu</h3><a href="/gioi-thieu.html" data-en="About">Giới thiệu</a><a href="/he-thong-life-code.html" data-en="Life Code system">Hệ thống Life Code</a><a href="/9-levels-life-code.html" data-en="Nine levels">9 tầng Life Code</a></div>
+      </div>
+    </footer>
   </div>
 
+  <div id="deleteModal" class="flow-modal-backdrop" hidden>
+    <div class="flow-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-copy">
+      <h2 id="delete-modal-title" data-en="Delete this subject permanently?">Xóa vĩnh viễn chủ thể này?</h2>
+      <p id="delete-modal-copy" data-en="This cannot be treated as a casual reset. Life Code OS will revoke analysis consent, create a backend deletion job, and wipe local browser storage including cached reports. You can export or review data before continuing from the report/dashboard pages.">Đây không phải thao tác đặt lại thông thường. Life Code OS sẽ rút đồng thuận phân tích, tạo tiến trình xóa backend và xóa sạch lưu trữ trình duyệt cục bộ gồm báo cáo đã cache. Bạn có thể xem hoặc xuất dữ liệu từ trang báo cáo/bảng điều khiển trước khi tiếp tục.</p>
+      <div class="flow-actions">
+        <button id="confirmDelete" class="lc-btn lc-btn-primary" type="button" style="background:linear-gradient(135deg,#ff9078,#ffc0a8);color:#26110d;" data-en="Yes, revoke and delete">Có, rút quyền và xóa</button>
+        <button id="cancelDelete" class="lc-btn lc-btn-secondary" type="button" data-en="Cancel">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+  <script src="./site.js"></script>
+  <script src="./lc-v2.js"></script>
   <script>
     (function () {
-      const API_BASE = 'https://life-code-api.tranhatam.workers.dev';
-      const accMsg = document.getElementById('accMsg');
-      const sessionsEl = document.getElementById('accSessions');
-      const auditLogsEl = document.getElementById('accAuditLogs');
-      const levelWrap = document.getElementById('accLevelMetadata');
+      "use strict";
+      const V2 = window.LIFE_CODE_V2;
+      V2.initLocale();
 
-      const fields = {
-        full_name: document.getElementById('accFullName'),
-        nickname: document.getElementById('accNickname'),
-        avatar_url: document.getElementById('accAvatarUrl'),
-        locale: document.getElementById('accLocale'),
-        birth_place: document.getElementById('accBirthPlace'),
-        current_location: document.getElementById('accCurrentLocation')
+      const statusEl = document.getElementById("accountStatus");
+      const errorEl = document.getElementById("accountError");
+      const deletionStatusEl = document.getElementById("deletionStatus");
+      const pickerEl = document.getElementById("subjectPicker");
+      const sessionListEl = document.getElementById("sessionList");
+      const consentListEl = document.getElementById("consentList");
+      const refreshButton = document.getElementById("refreshAccount");
+      const logoutCurrentButton = document.getElementById("logoutCurrent");
+      const logoutAllButton = document.getElementById("logoutAll");
+      const openDeleteButton = document.getElementById("openDeleteModal");
+      const modal = document.getElementById("deleteModal");
+      const confirmDeleteButton = document.getElementById("confirmDelete");
+      const cancelDeleteButton = document.getElementById("cancelDelete");
+      let lastFocused = null;
+
+      const state = { subjects: [], selectedId: "", sessions: [], consents: [], busy: false };
+      const text = {
+        loading: { vi: "Đang tải phiên, chủ thể và lịch sử đồng thuận…", en: "Loading sessions, subjects, and consent history…" },
+        ready: { vi: "Đã tải xong trung tâm tài khoản.", en: "Account control center loaded." },
+        noSubjects: { vi: "Chưa có chủ thể nào. Hãy tạo hồ sơ Level 1 trước.", en: "No subject exists yet. Create a Level 1 profile first." },
+        signedOut: { vi: "Chưa có phiên Life Code trong trình duyệt này. Hãy bắt đầu Level 1 trước; trang tài khoản sẽ không tự tạo phiên ngầm.", en: "There is no Life Code session in this browser. Start Level 1 first; the account page will not silently create a hidden session." },
+        noSessions: { vi: "Không có phiên hoạt động nào.", en: "No active sessions." },
+        noConsents: { vi: "Chưa có bản ghi đồng thuận nào cho chủ thể này.", en: "No consent records for this subject yet." },
+        currentDevice: { vi: "thiết bị hiện tại", en: "current device" },
+        expires: { vi: "Hết hạn", en: "Expires" },
+        lastSeen: { vi: "Hoạt động gần nhất", en: "Last seen" },
+        granted: { vi: "Đã cấp", en: "Granted" },
+        revoked: { vi: "Đã rút", en: "Revoked" },
+        loggedOutCurrent: { vi: "Đã đăng xuất thiết bị hiện tại.", en: "This device has been logged out." },
+        loggedOutAll: { vi: "Đã gửi yêu cầu đăng xuất tất cả thiết bị.", en: "Logout request sent for all devices." },
+        deletionStarting: { vi: "Đang rút đồng thuận và tạo tiến trình xóa backend…", en: "Revoking consent and creating the backend deletion job…" },
+        deletionAccepted: { vi: "Tiến trình xóa đã được chấp nhận. Đang theo dõi trạng thái…", en: "Deletion job accepted. Tracking status…" },
+        deletionDone: { vi: "Đã xóa dữ liệu cục bộ và gửi yêu cầu xóa backend. Trạng thái backend", en: "Local data wiped and backend deletion requested. Backend status" },
       };
-      const notif = {
-        email: document.getElementById('accNotifEmail'),
-        sms: document.getElementById('accNotifSms'),
-        push: document.getElementById('accNotifPush'),
-        weekly_report: document.getElementById('accNotifWeekly')
+      const say = (key) => (text[key] || { vi: key, en: key })[V2.getLocale()] || key;
+      const esc = V2.escapeHtml;
+      const fmtDate = (iso) => {
+        if (!iso) return "—";
+        const dt = new Date(iso);
+        if (Number.isNaN(dt.getTime())) return "—";
+        return new Intl.DateTimeFormat(V2.getLocale() === "en" ? "en-US" : "vi-VN", { dateStyle: "medium", timeStyle: "short" }).format(dt);
       };
 
-      for (let i = 1; i <= 9; i += 1) {
-        const t = document.createElement('textarea');
-        t.id = `accMetaLevel${i}`;
-        t.placeholder = `level${i} metadata`;
-        t.rows = 3;
-        t.style.cssText = 'padding:10px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;';
-        levelWrap.appendChild(t);
-      }
-
-      function authHeaders() {
-        const token = localStorage.getItem('lc_session_token');
-        return token
-          ? { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
-          : { 'Content-Type': 'application/json' };
-      }
-
-      async function loadMe() {
-        const res = await fetch(`${API_BASE}/api/v1/me`, { headers: authHeaders() });
-        if (!res.ok) throw new Error('Bạn chưa đăng nhập session hợp lệ. Hãy vào Bắt đầu để tạo lại session.');
-        const data = await res.json();
-        const p = data.profile || {};
-        fields.full_name.value = p.full_name || '';
-        fields.nickname.value = p.nickname || '';
-        fields.avatar_url.value = p.avatar_url || '';
-        fields.locale.value = p.locale || 'vi-VN';
-        fields.birth_place.value = p.birth_place || '';
-        fields.current_location.value = p.current_location || '';
-        const np = p.notification_prefs || {};
-        notif.email.checked = Boolean(np.email);
-        notif.sms.checked = Boolean(np.sms);
-        notif.push.checked = Boolean(np.push);
-        notif.weekly_report.checked = Boolean(np.weekly_report);
-        const m = p.profile_metadata || {};
-        for (let i = 1; i <= 9; i += 1) {
-          document.getElementById(`accMetaLevel${i}`).value = m[`level${i}`] || '';
-        }
-        // Render completeness
-        if (data.completeness) {
-          const c = data.completeness;
-          const card = document.getElementById('accCompletenessCard');
-          card.style.display = '';
-          document.getElementById('accCompletenessBarFill').style.width = `${c.score}%`;
-          const missingText = c.missing.length
-            ? `Còn thiếu: ${c.missing.join(', ')}`
-            : 'Hồ sơ đã hoàn thiện!';
-          document.getElementById('accCompletenessInfo').innerHTML =
-            `<strong>${c.score}%</strong> hoàn thiện (${c.filled}/${c.total} trường) — ${missingText}`;
-        }
-      }
-
-      async function loadSessions() {
-        const res = await fetch(`${API_BASE}/api/v1/sessions`, { headers: authHeaders() });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Không tải được sessions');
-
-        const rows = (data.sessions || []).map((s) => {
-          const state = s.revoked_at ? 'revoked' : 'active';
-          const current = s.is_current ? ' (current)' : '';
-          const btn = (!s.revoked_at && !s.is_current)
-            ? `<button class="lc-btn lc-btn-secondary" data-revoke="${s.id}">Revoke</button>`
-            : '';
-          const labelInput = `<input data-label="${s.id}" value="${(s.device_label || '').replace(/"/g, '&quot;')}" placeholder="Device label" style="width:180px;padding:6px;border-radius:6px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;" />`;
-          const labelBtn = `<button class="lc-btn lc-btn-secondary" data-save-label="${s.id}">Save label</button>`;
-          return `<tr>
-            <td>${s.id}${current}</td>
-            <td>${s.token_tail || 'n/a'}</td>
-            <td>${s.device_label || 'n/a'}</td>
-            <td>${s.ip_address || 'n/a'}</td>
-            <td>${state}</td>
-            <td>${s.created_at || 'n/a'}</td>
-            <td>${s.expires_at || 'n/a'}</td>
-            <td style="display:flex;gap:8px;flex-wrap:wrap;">${labelInput}${labelBtn}${btn}</td>
-          </tr>`;
-        }).join('');
-
-        sessionsEl.innerHTML = `
-          <div style="overflow:auto;">
-            <table style="width:100%;border-collapse:collapse;">
-              <thead>
-                <tr>
-                  <th style="text-align:left;padding:8px;">Session ID</th>
-                  <th style="text-align:left;padding:8px;">Token tail</th>
-                  <th style="text-align:left;padding:8px;">Device</th>
-                  <th style="text-align:left;padding:8px;">IP</th>
-                  <th style="text-align:left;padding:8px;">State</th>
-                  <th style="text-align:left;padding:8px;">Created</th>
-                  <th style="text-align:left;padding:8px;">Expires</th>
-                  <th style="text-align:left;padding:8px;">Action</th>
-                </tr>
-              </thead>
-              <tbody>${rows || ''}</tbody>
-            </table>
-          </div>`;
-
-        sessionsEl.querySelectorAll('button[data-revoke]').forEach((btn) => {
-          btn.addEventListener('click', async () => {
-            const sessionId = btn.getAttribute('data-revoke');
-            const r = await fetch(`${API_BASE}/api/v1/session/revoke`, {
-              method: 'POST',
-              headers: authHeaders(),
-              body: JSON.stringify({ session_id: sessionId })
-            });
-            const body = await r.json();
-            if (!r.ok) {
-              accMsg.textContent = `Lỗi revoke session: ${body.error || r.status}`;
-              accMsg.style.color = '#f87171';
-              return;
-            }
-            accMsg.textContent = 'Đã revoke session.';
-            accMsg.style.color = '#facc15';
-            loadSessions();
-          });
-        });
-
-        sessionsEl.querySelectorAll('button[data-save-label]').forEach((btn) => {
-          btn.addEventListener('click', async () => {
-            const sessionId = btn.getAttribute('data-save-label');
-            const input = sessionsEl.querySelector(`input[data-label="${sessionId}"]`);
-            const deviceLabel = (input?.value || '').trim();
-            const r = await fetch(`${API_BASE}/api/v1/session/update-label`, {
-              method: 'POST',
-              headers: authHeaders(),
-              body: JSON.stringify({ session_id: sessionId, device_label: deviceLabel })
-            });
-            const body = await r.json();
-            if (!r.ok) {
-              accMsg.textContent = `Lỗi lưu label: ${body.error || r.status}`;
-              accMsg.style.color = '#f87171';
-              return;
-            }
-            accMsg.textContent = 'Đã cập nhật device label.';
-            accMsg.style.color = '#34d399';
-            loadSessions();
-          });
-        });
-      }
-
-      async function loadAuditLogs() {
-        const res = await fetch(`${API_BASE}/api/v1/account/audit-logs?limit=25`, { headers: authHeaders() });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Không tải được audit logs');
-
-        const rows = (data.logs || []).map((log) => {
-          const details = JSON.stringify(log.details || {});
-          return `<tr>
-            <td>${log.created_at || 'n/a'}</td>
-            <td>${log.action || 'n/a'}</td>
-            <td>${log.ip_address || 'n/a'}</td>
-            <td style="max-width:320px;word-break:break-word;">${details}</td>
-          </tr>`;
-        }).join('');
-
-        auditLogsEl.innerHTML = `
-          <div style="overflow:auto;">
-            <table style="width:100%;border-collapse:collapse;">
-              <thead>
-                <tr>
-                  <th style="text-align:left;padding:8px;">Time</th>
-                  <th style="text-align:left;padding:8px;">Action</th>
-                  <th style="text-align:left;padding:8px;">IP</th>
-                  <th style="text-align:left;padding:8px;">Details</th>
-                </tr>
-              </thead>
-              <tbody>${rows || ''}</tbody>
-            </table>
-          </div>`;
-      }
-
-      document.getElementById('lcAccountForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const profile_metadata = {};
-        for (let i = 1; i <= 9; i += 1) {
-          const v = document.getElementById(`accMetaLevel${i}`).value.trim();
-          if (v) profile_metadata[`level${i}`] = v;
-        }
-
-        const res = await fetch(`${API_BASE}/api/v1/profile/update`, {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify({
-            full_name: fields.full_name.value.trim(),
-            nickname: fields.nickname.value.trim() || null,
-            avatar_url: fields.avatar_url.value.trim() || null,
-            locale: fields.locale.value.trim() || 'vi-VN',
-            birth_place: fields.birth_place.value.trim() || null,
-            current_location: fields.current_location.value.trim() || null,
-            notification_prefs: {
-              email: notif.email.checked,
-              sms: notif.sms.checked,
-              push: notif.push.checked,
-              weekly_report: notif.weekly_report.checked,
-            },
-            profile_metadata,
-          })
-        });
-
-        const body = await res.json();
-        if (!res.ok) {
-          accMsg.textContent = `Lỗi cập nhật: ${body.error || res.status}`;
-          accMsg.style.color = '#f87171';
+      function renderPicker() {
+        if (!state.subjects.length) {
+          pickerEl.innerHTML = `<div class="flow-empty" style="width:100%;">${esc(say("noSubjects"))}</div>`;
+          openDeleteButton.disabled = true;
           return;
         }
+        openDeleteButton.disabled = false;
+        pickerEl.innerHTML = state.subjects.map((subject) => `<button class="lc-btn ${subject.id === state.selectedId ? "lc-btn-primary" : "lc-btn-secondary"}" type="button" data-subject-id="${esc(subject.id)}">${esc(subject.id.slice(0, 8))}…</button>`).join("");
+      }
 
-        const p = body.profile || {};
-        localStorage.setItem('lc_profile', JSON.stringify({
-          user_id: p.id,
-          name: p.full_name,
-          full_name: p.full_name,
-          nickname: p.nickname,
-          avatar_url: p.avatar_url,
-          locale: p.locale,
-          notification_prefs: p.notification_prefs || {},
-          birth_place: p.birth_place,
-          current_location: p.current_location,
-          profile_metadata: p.profile_metadata || {}
-        }));
+      function renderSessions() {
+        if (!state.sessions.length) {
+          sessionListEl.innerHTML = `<div class="flow-empty">${esc(say("noSessions"))}</div>`;
+          return;
+        }
+        sessionListEl.innerHTML = state.sessions.map((session) => `<article class="flow-item">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;">
+            <div>
+              <h3>${esc(session.device_label || "Life Code OS Web")}</h3>
+              <p class="flow-small flow-break">ID: ${esc(session.id)}</p>
+            </div>
+            ${session.current ? `<span class="flow-pill flow-pill-green">${esc(say("currentDevice"))}</span>` : ""}
+          </div>
+          <p class="flow-small">${esc(say("expires"))}: ${esc(fmtDate(session.expires_at))}</p>
+          <p class="flow-small">${esc(say("lastSeen"))}: ${esc(fmtDate(session.last_seen_at))}</p>
+        </article>`).join("");
+      }
 
-        accMsg.textContent = 'Đã cập nhật profile thành công.';
-        accMsg.style.color = '#34d399';
-        loadSessions();
-        loadAuditLogs();
+      function renderConsents() {
+        if (!state.consents.length) {
+          consentListEl.innerHTML = `<div class="flow-empty">${esc(say("noConsents"))}</div>`;
+          return;
+        }
+        consentListEl.innerHTML = state.consents.map((consent) => `<article class="flow-item">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;">
+            <div>
+              <h3>purpose: ${esc(consent.purpose || "analysis")}</h3>
+              <p class="flow-small">${esc(fmtDate(consent.granted_at))}</p>
+            </div>
+            <span class="flow-pill ${consent.granted ? "flow-pill-green" : "flow-pill-red"}">${esc(consent.granted ? say("granted") : say("revoked"))}</span>
+          </div>
+          <p class="flow-small flow-break">${esc(consent.evidence_ref || "")}</p>
+        </article>`).join("");
+      }
+
+      function renderAll() {
+        renderPicker();
+        renderSessions();
+        renderConsents();
+      }
+
+      async function loadAccount() {
+        if (state.busy) return;
+        state.busy = true;
+        refreshButton.disabled = true;
+        errorEl.textContent = "";
+        statusEl.textContent = say("loading");
+        try {
+          if (!V2.getToken()) {
+            state.subjects = [];
+            state.sessions = [];
+            state.consents = [];
+            state.selectedId = "";
+            renderAll();
+            pickerEl.innerHTML = `<div class="flow-empty" style="width:100%;">${esc(say("signedOut"))}</div>`;
+            openDeleteButton.disabled = true;
+            statusEl.textContent = "";
+            return;
+          }
+          await V2.ensureSession("Life Code User");
+          const [subjectsRes, sessionsRes] = await Promise.all([
+            V2.apiFetch("/api/v2/subjects", { operation: "account-subjects" }),
+            V2.apiFetch("/api/v2/auth/sessions", { operation: "account-sessions" }),
+          ]);
+          state.subjects = Array.isArray(subjectsRes.data.subjects) ? subjectsRes.data.subjects : [];
+          state.sessions = Array.isArray(sessionsRes.data.sessions) ? sessionsRes.data.sessions : [];
+          const stored = localStorage.getItem(V2.STORAGE_KEYS.subjectId);
+          state.selectedId = state.subjects.some((s) => s.id === stored) ? stored : (state.subjects[0]?.id || "");
+          state.consents = [];
+          if (state.selectedId) {
+            const consentRes = await V2.apiFetch(`/api/v2/subjects/${state.selectedId}/consents`, { operation: "account-consents" });
+            state.consents = Array.isArray(consentRes.data.consents) ? consentRes.data.consents : [];
+          }
+          renderAll();
+          statusEl.textContent = say("ready");
+        } catch (err) {
+          if (err.status === 401) {
+            V2.invalidateSession();
+            state.busy = false;
+            refreshButton.disabled = false;
+            return loadAccount();
+          }
+          errorEl.textContent = err.userMessage || V2.describeError(err);
+          statusEl.textContent = "";
+        } finally {
+          state.busy = false;
+          refreshButton.disabled = false;
+        }
+      }
+
+      pickerEl.addEventListener("click", async (event) => {
+        const button = event.target.closest("button[data-subject-id]");
+        if (!button) return;
+        state.selectedId = button.dataset.subjectId;
+        localStorage.setItem(V2.STORAGE_KEYS.subjectId, state.selectedId);
+        consentListEl.innerHTML = "";
+        try {
+          const consentRes = await V2.apiFetch(`/api/v2/subjects/${state.selectedId}/consents`, { operation: "account-consents" });
+          state.consents = Array.isArray(consentRes.data.consents) ? consentRes.data.consents : [];
+        } catch (err) {
+          errorEl.textContent = V2.describeError(err);
+        }
+        renderAll();
       });
 
-      document.getElementById('btnReloadSessions').addEventListener('click', () => loadSessions());
-      document.getElementById('btnReloadAudit').addEventListener('click', () => loadAuditLogs());
-      document.getElementById('btnLogoutCurrent').addEventListener('click', async () => {
-        const res = await fetch(`${API_BASE}/api/v1/logout`, {
-          method: 'POST', headers: authHeaders(), body: JSON.stringify({ revoke_all_sessions: false })
-        });
-        if (res.ok) {
-          localStorage.removeItem('lc_session_token');
-          window.location.href = '/bat-dau.html';
+      async function logoutAll() {
+        errorEl.textContent = "";
+        logoutAllButton.disabled = true;
+        try {
+          await V2.logoutAllSessions();
+          state.sessions = [];
+          renderSessions();
+          statusEl.textContent = say("loggedOutAll");
+        } catch (err) {
+          errorEl.textContent = err.userMessage || V2.describeError(err);
+        } finally {
+          logoutAllButton.disabled = false;
+        }
+      }
+
+      async function logoutCurrent() {
+        errorEl.textContent = "";
+        logoutCurrentButton.disabled = true;
+        try {
+          await V2.apiFetch("/api/v2/auth/logout", { method: "POST", body: {}, operation: "logout-current" });
+          V2.invalidateSession();
+          state.sessions = [];
+          renderSessions();
+          statusEl.textContent = say("loggedOutCurrent");
+        } catch (err) {
+          errorEl.textContent = err.userMessage || V2.describeError(err);
+        } finally {
+          logoutCurrentButton.disabled = false;
+        }
+      }
+
+      function openModal() {
+        if (!state.selectedId) return;
+        lastFocused = document.activeElement;
+        modal.hidden = false;
+        const pageRoot = document.querySelector(".lc-page");
+        if (pageRoot) pageRoot.inert = true;
+        cancelDeleteButton.focus();
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        const pageRoot = document.querySelector(".lc-page");
+        if (pageRoot) pageRoot.inert = false;
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      async function confirmDeletion() {
+        if (!state.selectedId) return;
+        confirmDeleteButton.disabled = true;
+        cancelDeleteButton.disabled = true;
+        errorEl.textContent = "";
+        deletionStatusEl.textContent = say("deletionStarting");
+        try {
+          await V2.apiFetch(`/api/v2/subjects/${state.selectedId}/consents`, {
+            method: "POST",
+            body: { purpose: "analysis", granted: false, evidence_ref: "account-ui-revoke-delete" },
+            operation: "account-consent-revoke",
+          });
+          const deletion = await V2.apiFetch(`/api/v2/subjects/${state.selectedId}/deletion-jobs`, {
+            method: "POST",
+            body: {},
+            operation: "account-deletion-create",
+          });
+          deletionStatusEl.textContent = say("deletionAccepted");
+          const finalJob = await V2.pollDeletionJob(deletion.data.id, {
+            attempts: 5,
+            intervalMs: 450,
+            onStatus: (job, attempt) => {
+              deletionStatusEl.textContent = `${say("deletionAccepted")} (${job.status || "pending"} · ${attempt}/5)`;
+            },
+          });
+          await V2.clearBrowserPrivateData();
+          state.subjects = [];
+          state.sessions = [];
+          state.consents = [];
+          state.selectedId = "";
+          pickerEl.innerHTML = "";
+          sessionListEl.innerHTML = "";
+          consentListEl.innerHTML = "";
+          deletionStatusEl.textContent = `${say("deletionDone")}: ${finalJob?.status || deletion.data.status || "pending"}.`;
+          closeModal();
+        } catch (err) {
+          errorEl.textContent = err.userMessage || V2.describeError(err);
+          deletionStatusEl.textContent = "";
+          closeModal();
+        } finally {
+          confirmDeleteButton.disabled = false;
+          cancelDeleteButton.disabled = false;
+        }
+      }
+
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (modal.hidden) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeModal();
+        }
+        if (event.key === "Tab") {
+          const focusables = [...modal.querySelectorAll("button")].filter((b) => !b.disabled);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
         }
       });
-      document.getElementById('btnLogoutAll').addEventListener('click', async () => {
-        const res = await fetch(`${API_BASE}/api/v1/logout`, {
-          method: 'POST', headers: authHeaders(), body: JSON.stringify({ revoke_all_sessions: true })
-        });
-        if (res.ok) {
-          localStorage.removeItem('lc_session_token');
-          localStorage.removeItem('lc_user_id');
-          localStorage.removeItem('lc_profile');
-          localStorage.removeItem('lc_result');
-          window.location.href = '/bat-dau.html';
-        }
-      });
 
-      loadMe().then(() => Promise.all([loadSessions(), loadAuditLogs()])).catch((e) => {
-        accMsg.textContent = e.message;
-        accMsg.style.color = '#f87171';
-      });
+      refreshButton.addEventListener("click", loadAccount);
+      logoutAllButton.addEventListener("click", logoutAll);
+      logoutCurrentButton.addEventListener("click", logoutCurrent);
+      openDeleteButton.addEventListener("click", openModal);
+      cancelDeleteButton.addEventListener("click", closeModal);
+      confirmDeleteButton.addEventListener("click", confirmDeletion);
+      document.addEventListener("lc:localechange", renderAll);
+      loadAccount();
     })();
   </script>
-  <script src="./site.js"></script>
 </body>
 </html>

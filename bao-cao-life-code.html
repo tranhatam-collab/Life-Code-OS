@@ -4,43 +4,35 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#071018" />
-  <title>Báo cáo Life Code Cấp 1 &amp; Tổng Hợp Đa Bộ Môn | IAI.one</title>
-  <meta name="description" content="Trải nghiệm luồng API v2 đầy đủ: Đồng thuận mục đích, Hồ sơ bất biến, Báo cáo 14 mục chuẩn hóa, 16 bộ môn Đông-Tây và Bản đồ Thời gian 0–99." />
+  <title>Báo cáo Life Code Level 1 | Life Code OS · IAI.one</title>
+  <meta name="description" content="Báo cáo Life Code Level 1 qua API v2: 14 mục, provenance SHA-256, đồng thuận, CAS conflict recovery, semantic diff và check-in 30 ngày." />
   <link rel="canonical" href="https://lifecode.iai.one/bao-cao-life-code.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071018'/%3E%3Ctext x='32' y='41' font-family='system-ui,sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='%23d7b56d'%3ELC%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="./style.css" />
-  <style>
-    .v2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .v2-field label { display: block; font-size: 0.85rem; color: var(--muted, #9fb0c3); margin-bottom: 6px; }
-    .v2-field input, .v2-field select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line-strong, rgba(255,255,255,0.16)); background: var(--bg-2, #0b1520); color: var(--text, #eef4fb); font: inherit; }
-    .v2-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; border: 1px solid rgba(215,181,109,0.35); color: var(--gold, #d7b56d); background: rgba(215,181,109,0.08); }
-    .v2-method-card { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line, rgba(255,255,255,0.08)); background: var(--surface-2, #132131); }
-    .v2-method-card h4 { margin: 0 0 6px; color: var(--gold, #d7b56d); font-size: 0.95rem; }
-    .v2-method-card p { margin: 4px 0; font-size: 0.86rem; color: var(--muted, #9fb0c3); }
-    .v2-timeline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 8px; margin-top: 12px; }
-    .v2-year-cell { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, rgba(255,255,255,0.08)); background: var(--bg-2, #0b1520); font-size: 0.78rem; }
-    .v2-year-cell.high { border-color: rgba(215,181,109,0.7); background: rgba(215,181,109,0.12); }
-    @media print {
-      header, footer, #v2IntakeCard, #reportActionButtons { display: none !important; }
-      body { background: #fff !important; color: #111 !important; }
-    }
-  </style>
 </head>
 <body>
+  <a class="lc-skip-link" href="#main" data-en="Skip to content">Đến nội dung</a>
   <div class="lc-page">
     <div class="lc-noise"></div>
+    <div class="lc-orb lc-orb-1"></div>
+    <div class="lc-orb lc-orb-2"></div>
+
     <header class="lc-header">
       <div class="lc-container lc-header-row">
-        <a class="lc-brand" href="/"><span class="lc-brand-mark">LC</span><span class="lc-brand-text"><strong>Life Code</strong><small>Mật Mã Đời Người · IAI.one</small></span></a>
-        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav"><span></span><span></span><span></span></button>
-        <nav class="lc-nav" id="lcNav">
-          <a href="/">Trang chủ</a>
-          <a href="/gioi-thieu.html">Giới thiệu</a>
-          <a href="/he-thong-life-code.html">Hệ thống Life Code</a>
-          <a href="/9-levels-life-code.html">9 tầng Life Code</a>
-          <a href="/timeline-cuoc-doi.html">Timeline cuộc đời</a>
-          <a href="/bao-cao-life-code.html" aria-current="page">Báo cáo L1 &amp; Đa hệ</a>
-          <a href="/bat-dau.html">Bắt đầu</a>
-          <a href="/dashboard.html">Bảng điều khiển</a>
+        <a class="lc-brand" href="/">
+          <span class="lc-brand-mark">LC</span>
+          <span class="lc-brand-text"><strong>Life Code</strong><small data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</small></span>
+        </a>
+        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav" aria-label="Mở menu" data-en-aria-label="Open menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+        <nav class="lc-nav" id="lcNav" aria-label="Life Code">
+          <a href="/" data-en="Home">Trang chủ</a>
+          <a href="/bat-dau.html" data-en="Start">Bắt đầu</a>
+          <a href="/bao-cao-life-code.html" aria-current="page" data-en="L1 report">Báo cáo L1</a>
+          <a href="/timeline-cuoc-doi.html" data-en="Life timeline">Timeline cuộc đời</a>
+          <a href="/dashboard.html" data-en="Dashboard">Bảng điều khiển</a>
+          <a href="/account.html" data-en="Account">Tài khoản</a>
+          <button class="lc-language-toggle" type="button" data-locale-toggle>EN</button>
         </nav>
       </div>
     </header>
@@ -49,147 +41,156 @@
       <section class="lc-hero">
         <div class="lc-container">
           <div class="lc-section-head">
-            <span class="lc-kicker">API v2 · Lát Cắt Level 1 &amp; Tổng Hợp 16 Bộ Môn</span>
-            <h1 class="lc-hero-title" style="max-width:18ch">Báo cáo 14 mục &amp; Bản đồ đa bộ môn<span>Dữ kiện tự khai → Công thức chuẩn → Hành động 30 ngày</span></h1>
-            <p class="lc-hero-text">
-              Kết nối trực tiếp với hệ thống <strong>API v2 Trust Core</strong>: xác thực đồng thuận, lưu phiên bản hồ sơ bất biến (CAS ETag), biên dịch 14 chương chuẩn hóa kèm mã băm bảo chứng nguồn gốc và bản đồ thời gian 0–99 không dùng số giả ngẫu nhiên.
-            </p>
+            <span class="lc-kicker" data-en="LEVEL 1 REPORT · CONSENT · CAS · PROVENANCE">BÁO CÁO LEVEL 1 · ĐỒNG THUẬN · CAS · BẢO CHỨNG</span>
+            <h1 class="lc-hero-title" style="max-width:17ch">
+              <span data-en="Read the trail, then choose.">Đọc dấu vết, rồi tự chọn.</span>
+              <span data-en="14 sections, multi-method context, and a 30-day checklist you control.">14 mục, bối cảnh đa bộ môn và checklist 30 ngày do bạn kiểm soát.</span>
+            </h1>
+            <p class="lc-hero-text" data-en="Self-declared facts, deterministic calculations, and reflective suggestions are visually separated. No raw JSON is shown; provenance and uncertainty remain readable.">Dữ kiện tự khai, phép tính tất định và gợi ý tự quan sát được tách rõ trực quan. Không hiển thị JSON thô; bảo chứng nguồn gốc và độ bất định vẫn dễ đọc.</p>
           </div>
         </div>
       </section>
 
-      <!-- Interactive Level 1 & Multi-Method Intake (API v2) -->
-      <section class="lc-section" id="reportViewerSection">
-        <div class="lc-container">
-          <div class="lc-card" id="v2IntakeCard" style="max-width:980px;margin:0 auto 28px;padding:28px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+      <section class="lc-section" id="reportViewerSection" style="padding-top:0;">
+        <div class="lc-container flow-narrow">
+          <div class="flow-card no-print" id="v2IntakeCard">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
               <div>
-                <span class="v2-pill">Luồng API v2 · Consent-Gated</span>
-                <h2 style="margin:8px 0 4px;">Lập Hồ Sơ &amp; Chạy Báo Cáo Level 1</h2>
-                <p style="margin:0;font-size:0.9rem;color:var(--muted,#9fb0c3);">Chọn nhanh hồ sơ mẫu giả lập A/B để đối chiếu hoặc tự nhập dữ kiện của bạn.</p>
+                <span class="flow-pill" data-en="API v2 · consent-gated immutable profile">API v2 · hồ sơ bất biến có đồng thuận</span>
+                <h2 style="margin:10px 0 5px;" data-en="Create or update a Level 1 report">Tạo hoặc cập nhật báo cáo Level 1</h2>
+                <p class="flow-muted" data-en="Use fictional sample profiles to compare calculation trails, or enter facts you choose to share.">Dùng hồ sơ mẫu giả lập để đối chiếu dấu vết tính toán, hoặc nhập dữ kiện bạn chọn chia sẻ.</p>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button id="btnSampleA" class="lc-btn lc-btn-secondary" type="button">Mẫu A giả lập (An Bình)</button>
-                <button id="btnSampleB" class="lc-btn lc-btn-secondary" type="button">Mẫu B giả lập (Lan)</button>
+              <div class="flow-actions-inline">
+                <button id="btnSampleA" class="lc-btn lc-btn-secondary" type="button" data-en="Fictional sample A (An Binh)">Mẫu giả lập A (An Bình)</button>
+                <button id="btnSampleB" class="lc-btn lc-btn-secondary" type="button" data-en="Fictional sample B (Lan)">Mẫu giả lập B (Lan)</button>
               </div>
             </div>
 
-            <div id="sampleNotice" style="display:none;margin-bottom:14px;padding:10px 14px;border-radius:8px;background:rgba(142,207,255,0.1);border:1px solid rgba(142,207,255,0.3);font-size:0.86rem;color:var(--blue,#8ecfff);">
-              Đang sử dụng <strong>Hồ sơ mẫu giả lập (Fictional Sample)</strong> để minh họa dấu vết phép tính — không phải dữ liệu cá nhân thật.
-            </div>
+            <div id="sampleNotice" hidden class="flow-item" style="border-color:rgba(142,207,255,.3);background:rgba(142,207,255,.07);color:var(--blue);margin-bottom:16px;" data-en="You are using a fictional sample profile for calculation-trail illustration, not real personal data.">Bạn đang dùng hồ sơ mẫu giả lập để minh họa dấu vết tính toán, không phải dữ liệu cá nhân thật.</div>
 
             <form id="v2IntakeForm" novalidate>
-              <div class="v2-grid">
-                <div class="v2-field">
-                  <label for="inFullName">Họ và tên (giữ nguyên dấu Unicode NFC) *</label>
-                  <input id="inFullName" type="text" required placeholder="Ví dụ: Nguyễn Văn An" />
+              <div class="flow-grid">
+                <div class="flow-field">
+                  <label for="inFullName" data-en="Full name (Unicode NFC) *">Họ và tên (Unicode NFC) *</label>
+                  <input id="inFullName" type="text" required maxlength="200" placeholder="Ví dụ: Nguyễn Văn An" data-en-placeholder="Example: Nguyen Van An" />
                 </div>
-                <div class="v2-field">
-                  <label for="inBirthDate">Ngày sinh Dương lịch (YYYY-MM-DD) *</label>
+                <div class="flow-field">
+                  <label for="inBirthDate" data-en="Solar birth date *">Ngày sinh Dương lịch *</label>
                   <input id="inBirthDate" type="date" required />
                 </div>
-                <div class="v2-field">
-                  <label for="inBirthTime">Giờ sinh (tùy chọn — bỏ trống sẽ không tự điền)</label>
+                <div class="flow-field">
+                  <label for="inBirthTime" data-en="Birth time (optional)">Giờ sinh (tùy chọn)</label>
                   <input id="inBirthTime" type="time" />
                 </div>
-                <div class="v2-field">
-                  <label for="inGender">Giới tính (dùng cho Đại Vận / Quái Mệnh)</label>
+                <div class="flow-field">
+                  <label for="inBirthPlace" data-en="Birth place (optional)">Nơi sinh (tùy chọn)</label>
+                  <input id="inBirthPlace" type="text" maxlength="200" placeholder="Hà Nội" data-en-placeholder="Hanoi" />
+                </div>
+                <div class="flow-field">
+                  <label for="inGender" data-en="Gender for cycle direction">Giới tính cho chiều chu kỳ</label>
                   <select id="inGender">
-                    <option value="male">Nam</option>
-                    <option value="female">Nữ</option>
-                    <option value="unspecified">Không khai báo</option>
+                    <option value="unspecified" data-en="Prefer not to say">Không khai báo</option>
+                    <option value="male" data-en="Male">Nam</option>
+                    <option value="female" data-en="Female">Nữ</option>
+                    <option value="other" data-en="Other">Khác</option>
                   </select>
                 </div>
-                <div class="v2-field">
-                  <label for="inDigits">Dãy số nhận dạng / Bát Cực (tùy chọn, không nhập OTP/PIN)</label>
-                  <input id="inDigits" type="text" inputmode="numeric" placeholder="Ví dụ: 12034 hoặc 4 số cuối" />
+                <div class="flow-field">
+                  <label for="inDigits" data-en="Symbolic digit sequence (optional)">Dãy số biểu tượng (tùy chọn)</label>
+                  <input id="inDigits" type="text" inputmode="numeric" maxlength="24" placeholder="Ví dụ: 12034" data-en-placeholder="Example: 12034" />
+                  <p class="flow-help" data-en="Never enter OTP, PIN, passwords, or sensitive identifiers.">Không nhập OTP, PIN, mật khẩu hoặc định danh nhạy cảm.</p>
                 </div>
-                <div class="v2-field">
-                  <label for="inYPolicy">Chính sách chữ Y (LOCK-03)</label>
+                <div class="flow-field">
+                  <label for="inYPolicy" data-en="Letter Y policy (LOCK-03)">Chính sách chữ Y (LOCK-03)</label>
                   <select id="inYPolicy">
-                    <option value="auto">Tự động nhận diện (auto)</option>
-                    <option value="unknown">Chưa chốt (trả null Y_POLICY_UNRESOLVED)</option>
-                    <option value="vowel">Nguyên âm (vowel)</option>
-                    <option value="consonant">Phụ âm (consonant)</option>
+                    <option value="auto" data-en="Automatic detection (auto)">Tự động nhận diện (auto)</option>
+                    <option value="unknown" data-en="Unresolved (return Y_POLICY_UNRESOLVED)">Chưa chốt (trả Y_POLICY_UNRESOLVED)</option>
+                    <option value="vowel" data-en="Vowel">Nguyên âm</option>
+                    <option value="consonant" data-en="Consonant">Phụ âm</option>
                   </select>
                 </div>
-                <div class="v2-field">
-                  <label for="inLpVariant">Biến thể Đường Đời (NUM23)</label>
+                <div class="flow-field">
+                  <label for="inLpVariant" data-en="Life Path variant (NUM23)">Biến thể Đường Đời (NUM23)</label>
                   <select id="inLpVariant">
-                    <option value="all_digits">all_digits (giữ Master 22 ở tổng chữ số)</option>
-                    <option value="reduced_components">reduced_components (rút gọn từng thành phần)</option>
+                    <option value="all_digits">all_digits</option>
+                    <option value="reduced_components">reduced_components</option>
                   </select>
                 </div>
-                <div class="v2-field">
-                  <label for="inGoal">Mục tiêu tự khai 30 ngày (gắn với ≤ 3 hành động)</label>
-                  <input id="inGoal" type="text" placeholder="Ví dụ: Giữ 20 phút học sâu mỗi ngày" />
+                <div class="flow-field">
+                  <label for="inGoal" data-en="One self-declared 30-day goal">Một mục tiêu 30 ngày tự chọn</label>
+                  <input id="inGoal" type="text" maxlength="180" placeholder="Ví dụ: Giữ 20 phút học sâu mỗi ngày" data-en-placeholder="Example: Keep 20 minutes of deep study each day" />
                 </div>
               </div>
 
-              <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--line,rgba(255,255,255,0.08));">
-                <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:0.9rem;">
-                  <input id="inConsent" type="checkbox" style="margin-top:4px;accent-color:var(--gold,#d7b56d);" checked />
-                  <span>Tôi đồng thuận cho phép <strong>Life Code OS</strong> lưu phiên bản hồ sơ này cho mục đích phân tích cá nhân Level 1 (`purpose: analysis`). Tôi hiểu đây là dữ kiện tự khai và có toàn quyền rút lại đồng thuận hoặc xóa sạch dữ liệu bất cứ lúc nào.</span>
+              <div class="flow-consent">
+                <label for="inConsent">
+                  <input id="inConsent" type="checkbox" required />
+                  <span data-en="I explicitly consent to storing this immutable profile version for personal Level 1 analysis (purpose: analysis). I can revoke consent and delete data at any time.">Tôi đồng thuận rõ ràng cho việc lưu phiên bản hồ sơ bất biến này để phân tích cá nhân Level 1 (purpose: analysis). Tôi có thể rút đồng thuận và xóa dữ liệu bất cứ lúc nào.</span>
                 </label>
               </div>
 
-              <div id="reportActionButtons" style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;align-items:center;">
-                <button id="btnRunV2" class="lc-btn lc-btn-primary" type="submit">Chạy Luồng API v2 &amp; Biên Dịch 14 Mục</button>
-                <button id="btnShowDiff" class="lc-btn lc-btn-secondary" type="button" style="display:none;">So Sánh Phiên Bản Trước (Diff)</button>
-                <button id="btnToggleRaw" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Xem Markdown Thô</button>
-                <button id="btnExportMd" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải Markdown (.md)</button>
-                <button id="btnExportJson" class="lc-btn lc-btn-secondary" type="button" style="display:none;">Tải JSON (.json)</button>
-                <button id="btnExportPrint" class="lc-btn lc-btn-secondary" type="button" style="display:none;">In / Xuất PDF</button>
-                <button id="btnRevokeDelete" class="lc-btn lc-btn-secondary" type="button" style="border-color:rgba(248,113,113,0.45);color:#fca5a5;">Rút Quyền &amp; Xóa Dữ Liệu</button>
+              <div id="reportActionButtons" class="flow-actions">
+                <button id="btnRunV2" class="lc-btn lc-btn-primary" type="submit" data-en="Run API v2 &amp; compile 14 sections">Chạy API v2 &amp; biên dịch 14 mục</button>
+                <button id="btnShowDiff" class="lc-btn lc-btn-secondary" type="button" style="display:none;" data-en="Compare previous version">So sánh phiên bản trước</button>
+                <button id="btnToggleRaw" class="lc-btn lc-btn-secondary" type="button" style="display:none;" data-en="View source markdown">Xem Markdown nguồn</button>
+                <button id="btnExportMd" class="lc-btn lc-btn-secondary" type="button" style="display:none;" data-en="Download Markdown">Tải Markdown</button>
+                <button id="btnExportJson" class="lc-btn lc-btn-secondary" type="button" style="display:none;" data-en="Download report data">Tải dữ liệu báo cáo</button>
+                <button id="btnExportPrint" class="lc-btn lc-btn-secondary" type="button" style="display:none;" data-en="Print / export PDF">In / xuất PDF</button>
+                <button id="btnRevokeDelete" class="lc-btn lc-btn-secondary" type="button" style="border-color:rgba(255,144,120,.48);color:#ffc0b3;" data-en="Revoke consent &amp; delete data">Rút quyền &amp; xóa dữ liệu</button>
               </div>
             </form>
 
-            <div id="reportStatus" role="status" aria-live="polite" style="font-size:0.94rem;margin-top:14px;"></div>
+            <div id="reportStatus" class="flow-status" role="status" aria-live="polite"></div>
+            <div id="reportError" class="flow-alert" role="alert" aria-live="polite"></div>
           </div>
 
-          <!-- Output Container -->
-          <div id="reportOutputWrap" class="lc-card" style="display:none;max-width:980px;margin:0 auto;padding:28px;">
-            <!-- Provenance & Epistemic Badge -->
-            <div id="reportProvenanceBadge" style="margin-bottom:20px;padding:14px 18px;border-radius:12px;background:rgba(118,208,183,0.08);border:1px solid rgba(118,208,183,0.28);font-size:0.88rem;">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <strong style="color:var(--green,#76d0b7);">Bảo chứng Deep Canonical Provenance &amp; Quyền Không Đồng Ý</strong>
-                <div style="display:flex;gap:8px;">
-                  <button id="btnAgree" class="lc-btn lc-btn-secondary" type="button" style="padding:4px 10px;font-size:0.8rem;">Đúng với tôi</button>
-                  <button id="btnDisagree" class="lc-btn lc-btn-secondary" type="button" style="padding:4px 10px;font-size:0.8rem;">Chưa đúng / Cần chỉnh</button>
+          <div id="reportOutputWrap" class="flow-card" style="display:none;margin-top:20px;">
+            <div id="printMeta" class="print-only">
+              <strong>Life Code OS · Level 1 Self Signal Report</strong>
+              <div id="printMetaText"></div>
+            </div>
+
+            <div class="flow-item" style="border-color:rgba(118,208,183,.3);background:rgba(118,208,183,.065);">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+                <div style="min-width:0;flex:1;">
+                  <strong style="color:var(--green);" data-en="Deep canonical provenance &amp; your right to disagree">Bảo chứng nguồn gốc chuẩn &amp; quyền không đồng ý</strong>
+                  <div id="provenanceHashText" class="flow-small flow-muted flow-break" style="margin-top:7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;"></div>
+                  <div id="feedbackNote" class="flow-small" style="margin-top:7px;color:var(--gold);"></div>
+                </div>
+                <div class="flow-actions-inline no-print">
+                  <button id="btnAgree" class="lc-btn lc-btn-secondary" type="button" data-en="This fits me">Đúng với tôi</button>
+                  <button id="btnDisagree" class="lc-btn lc-btn-secondary" type="button" data-en="Not quite / needs editing">Chưa đúng / cần chỉnh</button>
                 </div>
               </div>
-              <div id="provenanceHashText" style="margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.8rem;color:var(--muted,#9fb0c3);word-break:break-all;"></div>
-              <div id="feedbackNote" style="margin-top:6px;font-size:0.84rem;color:var(--gold,#d7b56d);"></div>
             </div>
 
-            <!-- Diff Viewer Panel -->
-            <div id="diffPanel" style="display:none;margin-bottom:22px;padding:16px 18px;border-radius:12px;background:rgba(142,207,255,0.07);border:1px solid rgba(142,207,255,0.25);">
-              <h3 style="margin:0 0 8px;font-size:1rem;color:var(--blue,#8ecfff);">Khác biệt giữa 2 phiên bản báo cáo (Semantic Diff)</h3>
-              <pre id="diffContent" style="margin:0;white-space:pre-wrap;font-size:0.82rem;max-height:240px;overflow-y:auto;"></pre>
+            <div id="diffPanel" class="flow-item" style="display:none;margin-top:18px;border-color:rgba(142,207,255,.3);background:rgba(142,207,255,.055);">
+              <h3 style="color:var(--blue);" data-en="Semantic diff between report versions">So sánh ngữ nghĩa giữa các phiên bản báo cáo</h3>
+              <p class="flow-small flow-muted" data-en="Green lines were added in the current version; red lines belonged to the previous version.">Dòng xanh lá là nội dung thêm ở phiên bản hiện tại; dòng đỏ thuộc phiên bản trước.</p>
+              <div id="diffContent" class="diff-lines" aria-live="polite"></div>
             </div>
 
-            <!-- Actionable Focal Points (<= 3 items) -->
-            <div id="reportActionsCard" style="display:none;margin-bottom:24px;padding:18px 20px;border-radius:14px;background:rgba(215,181,109,0.08);border:1px solid rgba(215,181,109,0.28);">
-              <h3 style="color:var(--gold,#d7b56d);font-size:1.08rem;margin:0 0 10px;">Kế Hoạch 30 Ngày (Tối đa 3 hành động gắn mục tiêu tự khai)</h3>
-              <div id="reportActionsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            <div id="reportActionsCard" class="flow-item" style="display:none;margin-top:18px;border-color:rgba(215,181,109,.34);background:rgba(215,181,109,.07);">
+              <h3 style="color:var(--gold);" data-en="30-day plan (maximum 3 actions)">Kế hoạch 30 ngày (tối đa 3 hành động)</h3>
+              <p class="flow-small flow-muted" data-en="Ticks are submitted as API v2 check-ins. If the backend has no check-in read projection yet, the latest server write is mirrored locally as a fallback.">Mỗi lượt tích được gửi thành check-in API v2. Nếu backend chưa có projection đọc check-in, bản ghi gần nhất được mirror cục bộ làm phương án dự phòng.</p>
+              <div id="reportActionsList" class="flow-card-list" style="margin-top:10px;"></div>
+              <div id="actionSyncStatus" class="flow-status" role="status" aria-live="polite"></div>
+              <div id="actionSyncError" class="flow-alert" role="alert" aria-live="polite"></div>
             </div>
 
-            <!-- 14 Structured Chapters Accordion -->
-            <div id="reportStructuredArea" style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;"></div>
+            <div id="reportStructuredArea" style="display:flex;flex-direction:column;gap:12px;margin-top:20px;"></div>
 
-            <!-- Raw Markdown Area -->
-            <div id="reportDisplayArea" style="display:none;background:var(--bg-2,#0b1520);padding:20px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,0.08));max-height:560px;overflow-y:auto;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:0.86rem;line-height:1.65;"></div>
+            <div id="reportDisplayArea" class="flow-item" style="display:none;margin-top:18px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;line-height:1.65;max-height:560px;overflow:auto;"></div>
 
-            <!-- Multi-Method Unified Synthesis Explorer -->
-            <div id="synthesisSection" style="display:none;margin-top:28px;padding-top:24px;border-top:1px solid var(--line,rgba(255,255,255,0.1));">
-              <span class="v2-pill">Unified Life Synthesis · Sẵn sàng Universe.iai.one</span>
-              <h3 style="margin:10px 0 8px;">Đối Chiếu Đa Bộ Môn Đông – Tây &amp; Bản Đồ Thời Gian 0–99</h3>
-              <p id="synthesisCoverageNote" style="font-size:0.9rem;color:var(--muted,#9fb0c3);margin:0 0 14px;"></p>
+            <div id="synthesisSection" style="display:none;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);">
+              <span class="flow-pill" data-en="Unified multi-method context">Bối cảnh đa bộ môn thống nhất</span>
+              <h3 style="margin:10px 0 8px;" data-en="Eastern–Western method comparison &amp; timeline windows">Đối chiếu Đông–Tây &amp; cửa sổ timeline</h3>
+              <p id="synthesisCoverageNote" class="flow-muted flow-small"></p>
               <div id="synthesisCards" class="v2-grid"></div>
-
-              <h4 style="margin:22px 0 6px;color:var(--gold,#d7b56d);">Các Cửa Sổ Đồng Quy Nổi Bật Trên Bản Đồ Thời Gian 0–99 (Đa Hệ Thực Tế)</h4>
-              <p style="margin:0 0 8px;font-size:0.84rem;color:var(--muted,#9fb0c3);">Chồng lớp Đại Vận Bát Tự + Đại Hạn Tử Vi + Đỉnh Cao NUM23 + Saturn/Uranus/Jupiter Transits + Jyotish Vimshottari Dasha.</p>
+              <h4 style="margin:22px 0 6px;color:var(--gold);" data-en="Highlighted real convergence windows (0–99)">Cửa sổ đồng quy thực nổi bật (0–99)</h4>
+              <p class="flow-small flow-muted" data-en="Overlaying BaZi luck pillars, Zi Wei major cycles, NUM23 pinnacles, outer-planet transits, and Jyotish Vimshottari dasha.">Chồng lớp Đại Vận Bát Tự, Đại Hạn Tử Vi, Đỉnh cao NUM23, transit hành tinh ngoài và Vimshottari dasha Jyotish.</p>
               <div id="timelineHighlights" class="v2-timeline-grid"></div>
+              <div class="flow-actions-inline no-print" style="margin-top:14px;"><a class="lc-btn lc-btn-secondary" href="/timeline-cuoc-doi.html" data-en="Open interactive timeline">Mở timeline tương tác</a></div>
             </div>
           </div>
         </div>
@@ -198,12 +199,23 @@
 
     <footer class="lc-footer">
       <div class="lc-container lc-footer-grid">
-        <div class="lc-footer-brand"><div class="lc-footer-logo">LC</div><div><strong>Life Code</strong><p>Mật Mã Đời Người · IAI.one</p></div></div>
-        <div class="lc-footer-col"><h3>Khám phá</h3><a href="/gioi-thieu.html">Giới thiệu</a><a href="/he-thong-life-code.html">Hệ thống Life Code</a><a href="/9-levels-life-code.html">9 tầng Life Code</a><a href="/bao-cao-life-code.html">Báo cáo</a></div>
-        <div class="lc-footer-col"><h3>Sản phẩm</h3><a href="/bat-dau.html">Bắt đầu</a><a href="/dashboard.html">Bảng điều khiển</a><a href="/timeline-cuoc-doi.html">Timeline cuộc đời</a><a href="/life-code-index.html">Life Code Index</a></div>
-        <div class="lc-footer-col"><h3>Pháp lý</h3><a href="/ban-quyen-so-huu-tri-tue.html">Bản quyền</a><a href="/dieu-khoan-su-dung.html">Điều khoản sử dụng</a><a href="/chinh-sach-bao-mat.html">Chính sách bảo mật</a><a href="/lien-he.html">Liên hệ</a></div>
+        <div class="lc-footer-brand"><div class="lc-footer-logo">LC</div><div><strong>Life Code</strong><p data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</p></div></div>
+        <div class="lc-footer-col"><h3 data-en="Product">Sản phẩm</h3><a href="/bat-dau.html" data-en="Start">Bắt đầu</a><a href="/bao-cao-life-code.html" data-en="L1 report">Báo cáo L1</a><a href="/timeline-cuoc-doi.html" data-en="Life timeline">Timeline cuộc đời</a></div>
+        <div class="lc-footer-col"><h3 data-en="Trust">Tin cậy</h3><a href="/dashboard.html" data-en="Dashboard">Bảng điều khiển</a><a href="/account.html" data-en="Account & privacy">Tài khoản &amp; quyền riêng tư</a><a href="/chinh-sach-bao-mat.html" data-en="Privacy">Bảo mật</a></div>
+        <div class="lc-footer-col"><h3 data-en="Learn">Tìm hiểu</h3><a href="/gioi-thieu.html" data-en="About">Giới thiệu</a><a href="/he-thong-life-code.html" data-en="Life Code system">Hệ thống Life Code</a><a href="/9-levels-life-code.html" data-en="Nine levels">9 tầng Life Code</a></div>
       </div>
     </footer>
+  </div>
+
+  <div id="conflictModal" class="flow-modal-backdrop" hidden>
+    <div class="flow-modal" role="dialog" aria-modal="true" aria-labelledby="conflictTitle" aria-describedby="conflictCopy">
+      <h2 id="conflictTitle" data-en="Profile changed in another tab">Hồ sơ vừa thay đổi ở một phiên khác</h2>
+      <p id="conflictCopy" data-en="The version compare-and-swap check rejected this save because another tab or device updated the profile first. Your input in this tab is still here. Load the newest profile version, attach your edit to that version, and save again.">Kiểm tra compare-and-swap đã từ chối lượt lưu vì một thẻ hoặc thiết bị khác vừa cập nhật hồ sơ trước. Dữ kiện bạn nhập trong thẻ này vẫn còn nguyên. Hãy tải phiên bản mới nhất, gắn chỉnh sửa của bạn lên phiên bản đó và lưu lại.</p>
+      <div class="flow-actions">
+        <button id="btnReloadLatestSave" class="lc-btn lc-btn-primary" type="button" data-en="Load latest version &amp; save again">Tải phiên bản mới nhất &amp; lưu lại</button>
+        <button id="btnConflictCancel" class="lc-btn lc-btn-secondary" type="button" data-en="Cancel">Hủy</button>
+      </div>
+    </div>
   </div>
 
   <script src="./app.js"></script>
@@ -211,16 +223,23 @@
   <script src="./lc-v2.js"></script>
   <script>
     (function () {
+      "use strict";
+      const V2 = window.LIFE_CODE_V2;
+      V2.initLocale();
+
       const form = document.getElementById("v2IntakeForm");
       const btnSampleA = document.getElementById("btnSampleA");
       const btnSampleB = document.getElementById("btnSampleB");
       const sampleNotice = document.getElementById("sampleNotice");
       const statusEl = document.getElementById("reportStatus");
+      const errorEl = document.getElementById("reportError");
       const outputWrap = document.getElementById("reportOutputWrap");
       const structuredEl = document.getElementById("reportStructuredArea");
       const rawEl = document.getElementById("reportDisplayArea");
       const actionsCardEl = document.getElementById("reportActionsCard");
       const actionsListEl = document.getElementById("reportActionsList");
+      const actionSyncStatusEl = document.getElementById("actionSyncStatus");
+      const actionSyncErrorEl = document.getElementById("actionSyncError");
       const hashTextEl = document.getElementById("provenanceHashText");
       const feedbackNote = document.getElementById("feedbackNote");
       const diffPanel = document.getElementById("diffPanel");
@@ -235,264 +254,600 @@
       const synCards = document.getElementById("synthesisCards");
       const synCoverageNote = document.getElementById("synthesisCoverageNote");
       const timelineHighlights = document.getElementById("timelineHighlights");
+      const printMetaText = document.getElementById("printMetaText");
+      const conflictModal = document.getElementById("conflictModal");
+      const btnReloadLatestSave = document.getElementById("btnReloadLatestSave");
+      const btnConflictCancel = document.getElementById("btnConflictCancel");
 
       let currentPayload = null;
       let isRawView = false;
+      let pendingSubmission = null;
+      let lastFocusedBeforeModal = null;
+      let actionEntries = [];
 
-      function escapeHtml(str) {
-        const d = document.createElement("div");
-        d.textContent = str == null ? "" : String(str);
-        return d.innerHTML;
-      }
+      const text = {
+        required: { vi: "Vui lòng nhập họ tên, ngày sinh và đánh dấu đồng thuận.", en: "Please enter name, birth date, and explicit consent." },
+        complete: { vi: "✓ Đã hoàn tất luồng API v2 và biên dịch báo cáo 14 mục thành công.", en: "✓ API v2 flow completed and the 14-section report was compiled." },
+        restored: { vi: "Đã tải báo cáo gần nhất từ API v2.", en: "Latest report loaded from API v2." },
+        cached: { vi: "Đang hiển thị báo cáo đã đồng thuận được cache offline trong trình duyệt này.", en: "Showing the consented report cached offline in this browser." },
+        loadingStored: { vi: "Đang tải báo cáo gần nhất…", en: "Loading the latest report…" },
+        diffError: { vi: "Không thể tải semantic diff.", en: "Unable to load the semantic diff." },
+        agree: { vi: "Đã ghi nhận phản hồi: bạn thấy khung phân tích này phù hợp với quan sát thực tế của mình.", en: "Feedback recorded: this analytical frame fits your lived observation." },
+        disagree: { vi: "Đã ghi nhận quyền không đồng ý (user_can_disagree): hãy chỉnh dữ kiện hoặc mục tiêu rồi tạo phiên bản mới để so sánh diff.", en: "Your right to disagree was recorded (user_can_disagree): edit facts or goals, then create a new version for comparison." },
+        revokeConfirm: { vi: "Bạn chắc chắn muốn rút đồng thuận, tạo yêu cầu xóa backend và xóa sạch dữ liệu trong trình duyệt này?", en: "Are you sure you want to revoke consent, request backend deletion, and wipe data in this browser?" },
+        revoked: { vi: "Đã rút quyền đồng thuận, gửi yêu cầu xóa và xóa sạch dữ liệu cục bộ trong trình duyệt.", en: "Consent revoked, deletion requested, and local browser data wiped." },
+        planSyncing: { vi: "Đang đồng bộ checklist 30 ngày với API v2…", en: "Syncing the 30-day checklist with API v2…" },
+        planSynced: { vi: "Checklist đã đồng bộ với kế hoạch API v2.", en: "Checklist synchronized with the API v2 plan." },
+        planSyncFallback: { vi: "Check-in đã ghi lên API; trạng thái đọc lại đang dùng mirror cục bộ vì backend chưa expose projection check-in.", en: "Check-ins are written to the API; restored state uses the local mirror because the backend does not expose a check-in read projection yet." },
+        planForbidden: { vi: "403: bạn không còn quyền ghi check-in cho chủ thể này. Hãy kiểm tra phiên/quyền đồng thuận.", en: "403: you no longer have permission to write check-ins for this subject. Check session/consent rights." },
+        checkinSaved: { vi: "Đã ghi check-in lên API v2.", en: "Check-in written to API v2." },
+        conflictCancelled: { vi: "Đã giữ nguyên dữ kiện trong thẻ này và chưa ghi đè phiên bản mới.", en: "Your input in this tab is unchanged and the newer version was not overwritten." },
+      };
+      const say = (key) => (text[key] || { vi: key, en: key })[V2.getLocale()] || key;
+      const esc = V2.escapeHtml;
 
       function formatInline(str) {
-        return escapeHtml(str)
-          .replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--text,#eef4fb);">$1</strong>')
-          .replace(/`(.*?)`/g, '<code style="background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:0.86em;">$1</code>');
+        return esc(str)
+          .replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--text);">$1</strong>')
+          .replace(/`(.*?)`/g, '<code style="background:rgba(255,255,255,.08);padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:.86em;">$1</code>');
+      }
+
+      function stripMarkdown(line) {
+        return String(line || "").replace(/^\d+\.\s+/, "").replace(/\*\*/g, "").replace(/`/g, "").trim();
       }
 
       function renderMarkdownChapters(md) {
         structuredEl.innerHTML = "";
         actionsListEl.innerHTML = "";
-        const chapters = md.split(/^##\s+/m).slice(1);
+        const chapters = String(md || "").split(/^##\s+/m).slice(1);
         const actions = [];
-
-        chapters.forEach((chap, idx) => {
-          const lines = chap.trim().split("\n");
-          const title = lines[0].trim();
+        chapters.forEach((chapter, idx) => {
+          const lines = chapter.trim().split("\n");
+          const title = lines[0]?.trim() || `Section ${idx + 1}`;
           const body = lines.slice(1).join("\n").trim();
-
-          if (title.toLowerCase().includes("hành động") || title.toLowerCase().includes("kế hoạch 30")) {
-            body.split("\n").forEach((l) => {
-              if (/^\d+\.\s+/.test(l.trim())) actions.push(l.trim().replace(/^\d+\.\s+/, "").replace(/\*\*/g, ""));
+          if (/kế hoạch|hành động|action/i.test(title)) {
+            body.split("\n").forEach((line) => {
+              if (/^\d+\.\s+/.test(line.trim())) actions.push(stripMarkdown(line));
             });
           }
-
           const card = document.createElement("details");
-          card.className = "lc-card";
-          card.style.padding = "14px 18px";
-          card.style.margin = "0";
+          card.className = "flow-item";
           card.open = idx < 3;
-
-          const sum = document.createElement("summary");
-          sum.style.cursor = "pointer";
-          sum.style.fontWeight = "600";
-          sum.style.color = "var(--text,#eef4fb)";
-          sum.innerHTML = `<span style="color:var(--gold,#d7b56d);margin-right:8px;">${String(idx + 1).padStart(2, "0")}.</span> ${escapeHtml(title)}`;
-
+          const summary = document.createElement("summary");
+          summary.style.cursor = "pointer";
+          summary.style.fontWeight = "750";
+          summary.innerHTML = `<span style="color:var(--gold);margin-right:8px;">${String(idx + 1).padStart(2, "0")}.</span> ${esc(title)}`;
           const content = document.createElement("div");
           content.style.marginTop = "10px";
           content.style.paddingTop = "10px";
-          content.style.borderTop = "1px solid rgba(255,255,255,0.07)";
-          content.style.fontSize = "0.92rem";
-          content.style.color = "var(--muted,#9fb0c3)";
-          content.innerHTML = body
-            .split("\n")
-            .filter(Boolean)
-            .map((line) => `<p style="margin:6px 0;">${formatInline(line.replace(/^-\s+/, "• "))}</p>`)
-            .join("");
-
-          card.appendChild(sum);
+          content.style.borderTop = "1px solid var(--line)";
+          content.style.color = "var(--muted)";
+          content.style.fontSize = ".92rem";
+          content.innerHTML = body.split("\n").filter(Boolean).map((line) => `<p style="margin:6px 0;">${formatInline(line.replace(/^-\s+/, "• "))}</p>`).join("");
+          card.appendChild(summary);
           card.appendChild(content);
           structuredEl.appendChild(card);
         });
+        return actions.slice(0, 3);
+      }
 
-        if (actions.length > 0) {
-          actions.slice(0, 3).forEach((act, i) => {
-            const lbl = document.createElement("label");
-            lbl.style.display = "flex";
-            lbl.style.gap = "10px";
-            lbl.style.alignItems = "flex-start";
-            lbl.style.cursor = "pointer";
-            lbl.style.fontSize = "0.92rem";
-            const cb = document.createElement("input");
-            cb.type = "checkbox";
-            cb.style.marginTop = "4px";
-            cb.style.accentColor = "var(--gold,#d7b56d)";
-            const sp = document.createElement("span");
-            sp.textContent = `${i + 1}. ${act}`;
-            cb.addEventListener("change", () => {
-              sp.style.textDecoration = cb.checked ? "line-through" : "none";
-              sp.style.opacity = cb.checked ? "0.6" : "1";
-            });
-            lbl.appendChild(cb);
-            lbl.appendChild(sp);
-            actionsListEl.appendChild(lbl);
-          });
-          actionsCardEl.style.display = "block";
-        } else {
-          actionsCardEl.style.display = "none";
+      function latestCheckinStatus(plan) {
+        const collections = [];
+        if (Array.isArray(plan?.checkins)) collections.push(...plan.checkins);
+        if (Array.isArray(plan?.check_ins)) collections.push(...plan.check_ins);
+        if (Array.isArray(plan?.milestones)) {
+          for (const milestone of plan.milestones) {
+            if (Array.isArray(milestone?.checkins)) collections.push(...milestone.checkins);
+            if (milestone?.latest_checkin) collections.push(milestone.latest_checkin);
+          }
+        }
+        if (plan?.latest_checkin) collections.push(plan.latest_checkin);
+        if (!collections.length) return "";
+        collections.sort((a, b) => String(a.created_at || "").localeCompare(String(b.created_at || "")));
+        return collections[collections.length - 1]?.status || "";
+      }
+
+      function canonicalActionTitle(action) {
+        return stripMarkdown(action).slice(0, 200);
+      }
+
+      function planMatchesAction(plan, canonical) {
+        return (plan?.milestones || []).some((m) => String(m?.title || "").trim().slice(0, 200) === canonical);
+      }
+
+      async function syncActionChecklist(actions) {
+        actionEntries = [];
+        actionsListEl.innerHTML = "";
+        actionSyncErrorEl.textContent = "";
+        if (!actions.length || !currentPayload?.subjectId || !V2.getToken()) {
+          actionsCardEl.style.display = actions.length ? "block" : "none";
+          renderActionEntries();
+          return;
+        }
+        actionsCardEl.style.display = "block";
+        actionSyncStatusEl.textContent = say("planSyncing");
+        try {
+          const existingPlans = await V2.listPlans(currentPayload.subjectId);
+          const mirror = V2.readCheckinMirror();
+          const entries = [];
+          for (const [index, action] of actions.entries()) {
+            const canonical = canonicalActionTitle(action);
+            let plan = existingPlans.find((candidate) => planMatchesAction(candidate, canonical));
+            if (!plan) {
+              plan = await V2.createPlan(currentPayload.subjectId, `L1 30-day action ${index + 1}`, [{ title: canonical }]);
+              existingPlans.push(plan);
+            }
+            const apiStatus = latestCheckinStatus(plan);
+            const localStatus = mirror[plan.id]?.status || "";
+            const status = apiStatus || localStatus || "";
+            entries.push({ action, plan, status, usesMirror: !apiStatus && Boolean(localStatus) });
+          }
+          actionEntries = entries;
+          renderActionEntries();
+          actionSyncStatusEl.textContent = entries.some((entry) => entry.usesMirror) ? say("planSyncFallback") : say("planSynced");
+        } catch (err) {
+          actionEntries = actions.map((action) => ({ action, plan: null, status: "", usesMirror: false, failed: true }));
+          renderActionEntries();
+          actionSyncErrorEl.textContent = err.status === 403 ? say("planForbidden") : (err.userMessage || V2.describeError(err));
+          actionSyncStatusEl.textContent = "";
         }
       }
 
+      function renderActionEntries() {
+        actionsListEl.innerHTML = "";
+        actionEntries.forEach((entry, index) => {
+          const label = document.createElement("label");
+          label.className = `action-check-item${entry.status === "completed" ? " is-done" : ""}`;
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = entry.status === "completed";
+          checkbox.disabled = entry.failed || !entry.plan;
+          checkbox.setAttribute("aria-label", `${index + 1}. ${entry.action}`);
+          const span = document.createElement("span");
+          span.textContent = `${index + 1}. ${entry.action}`;
+          checkbox.addEventListener("change", async () => {
+            if (!entry.plan) return;
+            const previous = entry.status;
+            const next = checkbox.checked ? "completed" : "skipped";
+            checkbox.disabled = true;
+            actionSyncErrorEl.textContent = "";
+            try {
+              await V2.createCheckin(entry.plan.id, {
+                status: next,
+                subjectId: currentPayload.subjectId,
+                notes: `milestone_${index + 1}:${canonicalActionTitle(entry.action).slice(0, 80)}`,
+              });
+              entry.status = next;
+              label.classList.toggle("is-done", next === "completed");
+              actionSyncStatusEl.textContent = say("checkinSaved");
+            } catch (err) {
+              entry.status = previous;
+              checkbox.checked = previous === "completed";
+              actionSyncErrorEl.textContent = err.status === 403 ? say("planForbidden") : (err.userMessage || V2.describeError(err));
+            } finally {
+              checkbox.disabled = false;
+            }
+          });
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          actionsListEl.appendChild(label);
+        });
+      }
+
+      function safeLine(value) {
+        return value == null ? "" : String(value);
+      }
+
       function renderSynthesis(syn) {
-        if (!syn) {
+        if (!syn || !syn.methods) {
           synSection.style.display = "none";
           return;
         }
         synSection.style.display = "block";
-        synCoverageNote.textContent = `Độ phủ 12 lớp hiện tại: ${Math.round(syn.data_coverage * 100)}% (${syn.coverage_status}) · Đã chạy ${syn.convergence_summary.methods_executed_count} bộ môn độc lập · Âm lịch VN: ${syn.astro_chrono_context.lunar.lunar_day}/${syn.astro_chrono_context.lunar.lunar_month}/${syn.astro_chrono_context.lunar.lunar_year}${syn.astro_chrono_context.lunar.is_leap_month ? " (nhuận)" : ""}.`;
-
+        const lunar = syn.astro_chrono_context?.lunar || {};
+        synCoverageNote.textContent = `${V2.getLocale() === "en" ? "Current 12-layer coverage" : "Độ phủ 12 lớp hiện tại"}: ${Math.round((syn.data_coverage || 0) * 100)}% (${syn.coverage_status || "unknown"}) · ${syn.convergence_summary?.methods_executed_count || 0} methods · lunar ${lunar.lunar_day || "—"}/${lunar.lunar_month || "—"}/${lunar.lunar_year || "—"}.`;
         const m = syn.methods;
-        const cardData = [
-          { title: "Bát Tự (Tứ Trụ VSOP87)", lines: m.BAZI ? [`4 Trụ: ${m.BAZI.four_pillars.year.can_chi} · ${m.BAZI.four_pillars.month.can_chi} · ${m.BAZI.four_pillars.day.can_chi} · ${m.BAZI.four_pillars.hour ? m.BAZI.four_pillars.hour.can_chi : "(thiếu giờ)"}`, `Nhật Chủ: ${m.BAZI.day_master.stem} (${m.BAZI.day_master.element}, ${m.BAZI.day_master.strength})`] : ["Chưa khả dụng"] },
-          { title: "Tử Vi Đẩu Số (Âm lịch VN)", lines: m.ZI_WEI && m.ZI_WEI.menh_cung ? [`Cục: ${m.ZI_WEI.ngu_hanh_cuc.name_vi}`, `Mệnh tại ${m.ZI_WEI.menh_cung.earthly_branch}: ${m.ZI_WEI.menh_cung.primary_star}`] : [m.ZI_WEI?.reason || "Cần giờ sinh để an 12 cung"] },
-          { title: "Chiêm Tinh Tây Phương", lines: m.ASTROLOGY ? [`Mặt Trời: ${m.ASTROLOGY.big_three.sun} · Mặt Trăng: ${m.ASTROLOGY.big_three.moon}`, `Cung Mọc: ${m.ASTROLOGY.big_three.rising || "Thiếu giờ/tọa độ"} · ${m.ASTROLOGY.aspects.length} góc chiếu`] : ["Chưa khả dụng"] },
-          { title: "Jyotish & Vimshottari Dasha", lines: m.JYOTISH ? [`Janma Nakshatra: ${m.JYOTISH.janma_nakshatra.name} (Pada ${m.JYOTISH.janma_nakshatra.pada})`, `Dasha khởi đầu: ${m.JYOTISH.vimshottari_mahadashas[0]?.lord || "N/A"}`] : ["Chưa khả dụng"] },
-          { title: "Human Design (88° Solar Arc)", lines: m.HUMAN_DESIGN && m.HUMAN_DESIGN.energy_type ? [`Type: ${m.HUMAN_DESIGN.energy_type} · Profile ${m.HUMAN_DESIGN.profile_code}`, `Authority: ${m.HUMAN_DESIGN.inner_authority}`] : [m.HUMAN_DESIGN?.reason || "Cần giờ sinh rõ ràng"] },
-          { title: "Mayan & Khu Vực", lines: m.MAYAN ? [`Dreamspell: Kin ${m.MAYAN.kin} (${m.MAYAN.signature})`, `Maya GMT: ${m.MAYAN.traditional_maya_gmt.day_sign}`] : ["Chưa khả dụng"] },
+        const baziPillars = m.BAZI?.four_pillars;
+        const cards = [
+          {
+            title: "Bát Tự (Tứ Trụ VSOP87)",
+            lines: m.BAZI && baziPillars ? [
+              `4 Pillars: ${baziPillars.year?.can_chi || "—"} · ${baziPillars.month?.can_chi || "—"} · ${baziPillars.day?.can_chi || "—"} · ${baziPillars.hour?.can_chi || (V2.getLocale() === "en" ? "missing birth time" : "thiếu giờ")}`,
+              `Day Master: ${m.BAZI.day_master?.stem || "—"} (${m.BAZI.day_master?.element || "—"}, ${m.BAZI.day_master?.strength || "—"})`,
+            ] : [V2.getLocale() === "en" ? "Unavailable" : "Chưa khả dụng"],
+          },
+          {
+            title: "Tử Vi Đẩu Số",
+            lines: m.ZI_WEI?.menh_cung ? [
+              `Cục: ${m.ZI_WEI.ngu_hanh_cuc?.name_vi || "—"}`,
+              `Mệnh ${m.ZI_WEI.menh_cung.earthly_branch || "—"}: ${m.ZI_WEI.menh_cung.primary_star || "—"}`,
+            ] : [m.ZI_WEI?.reason || (V2.getLocale() === "en" ? "Birth time required for the 12 houses" : "Cần giờ sinh để an 12 cung")],
+          },
+          {
+            title: "Western Astrology",
+            lines: m.ASTROLOGY ? [
+              `Sun: ${m.ASTROLOGY.big_three?.sun || "—"} · Moon: ${m.ASTROLOGY.big_three?.moon || "—"}`,
+              `Rising: ${m.ASTROLOGY.big_three?.rising || "—"} · ${m.ASTROLOGY.aspects?.length || 0} aspects`,
+            ] : [V2.getLocale() === "en" ? "Unavailable" : "Chưa khả dụng"],
+          },
+          {
+            title: "Jyotish & Vimshottari",
+            lines: m.JYOTISH ? [
+              `Nakshatra: ${m.JYOTISH.janma_nakshatra?.name || "—"} (Pada ${m.JYOTISH.janma_nakshatra?.pada || "—"})`,
+              `First dasha: ${m.JYOTISH.vimshottari_mahadashas?.[0]?.lord || "—"}`,
+            ] : [V2.getLocale() === "en" ? "Unavailable" : "Chưa khả dụng"],
+          },
+          {
+            title: "Human Design",
+            lines: m.HUMAN_DESIGN?.energy_type ? [
+              `Type: ${m.HUMAN_DESIGN.energy_type} · Profile ${m.HUMAN_DESIGN.profile_code || "—"}`,
+              `Authority: ${m.HUMAN_DESIGN.inner_authority || "—"}`,
+            ] : [m.HUMAN_DESIGN?.reason || (V2.getLocale() === "en" ? "Birth time required" : "Cần giờ sinh rõ ràng")],
+          },
+          {
+            title: "Mayan & Territorial Symbols",
+            lines: m.MAYAN ? [
+              `Dreamspell: Kin ${m.MAYAN.kin || "—"} (${m.MAYAN.signature || "—"})`,
+              `Traditional GMT: ${m.MAYAN.traditional_maya_gmt?.day_sign || "—"}`,
+            ] : [V2.getLocale() === "en" ? "Unavailable" : "Chưa khả dụng"],
+          },
         ];
-
-        synCards.innerHTML = cardData
-          .map((c) => `<div class="v2-method-card"><h4>${escapeHtml(c.title)}</h4>${c.lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</div>`)
-          .join("");
-
+        synCards.innerHTML = cards.map((card) => `<div class="v2-method-card"><h4>${esc(card.title)}</h4>${card.lines.map((line) => `<p>${esc(line)}</p>`).join("")}</div>`).join("");
         const windows = [
-          ...syn.timeline_0_99.transformation_windows.slice(0, 6).map((w) => ({ ...w, kind: "Chuyển pha" })),
-          ...syn.timeline_0_99.peak_windows.slice(0, 6).map((w) => ({ ...w, kind: "Đỉnh cao" })),
+          ...(syn.timeline_0_99?.transformation_windows || []).slice(0, 6).map((w) => ({ ...w, kind: V2.getLocale() === "en" ? "Transformation" : "Chuyển pha" })),
+          ...(syn.timeline_0_99?.peak_windows || []).slice(0, 6).map((w) => ({ ...w, kind: V2.getLocale() === "en" ? "Peak" : "Đỉnh cao" })),
         ].sort((a, b) => a.age - b.age).slice(0, 12);
+        timelineHighlights.innerHTML = windows.map((w) => `<div class="v2-year-cell ${(w.systems || []).length >= 3 ? "high" : ""}"><strong>${esc(w.year)} · ${esc(w.age)} ${V2.getLocale() === "en" ? "y/o" : "tuổi"}</strong><div>${esc(w.kind)}</div><div>${esc((w.systems || []).join(" + "))}</div></div>`).join("");
+      }
 
-        timelineHighlights.innerHTML = windows
-          .map((w) => `<div class="v2-year-cell ${w.systems.length >= 3 ? "high" : ""}"><strong>${w.year} (${w.age} tuổi)</strong><div>${escapeHtml(w.kind)}</div><div style="color:var(--muted,#9fb0c3);">${escapeHtml(w.systems.join(" + "))}</div></div>`)
-          .join("");
+      function renderProvenanceMetadata(payload) {
+        if (!payload) return;
+        const en = V2.getLocale() === "en";
+        const provHash = payload.report?.provenance?.provenance_hash || payload.results?.results?.provenance_hash || payload.report?.provenance_hash || "unavailable";
+        const subjectId = payload.subjectId || payload.report?.subject_id || "—";
+        hashTextEl.textContent = en
+          ? `Report ID: ${payload.reportId} | Provenance SHA-256: ${provHash} | Subject: ${subjectId}`
+          : `ID báo cáo: ${payload.reportId} | SHA-256 bảo chứng: ${provHash} | Chủ thể: ${subjectId}`;
+        const created = payload.report?.created_at ? new Date(payload.report.created_at) : new Date();
+        printMetaText.textContent = en
+          ? `Date: ${created.toISOString()} · Version: Level 1 / report ${payload.reportId} · SHA-256: ${provHash}`
+          : `Ngày lập: ${created.toISOString()} · Phiên bản: Level 1 / báo cáo ${payload.reportId} · SHA-256: ${provHash}`;
+      }
+
+      async function renderReportPayload(payload) {
+        currentPayload = payload;
+        const md = payload.report?.content_markdown || "";
+        rawEl.textContent = md;
+        const actions = renderMarkdownChapters(md);
+        renderSynthesis(payload.synthesis);
+        renderProvenanceMetadata(payload);
+        outputWrap.style.display = "block";
+        btnToggleRaw.style.display = "inline-block";
+        btnExportMd.style.display = "inline-block";
+        btnExportJson.style.display = "inline-block";
+        btnExportPrint.style.display = "inline-block";
+        btnShowDiff.style.display = payload.prevReportId ? "inline-block" : "none";
+        diffPanel.style.display = "none";
+        actionsCardEl.style.display = actions.length ? "block" : "none";
+        feedbackNote.textContent = "";
+        if (actions.length) {
+          actionsCardEl.style.display = "block";
+          syncActionChecklist(actions);
+        }
+        V2.cacheConsentedReport(payload);
+      }
+
+      function collectInput() {
+        return {
+          fullName: document.getElementById("inFullName").value.trim(),
+          birthDate: document.getElementById("inBirthDate").value,
+          birthTime: document.getElementById("inBirthTime").value || null,
+          birthPlace: document.getElementById("inBirthPlace").value.trim() || null,
+          gender: document.getElementById("inGender").value,
+          digits: (document.getElementById("inDigits").value.match(/\d/g) || []).join("") || null,
+          yPolicy: document.getElementById("inYPolicy").value,
+          lifePathVariant: document.getElementById("inLpVariant").value,
+          userGoals: [document.getElementById("inGoal").value.trim()].filter(Boolean),
+          consentGranted: document.getElementById("inConsent").checked,
+        };
+      }
+
+      function setFormInput(input) {
+        document.getElementById("inFullName").value = input.fullName || "";
+        document.getElementById("inBirthDate").value = input.birthDate || "";
+        document.getElementById("inBirthTime").value = input.birthTime || "";
+        document.getElementById("inBirthPlace").value = input.birthPlace || "";
+        document.getElementById("inGender").value = input.gender || "unspecified";
+        document.getElementById("inDigits").value = input.digits || "";
+        if (input.yPolicy) document.getElementById("inYPolicy").value = input.yPolicy;
+        if (input.lifePathVariant) document.getElementById("inLpVariant").value = input.lifePathVariant;
+        document.getElementById("inGoal").value = input.userGoals?.[0] || "";
+      }
+
+      async function executeIntake(input) {
+        errorEl.textContent = "";
+        statusEl.textContent = V2.t("progressSession");
+        diffPanel.style.display = "none";
+        document.getElementById("btnRunV2").disabled = true;
+        try {
+          const out = await V2.runLevel1Flow({
+            ...input,
+            onProgress: (step) => {
+              const keys = { session: "progressSession", subject: "progressSubject", consent: "progressConsent", profile: "progressProfile", run: "progressRun", polling: "progressPolling", report: "progressReport", synthesis: "progressSynthesis" };
+              statusEl.textContent = V2.t(keys[step] || "progressPolling");
+            },
+          });
+          await renderReportPayload(out);
+          statusEl.textContent = say("complete");
+          pendingSubmission = null;
+        } catch (err) {
+          if (V2.isCasConflict(err)) {
+            pendingSubmission = input;
+            openConflictModal();
+          } else {
+            errorEl.textContent = err.userMessage || V2.describeError(err);
+            statusEl.textContent = "";
+          }
+        } finally {
+          document.getElementById("btnRunV2").disabled = false;
+        }
+      }
+
+      function openConflictModal() {
+        lastFocusedBeforeModal = document.activeElement;
+        conflictModal.hidden = false;
+        const pageRoot = document.querySelector(".lc-page");
+        if (pageRoot) pageRoot.inert = true;
+        btnReloadLatestSave.focus();
+      }
+      function closeConflictModal() {
+        conflictModal.hidden = true;
+        const pageRoot = document.querySelector(".lc-page");
+        if (pageRoot) pageRoot.inert = false;
+        if (lastFocusedBeforeModal?.focus) lastFocusedBeforeModal.focus();
       }
 
       btnSampleA.addEventListener("click", () => {
-        document.getElementById("inFullName").value = "AN BINH";
-        document.getElementById("inBirthDate").value = "1990-01-02";
-        document.getElementById("inBirthTime").value = "08:30";
-        document.getElementById("inGender").value = "male";
-        document.getElementById("inDigits").value = "12034";
-        document.getElementById("inYPolicy").value = "auto";
-        document.getElementById("inLpVariant").value = "all_digits";
-        document.getElementById("inGoal").value = "Giữ khung học sâu 20 phút mỗi ngày trong 30 ngày";
-        sampleNotice.style.display = "block";
+        setFormInput({
+          fullName: "AN BINH", birthDate: "1990-01-02", birthTime: "08:30", birthPlace: "Hà Nội", gender: "male", digits: "12034", yPolicy: "auto", lifePathVariant: "all_digits", userGoals: ["Giữ khung học sâu 20 phút mỗi ngày trong 30 ngày"],
+        });
+        document.getElementById("inConsent").checked = true;
+        sampleNotice.hidden = false;
       });
-
       btnSampleB.addEventListener("click", () => {
-        document.getElementById("inFullName").value = "LAN";
-        document.getElementById("inBirthDate").value = "1992-04-15";
-        document.getElementById("inBirthTime").value = "14:15";
-        document.getElementById("inGender").value = "female";
-        document.getElementById("inDigits").value = "09146788";
-        document.getElementById("inYPolicy").value = "auto";
-        document.getElementById("inLpVariant").value = "all_digits";
-        document.getElementById("inGoal").value = "Ghi nhận 1 quyết định ưu tiên mỗi ngày và rà soát cuối tuần";
-        sampleNotice.style.display = "block";
+        setFormInput({
+          fullName: "LAN", birthDate: "1992-04-15", birthTime: "14:15", birthPlace: "Huế", gender: "female", digits: "09146788", yPolicy: "auto", lifePathVariant: "all_digits", userGoals: ["Ghi nhận 1 quyết định ưu tiên mỗi ngày và rà soát cuối tuần"],
+        });
+        document.getElementById("inConsent").checked = true;
+        sampleNotice.hidden = false;
       });
 
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const fullName = document.getElementById("inFullName").value.trim();
-        const birthDate = document.getElementById("inBirthDate").value.trim();
-        const birthTime = document.getElementById("inBirthTime").value.trim() || null;
-        const gender = document.getElementById("inGender").value;
-        const digits = document.getElementById("inDigits").value.trim() || null;
-        const yPolicy = document.getElementById("inYPolicy").value;
-        const lifePathVariant = document.getElementById("inLpVariant").value;
-        const goal = document.getElementById("inGoal").value.trim();
-        const consentGranted = document.getElementById("inConsent").checked;
-
-        if (!fullName || !birthDate) {
-          statusEl.innerHTML = '<span style="color:#f87171;">Vui lòng nhập đầy đủ Họ tên và Ngày sinh Dương lịch.</span>';
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = collectInput();
+        if (!input.fullName || !input.birthDate || !input.consentGranted) {
+          errorEl.textContent = say("required");
           return;
         }
+        executeIntake(input);
+      });
 
-        statusEl.textContent = "Đang chạy luồng API v2 (Consent → Profile Version CAS → Analysis Run → 14-Section Report + 16 Bộ Môn)...";
-        diffPanel.style.display = "none";
+      btnReloadLatestSave.addEventListener("click", async () => {
+        if (!pendingSubmission) {
+          closeConflictModal();
+          return;
+        }
+        const input = pendingSubmission;
+        closeConflictModal();
         try {
-          const out = await window.LIFE_CODE_V2.runLevel1Flow({
-            fullName,
-            birthDate,
-            birthTime,
-            gender,
-            digits,
-            yPolicy,
-            lifePathVariant,
-            userGoals: goal ? [goal] : [],
-            consentGranted,
-          });
-          currentPayload = out;
-          const md = out.report.content_markdown || "";
-          rawEl.textContent = md;
-          renderMarkdownChapters(md);
-          renderSynthesis(out.synthesis);
-          const provHash = out.report?.provenance?.provenance_hash || out.results?.results?.provenance_hash || "verified";
-          hashTextEl.textContent = `Report ID: ${out.reportId} | Provenance SHA-256: ${provHash} | Subject: ${out.subjectId}`;
-          outputWrap.style.display = "block";
-          btnToggleRaw.style.display = "inline-block";
-          btnExportMd.style.display = "inline-block";
-          btnExportJson.style.display = "inline-block";
-          btnExportPrint.style.display = "inline-block";
-          btnShowDiff.style.display = out.prevReportId ? "inline-block" : "none";
-          statusEl.innerHTML = '<span style="color:#34d399;">✓ Đã hoàn tất luồng API v2 và biên dịch báo cáo 14 mục thành công!</span>';
-        } catch (err) {
-          const codeHint = err.status === 409 ? " (Xung đột phiên bản hồ sơ — hãy thử tải lại)" : err.status === 403 ? " (Thiếu đồng thuận hoặc quyền bị thu hồi)" : "";
-          statusEl.innerHTML = `<span style="color:#f87171;">Lỗi API v2${codeHint}: ${escapeHtml(err.message)}</span>`;
+          const subjectId = localStorage.getItem(V2.STORAGE_KEYS.subjectId);
+          if (subjectId) await V2.refreshSubjectCas(subjectId);
+        } catch {
+          // The retry below performs another authoritative read; keep the friendly path simple.
+        }
+        executeIntake(input);
+      });
+      btnConflictCancel.addEventListener("click", () => {
+        closeConflictModal();
+        statusEl.textContent = say("conflictCancelled");
+      });
+      conflictModal.addEventListener("click", (event) => {
+        if (event.target === conflictModal) closeConflictModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (conflictModal.hidden) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeConflictModal();
+        }
+        if (event.key === "Tab") {
+          const focusables = [...conflictModal.querySelectorAll("button")].filter((b) => !b.disabled);
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (!first || !last) return;
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
         }
       });
 
       btnShowDiff.addEventListener("click", async () => {
-        if (!currentPayload || !currentPayload.prevReportId) return;
+        if (!currentPayload?.prevReportId) return;
+        errorEl.textContent = "";
         try {
-          const res = await window.LIFE_CODE_V2.apiFetch(`/api/v2/reports/${currentPayload.reportId}/diff/${currentPayload.prevReportId}`);
-          diffContent.textContent = JSON.stringify(res.data, null, 2);
+          const res = await V2.apiFetch(`/api/v2/reports/${currentPayload.reportId}/diff/${currentPayload.prevReportId}`, { operation: "report-diff" });
+          renderSemanticDiff(res.data.diff || "");
           diffPanel.style.display = "block";
         } catch (err) {
-          statusEl.innerHTML = `<span style="color:#f87171;">Không thể so sánh diff: ${escapeHtml(err.message)}</span>`;
+          errorEl.textContent = `${say("diffError")} ${err.userMessage || V2.describeError(err)}`;
         }
       });
+
+      function renderSemanticDiff(diffText) {
+        diffContent.innerHTML = "";
+        const lines = String(diffText || "").split("\n");
+        if (!lines.length || !lines[0]) {
+          const empty = document.createElement("div");
+          empty.className = "diff-line";
+          empty.textContent = V2.getLocale() === "en" ? "No textual difference." : "Không có khác biệt văn bản.";
+          diffContent.appendChild(empty);
+          return;
+        }
+        for (const line of lines.slice(0, 1200)) {
+          const row = document.createElement("div");
+          row.className = "diff-line";
+          if (line.startsWith("+++") || line.startsWith("---") || line.startsWith("@@")) row.classList.add("diff-line-head");
+          else if (line.startsWith("+")) row.classList.add("diff-line-add");
+          else if (line.startsWith("-")) row.classList.add("diff-line-del");
+          row.textContent = line;
+          diffContent.appendChild(row);
+        }
+      }
 
       btnToggleRaw.addEventListener("click", () => {
         isRawView = !isRawView;
         structuredEl.style.display = isRawView ? "none" : "flex";
         rawEl.style.display = isRawView ? "block" : "none";
-        btnToggleRaw.textContent = isRawView ? "Xem 14 Chương Trực Quan" : "Xem Markdown Thô";
+        btnToggleRaw.textContent = isRawView
+          ? (V2.getLocale() === "en" ? "View 14 visual sections" : "Xem 14 mục trực quan")
+          : (V2.getLocale() === "en" ? "View source markdown" : "Xem Markdown nguồn");
       });
 
       btnExportMd.addEventListener("click", () => {
         if (!currentPayload) return;
-        const blob = new Blob([currentPayload.report.content_markdown || ""], { type: "text/markdown;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `Life_Code_L1_${currentPayload.reportId.slice(0, 8)}.md`;
-        a.click();
-        URL.revokeObjectURL(url);
+        const blob = new Blob([currentPayload.report?.content_markdown || ""], { type: "text/markdown;charset=utf-8" });
+        downloadBlob(blob, `Life_Code_L1_${currentPayload.reportId.slice(0, 8)}.md`);
       });
-
       btnExportJson.addEventListener("click", () => {
         if (!currentPayload) return;
-        const blob = new Blob([JSON.stringify(currentPayload, null, 2)], { type: "application/json;charset=utf-8" });
+        const exportPayload = {
+          report: currentPayload.report,
+          report_id: currentPayload.reportId,
+          subject_id: currentPayload.subjectId,
+          synthesis: currentPayload.synthesis,
+          exported_at: new Date().toISOString(),
+        };
+        const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json;charset=utf-8" });
+        downloadBlob(blob, `Life_Code_L1_${currentPayload.reportId.slice(0, 8)}.json`);
+      });
+      function downloadBlob(blob, filename) {
         const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `Life_Code_L1_${currentPayload.reportId.slice(0, 8)}.json`;
-        a.click();
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = filename;
+        anchor.click();
         URL.revokeObjectURL(url);
-      });
-
+      }
       btnExportPrint.addEventListener("click", () => window.print());
+      window.addEventListener("beforeprint", () => {
+        document.querySelectorAll("#reportStructuredArea details").forEach((details) => { details.open = true; });
+      });
 
-      document.getElementById("btnAgree").addEventListener("click", () => {
-        feedbackNote.textContent = "Đã ghi nhận phản hồi: Bạn thấy khung phân tích này phù hợp với quan sát thực tế của mình.";
-      });
-      document.getElementById("btnDisagree").addEventListener("click", () => {
-        feedbackNote.textContent = "Đã ghi nhận quyền không đồng ý (user_can_disagree): Hãy chỉnh sửa dữ kiện hoặc mục tiêu ở biểu mẫu phía trên và tạo phiên bản mới để so sánh diff.";
-      });
+      document.getElementById("btnAgree").addEventListener("click", () => { feedbackNote.textContent = say("agree"); });
+      document.getElementById("btnDisagree").addEventListener("click", () => { feedbackNote.textContent = say("disagree"); });
 
       btnRevokeDelete.addEventListener("click", async () => {
-        await window.LIFE_CODE_V2.revokeConsentAndClear();
+        if (!window.confirm(say("revokeConfirm"))) return;
+        errorEl.textContent = "";
+        await V2.revokeConsentAndClear();
         currentPayload = null;
         outputWrap.style.display = "none";
         diffPanel.style.display = "none";
-        btnShowDiff.style.display = "none";
-        btnToggleRaw.style.display = "none";
-        btnExportMd.style.display = "none";
-        btnExportJson.style.display = "none";
-        btnExportPrint.style.display = "none";
-        statusEl.innerHTML = '<span style="color:#fbbf24;">Đã rút quyền đồng thuận, gửi yêu cầu xóa chủ thể và dọn sạch toàn bộ dữ liệu cá nhân trong trình duyệt.</span>';
+        for (const button of [btnShowDiff, btnToggleRaw, btnExportMd, btnExportJson, btnExportPrint]) button.style.display = "none";
+        statusEl.textContent = say("revoked");
       });
+
+      async function computeSynthesisFromSnapshot(snapshot) {
+        if (!snapshot?.full_name || !snapshot?.birth_date || !V2.getToken()) return null;
+        try {
+          const res = await V2.apiFetch("/api/v2/synthesis/full", {
+            method: "POST",
+            body: {
+              full_name: snapshot.full_name,
+              birth_date: snapshot.birth_date,
+              birth_time: snapshot.birth_time || null,
+              timezone: snapshot.timezone || "Asia/Ho_Chi_Minh",
+              gender: snapshot.gender || "unspecified",
+              digits: snapshot.digits || null,
+            },
+            operation: "report-restore-synthesis",
+          });
+          return res.data;
+        } catch {
+          return null;
+        }
+      }
+
+      async function restoreLatestReport() {
+        const reportId = localStorage.getItem(V2.STORAGE_KEYS.lastReportId);
+        if (!reportId || !V2.getToken()) return;
+        statusEl.textContent = say("loadingStored");
+        try {
+          const reportRes = await V2.apiFetch(`/api/v2/reports/${reportId}`, { operation: "report-restore" });
+          const snapshot = V2.readProfileSnapshot();
+          const synthesis = await computeSynthesisFromSnapshot(snapshot);
+          await renderReportPayload({
+            subjectId: reportRes.data.subject_id,
+            reportId,
+            prevReportId: localStorage.getItem(V2.STORAGE_KEYS.prevReportId) || null,
+            report: reportRes.data,
+            results: null,
+            synthesis,
+            input: snapshot ? {
+              fullName: snapshot.full_name,
+              birthDate: snapshot.birth_date,
+              birthTime: snapshot.birth_time,
+              birthPlace: snapshot.birth_place,
+              timezone: snapshot.timezone,
+              gender: snapshot.gender,
+              digits: snapshot.digits,
+              userGoals: snapshot.goal ? [snapshot.goal] : [],
+            } : null,
+          });
+          statusEl.textContent = say("restored");
+        } catch {
+          const cached = await V2.readCachedConsentedReport(reportId);
+          if (cached?.report) {
+            await renderReportPayload({
+              subjectId: cached.subject_id,
+              reportId,
+              prevReportId: null,
+              report: cached.report,
+              results: null,
+              synthesis: cached.synthesis || null,
+              input: cached.input || null,
+            });
+            statusEl.textContent = say("cached");
+          } else {
+            statusEl.textContent = "";
+          }
+        }
+      }
+
+      const snapshot = V2.readProfileSnapshot();
+      if (snapshot) {
+        setFormInput({
+          fullName: snapshot.full_name,
+          birthDate: snapshot.birth_date,
+          birthTime: snapshot.birth_time,
+          birthPlace: snapshot.birth_place,
+          gender: snapshot.gender,
+          digits: snapshot.digits,
+          userGoals: snapshot.goal ? [snapshot.goal] : [],
+        });
+      }
+
+      document.addEventListener("lc:localechange", () => {
+        if (currentPayload?.synthesis) renderSynthesis(currentPayload.synthesis);
+        renderProvenanceMetadata(currentPayload);
+        renderActionEntries();
+      });
+
+      restoreLatestReport();
     })();
   </script>
 </body>

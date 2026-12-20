@@ -19,6 +19,8 @@ ALLOWLIST=(
   "armillary.jpg"
   "lc-home.css"
   "lc-v2.js"
+  "manifest.webmanifest"
+  "sw.js"
   "style.css"
   "site.js"
   "app.js"

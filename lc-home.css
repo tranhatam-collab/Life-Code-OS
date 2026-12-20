@@ -123,6 +123,32 @@ button[aria-pressed="true"] { background: #1d211e; border-color: #92794a; }
   .level-detail { min-height: 185px; padding: 22px; }
   #level-number { font-size: 145px; }
 }
+
+@media (max-width: 260px) {
+  .wrap { width: calc(100% - 24px); }
+  html { scroll-padding-top: 142px; }
+  .header-row { flex-wrap: wrap; gap: 8px 10px; padding-block: 8px; }
+  .brand { flex: 1 1 100%; gap: 8px; }
+  .brand strong { font-size: 19px; }
+  .brand small { font-size: 10px; }
+  .mark { width: 34px; height: 34px; font-size: 19px; }
+  .menu-button { margin-left: 0; }
+  .language { margin-left: auto; }
+  nav { inset: 100% 0 auto; }
+  .hero h1 { font-size: clamp(24px, 15vw, 50px); }
+  .section-head h2 { font-size: clamp(28px, 13vw, 38px); }
+  .button, .text-link { max-width: 100%; }
+  .button > span:first-child, .text-link > span:first-child { min-width: 0; }
+  .instrument figcaption { width: 100%; font-size: 11px; }
+  .report-switch { flex-wrap: wrap; }
+  .level-list { grid-template-columns: 1fr; }
+  .level-list button, .report-switch button { max-width: 100%; }
+  .trace dd { font-size: 22px; }
+  .report { padding: 16px 12px; }
+  .report-detail, .report-detail > *, .trace, .trace > div, .trace dt, .trace dd { min-width: 0; }
+  .report-detail p, .report-detail h3, .report-detail a, .trace dt, .trace dd { overflow-wrap: anywhere; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

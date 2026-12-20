@@ -23,7 +23,7 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-  WRANGLER_VERSION: 4.77.0
+  WRANGLER_VERSION: 4.176.0
 
 jobs:
   validate-and-build:
@@ -42,7 +42,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Pages bundle via strict 25-file allowlist
+      - name: Build Pages bundle via strict 27-file allowlist
         run: npm run build:pages
 
       - name: Verify build integrity, ported UI assets, and zero leaks
@@ -53,9 +53,11 @@ jobs:
           test -f dist/armillary.jpg
           test -f dist/lc-home.css
           test -f dist/lc-v2.js
+          test -f dist/manifest.webmanifest
+          test -f dist/sw.js
           test -f dist/_headers
           COUNT=$(find dist -maxdepth 1 -type f | wc -l | tr -d ' ')
-          test "$COUNT" -eq 25
+          test "$COUNT" -eq 27
           ! ls dist/engine-lab.html 2>/dev/null
           ! ls dist/monitor.html 2>/dev/null
           ! ls dist/.env* 2>/dev/null
