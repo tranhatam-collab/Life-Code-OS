@@ -145,6 +145,17 @@ export async function processClaimedOutbox(db, outboxId, { workerId } = {}) {
   await db.prepare("UPDATE analysis_runs SET status = 'running' WHERE id = ? AND status = 'queued'").bind(row.run_id).run();
 
   const payload = row.payload_json ? JSON.parse(row.payload_json) : {};
+  let profileMetadata = null;
+  if (profileData.metadata_json) {
+    try {
+      const parsedMeta = JSON.parse(profileData.metadata_json);
+      if (parsedMeta && typeof parsedMeta === "object" && !Array.isArray(parsedMeta)) {
+        profileMetadata = parsedMeta;
+      }
+    } catch {
+      profileMetadata = null;
+    }
+  }
   const runResult = await orchestrateLevel1({
     profile: {
       id: profileData.id,
@@ -152,6 +163,7 @@ export async function processClaimedOutbox(db, outboxId, { workerId } = {}) {
       birth_date: profileData.birth_date,
       birth_time: profileData.birth_time,
       gender: profileData.gender,
+      metadata: profileMetadata,
     },
     options: payload.options || {},
   });

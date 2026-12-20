@@ -425,7 +425,7 @@
     if (digits || (userGoals && userGoals.length)) {
       pvBody.metadata = {};
       if (digits) pvBody.metadata.phone = digits;
-      if (userGoals && userGoals.length) pvBody.metadata.goals = userGoals.slice(0, 3).join(" | ");
+      if (userGoals && userGoals.length) pvBody.metadata.goals = userGoals.slice(0, 3);
     }
 
     let pvRes;
@@ -460,7 +460,7 @@
         options: {
           y_policy: yPolicy,
           life_path_variant: lifePathVariant,
-          ...(userGoals && userGoals.length ? { goal_1: userGoals[0] } : {}),
+          ...(userGoals && userGoals.length ? { user_goals: userGoals.slice(0, 3) } : {}),
         },
       },
       operation: "analysis-run-create",

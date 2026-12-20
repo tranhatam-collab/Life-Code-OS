@@ -348,14 +348,29 @@
       }
 
       function canonicalActionTitle(action) {
-        return stripMarkdown(action).slice(0, 200);
+        // trimEnd after slicing: a mid-word 200-char cut can land on whitespace, and the
+        // match side trims — untrimmed canonicals never matched, duplicating plans every render.
+        return stripMarkdown(action).slice(0, 200).trimEnd();
       }
 
       function planMatchesAction(plan, canonical) {
         return (plan?.milestones || []).some((m) => String(m?.title || "").trim().slice(0, 200) === canonical);
       }
 
-      async function syncActionChecklist(actions) {
+      // Serialize concurrent invocations: boot-time restore and live render can race,
+      // and two overlapping syncs both see an empty plan list and create duplicate plans
+      // (observed in e2e: two identical plans 143ms apart, checkin orphaned on the shadowed one).
+      let syncInflight = null;
+
+      function syncActionChecklist(actions) {
+        if (syncInflight) return syncInflight;
+        syncInflight = syncActionChecklistInner(actions).finally(() => {
+          syncInflight = null;
+        });
+        return syncInflight;
+      }
+
+      async function syncActionChecklistInner(actions) {
         actionEntries = [];
         actionsListEl.innerHTML = "";
         actionSyncErrorEl.textContent = "";
@@ -372,7 +387,13 @@
           const entries = [];
           for (const [index, action] of actions.entries()) {
             const canonical = canonicalActionTitle(action);
-            let plan = existingPlans.find((candidate) => planMatchesAction(candidate, canonical));
+            const candidates = existingPlans.filter((candidate) => planMatchesAction(candidate, canonical));
+            // Legacy duplicates may exist from the pre-mutex race: prefer the plan that
+            // already carries check-ins, otherwise the oldest (first created).
+            let plan =
+              candidates.find((candidate) => Array.isArray(candidate.checkins) && candidate.checkins.length) ||
+              [...candidates].sort((a, b) => String(a.created_at || "").localeCompare(String(b.created_at || "")))[0] ||
+              null;
             if (!plan) {
               plan = await V2.createPlan(currentPayload.subjectId, `L1 30-day action ${index + 1}`, [{ title: canonical }]);
               existingPlans.push(plan);

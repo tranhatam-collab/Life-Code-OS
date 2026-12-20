@@ -508,7 +508,21 @@ function sanitizeShallowObject(raw, { label = "metadata", maxKeys = 32, maxStrin
       out[k] = v;
       continue;
     }
-    return { ok: false, detail: `${label} values must be scalar` };
+    if (Array.isArray(v)) {
+      if (v.length > 8) return { ok: false, detail: `${label}.${k} exceeds 8 items` };
+      const arr = [];
+      for (const item of v) {
+        if (typeof item !== "string") return { ok: false, detail: `${label}.${k} array items must be strings` };
+        if (item.length > 512) return { ok: false, detail: `${label}.${k} array item exceeds 512 characters` };
+        if (/[\u0000-\u001f\u007f]/.test(item)) {
+          return { ok: false, detail: `${label}.${k} array item contains control characters` };
+        }
+        arr.push(item);
+      }
+      out[k] = arr;
+      continue;
+    }
+    return { ok: false, detail: `${label} values must be scalar or arrays of strings` };
   }
   return { ok: true, value: out };
 }
@@ -530,6 +544,13 @@ function projectShallowObject(raw, { maxKeys = 32, maxString = 2048 } = {}) {
     if (typeof v === "string") {
       if (v.length > maxString || /[\u0000-\u001f\u007f]/.test(v)) continue;
       out[k] = v;
+      continue;
+    }
+    if (Array.isArray(v)) {
+      const arr = v
+        .filter((item) => typeof item === "string" && item.length <= 512 && !/[\u0000-\u001f\u007f]/.test(item))
+        .slice(0, 8);
+      if (arr.length) out[k] = arr;
     }
   }
   return out;

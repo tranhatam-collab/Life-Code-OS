@@ -2858,6 +2858,27 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
         )
         .bind(subjectId)
         .all();
+      // Read projection for durable check-ins: action_id is the plan id (see check-in write path).
+      const checkinRows = await db
+        .prepare(
+          `SELECT id, action_id, status, notes, created_at
+           FROM action_checkins WHERE subject_id = ? ORDER BY created_at DESC LIMIT 500`
+        )
+        .bind(subjectId)
+        .all();
+      const checkinsByPlan = new Map();
+      for (const c of checkinRows.results || []) {
+        if (!checkinsByPlan.has(c.action_id)) checkinsByPlan.set(c.action_id, []);
+        const bucket = checkinsByPlan.get(c.action_id);
+        if (bucket.length < 50) {
+          bucket.push({
+            id: c.id,
+            status: typeof c.status === "string" ? c.status.slice(0, 32) : c.status,
+            notes: typeof c.notes === "string" ? c.notes.slice(0, 2000) : "",
+            created_at: c.created_at,
+          });
+        }
+      }
       const plans = (rows.results || []).map((p) => {
         let milestones = [];
         try {
@@ -2872,6 +2893,7 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
           title: typeof p.title === "string" ? p.title.slice(0, 200) : p.title,
           status: p.status,
           milestones,
+          checkins: checkinsByPlan.get(p.id) || [],
           created_at: p.created_at,
         };
       });
