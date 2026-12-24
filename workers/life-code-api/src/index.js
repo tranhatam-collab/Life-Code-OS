@@ -1,7 +1,7 @@
 import { buildLifeCodeData, buildTimeline, computeLci } from "./engine.mjs";
 import { getSupportedReportLevels, renderLevelReport } from "./report.mjs";
 import { handleV2Request } from "./v2-router.mjs";
-import { drainAnalysisOutbox } from "./jobs.mjs";
+import { drainAnalysisOutbox, advanceDeletionJob } from "./jobs.mjs";
 import { isOriginAllowed, corsHeaders, buildJsonHeaders, STANDARD_SECURITY_HEADERS } from "./gateway/http-headers.mjs";
 
 const SESSION_TTL_DAYS = 30;
@@ -3473,6 +3473,37 @@ export default {
     const safeStamp = rawStamp.replace(/[^0-9A-Za-z._:-]/g, "").slice(0, 32) || String(Date.now());
     const workerId = `cron-${safeStamp}`;
     const limit = 20;
+
+    // Privacy-critical: user deletion jobs must advance without manual ops intervention.
+    // Previously only the analysis outbox was drained here, leaving deletion jobs pending
+    // forever (observed on staging: 6 jobs stuck pending with residual rows).
+    const deletionSweep = (async () => {
+      try {
+        const pending = await db
+          .prepare("SELECT id FROM deletion_jobs WHERE status IN ('pending', 'running') ORDER BY created_at ASC LIMIT 5")
+          .all();
+        let advanced = 0;
+        for (const row of pending.results || []) {
+          const result = await advanceDeletionJob(db, row.id);
+          if (result) advanced += 1;
+        }
+        if ((pending.results || []).length > 0) {
+          console.log(
+            JSON.stringify({
+              event: "deletion_jobs_sweep",
+              workerId,
+              candidates: (pending.results || []).length,
+              advanced,
+              release_status: "HOLD",
+            })
+          );
+        }
+      } catch {
+        console.log(JSON.stringify({ event: "deletion_jobs_sweep_error", workerId, release_status: "HOLD" }));
+      }
+    })();
+    ctx.waitUntil(deletionSweep);
+
     ctx.waitUntil(
       drainAnalysisOutbox(db, { limit, workerId })
         .then((processed) => {
