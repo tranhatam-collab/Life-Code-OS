@@ -1,0 +1,488 @@
+{
+  "base": "https://life-code-api-staging.tranhatam.workers.dev",
+  "at": "2026-12-24T17:46:05.073Z",
+  "pass": 14,
+  "fail": 0,
+  "results": [
+    {
+      "name": "setup.session_start",
+      "pass": true,
+      "detail": "user e827b448-8017-43a4-b130-e38d3b91e9d9"
+    },
+    {
+      "name": "setup.create_subject",
+      "pass": true,
+      "detail": "subject 9673540b-838c-475b-8746-20ad615b1dbe"
+    },
+    {
+      "name": "setup.consent",
+      "pass": true,
+      "detail": "status 201"
+    },
+    {
+      "name": "setup.profile_version_v1",
+      "pass": true,
+      "detail": "etag \"sub-9673540b-838c-475b-8746-20ad615b1dbe-5dd11386-2a62-4b95-94ba-7b4e1851e336\""
+    },
+    {
+      "name": "t1-04a.cas_parallel_if_match",
+      "pass": true,
+      "detail": "statuses 201+412"
+    },
+    {
+      "name": "t1-04b.idempotency_replay",
+      "pass": true,
+      "detail": "first 202 id 74c40ae9-3379-45f8-828a-5ab49e1e176b / replay 202 id 74c40ae9-3379-45f8-828a-5ab49e1e176b"
+    },
+    {
+      "name": "t1-04b.idempotency_conflict_409",
+      "pass": true,
+      "detail": "changed-payload status 409"
+    },
+    {
+      "name": "t1-04c.ops_drain_auth",
+      "pass": true,
+      "detail": "processed 1"
+    },
+    {
+      "name": "t1-04c.run_completed_after_drain",
+      "pass": true,
+      "detail": "run 74c40ae9-3379-45f8-828a-5ab49e1e176b -> completed"
+    },
+    {
+      "name": "t1-04d.consent_revoked",
+      "pass": true,
+      "detail": "revoke status 201"
+    },
+    {
+      "name": "t1-04d.revoke_midjob_fail_closed",
+      "pass": true,
+      "detail": "run e874b4f8-f398-47d2-b4a7-31f58f507d87 -> failed; results endpoint 409"
+    },
+    {
+      "name": "t1-05.deletion_job_created",
+      "pass": true,
+      "detail": "job e5e508a6-8363-40fe-b4bf-ab58aa223fd4 status 202"
+    },
+    {
+      "name": "t1-05.deletion_completed",
+      "pass": true,
+      "detail": "deletion job -> completed"
+    },
+    {
+      "name": "t1-05.subject_gone_after_purge",
+      "pass": true,
+      "detail": "GET subject after purge -> 404 404"
+    }
+  ],
+  "transcript": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/session/start",
+        "status": 200,
+        "etag": null
+      },
+      "body": {
+        "ok": true,
+        "user_id": "e827b448-8017-43a4-b130-e38d3b91e9d9",
+        "session_id": "4d2eddb2-7d2f-43bc-ba1a-59eb6bb26092",
+        "expires_at": "2027-01-23T17:45:58.794Z",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/subjects",
+        "status": 201,
+        "etag": "\"sub-9673540b-838c-475b-8746-20ad615b1dbe-0\""
+      },
+      "body": {
+        "id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "tenant_id": "tenant-e827b448",
+        "owner_user_id": "e827b448-8017-43a4-b130-e38d3b91e9d9",
+        "head_version_id": null,
+        "status": "active",
+        "created_at": "2026-12-24T17:45:59.188Z",
+        "updated_at": "2026-12-24T17:45:59.188Z",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/subjects/9673540b-838c-475b-8746-20ad615b1dbe/consents",
+        "status": 201,
+        "etag": null
+      },
+      "body": {
+        "id": "6adf2395-d2ab-4d7a-89e2-0fdb4236536a",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "purpose": "analysis",
+        "granted": true,
+        "granted_at": "2026-12-24T17:45:59.573Z",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/subjects/9673540b-838c-475b-8746-20ad615b1dbe/profile-versions",
+        "status": 201,
+        "etag": "\"sub-9673540b-838c-475b-8746-20ad615b1dbe-5dd11386-2a62-4b95-94ba-7b4e1851e336\""
+      },
+      "body": {
+        "id": "5dd11386-2a62-4b95-94ba-7b4e1851e336",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "version_num": 1,
+        "base_version_id": null,
+        "full_name": "Drill Subject",
+        "birth_date": "1990-05-15",
+        "birth_time": null,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "created_at": "2026-12-24T17:45:59.787Z",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/subjects/9673540b-838c-475b-8746-20ad615b1dbe/profile-versions",
+        "status": 201,
+        "etag": "\"sub-9673540b-838c-475b-8746-20ad615b1dbe-06cb5c7b-32ab-4c7d-8039-929113030a3e\""
+      },
+      "body": {
+        "id": "06cb5c7b-32ab-4c7d-8039-929113030a3e",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "version_num": 2,
+        "base_version_id": "5dd11386-2a62-4b95-94ba-7b4e1851e336",
+        "full_name": "Drill Subject",
+        "birth_date": "1990-05-15",
+        "birth_time": null,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "created_at": "2026-12-24T17:46:00.041Z",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/subjects/9673540b-838c-475b-8746-20ad615b1dbe/profile-versions",
+        "status": 412,
+        "etag": null
+      },
+      "body": {
+        "type": "https://lifecode.iai.one/problems/precondition-failed",
+        "title": "Precondition Failed",
+        "status": 412,
+        "detail": "If-Match does not match current subject ETag",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/analysis-runs",
+        "status": 202,
+        "etag": null
+      },
+      "body": {
+        "id": "74c40ae9-3379-45f8-828a-5ab49e1e176b",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "status": "queued",
+        "created_at": "2026-12-24T17:46:00.508Z",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/analysis-runs",
+        "status": 202,
+        "etag": null
+      },
+      "body": {
+        "id": "74c40ae9-3379-45f8-828a-5ab49e1e176b",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "status": "queued",
+        "created_at": "2026-12-24T17:46:00.508Z",
+        "completed_at": null,
+        "provenance_hash": null,
+        "claims_count": null,
+        "idempotent": true,
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/analysis-runs",
+        "status": 409,
+        "etag": null
+      },
+      "body": {
+        "type": "https://lifecode.iai.one/problems/idempotency-payload-mismatch",
+        "title": "Idempotency Payload Mismatch",
+        "status": 409,
+        "detail": "Idempotency-Key was previously used with a different request payload",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/internal/drain-analysis",
+        "status": 200,
+        "etag": null
+      },
+      "body": {
+        "processed": 1,
+        "runs": [
+          {
+            "id": "74c40ae9-3379-45f8-828a-5ab49e1e176b",
+            "status": "completed",
+            "reason": null
+          }
+        ],
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v2/analysis-runs/74c40ae9-3379-45f8-828a-5ab49e1e176b",
+        "status": 200,
+        "etag": null
+      },
+      "body": {
+        "id": "74c40ae9-3379-45f8-828a-5ab49e1e176b",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "profile_version_id": "5dd11386-2a62-4b95-94ba-7b4e1851e336",
+        "status": "completed",
+        "created_at": "2026-12-24T17:46:00.508Z",
+        "completed_at": "2026-12-24T17:46:01.353Z",
+        "error": null,
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/analysis-runs",
+        "status": 202,
+        "etag": null
+      },
+      "body": {
+        "id": "e874b4f8-f398-47d2-b4a7-31f58f507d87",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "status": "queued",
+        "created_at": "2026-12-24T17:46:01.831Z",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/subjects/9673540b-838c-475b-8746-20ad615b1dbe/consents",
+        "status": 201,
+        "etag": null
+      },
+      "body": {
+        "id": "3f8f3d9b-b633-4f86-82ae-3c968548127e",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "purpose": "analysis",
+        "granted": false,
+        "granted_at": "2026-12-24T17:46:02.207Z",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/internal/drain-analysis",
+        "status": 200,
+        "etag": null
+      },
+      "body": {
+        "processed": 0,
+        "runs": [],
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v2/analysis-runs/e874b4f8-f398-47d2-b4a7-31f58f507d87",
+        "status": 200,
+        "etag": null
+      },
+      "body": {
+        "id": "e874b4f8-f398-47d2-b4a7-31f58f507d87",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "profile_version_id": "5dd11386-2a62-4b95-94ba-7b4e1851e336",
+        "status": "failed",
+        "created_at": "2026-12-24T17:46:01.831Z",
+        "completed_at": "2026-12-24T17:46:02.400Z",
+        "error": "consent_revoked_or_missing",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v2/analysis-runs/e874b4f8-f398-47d2-b4a7-31f58f507d87/results",
+        "status": 409,
+        "etag": null
+      },
+      "body": {
+        "type": "https://lifecode.iai.one/problems/not-ready",
+        "title": "Not Ready",
+        "status": 409,
+        "detail": "Run status is failed",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/subjects/9673540b-838c-475b-8746-20ad615b1dbe/consents",
+        "status": 201,
+        "etag": null
+      },
+      "body": {
+        "id": "c6d1cd75-80ba-4894-8624-7658344c3f39",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "purpose": "analysis",
+        "granted": true,
+        "granted_at": "2026-12-24T17:46:03.144Z",
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/subjects/9673540b-838c-475b-8746-20ad615b1dbe/deletion-jobs",
+        "status": 202,
+        "etag": null
+      },
+      "body": {
+        "id": "e5e508a6-8363-40fe-b4bf-ab58aa223fd4",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "status": "pending",
+        "created_at": "2026-12-24T17:46:03.393Z",
+        "stores": [
+          "d1_primary",
+          "outbox",
+          "artifacts",
+          "grants_locks"
+        ],
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v2/internal/advance-deletion",
+        "status": 200,
+        "etag": null
+      },
+      "body": {
+        "id": "e5e508a6-8363-40fe-b4bf-ab58aa223fd4",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "status": "completed",
+        "created_at": "2026-12-24T17:46:03.393Z",
+        "completed_at": "2026-12-24T17:46:03.861Z",
+        "store_results": [
+          {
+            "store_name": "artifacts",
+            "ok": true,
+            "residual": 0,
+            "status": null,
+            "verified_at": "2026-12-24T17:46:03.907Z"
+          },
+          {
+            "store_name": "d1_primary",
+            "ok": true,
+            "residual": 0,
+            "status": null,
+            "verified_at": "2026-12-24T17:46:04.036Z"
+          },
+          {
+            "store_name": "grants_locks",
+            "ok": true,
+            "residual": 0,
+            "status": null,
+            "verified_at": "2026-12-24T17:46:04.291Z"
+          },
+          {
+            "store_name": "outbox",
+            "ok": true,
+            "residual": 0,
+            "status": null,
+            "verified_at": "2026-12-24T17:46:04.390Z"
+          }
+        ],
+        "release_status": "HOLD",
+        "provider_staging": "NOT_CHECKED"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v2/deletion-jobs/e5e508a6-8363-40fe-b4bf-ab58aa223fd4",
+        "status": 200,
+        "etag": null
+      },
+      "body": {
+        "id": "e5e508a6-8363-40fe-b4bf-ab58aa223fd4",
+        "subject_id": "9673540b-838c-475b-8746-20ad615b1dbe",
+        "status": "completed",
+        "created_at": "2026-12-24T17:46:03.393Z",
+        "completed_at": "2026-12-24T17:46:03.861Z",
+        "stores": [
+          {
+            "store_name": "artifacts",
+            "status": "completed",
+            "updated_at": "2026-12-24T17:46:03.861Z",
+            "completed_at": "2026-12-24T17:46:03.861Z"
+          },
+          {
+            "store_name": "d1_primary",
+            "status": "completed",
+            "updated_at": "2026-12-24T17:46:03.861Z",
+            "completed_at": "2026-12-24T17:46:03.861Z"
+          },
+          {
+            "store_name": "grants_locks",
+            "status": "completed",
+            "updated_at": "2026-12-24T17:46:03.861Z",
+            "completed_at": "2026-12-24T17:46:03.861Z"
+          },
+          {
+            "store_name": "outbox",
+            "status": "completed",
+            "updated_at": "2026-12-24T17:46:03.861Z",
+            "completed_at": "2026-12-24T17:46:03.861Z"
+          }
+        ],
+        "release_status": "HOLD"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v2/subjects/9673540b-838c-475b-8746-20ad615b1dbe",
+        "status": 404,
+        "etag": null
+      },
+      "body": {
+        "type": "https://lifecode.iai.one/problems/subject-not-found",
+        "title": "Subject Not Found",
+        "status": 404,
+        "detail": "Subject 9673540b-838c-475b-8746-20ad615b1dbe not found",
+        "release_status": "HOLD"
+      }
+    }
+  ]
+}
