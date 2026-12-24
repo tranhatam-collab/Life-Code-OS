@@ -9,5 +9,54 @@ database_name = "life-code-db"
 database_id = "6bbddd07-a644-486b-bc66-a6e35b46b68d"
 migrations_dir = "migrations"
 
-# Sau khi deploy: gắn route tùy chọn, ví dụ:
+[vars]
+ENABLE_EXPERIMENTAL_LEGACY = "false"
+ALLOW_MOCK_IDP = "0"
+
+# BE-06 consumer trigger — local/staging only until release gate clears HOLD
+[triggers]
+crons = ["*/5 * * * *"]
+
+# ==============================================================================
+# STAGING ENVIRONMENT (DEC15-06 — Isolated from production life-code-db)
+# Team 1 Setup:
+#   1. npx wrangler d1 create life-code-db-staging
+#   2. Paste the returned database_id into [[env.staging.d1_databases]] below
+#   3. npx wrangler d1 migrations apply life-code-db-staging --remote --config workers/life-code-api/wrangler.toml --env staging
+#   4. Set secrets: OPS_TOKEN, MONITOR_KEY, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET
+#      npx wrangler secret put OPS_TOKEN --config workers/life-code-api/wrangler.toml --env staging
+#      npx wrangler secret put MONITOR_KEY --config workers/life-code-api/wrangler.toml --env staging
+#      npx wrangler secret put OIDC_CLIENT_ID --config workers/life-code-api/wrangler.toml --env staging
+#      npx wrangler secret put OIDC_CLIENT_SECRET --config workers/life-code-api/wrangler.toml --env staging
+#   5. npx wrangler deploy --config workers/life-code-api/wrangler.toml --env staging
+# ==============================================================================
+[env.staging]
+name = "life-code-api-staging"
+
+[env.staging.vars]
+ENABLE_EXPERIMENTAL_LEGACY = "false"
+ALLOW_MOCK_IDP = "0"
+IDP_MODE = "oidc"
+# OIDC endpoint configuration for the real federated IdP adapter (T1-03).
+# Fill these with the provider's exact issuer and HTTPS endpoints before staging verification.
+# The authorization callback redirect_uri is derived as:
+#   https://<worker-host>/api/v2/auth/callback
+# Register that exact callback URL with the OIDC provider for the staging client.
+OIDC_ISSUER = ""
+OIDC_AUTH_URL = ""
+OIDC_TOKEN_URL = ""
+OIDC_JWKS_URL = ""
+# OIDC_CLIENT_ID and OIDC_CLIENT_SECRET are Cloudflare Worker secrets, never vars.
+# Set them with the wrangler secret commands documented above.
+
+[env.staging.triggers]
+crons = ["*/5 * * * *"]
+
+[[env.staging.d1_databases]]
+binding = "LIFE_CODE_DB"
+database_name = "life-code-db-staging"
+database_id = "59c30968-a3b9-4d7c-9e60-cd3ffe6e85a0"
+migrations_dir = "migrations"
+
+# Sau khi deploy production: gắn route tùy chọn, ví dụ:
 # routes = [{ pattern = "api.lifecode.iai.one/*", zone_name = "iai.one" }]

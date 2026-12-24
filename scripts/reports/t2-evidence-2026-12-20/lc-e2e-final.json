@@ -1,0 +1,660 @@
+{
+  "ok": true,
+  "report": {
+    "baseUrl": "http://127.0.0.1:58568",
+    "engines": {
+      "chrome": {
+        "status": "PASS",
+        "viewports": [
+          {
+            "viewport": "320x700",
+            "overflow": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "390x844",
+            "overflow": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "768x1024",
+            "overflow": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "1440x960",
+            "overflow": 0,
+            "errors": 0
+          }
+        ],
+        "ported_pages": [
+          {
+            "page": "bat-dau",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "1440x960",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "1440x960",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "1440x960",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "1440x960",
+            "overflow": 0
+          }
+        ],
+        "reduced_motion": {
+          "media": true,
+          "scrollBehavior": "auto",
+          "orbAnimation": "0s",
+          "skipTransition": "0s"
+        },
+        "zoom_reflow": [
+          {
+            "page": "index",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "report",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          }
+        ],
+        "account_deletion_probe": {
+          "subjectId": "edd492d1-45e3-4298-885b-f7feaf696915",
+          "deletionJobTracked": true,
+          "localStorageCleared": true,
+          "cachesCleared": true
+        },
+        "integrated_flow": {
+          "onboardingRedirected": true,
+          "onboardingStoredSubject": true,
+          "checkinPersistedAfterReload": true,
+          "semanticDiffOk": true,
+          "reportViewports": [
+            {
+              "viewport": "320x700",
+              "overflow": 0
+            },
+            {
+              "viewport": "390x844",
+              "overflow": 0
+            },
+            {
+              "viewport": "768x1024",
+              "overflow": 0
+            },
+            {
+              "viewport": "1440x960",
+              "overflow": 0
+            }
+          ],
+          "printPdfBytes": 3363087,
+          "printMetadataOk": true,
+          "printCssOk": true,
+          "consentedReportCacheCreated": true,
+          "offlineShellOk": true,
+          "dashboardBilingualToggle": true,
+          "dashboardSubjects": 1,
+          "accountBilingualToggle": true,
+          "accountSessions": 1,
+          "accountConsentRows": 3,
+          "timelineCalibrationOk": true,
+          "timelineBilingualToggle": true,
+          "revokeAndDeleteClearedState": true,
+          "apiCallsCount": 58,
+          "chaptersA": 14,
+          "methodCardsA": 6,
+          "timelineCellsA": 12,
+          "profileA_vs_B_distinct": true,
+          "errors": 0
+        },
+        "report_viewports": [
+          {
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "viewport": "1440x960",
+            "overflow": 0
+          }
+        ]
+      },
+      "webkit": {
+        "status": "PASS",
+        "viewports": [
+          {
+            "viewport": "320x700",
+            "overflow": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "390x844",
+            "overflow": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "768x1024",
+            "overflow": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "1440x960",
+            "overflow": 0,
+            "errors": 0
+          }
+        ],
+        "ported_pages": [
+          {
+            "page": "bat-dau",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "1440x960",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "1440x960",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "1440x960",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "1440x960",
+            "overflow": 0
+          }
+        ],
+        "reduced_motion": {
+          "media": true,
+          "scrollBehavior": "auto",
+          "orbAnimation": "0s",
+          "skipTransition": "0s"
+        },
+        "zoom_reflow": [
+          {
+            "page": "index",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "report",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          }
+        ],
+        "account_deletion_probe": {
+          "subjectId": "598230a1-53df-4102-b1be-dc777f863c7c",
+          "deletionJobTracked": true,
+          "localStorageCleared": true,
+          "cachesCleared": true
+        },
+        "integrated_flow": {
+          "onboardingRedirected": true,
+          "onboardingStoredSubject": true,
+          "checkinPersistedAfterReload": true,
+          "semanticDiffOk": true,
+          "reportViewports": [
+            {
+              "viewport": "320x700",
+              "overflow": 0
+            },
+            {
+              "viewport": "390x844",
+              "overflow": 0
+            },
+            {
+              "viewport": "768x1024",
+              "overflow": 0
+            },
+            {
+              "viewport": "1440x960",
+              "overflow": 0
+            }
+          ],
+          "printMetadataOk": true,
+          "printCssOk": true,
+          "consentedReportCacheCreated": true,
+          "offlineShellOk": true,
+          "dashboardBilingualToggle": true,
+          "dashboardSubjects": 1,
+          "accountBilingualToggle": true,
+          "accountSessions": 1,
+          "accountConsentRows": 3,
+          "timelineCalibrationOk": true,
+          "timelineBilingualToggle": true,
+          "revokeAndDeleteClearedState": true,
+          "apiCallsCount": 58,
+          "chaptersA": 14,
+          "methodCardsA": 6,
+          "timelineCellsA": 12,
+          "profileA_vs_B_distinct": true,
+          "errors": 0
+        },
+        "report_viewports": [
+          {
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "viewport": "1440x960",
+            "overflow": 0
+          }
+        ]
+      },
+      "firefox": {
+        "status": "PASS",
+        "viewports": [
+          {
+            "viewport": "320x700",
+            "overflow": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "390x844",
+            "overflow": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "768x1024",
+            "overflow": 0,
+            "errors": 0
+          },
+          {
+            "viewport": "1440x960",
+            "overflow": 0,
+            "errors": 0
+          }
+        ],
+        "ported_pages": [
+          {
+            "page": "bat-dau",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "1440x960",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "1440x960",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "1440x960",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "1440x960",
+            "overflow": 0
+          }
+        ],
+        "reduced_motion": {
+          "media": true,
+          "scrollBehavior": "auto",
+          "orbAnimation": "0s",
+          "skipTransition": "0s"
+        },
+        "zoom_reflow": [
+          {
+            "page": "index",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "bat-dau",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "report",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "dashboard",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "account",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          },
+          {
+            "page": "timeline",
+            "viewport": "160x700",
+            "zoom_proxy": "320px at 200%",
+            "overflow": 0
+          }
+        ],
+        "account_deletion_probe": {
+          "subjectId": "af8fad06-03cc-4a16-9460-ee1362f822f0",
+          "deletionJobTracked": true,
+          "localStorageCleared": true,
+          "cachesCleared": true
+        },
+        "integrated_flow": {
+          "onboardingRedirected": true,
+          "onboardingStoredSubject": true,
+          "checkinPersistedAfterReload": true,
+          "semanticDiffOk": true,
+          "reportViewports": [
+            {
+              "viewport": "320x700",
+              "overflow": 0
+            },
+            {
+              "viewport": "390x844",
+              "overflow": 0
+            },
+            {
+              "viewport": "768x1024",
+              "overflow": 0
+            },
+            {
+              "viewport": "1440x960",
+              "overflow": 0
+            }
+          ],
+          "printMetadataOk": true,
+          "printCssOk": true,
+          "consentedReportCacheCreated": true,
+          "offlineShellOk": true,
+          "dashboardBilingualToggle": true,
+          "dashboardSubjects": 1,
+          "accountBilingualToggle": true,
+          "accountSessions": 1,
+          "accountConsentRows": 3,
+          "timelineCalibrationOk": true,
+          "timelineBilingualToggle": true,
+          "revokeAndDeleteClearedState": true,
+          "apiCallsCount": 58,
+          "chaptersA": 14,
+          "methodCardsA": 6,
+          "timelineCellsA": 12,
+          "profileA_vs_B_distinct": true,
+          "errors": 0
+        },
+        "report_viewports": [
+          {
+            "viewport": "320x700",
+            "overflow": 0
+          },
+          {
+            "viewport": "390x844",
+            "overflow": 0
+          },
+          {
+            "viewport": "768x1024",
+            "overflow": 0
+          },
+          {
+            "viewport": "1440x960",
+            "overflow": 0
+          }
+        ]
+      }
+    }
+  }
+}

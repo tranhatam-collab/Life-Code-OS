@@ -60,8 +60,9 @@
     });
 
     doc.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
         closeMenu();
+        menuToggle.focus();
       }
     });
   }
@@ -146,9 +147,10 @@
         var headerOffset = header ? header.offsetHeight + 10 : 0;
         var targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
 
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({
           top: targetTop,
-          behavior: "smooth"
+          behavior: reduceMotion ? "auto" : "smooth"
         });
 
         closeMenu();

@@ -1,0 +1,74 @@
+{
+  "index.html": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 6,
+        "summary": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "pageErrors": []
+  },
+  "bat-dau.html": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 46,
+        "summary": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "pageErrors": []
+  },
+  "bao-cao-life-code.html": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 40,
+        "summary": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "pageErrors": []
+  },
+  "dashboard.html": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 29,
+        "summary": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "pageErrors": []
+  },
+  "account.html": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 38,
+        "summary": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "pageErrors": []
+  },
+  "timeline-cuoc-doi.html": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 40,
+        "summary": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "pageErrors": []
+  }
+}

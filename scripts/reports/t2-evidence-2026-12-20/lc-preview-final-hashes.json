@@ -1,0 +1,74 @@
+[
+  {
+    "file": "lc-v2.js",
+    "local_bytes": 31350,
+    "remote_bytes": 31350,
+    "local_sha256": "de0d9bfbc8694f3d1f3b9600b5d50b7a772e256f84f218f8b807b9f6822491d1",
+    "remote_sha256": "de0d9bfbc8694f3d1f3b9600b5d50b7a772e256f84f218f8b807b9f6822491d1",
+    "exact_match": true,
+    "curl_exit": 0
+  },
+  {
+    "file": "sw.js",
+    "local_bytes": 4841,
+    "remote_bytes": 4841,
+    "local_sha256": "dae0b837c01ae81f24a8051638d4fff85d8a86d4d1662b41eac21ed232f7aa63",
+    "remote_sha256": "dae0b837c01ae81f24a8051638d4fff85d8a86d4d1662b41eac21ed232f7aa63",
+    "exact_match": true,
+    "curl_exit": 0
+  },
+  {
+    "file": "manifest.webmanifest",
+    "local_bytes": 644,
+    "remote_bytes": 644,
+    "local_sha256": "a6148567ae25d5491047dfc6928d07e46fda6dd2897248514311d866d7be7986",
+    "remote_sha256": "a6148567ae25d5491047dfc6928d07e46fda6dd2897248514311d866d7be7986",
+    "exact_match": true,
+    "curl_exit": 0
+  },
+  {
+    "file": "armillary.jpg",
+    "local_bytes": 223957,
+    "remote_bytes": 223957,
+    "local_sha256": "a03c6b72b29966b268f5352c0724f4894d256bd11a5a502190b1649c6f69891a",
+    "remote_sha256": "a03c6b72b29966b268f5352c0724f4894d256bd11a5a502190b1649c6f69891a",
+    "exact_match": true,
+    "curl_exit": 0
+  },
+  {
+    "file": "style.css",
+    "local_bytes": 35050,
+    "remote_bytes": 35050,
+    "local_sha256": "e001929b17857fb4e8809a31af022800e2782ee09ba48b7c1dac5a7bf9c33e82",
+    "remote_sha256": "e001929b17857fb4e8809a31af022800e2782ee09ba48b7c1dac5a7bf9c33e82",
+    "exact_match": true,
+    "curl_exit": 0
+  },
+  {
+    "file": "lc-home.css",
+    "local_bytes": 11189,
+    "remote_bytes": 11189,
+    "local_sha256": "5d37f3c6d0ca2ea0e5d0ba657a519aae3c29cd7b4594a4293b4de3aa7b6f804e",
+    "remote_sha256": "5d37f3c6d0ca2ea0e5d0ba657a519aae3c29cd7b4594a4293b4de3aa7b6f804e",
+    "exact_match": true,
+    "curl_exit": 0
+  },
+  {
+    "file": "site.js",
+    "local_bytes": 4879,
+    "remote_bytes": 4879,
+    "local_sha256": "30831b599cccbd6abc39eff5a1fb80e3d8aa4977a816f3d7a469f5a9b53fe26d",
+    "remote_sha256": "30831b599cccbd6abc39eff5a1fb80e3d8aa4977a816f3d7a469f5a9b53fe26d",
+    "exact_match": true,
+    "curl_exit": 0
+  },
+  {
+    "file": "app.js",
+    "local_bytes": 2610,
+    "remote_bytes": 2610,
+    "local_sha256": "a0bfa842efccfe7f799692368a46c7092660980a52a6cea7da183da2623fdf29",
+    "remote_sha256": "a0bfa842efccfe7f799692368a46c7092660980a52a6cea7da183da2623fdf29",
+    "exact_match": true,
+    "curl_exit": 0
+  }
+]

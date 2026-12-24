@@ -1,0 +1,90 @@
+[
+  {
+    "name": "gold_on_bg",
+    "foreground": "#d7b56d",
+    "background": "#071018",
+    "ratio": 9.78,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "muted_on_bg",
+    "foreground": "#9fb0c3",
+    "background": "#071018",
+    "ratio": 8.64,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "muted2_on_bg",
+    "foreground": "#7f91a5",
+    "background": "#071018",
+    "ratio": 5.93,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "muted2_on_bg3",
+    "foreground": "#7f91a5",
+    "background": "#101c28",
+    "ratio": 5.33,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "ivory_on_bg",
+    "foreground": "#eef4fb",
+    "background": "#071018",
+    "ratio": 17.3,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "muted_on_surface",
+    "foreground": "#9fb0c3",
+    "background": "#101b27",
+    "ratio": 7.84,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "button_ink_on_gold",
+    "foreground": "#161412",
+    "background": "#d7b56d",
+    "ratio": 9.38,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "button_ink_on_gold_hi_f0d192",
+    "foreground": "#161412",
+    "background": "#f0d192",
+    "ratio": 12.46,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "button_ink_on_gold2",
+    "foreground": "#161412",
+    "background": "#c8a45b",
+    "ratio": 7.8,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "home_muted_on_navy",
+    "foreground": "#a9bac9",
+    "background": "#071018",
+    "ratio": 9.63,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  },
+  {
+    "name": "home_gold_on_navy",
+    "foreground": "#d7b56d",
+    "background": "#071018",
+    "ratio": 9.78,
+    "aa_normal_4_5": true,
+    "aa_large_3_0": true
+  }
+]

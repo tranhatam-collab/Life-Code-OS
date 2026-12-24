@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f14" />
-  <title>Bắt đầu Life Code | IAI.one</title>
-  <meta name="description" content="Bắt đầu hồ sơ Life Code: tạo hồ sơ nền, chuẩn bị dữ liệu, đi vào Level 1 – Self Signal và các tầng phân tích tiếp theo." />
+  <meta name="theme-color" content="#071018" />
+  <title>Bắt đầu Level 1 | Life Code OS · IAI.one</title>
+  <meta name="description" content="Biểu mẫu onboarding Level 1 có đồng thuận rõ ràng, lưu hồ sơ bất biến qua API v2 và mở báo cáo Life Code 14 mục." />
   <link rel="canonical" href="https://lifecode.iai.one/bat-dau.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071018'/%3E%3Ctext x='32' y='41' font-family='system-ui,sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='%23d7b56d'%3ELC%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <a class="lc-skip-link" href="#main" data-en="Skip to content">Đến nội dung</a>
   <div class="lc-page">
     <div class="lc-noise"></div>
     <div class="lc-orb lc-orb-1"></div>
@@ -19,195 +22,122 @@
       <div class="lc-container lc-header-row">
         <a class="lc-brand" href="/">
           <span class="lc-brand-mark">LC</span>
-          <span class="lc-brand-text">
-            <strong>Life Code</strong>
-            <small>Mật Mã Đời Người · IAI.one</small>
-          </span>
+          <span class="lc-brand-text"><strong>Life Code</strong><small data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</small></span>
         </a>
-
-        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav">
-          <span></span><span></span><span></span>
-        </button>
-
-        <nav class="lc-nav" id="lcNav">
-          <a href="/">Trang chủ</a>
-          <a href="/gioi-thieu.html">Giới thiệu</a>
-          <a href="/he-thong-life-code.html">Hệ thống Life Code</a>
-          <a href="/9-levels-life-code.html">9 tầng Life Code</a>
-          <a href="/life-code-index.html">Life Code Index</a>
-          <a href="/timeline-cuoc-doi.html">Timeline cuộc đời</a>
-          <a href="/bao-cao-life-code.html">Báo cáo</a>
-          <a href="/dashboard.html">Bảng điều khiển</a>
-          <a href="/account.html">Account</a>
-          <a href="/cau-hoi-thuong-gap.html">Hỏi đáp</a>
-          <a href="/ban-quyen-so-huu-tri-tue.html">Bản quyền</a>
+        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav" aria-label="Mở menu" data-en-aria-label="Open menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+        <nav class="lc-nav" id="lcNav" aria-label="Life Code">
+          <a href="/" data-en="Home">Trang chủ</a>
+          <a href="/bat-dau.html" aria-current="page" data-en="Start">Bắt đầu</a>
+          <a href="/bao-cao-life-code.html" data-en="L1 report">Báo cáo L1</a>
+          <a href="/timeline-cuoc-doi.html" data-en="Life timeline">Timeline cuộc đời</a>
+          <a href="/dashboard.html" data-en="Dashboard">Bảng điều khiển</a>
+          <a href="/account.html" data-en="Account">Tài khoản</a>
+          <button class="lc-language-toggle" type="button" data-locale-toggle>EN</button>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="lc-hero">
         <div class="lc-container">
           <div class="lc-section-head">
-            <span class="lc-kicker">Bắt đầu</span>
-            <h1 class="lc-hero-title" style="max-width:15ch">
-              Bắt đầu hồ sơ Life Code
-              <span>Từng bước đi vào bản đồ đầu tiên của chính mình</span>
+            <span class="lc-kicker" data-en="LEVEL 1 · CONSENT-GATED INTAKE">TẦNG 1 · NHẬP LIỆU CÓ ĐỒNG THUẬN</span>
+            <h1 class="lc-hero-title" style="max-width:16ch">
+              <span data-en="Start with facts you choose.">Bắt đầu từ dữ kiện bạn chọn.</span>
+              <span data-en="Consent first, transparent calculation second, action third.">Đồng thuận trước, tính toán minh bạch sau, rồi chọn hành động.</span>
             </h1>
-            <p class="lc-hero-text">
-              Điểm bắt đầu đúng của Life Code không phải là cố đoán càng nhiều càng tốt, mà là chuẩn hóa dữ liệu nền đúng ngay từ đầu. Khi hồ sơ được tạo đúng, toàn bộ các tầng sau mới đọc đúng nhịp và đúng độ sâu.
-            </p>
+            <p class="lc-hero-text" data-en="This onboarding creates an immutable profile version through API v2 only after you explicitly consent to the analysis purpose. Missing birth time is kept missing; it is never invented.">Biểu mẫu này tạo phiên bản hồ sơ bất biến qua API v2 chỉ sau khi bạn đồng thuận rõ ràng cho mục đích phân tích. Nếu thiếu giờ sinh, hệ thống giữ nguyên trạng thái thiếu và không tự bịa.</p>
           </div>
         </div>
       </section>
 
-      <section class="lc-section">
+      <section class="lc-section" aria-labelledby="steps-title" style="padding-top:0;">
         <div class="lc-container">
           <div class="lc-section-head">
-            <span class="lc-kicker">Bước đầu tiên</span>
-            <h2>Những gì cần chuẩn bị để mở Level 1 – Self Signal</h2>
-            <p>
-              Level 1 là tầng đầu tiên của hệ. Đây là nơi người dùng nhận được bản đồ nền của cấu trúc cuộc đời từ dữ liệu sinh, họ tên và chu kỳ cơ bản.
-            </p>
+            <span class="lc-kicker" data-en="THREE-STEP EXPERIENCE">TRẢI NGHIỆM 3 BƯỚC</span>
+            <h2 id="steps-title" data-en="You stay in control at each step.">Bạn kiểm soát từng bước.</h2>
           </div>
-
           <div class="lc-card-grid lc-card-grid-3">
-            <article class="lc-card">
-              <h3>Thông tin bắt buộc</h3>
-              <ul>
-                <li>Họ tên đầy đủ</li>
-                <li>Ngày sinh</li>
-                <li>Giờ sinh nếu có</li>
-                <li>Nơi sinh</li>
-                <li>Giới tính</li>
-                <li>Nơi ở hiện tại cơ bản</li>
-              </ul>
-            </article>
-
-            <article class="lc-card">
-              <h3>Kết quả đầu tiên</h3>
-              <ul>
-                <li>Core identity sơ bộ</li>
-                <li>Life Code Index sơ bộ</li>
-                <li>Điểm mạnh bẩm sinh</li>
-                <li>Vùng rủi ro đầu tiên</li>
-                <li>Chu kỳ hiện tại</li>
-                <li>Hành động 30 ngày</li>
-              </ul>
-            </article>
-
-            <article class="lc-card">
-              <h3>Lưu ý</h3>
-              <p>
-                Level 1 chưa phải bản đọc cuối cùng. Đây là tầng nền để người dùng hiểu cấu trúc trước, sau đó mới mở dần các tầng hành vi, tiền bạc, quan hệ, timeline và nhiệm vụ.
-              </p>
-            </article>
+            <article class="lc-card"><h3 data-en="1 · Choose">1 · Chọn dữ kiện</h3><p data-en="Enter only the birth facts and one 30-day goal you choose to share.">Chỉ nhập dữ kiện sinh và một mục tiêu 30 ngày mà bạn chọn chia sẻ.</p></article>
+            <article class="lc-card"><h3 data-en="2 · Verify">2 · Đối chiếu</h3><p data-en="The report separates self-declared facts, formula-backed calculations, and method limits.">Báo cáo tách rõ dữ kiện tự khai, kết quả có công thức và giới hạn phương pháp.</p></article>
+            <article class="lc-card"><h3 data-en="3 · Act">3 · Hành động</h3><p data-en="Choose up to three small actions and keep agency to agree or disagree.">Chọn tối đa ba hành động nhỏ và luôn giữ quyền đồng ý hoặc không đồng ý.</p></article>
           </div>
         </div>
       </section>
 
-      <section class="lc-section" id="lcProfileForm">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Nhập thông tin</span>
-            <h2>Tạo hồ sơ Life Code của bạn</h2>
-            <p>Điền thông tin nền để hệ thống tính toán Life Code Index và các chỉ số đầu tiên.</p>
-          </div>
+      <section class="lc-section lc-section-alt" aria-labelledby="intake-title">
+        <div class="lc-container flow-narrow">
+          <div class="flow-card">
+            <span class="flow-pill" data-en="API v2 immutable profile · purpose: analysis">Hồ sơ bất biến API v2 · purpose: analysis</span>
+            <h2 id="intake-title" style="margin:12px 0 8px;" data-en="Level 1 self-declared facts">Dữ kiện tự khai cho Level 1</h2>
+            <p class="flow-muted" data-en="Required fields are marked with an asterisk. You may leave birth time blank; affected systems will be labeled partial instead of guessed.">Các trường bắt buộc có dấu sao. Bạn có thể bỏ trống giờ sinh; các hệ bị ảnh hưởng sẽ được ghi là chưa đủ dữ kiện thay vì phỏng đoán.</p>
 
-          <form id="lcProfileFormEl" class="lc-card" style="max-width:680px;margin:0 auto;">
-            <div style="display:grid;gap:16px;">
-              <div>
-                <label for="lcFullName" style="display:block;font-weight:600;margin-bottom:6px;">Họ tên đầy đủ *</label>
-                <input type="text" id="lcFullName" name="full_name" required placeholder="Nguyễn Văn A" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;font-size:1rem;" />
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-                <div>
-                  <label for="lcBirthDate" style="display:block;font-weight:600;margin-bottom:6px;">Ngày sinh *</label>
-                  <input type="date" id="lcBirthDate" name="birth_date" required style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;font-size:1rem;" />
+            <form id="onboardingForm" novalidate style="margin-top:22px;">
+              <div class="flow-grid">
+                <div class="flow-field">
+                  <label for="fullName" data-en="Full name *">Họ và tên *</label>
+                  <input id="fullName" name="fullName" type="text" autocomplete="name" required maxlength="200" placeholder="Ví dụ: Nguyễn Văn An" data-en-placeholder="Example: Nguyen Van An" />
                 </div>
-                <div>
-                  <label for="lcBirthTime" style="display:block;font-weight:600;margin-bottom:6px;">Giờ sinh (nếu có)</label>
-                  <input type="time" id="lcBirthTime" name="birth_time" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;font-size:1rem;" />
+                <div class="flow-field">
+                  <label for="birthDate" data-en="Solar birth date *">Ngày sinh Dương lịch *</label>
+                  <input id="birthDate" name="birthDate" type="date" required />
                 </div>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-                <div>
-                  <label for="lcBirthPlace" style="display:block;font-weight:600;margin-bottom:6px;">Nơi sinh *</label>
-                  <input type="text" id="lcBirthPlace" name="birth_place" required placeholder="Hà Nội" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;font-size:1rem;" />
+                <div class="flow-field">
+                  <label for="birthTime" data-en="Birth time (optional)">Giờ sinh (tùy chọn)</label>
+                  <input id="birthTime" name="birthTime" type="time" />
+                  <p class="flow-help" data-en="Leave blank if unknown. BaZi hour pillar, Zi Wei houses, rising sign and Lagna will be marked partial.">Bỏ trống nếu không biết. Trụ Giờ Bát Tự, 12 cung Tử Vi, cung mọc và Lagna sẽ được ghi trạng thái thiếu.</p>
                 </div>
-                <div>
-                  <label for="lcGender" style="display:block;font-weight:600;margin-bottom:6px;">Giới tính</label>
-                  <select id="lcGender" name="gender" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;font-size:1rem;">
-                    <option value="">-- Chọn --</option>
-                    <option value="male">Nam</option>
-                    <option value="female">Nữ</option>
-                    <option value="other">Khác</option>
+                <div class="flow-field">
+                  <label for="birthPlace" data-en="Birth place (optional)">Nơi sinh (tùy chọn)</label>
+                  <input id="birthPlace" name="birthPlace" type="text" autocomplete="address-level2" maxlength="200" placeholder="Hà Nội" data-en-placeholder="Hanoi" />
+                </div>
+                <div class="flow-field">
+                  <label for="timezone" data-en="Birth timezone">Múi giờ nơi sinh</label>
+                  <select id="timezone" name="timezone">
+                    <option value="Asia/Ho_Chi_Minh">Asia/Ho_Chi_Minh (UTC+7)</option>
+                    <option value="UTC">UTC</option>
+                    <option value="Asia/Bangkok">Asia/Bangkok</option>
+                    <option value="Asia/Singapore">Asia/Singapore</option>
+                    <option value="Australia/Sydney">Australia/Sydney</option>
+                    <option value="Europe/London">Europe/London</option>
+                    <option value="America/New_York">America/New_York</option>
+                    <option value="America/Los_Angeles">America/Los_Angeles</option>
                   </select>
                 </div>
+                <div class="flow-field">
+                  <label for="gender" data-en="Gender for cycle direction">Giới tính dùng cho chiều chu kỳ</label>
+                  <select id="gender" name="gender">
+                    <option value="unspecified" data-en="Prefer not to say">Không khai báo</option>
+                    <option value="male" data-en="Male">Nam</option>
+                    <option value="female" data-en="Female">Nữ</option>
+                    <option value="other" data-en="Other">Khác</option>
+                  </select>
+                </div>
+                <div class="flow-field">
+                  <label for="digits" data-en="Symbolic digit sequence (optional)">Dãy số biểu tượng (tùy chọn)</label>
+                  <input id="digits" name="digits" type="text" inputmode="numeric" pattern="[0-9 ]{0,24}" maxlength="24" placeholder="Ví dụ: 12034" data-en-placeholder="Example: 12034" />
+                  <p class="flow-help" data-en="Do not enter OTP, PIN, passwords, or sensitive identifiers.">Không nhập OTP, PIN, mật khẩu hoặc định danh nhạy cảm.</p>
+                </div>
+                <div class="flow-field">
+                  <label for="goal" data-en="One self-declared 30-day goal">Một mục tiêu 30 ngày tự chọn</label>
+                  <input id="goal" name="goal" type="text" maxlength="180" placeholder="Ví dụ: Giữ 20 phút học sâu mỗi ngày" data-en-placeholder="Example: Keep 20 minutes of deep study each day" />
+                </div>
               </div>
-              <div>
-                <label for="lcCurrentLocation" style="display:block;font-weight:600;margin-bottom:6px;">Nơi ở hiện tại</label>
-                <input type="text" id="lcCurrentLocation" name="current_location" placeholder="TP. Hồ Chí Minh" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;font-size:1rem;" />
+
+              <div class="flow-consent">
+                <label for="consentAnalysis">
+                  <input id="consentAnalysis" type="checkbox" required />
+                  <span data-en="I explicitly consent to Life Code OS storing this immutable profile version and using it for personal Level 1 analysis (purpose: analysis). I understand the inputs are self-declared, missing birth time is not fabricated, and I may revoke consent and delete the data at any time.">Tôi đồng thuận rõ ràng để Life Code OS lưu phiên bản hồ sơ bất biến này và dùng cho phân tích cá nhân Level 1 (purpose: analysis). Tôi hiểu đây là dữ kiện tự khai, giờ sinh thiếu sẽ không bị bịa, và tôi có thể rút đồng thuận cùng xóa dữ liệu bất cứ lúc nào.</span>
+                </label>
               </div>
-              <div style="margin-top:8px;">
-                <button type="submit" id="lcSubmitBtn" class="lc-btn lc-btn-primary" style="width:100%;">
-                  <span id="lcSubmitText">Tạo hồ sơ &amp; tính Life Code Index</span>
-                  <span id="lcSubmitLoading" style="display:none;">Đang xử lý...</span>
-                </button>
+
+              <div class="flow-actions">
+                <button id="submitOnboarding" class="lc-btn lc-btn-primary" type="submit" data-en="Create consented profile & run Level 1">Tạo hồ sơ có đồng thuận &amp; chạy Level 1</button>
+                <button id="btnFillSample" class="lc-btn lc-btn-secondary" type="button" data-en="Fill fictional sample A">Điền mẫu giả lập A</button>
               </div>
-            </div>
-          </form>
-
-          <div id="lcResultArea" style="display:none;max-width:680px;margin:24px auto 0;">
-            <div class="lc-card" id="lcResultCard"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="lc-section lc-section-alt">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Lộ trình người dùng</span>
-            <h2>Bắt đầu đúng để toàn bộ hành trình về sau rõ hơn</h2>
-          </div>
-
-          <div class="lc-roadmap">
-            <div class="lc-roadmap-item lc-roadmap-done">
-              <div class="lc-road-no">01</div>
-              <div class="lc-road-body">
-                <h3>Tạo hồ sơ nền</h3>
-                <p>Nhập các dữ liệu sinh và nhận diện cơ bản của người dùng.</p>
-              </div>
-            </div>
-
-            <div class="lc-roadmap-item">
-              <div class="lc-road-no">02</div>
-              <div class="lc-road-body">
-                <h3>Mở Level 1</h3>
-                <p>Đọc bản đồ nền đầu tiên, core identity và chu kỳ hiện tại.</p>
-              </div>
-            </div>
-
-            <div class="lc-roadmap-item">
-              <div class="lc-road-no">03</div>
-              <div class="lc-road-body">
-                <h3>Bổ sung dữ liệu</h3>
-                <p>Hành vi, xã hội, timeline biến cố và các dữ liệu sâu hơn để tăng độ chính xác.</p>
-              </div>
-            </div>
-
-            <div class="lc-roadmap-item lc-roadmap-featured">
-              <div class="lc-road-no">04</div>
-              <div class="lc-road-body">
-                <h3>Mở dần các tầng tiếp theo</h3>
-                <p>Từ Self Signal sang Inner Architecture, Behavior Code, Work & Wealth, Relationship, Timeline và Full Life Code.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="lc-cta-row">
-            <a class="lc-btn lc-btn-primary" href="/dashboard.html">Xem cấu trúc bảng điều khiển</a>
-            <a class="lc-btn lc-btn-secondary" href="/9-levels-life-code.html">Xem 9 tầng Life Code</a>
+              <div id="onboardingStatus" class="flow-status" role="status" aria-live="polite"></div>
+              <div id="onboardingError" class="flow-alert" role="alert" aria-live="polite"></div>
+            </form>
           </div>
         </div>
       </section>
@@ -215,189 +145,114 @@
 
     <footer class="lc-footer">
       <div class="lc-container lc-footer-grid">
-        <div class="lc-footer-brand">
-          <div class="lc-footer-logo">LC</div>
-          <div>
-            <strong>Life Code</strong>
-            <p>Mật Mã Đời Người · IAI.one</p>
-          </div>
-        </div>
-
-        <div class="lc-footer-col">
-          <h3>Khám phá</h3>
-          <a href="/gioi-thieu.html">Giới thiệu</a>
-          <a href="/he-thong-life-code.html">Hệ thống Life Code</a>
-          <a href="/9-levels-life-code.html">9 tầng Life Code</a>
-          <a href="/bao-cao-life-code.html">Báo cáo</a>
-        </div>
-
-        <div class="lc-footer-col">
-          <h3>Sản phẩm</h3>
-          <a href="/bat-dau.html">Bắt đầu</a>
-          <a href="/dashboard.html">Bảng điều khiển</a>
-          <a href="/timeline-cuoc-doi.html">Timeline cuộc đời</a>
-          <a href="/life-code-index.html">Life Code Index</a>
-        </div>
-
-        <div class="lc-footer-col">
-          <h3>Pháp lý</h3>
-          <a href="/ban-quyen-so-huu-tri-tue.html">Bản quyền</a>
-          <a href="/dieu-khoan-su-dung.html">Điều khoản sử dụng</a>
-          <a href="/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
-          <a href="/lien-he.html">Liên hệ</a>
-        </div>
+        <div class="lc-footer-brand"><div class="lc-footer-logo">LC</div><div><strong>Life Code</strong><p data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</p></div></div>
+        <div class="lc-footer-col"><h3 data-en="Product">Sản phẩm</h3><a href="/bat-dau.html" data-en="Start">Bắt đầu</a><a href="/bao-cao-life-code.html" data-en="L1 report">Báo cáo L1</a><a href="/timeline-cuoc-doi.html" data-en="Life timeline">Timeline cuộc đời</a></div>
+        <div class="lc-footer-col"><h3 data-en="Trust">Tin cậy</h3><a href="/dashboard.html" data-en="Dashboard">Bảng điều khiển</a><a href="/account.html" data-en="Account & privacy">Tài khoản &amp; quyền riêng tư</a><a href="/chinh-sach-bao-mat.html" data-en="Privacy">Bảo mật</a></div>
+        <div class="lc-footer-col"><h3 data-en="Learn">Tìm hiểu</h3><a href="/gioi-thieu.html" data-en="About">Giới thiệu</a><a href="/he-thong-life-code.html" data-en="Life Code system">Hệ thống Life Code</a><a href="/9-levels-life-code.html" data-en="Nine levels">9 tầng Life Code</a></div>
       </div>
     </footer>
   </div>
 
   <script src="./app.js"></script>
   <script src="./site.js"></script>
+  <script src="./lc-v2.js"></script>
   <script>
-    (function() {
-      const API_BASE = 'https://life-code-api.tranhatam.workers.dev';
-      const form = document.getElementById('lcProfileFormEl');
-      const resultArea = document.getElementById('lcResultArea');
-      const resultCard = document.getElementById('lcResultCard');
-      const submitBtn = document.getElementById('lcSubmitBtn');
-      const submitText = document.getElementById('lcSubmitText');
-      const submitLoading = document.getElementById('lcSubmitLoading');
+    (function () {
+      "use strict";
+      const V2 = window.LIFE_CODE_V2;
+      V2.initLocale();
 
-      if (!form) return;
+      const form = document.getElementById("onboardingForm");
+      const statusEl = document.getElementById("onboardingStatus");
+      const errorEl = document.getElementById("onboardingError");
+      const submitButton = document.getElementById("submitOnboarding");
+      const text = {
+        required: {
+          vi: "Vui lòng nhập họ tên, ngày sinh và đánh dấu đồng thuận trước khi tiếp tục.",
+          en: "Please enter your name, birth date, and explicitly consent before continuing.",
+        },
+        success: {
+          vi: "✓ Hồ sơ và báo cáo Level 1 đã sẵn sàng. Đang chuyển sang trình đọc báo cáo…",
+          en: "✓ Your Level 1 profile and report are ready. Opening the report reader…",
+        },
+      };
+      const say = (key) => text[key] ? text[key][V2.getLocale()] : key;
+      let lastProgress = "progressSession";
 
-      form.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        submitBtn.disabled = true;
-        submitText.style.display = 'none';
-        submitLoading.style.display = 'inline';
+      function setProgress(step) {
+        lastProgress = {
+          session: "progressSession",
+          subject: "progressSubject",
+          consent: "progressConsent",
+          profile: "progressProfile",
+          run: "progressRun",
+          polling: "progressPolling",
+          report: "progressReport",
+          synthesis: "progressSynthesis",
+        }[step] || "progressPolling";
+        statusEl.textContent = V2.t(lastProgress);
+      }
 
-        const formData = new FormData(form);
-        const existingUserId = localStorage.getItem('lc_user_id');
-        const existingSessionToken = localStorage.getItem('lc_session_token');
+      document.addEventListener("lc:localechange", () => {
+        if (statusEl.textContent) statusEl.textContent = V2.t(lastProgress);
+      });
 
-        const payload = {
-          user_id: existingUserId || undefined,
-          name: formData.get('full_name'),
-          birth_date: formData.get('birth_date') || null,
-          birth_time: formData.get('birth_time') || null,
-          birth_place: formData.get('birth_place') || null,
-          gender: formData.get('gender') || null,
-          current_location: formData.get('current_location') || null,
-          layers: [
-            { score: 70, weight: 0.3, confidence: 0.7 },
-            { score: 60, weight: 0.25, confidence: 0.6 },
-            { score: 65, weight: 0.25, confidence: 0.65 },
-            { score: 55, weight: 0.2, confidence: 0.5 }
-          ],
-          risk_wealth_mission: {
-            health_risk: 0.3,
-            health_confidence: 0.7,
-            behavior_risk: 0.4,
-            behavior_confidence: 0.6,
-            relationship_risk: 0.35,
-            relationship_confidence: 0.65,
-            social_risk: 0.3,
-            social_confidence: 0.6,
-            wealth_base: 0.5,
-            wealth_confidence: 0.6,
-            work_fit: 0.6,
-            work_confidence: 0.65,
-            behavior_finance: 0.55,
-            mission_base: 0.55,
-            mission_confidence: 0.6,
-            legacy_fit: 0.5,
-            relationship_support: 0.6
-          }
+      const snapshot = V2.readProfileSnapshot();
+      if (snapshot) {
+        document.getElementById("fullName").value = snapshot.full_name || "";
+        document.getElementById("birthDate").value = snapshot.birth_date || "";
+        document.getElementById("birthTime").value = snapshot.birth_time || "";
+        document.getElementById("birthPlace").value = snapshot.birth_place || "";
+        document.getElementById("timezone").value = snapshot.timezone || "Asia/Ho_Chi_Minh";
+        document.getElementById("gender").value = snapshot.gender || "unspecified";
+        document.getElementById("digits").value = snapshot.digits || "";
+        document.getElementById("goal").value = snapshot.goal || "";
+      }
+
+      document.getElementById("btnFillSample").addEventListener("click", () => {
+        document.getElementById("fullName").value = "AN BINH";
+        document.getElementById("birthDate").value = "1990-01-02";
+        document.getElementById("birthTime").value = "08:30";
+        document.getElementById("birthPlace").value = "Hà Nội";
+        document.getElementById("timezone").value = "Asia/Ho_Chi_Minh";
+        document.getElementById("gender").value = "male";
+        document.getElementById("digits").value = "12034";
+        document.getElementById("goal").value = "Giữ khung học sâu 20 phút mỗi ngày trong 30 ngày";
+        document.getElementById("consentAnalysis").checked = true;
+        errorEl.textContent = "";
+        statusEl.textContent = V2.getLocale() === "en" ? "Fictional sample A is filled. Review it, then submit when ready." : "Đã điền mẫu giả lập A. Hãy kiểm tra lại rồi gửi khi sẵn sàng.";
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        errorEl.textContent = "";
+        statusEl.textContent = "";
+        const input = {
+          fullName: document.getElementById("fullName").value.trim(),
+          birthDate: document.getElementById("birthDate").value,
+          birthTime: document.getElementById("birthTime").value || null,
+          birthPlace: document.getElementById("birthPlace").value.trim() || null,
+          timezone: document.getElementById("timezone").value,
+          gender: document.getElementById("gender").value,
+          digits: (document.getElementById("digits").value.match(/\d/g) || []).join("") || null,
+          userGoals: [document.getElementById("goal").value.trim()].filter(Boolean),
+          consentGranted: document.getElementById("consentAnalysis").checked,
         };
+        if (!input.fullName || !input.birthDate || !input.consentGranted) {
+          errorEl.textContent = say("required");
+          return;
+        }
 
+        submitButton.disabled = true;
         try {
-          let userId = existingUserId;
-          let sessionToken = existingSessionToken;
-
-          if (!sessionToken) {
-            const sessionRes = await fetch(`${API_BASE}/api/v1/session/start`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                user_id: userId || undefined,
-                name: payload.name,
-                birth_date: payload.birth_date,
-                birth_time: payload.birth_time,
-                birth_place: payload.birth_place,
-                gender: payload.gender,
-                current_location: payload.current_location
-              })
-            });
-            if (!sessionRes.ok) throw new Error(`Session error: ${sessionRes.status}`);
-            const sessionData = await sessionRes.json();
-            userId = sessionData.user_id;
-            sessionToken = sessionData.session_token;
-            localStorage.setItem('lc_session_token', sessionToken);
-            localStorage.setItem('lc_user_id', userId);
-          }
-
-          const res = await fetch(`${API_BASE}/api/v1/life-code-data`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${sessionToken}`
-            },
-            body: JSON.stringify(payload)
-          });
-
-          if (!res.ok) throw new Error(`API error: ${res.status}`);
-
-          const data = await res.json();
-          userId = data.user_id || userId || crypto.randomUUID();
-          localStorage.setItem('lc_user_id', userId);
-          localStorage.setItem('lc_profile', JSON.stringify({
-            user_id: userId,
-            name: payload.name,
-            birth_date: payload.birth_date,
-            birth_place: payload.birth_place,
-            gender: payload.gender,
-            current_location: payload.current_location,
-            created_at: new Date().toISOString()
-          }));
-          localStorage.setItem('lc_result', JSON.stringify(data));
-
-          resultCard.innerHTML = `
-            <div style="text-align:center;margin-bottom:20px;">
-              <h3 style="margin:0 0 8px;">Kết quả Life Code Index</h3>
-              <p style="color:var(--lc-accent,#4f8ff7);font-size:2.5rem;font-weight:700;margin:0;">${data.life_code_index ?? 'N/A'}</p>
-              <p style="margin:4px 0 0;font-size:0.9rem;opacity:0.8;">Adjusted LCI: ${data.adjusted_life_code_index ?? 'N/A'}</p>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px;">
-              <div style="padding:12px;border-radius:8px;background:var(--lc-surface,#0d0f14);text-align:center;">
-                <div style="font-size:0.85rem;opacity:0.7;">Risk Score</div>
-                <div style="font-size:1.3rem;font-weight:600;">${data.risk_score ?? 'N/A'}</div>
-              </div>
-              <div style="padding:12px;border-radius:8px;background:var(--lc-surface,#0d0f14);text-align:center;">
-                <div style="font-size:0.85rem;opacity:0.7;">Wealth Score</div>
-                <div style="font-size:1.3rem;font-weight:600;">${data.wealth_score ?? 'N/A'}</div>
-              </div>
-              <div style="padding:12px;border-radius:8px;background:var(--lc-surface,#0d0f14);text-align:center;">
-                <div style="font-size:0.85rem;opacity:0.7;">Mission Signal</div>
-                <div style="font-size:1.3rem;font-weight:600;">${data.mission_signal ?? 'N/A'}</div>
-              </div>
-              <div style="padding:12px;border-radius:8px;background:var(--lc-surface,#0d0f14);text-align:center;">
-                <div style="font-size:0.85rem;opacity:0.7;">Status</div>
-                <div style="font-size:1.1rem;font-weight:600;text-transform:capitalize;">${data.status ?? 'N/A'}</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
-              <a href="/dashboard.html" class="lc-btn lc-btn-primary">Xem Dashboard</a>
-              <a href="/bao-cao-life-code.html" class="lc-btn lc-btn-secondary">Xem Báo Cáo</a>
-            </div>
-          `;
-          resultArea.style.display = 'block';
-          resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          await V2.runLevel1Flow({ ...input, onProgress: setProgress });
+          statusEl.textContent = say("success");
+          document.body.classList.add("flow-page-exit");
+          window.setTimeout(() => window.location.assign("/bao-cao-life-code.html?created=1"), 420);
         } catch (err) {
-          resultCard.innerHTML = `<p style="color:#f87171;">Lỗi: ${err.message}. Vui lòng thử lại.</p>`;
-          resultArea.style.display = 'block';
-        } finally {
-          submitBtn.disabled = false;
-          submitText.style.display = 'inline';
-          submitLoading.style.display = 'none';
+          submitButton.disabled = false;
+          document.body.classList.remove("flow-page-exit");
+          errorEl.textContent = err.userMessage || V2.describeError(err);
         }
       });
     })();

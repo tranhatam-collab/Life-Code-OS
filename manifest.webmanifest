@@ -1,0 +1,23 @@
+{
+  "name": "Life Code OS · Mật Mã Đời Người",
+  "short_name": "Life Code",
+  "description": "Human Life Intelligence System with consent-gated Level 1 reports and a transparent 0–99 life timeline.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071018",
+  "theme_color": "#071018",
+  "lang": "vi",
+  "dir": "ltr",
+  "categories": ["lifestyle", "education", "productivity"],
+  "icons": [
+    {
+      "src": "/armillary.jpg",
+      "sizes": "192x192 512x512 960x960",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

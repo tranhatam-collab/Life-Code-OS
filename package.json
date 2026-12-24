@@ -5,14 +5,25 @@
   "description": "Life Code OS static marketing site — Cloudflare Pages root deploy.",
   "scripts": {
     "dev": "bash scripts/prepare-pages.sh && wrangler pages dev dist --port 8792",
+    "dev:local": "bash scripts/prepare-pages.sh && node scripts/dev-local-fullstack.mjs",
     "build:pages": "bash scripts/prepare-pages.sh",
     "deploy:pages": "bash scripts/deploy-pages.sh production",
     "deploy:preview": "bash scripts/deploy-pages.sh preview",
     "deploy:worker": "npx wrangler deploy --config workers/life-code-api/wrangler.toml",
+    "deploy:worker:staging": "npx wrangler deploy --config workers/life-code-api/wrangler.toml --env staging",
     "worker:dev": "npx wrangler dev --config workers/life-code-api/wrangler.toml",
+    "ci:check": "npm ci --prefix workers/life-code-api && npm run test:all",
+    "e2e:browser": "bash scripts/prepare-pages.sh && node scripts/verify-e2e-browser.mjs",
+    "test": "node --test workers/life-code-api/tests/*.test.mjs && npm run engine:test && npm run report:test && npm run build:pages",
+    "test:rehearsal": "node workers/life-code-api/scripts/migration-rehearsal.mjs && node workers/life-code-api/scripts/l1-route-diff.mjs",
+    "test:all": "npm run test && npm run test:rehearsal",
     "engine:sample": "node scripts/run-engine-v1.cjs",
     "engine:test": "node engine/tests/smoke.cjs",
     "report:test": "node workers/life-code-api/tests/report-smoke.mjs",
+    "p0:test": "node --test workers/life-code-api/tests/p0-containment.test.mjs",
+    "wave2:test": "node --test workers/life-code-api/tests/wave2-l1-slice.test.mjs",
+    "e2e:test": "node --test workers/life-code-api/tests/wave3-e2e-suite.test.mjs",
+    "wave4:test": "node --test workers/life-code-api/tests/wave4-portfolio.test.mjs",
     "e2e:smoke": "node scripts/smoke-flow-v1.cjs",
     "qa:contract": "node scripts/contract-hardening-v1.cjs",
     "qa:rate-limit": "node scripts/rate-limit-smoke-v1.cjs",
@@ -21,6 +32,6 @@
     "api:test": "node scripts/test-api-v1.cjs"
   },
   "devDependencies": {
-    "wrangler": "^4.77.0"
+    "wrangler": "^4.176.0"
   }
 }

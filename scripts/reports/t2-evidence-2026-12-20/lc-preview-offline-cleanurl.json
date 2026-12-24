@@ -1,0 +1,32 @@
+{
+  "steps": {
+    "onlineUrl": "https://preview.life-code-os.pages.dev/bat-dau",
+    "onlineForm": 1,
+    "cache": [
+      {
+        "key": "lc-shell-v2",
+        "urls": [
+          "/",
+          "/account.html",
+          "/app.js",
+          "/armillary.jpg",
+          "/bao-cao-life-code.html",
+          "/bat-dau.html",
+          "/dashboard.html",
+          "/index.html",
+          "/lc-home.css",
+          "/lc-v2.js",
+          "/manifest.webmanifest",
+          "/site.js",
+          "/style.css",
+          "/timeline-cuoc-doi.html"
+        ]
+      }
+    ],
+    "offlineUrl": "https://preview.life-code-os.pages.dev/bat-dau",
+    "offlineForm": 1,
+    "offlineTitle": "Bắt đầu Level 1 | Life Code OS · IAI.one",
+    "offlineHeading": "Bắt đầu từ dữ kiện bạn chọn.\n              Đồng thuận trước, tính toán minh bạch sau, rồi chọn hành động."
+  },
+  "errors": []
+}

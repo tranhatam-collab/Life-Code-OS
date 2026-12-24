@@ -1,9 +1,15 @@
+const LC_APP_HOSTNAME = window.location && window.location.hostname ? window.location.hostname : "";
+const LC_APP_IS_LOCAL = ["127.0.0.1", "localhost", "::1"].includes(LC_APP_HOSTNAME);
+const LC_APP_IS_PAGES_PREVIEW = LC_APP_HOSTNAME === "life-code-os.pages.dev" || LC_APP_HOSTNAME.endsWith(".life-code-os.pages.dev");
+
 window.LIFE_CODE_APP = {
   name: 'Life Code OS',
   domain: 'lifecode.iai.one',
   version: '1.0.0',
-  environment: 'production',
-  apiBase: 'https://life-code-api.tranhatam.workers.dev',
+  environment: LC_APP_IS_LOCAL ? 'local' : (LC_APP_IS_PAGES_PREVIEW ? 'preview' : 'production'),
+  apiBase: LC_APP_IS_LOCAL
+    ? window.location.origin
+    : (LC_APP_IS_PAGES_PREVIEW ? 'https://life-code-api-staging.tranhatam.workers.dev' : 'https://life-code-api.tranhatam.workers.dev'),
   projectStatus: {
     foundationLocked: true,
     lifeCodeIndexV1: true,

@@ -3,412 +3,78 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f14" />
-  <meta name="color-scheme" content="dark light" />
-
-  <title>Bảng Điều Khiển Life Code | IAI.one</title>
-  <meta name="description" content="Bảng điều khiển Life Code giúp theo dõi hồ sơ, chỉ số, timeline cuộc đời, risk map, mission path và các báo cáo nhiều tầng trên nền tảng IAI.one." />
-  <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="format-detection" content="telephone=no" />
-
+  <meta name="theme-color" content="#071018" />
+  <title>Bảng điều khiển Life Code | Life Code OS · IAI.one</title>
+  <meta name="description" content="Bảng điều khiển API v2: chủ thể, phiên bản hồ sơ, độ phủ dữ liệu, báo cáo gần nhất và trạng thái thiếu giờ sinh rõ ràng." />
   <link rel="canonical" href="https://lifecode.iai.one/dashboard.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071018'/%3E%3Ctext x='32' y='41' font-family='system-ui,sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='%23d7b56d'%3ELC%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="./style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
+  <a class="lc-skip-link" href="#main" data-en="Skip to content">Đến nội dung</a>
   <div class="lc-page">
     <div class="lc-noise"></div>
     <div class="lc-orb lc-orb-1"></div>
-    <div class="lc-orb lc-orb-2"></div>
+    <div class="lc-orb lc-orb-3"></div>
 
     <header class="lc-header">
       <div class="lc-container lc-header-row">
-        <a class="lc-brand" href="/" aria-label="Trang chủ Life Code">
+        <a class="lc-brand" href="/">
           <span class="lc-brand-mark">LC</span>
-          <span class="lc-brand-text">
-            <strong>Life Code</strong>
-            <small>Mật Mã Đời Người · IAI.one</small>
-          </span>
+          <span class="lc-brand-text"><strong>Life Code</strong><small data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</small></span>
         </a>
-
-        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav" aria-label="Mở menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <nav class="lc-nav" id="lcNav">
-          <a href="/">Trang chủ</a>
-          <a href="/gioi-thieu.html">Giới thiệu</a>
-          <a href="/he-thong-life-code.html">Hệ thống Life Code</a>
-          <a href="/9-levels-life-code.html">9 tầng Life Code</a>
-          <a href="/life-code-index.html">Life Code Index</a>
-          <a href="/timeline-cuoc-doi.html">Timeline cuộc đời</a>
-          <a href="/bao-cao-life-code.html">Báo cáo</a>
-          <a href="/dashboard.html" aria-current="page">Bảng điều khiển</a>
-          <a href="/account.html">Account</a>
-          <a href="/cau-hoi-thuong-gap.html">Hỏi đáp</a>
-          <a href="/ban-quyen-so-huu-tri-tue.html">Bản quyền</a>
+        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav" aria-label="Mở menu" data-en-aria-label="Open menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+        <nav class="lc-nav" id="lcNav" aria-label="Life Code">
+          <a href="/" data-en="Home">Trang chủ</a>
+          <a href="/bat-dau.html" data-en="Start">Bắt đầu</a>
+          <a href="/bao-cao-life-code.html" data-en="L1 report">Báo cáo L1</a>
+          <a href="/timeline-cuoc-doi.html" data-en="Life timeline">Timeline cuộc đời</a>
+          <a href="/dashboard.html" aria-current="page" data-en="Dashboard">Bảng điều khiển</a>
+          <a href="/account.html" data-en="Account">Tài khoản</a>
+          <button class="lc-language-toggle" type="button" data-locale-toggle>EN</button>
         </nav>
-
-        <div class="lc-header-actions">
-          <a class="lc-btn lc-btn-header" href="/bat-dau.html">Bắt đầu</a>
-        </div>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="lc-hero">
         <div class="lc-container">
           <div class="lc-section-head">
-            <span class="lc-kicker">Bảng điều khiển Life Code</span>
-            <h1 class="lc-hero-title" style="max-width:14ch">
-              Trung tâm theo dõi hồ sơ Life Code
-              <span>Chỉ số, timeline, rủi ro, cơ hội và hành động theo từng tầng dữ liệu</span>
+            <span class="lc-kicker" data-en="API V2 · SUBJECT &amp; DATA COVERAGE">API V2 · CHỦ THỂ &amp; ĐỘ PHỦ DỮ LIỆU</span>
+            <h1 class="lc-hero-title" style="max-width:16ch">
+              <span data-en="Your data boundary, visible.">Ranh giới dữ liệu, hiển thị rõ.</span>
+              <span data-en="Subjects, immutable versions, coverage status, and latest reports.">Chủ thể, phiên bản bất biến, trạng thái độ phủ và báo cáo gần nhất.</span>
             </h1>
-            <p class="lc-hero-text">
-              Đây là không gian trung tâm để người dùng theo dõi mức độ hoàn thiện hồ sơ, độ phủ dữ liệu, Life Code Index, tiến trình mở 9 tầng Life Code và các hướng hành động theo từng giai đoạn sống.
-            </p>
-
+            <p class="lc-hero-text" data-en="This dashboard reads only API v2 surfaces. It clearly labels partial states such as missing birth time instead of hiding uncertainty.">Bảng điều khiển này chỉ đọc các bề mặt API v2. Trạng thái thiếu giờ sinh hoặc dữ liệu một phần được ghi nhãn rõ thay vì che giấu độ bất định.</p>
             <div class="lc-hero-actions">
-              <a class="lc-btn lc-btn-primary" href="/bat-dau.html">Cập nhật dữ liệu hồ sơ</a>
-              <a class="lc-btn lc-btn-secondary" href="/bao-cao-life-code.html">Xem hệ báo cáo</a>
+              <a class="lc-btn lc-btn-primary" href="/bat-dau.html" data-en="Start or update Level 1">Bắt đầu / cập nhật Level 1</a>
+              <button id="refreshDashboard" class="lc-btn lc-btn-secondary" type="button" data-en="Refresh dashboard">Làm mới bảng điều khiển</button>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="lc-section" id="lcDashboardData">
-        <div class="lc-container">
-          <div id="lcDashboardNoData" style="text-align:center;padding:40px 20px;">
-            <h3>Chưa có dữ liệu hồ sơ</h3>
-            <p>Bạn chưa tạo hồ sơ Life Code. Hãy bắt đầu để xem các chỉ số cá nhân hóa tại đây.</p>
-            <a class="lc-btn lc-btn-primary" href="/bat-dau.html" style="margin-top:16px;">Tạo hồ sơ ngay</a>
-          </div>
-          <div id="lcDashboardWithData" style="display:none;">
-            <div class="lc-section-head">
-              <span class="lc-kicker">Hồ sơ của bạn</span>
-              <h2 id="lcDashWelcome">Chào mừng</h2>
+      <section class="lc-section" style="padding-top:0;" aria-labelledby="subjects-title">
+        <div class="lc-container flow-narrow">
+          <div class="flow-card">
+            <div style="display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+              <div>
+                <span class="flow-pill flow-pill-blue" data-en="Consent-bound owner data">Dữ liệu chủ sở hữu gắn đồng thuận</span>
+                <h2 id="subjects-title" style="margin:10px 0 6px;" data-en="Subjects in this session">Chủ thể trong phiên này</h2>
+                <p class="flow-muted" data-en="Select one subject to inspect profile versions, coverage, and report state.">Chọn một chủ thể để xem phiên bản hồ sơ, độ phủ và trạng thái báo cáo.</p>
+              </div>
+              <span id="subjectCount" class="flow-pill"></span>
             </div>
-            <div class="lc-card-grid lc-card-grid-3" id="lcDashMetrics"></div>
-            <div style="margin-top:20px;">
-              <article class="lc-card" id="lcDashCompleteness" style="display:none;">
-                <h3>Mức độ hoàn thiện hồ sơ</h3>
-                <div id="lcCompletenessBar" style="background:var(--lc-border,#2a2f3a);border-radius:8px;height:12px;overflow:hidden;margin:10px 0;">
-                  <div id="lcCompletenessBarFill" style="height:100%;border-radius:8px;background:var(--lc-accent,#6c6cff);transition:width .5s;"></div>
-                </div>
-                <div id="lcCompletenessInfo" style="font-size:0.9rem;opacity:0.85;"></div>
-              </article>
-            </div>
-            <div class="lc-card-grid lc-card-grid-2" style="margin-top:20px;">
-              <article class="lc-card" id="lcDashProfile"></article>
-              <article class="lc-card" id="lcDashStatus"></article>
-            </div>
-            <div style="margin-top:20px;">
-              <article class="lc-card" id="lcDashTimeline"></article>
-            </div>
-            <div style="margin-top:20px;">
-              <article class="lc-card" id="lcDashReportCard">
-                <h3>Tạo báo cáo theo level</h3>
-                <p>Chọn level 1-9, render markdown và tải PDF trực tiếp từ dashboard.</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-                  <label for="lcReportLevel"><strong>Level</strong></label>
-                  <select id="lcReportLevel" style="padding:8px 10px;border-radius:8px;border:1px solid var(--lc-border,#2a2f3a);background:var(--lc-surface,#12151c);color:inherit;">
-                    <option value="1">Level 1 - Self Signal</option>
-                    <option value="2">Level 2 - Inner Architecture</option>
-                    <option value="3">Level 3 - Behavior Code</option>
-                    <option value="4">Level 4 - Work & Wealth</option>
-                    <option value="5">Level 5 - Relationship Field</option>
-                    <option value="6">Level 6 - Life Timeline</option>
-                    <option value="7">Level 7 - Body Intelligence</option>
-                    <option value="8">Level 8 - Mission Path</option>
-                    <option value="9">Level 9 - Full Life Code</option>
-                  </select>
-                  <button id="lcGenerateReport" class="lc-btn lc-btn-primary" type="button">Generate Report</button>
-                  <button id="lcDownloadReportMd" class="lc-btn lc-btn-secondary" type="button" disabled>Tải .md</button>
-                  <button id="lcDownloadReportPdf" class="lc-btn lc-btn-secondary" type="button" disabled>Tải PDF</button>
-                </div>
-                <pre id="lcReportPreview" style="white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow:auto;margin-top:14px;display:none;"></pre>
-              </article>
-            </div>
-            <div style="margin-top:20px;">
-              <article class="lc-card">
-                <h3>Account & Session</h3>
-                <p>Quản lý mật danh, metadata theo level, và danh sách phiên trong trang riêng.</p>
-                <a class="lc-btn lc-btn-primary" href="/account.html">Mở trang Account</a>
-              </article>
-            </div>
-            <div style="margin-top:20px;" id="lcDashResultsSection" style="display:none;">
-              <article class="lc-card">
-                <h3>Lịch sử kết quả phân tích</h3>
-                <p style="font-size:0.88rem;opacity:0.75;margin-bottom:12px;">Tất cả lần chạy Life Code của bạn, mới nhất hiển thị trước.</p>
-                <div id="lcResultsHistory"><span style="opacity:0.5;font-size:0.9rem;">Đang tải...</span></div>
-                <div id="lcResultsPagination" style="display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap;"></div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="lc-section">
-        <div class="lc-container">
-          <div class="lc-card-grid lc-card-grid-3">
-            <article class="lc-card">
-              <h3>Chỉ Số Life Code</h3>
-              <p>Chỉ số tổng hợp đầu tiên phản ánh mức độ rõ của cấu trúc đời người tại thời điểm phân tích.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Độ Tin Cậy Dữ Liệu</h3>
-              <p>Cho biết hồ sơ hiện tại mạnh đến đâu, còn thiếu dữ liệu nào và mức đọc đang ở tầng nào.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Chu Kỳ Hiện Tại</h3>
-              <p>Giúp người dùng biết mình đang ở giai đoạn nào, nên tập trung điều gì và nên tránh điều gì.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="lc-section lc-section-alt">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Tổng quan hồ sơ</span>
-            <h2>Các khối quan trọng nhất của bảng điều khiển</h2>
-            <p>
-              Bảng điều khiển phải giúp người dùng nhìn thấy ngay trạng thái hiện tại của hồ sơ, không cần đọc hết toàn bộ báo cáo mới hiểu mình đang ở đâu.
-            </p>
+            <div id="dashboardStatus" class="flow-status" role="status" aria-live="polite"></div>
+            <div id="dashboardError" class="flow-alert" role="alert" aria-live="polite"></div>
+            <div id="subjectList" class="flow-card-list"></div>
           </div>
 
-          <div class="lc-card-grid lc-card-grid-2">
-            <article class="lc-card">
-              <h3>Hồ Sơ Cá Nhân</h3>
-              <ul>
-                <li>Họ tên đầy đủ</li>
-                <li>Ngày sinh</li>
-                <li>Giờ sinh</li>
-                <li>Nơi sinh</li>
-                <li>Giới tính</li>
-                <li>Độ đầy đủ dữ liệu nền</li>
-              </ul>
-            </article>
-
-            <article class="lc-card">
-              <h3>Trạng Thái Hồ Sơ</h3>
-              <ul>
-                <li>Dữ liệu chưa đủ</li>
-                <li>Dữ liệu một phần</li>
-                <li>Dữ liệu mạnh</li>
-                <li>Dữ liệu đầy đủ</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="lc-section">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Khối chỉ số</span>
-            <h2>Life Code Index và các chỉ số nền</h2>
-            <p>
-              Đây là nhóm chỉ số cốt lõi để đánh giá nhanh độ rõ của hồ sơ và mức sẵn sàng để mở các tầng phân tích tiếp theo.
-            </p>
-          </div>
-
-          <div class="lc-card-grid lc-card-grid-2">
-            <article class="lc-card">
-              <h3>Life Code Index</h3>
-              <ul>
-                <li>Raw Life Code Index</li>
-                <li>Normalized Life Code Index</li>
-                <li>Adjusted Life Code Index</li>
-                <li>Data Coverage</li>
-              </ul>
-            </article>
-
-            <article class="lc-card">
-              <h3>Giải thích chỉ số</h3>
-              <p>
-                Chỉ số càng rõ khi dữ liệu càng đầy đủ, confidence càng cao và nhiều layer đồng thuận với nhau. Chỉ số thấp hoặc coverage thấp không phải là phán quyết xấu, mà là dấu hiệu cần bổ sung dữ liệu hoặc chưa nên kết luận mạnh.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="lc-section lc-section-alt">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Timeline và windows</span>
-            <h2>Các vùng thời gian cần hiển thị ngay trên dashboard</h2>
-            <p>
-              Dashboard không chỉ có số. Nó phải cho người dùng thấy mình đang ở đâu trên trục thời gian và những cửa nào đang mở ra.
-            </p>
-          </div>
-
-          <div class="lc-card-grid lc-card-grid-3">
-            <article class="lc-card">
-              <h3>Timeline Cuộc Đời</h3>
-              <p>Bản đồ các giai đoạn từ 0 đến 99 tuổi, thể hiện logic tăng trưởng, áp lực và chuyển hóa.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Cửa Sổ Cơ Hội</h3>
-              <p>Những giai đoạn thuận lợi để xây hệ, tạo bước tiến, tạo sản phẩm hoặc mở rộng vai trò.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Vùng Rủi Ro</h3>
-              <p>Những khoảng thời gian cần ưu tiên bảo vệ sức khỏe, tài chính, năng lượng và các quan hệ cốt lõi.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="lc-section">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Các khối phân tích chính</span>
-            <h2>Từ dashboard có thể đi vào từng vùng của một đời người</h2>
-          </div>
-
-          <div class="lc-levels-grid">
-            <article class="lc-level-card">
-              <span class="lc-level-no">01</span>
-              <h3>Life Code Index</h3>
-              <p>Theo dõi chỉ số nền, coverage và confidence của hồ sơ.</p>
-              <a href="/life-code-index.html">Xem chi tiết</a>
-            </article>
-
-            <article class="lc-level-card">
-              <span class="lc-level-no">02</span>
-              <h3>Timeline Cuộc Đời</h3>
-              <p>Xem trục thời gian 0–99, chu kỳ hiện tại và các vùng chuyển hóa.</p>
-              <a href="/timeline-cuoc-doi.html">Xem chi tiết</a>
-            </article>
-
-            <article class="lc-level-card">
-              <span class="lc-level-no">03</span>
-              <h3>Wealth Code</h3>
-              <p>Theo dõi mô thức tiền bạc, dòng tiền và các thời điểm tăng trưởng hoặc phòng thủ.</p>
-              <a href="/bao-cao-life-code.html">Xem báo cáo</a>
-            </article>
-
-            <article class="lc-level-card">
-              <span class="lc-level-no">04</span>
-              <h3>Relationship Field</h3>
-              <p>Theo dõi pattern quan hệ, niềm tin, xung đột và khả năng đồng hành.</p>
-              <a href="/bao-cao-life-code.html">Xem báo cáo</a>
-            </article>
-
-            <article class="lc-level-card">
-              <span class="lc-level-no">05</span>
-              <h3>Mission Path</h3>
-              <p>Nhìn thấy hướng sống, nhiệm vụ, bài học lặp và các năm kích hoạt mạnh.</p>
-              <a href="/bao-cao-life-code.html">Xem báo cáo</a>
-            </article>
-
-            <article class="lc-level-card lc-level-card-featured">
-              <span class="lc-level-no">09</span>
-              <h3>Full Life Code</h3>
-              <p>Mở cuốn sách đầy đủ của một đời người khi hồ sơ đã đủ mạnh.</p>
-              <a href="/9-levels-life-code.html#level-9">Xem tầng cuối</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="lc-section lc-section-alt">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Widgets theo từng level</span>
-            <h2>Mỗi tầng dữ liệu phải mở thêm widget tương ứng</h2>
-            <p>
-              Dashboard phải phản ánh đúng kiến trúc 9 tầng Life Code, không hiển thị lẫn lộn hoặc mở trước những gì dữ liệu chưa đủ.
-            </p>
-          </div>
-
-          <div class="lc-card-grid lc-card-grid-3">
-            <article class="lc-card">
-              <h3>Level 1</h3>
-              <p>Core identity, Life Code Index, chu kỳ hiện tại, hành động 30 ngày.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Level 2</h3>
-              <p>Bản đồ cấu trúc bên trong, risk base map, hướng 3 năm.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Level 3</h3>
-              <p>Behavior radar, stress profile, work rhythm và vùng rò rỉ năng lượng.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Level 4</h3>
-              <p>Wealth pattern, financial leakage map, work archetype.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Level 5</h3>
-              <p>Relationship field, trust map, conflict triggers.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Level 6</h3>
-              <p>Timeline 0–99, risk windows, peak windows, transformation windows.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Level 7</h3>
-              <p>Face map, hand map, foot grounding map.</p>
-            </article>
-
-            <article class="lc-card">
-              <h3>Level 8</h3>
-              <p>Mission alignment, repeated lessons, service path.</p>
-            </article>
-
-            <article class="lc-card lc-level-card-featured">
-              <h3>Level 9</h3>
-              <p>Full life dashboard, strategy navigator, report library.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="lc-section">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Hành động từ dashboard</span>
-            <h2>Dashboard phải dẫn người dùng đi tiếp chứ không chỉ để xem</h2>
-          </div>
-
-          <div class="lc-card-grid lc-card-grid-2">
-            <article class="lc-card">
-              <h3>Các nút hành động chuẩn</h3>
-              <ul>
-                <li>Tạo Hồ Sơ</li>
-                <li>Cập Nhật Dữ Liệu</li>
-                <li>Tạo Báo Cáo</li>
-                <li>Xem Chi Tiết</li>
-                <li>Xuất PDF</li>
-              </ul>
-            </article>
-
-            <article class="lc-card">
-              <h3>Mục tiêu UX</h3>
-              <p>
-                Người dùng phải luôn biết bước tiếp theo là gì: bổ sung dữ liệu, mở level mới, xem báo cáo sâu hơn hay quay về chỉnh hồ sơ nền để tăng độ tin cậy của kết quả.
-              </p>
-            </article>
-          </div>
-
-          <div class="lc-cta-row">
-            <a class="lc-btn lc-btn-primary" href="/bat-dau.html">Bắt đầu hoặc cập nhật hồ sơ</a>
-            <a class="lc-btn lc-btn-secondary" href="/bao-cao-life-code.html">Xem toàn bộ hệ báo cáo</a>
+          <div class="flow-card" id="subjectDetailCard" hidden>
+            <span class="flow-pill" data-en="Selected subject">Chủ thể đang chọn</span>
+            <h2 style="margin:12px 0 8px;" data-en="Profile version &amp; data coverage">Phiên bản hồ sơ &amp; độ phủ dữ liệu</h2>
+            <div id="subjectDetail" class="flow-card-list"></div>
           </div>
         </div>
       </section>
@@ -416,314 +82,284 @@
 
     <footer class="lc-footer">
       <div class="lc-container lc-footer-grid">
-        <div class="lc-footer-brand">
-          <div class="lc-footer-logo">LC</div>
-          <div>
-            <strong>Life Code</strong>
-            <p>Mật Mã Đời Người · Nền tảng trí tuệ đời người của IAI.one</p>
-          </div>
-        </div>
-
-        <div class="lc-footer-col">
-          <h3>Khám phá</h3>
-          <a href="/gioi-thieu.html">Giới thiệu</a>
-          <a href="/he-thong-life-code.html">Hệ thống Life Code</a>
-          <a href="/9-levels-life-code.html">9 tầng Life Code</a>
-          <a href="/bao-cao-life-code.html">Báo cáo</a>
-        </div>
-
-        <div class="lc-footer-col">
-          <h3>Sản phẩm</h3>
-          <a href="/bat-dau.html">Bắt đầu</a>
-          <a href="/dashboard.html">Bảng điều khiển</a>
-          <a href="/timeline-cuoc-doi.html">Timeline cuộc đời</a>
-          <a href="/life-code-index.html">Life Code Index</a>
-        </div>
-
-        <div class="lc-footer-col">
-          <h3>Pháp lý</h3>
-          <a href="/ban-quyen-so-huu-tri-tue.html">Bản quyền</a>
-          <a href="/dieu-khoan-su-dung.html">Điều khoản sử dụng</a>
-          <a href="/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
-          <a href="/lien-he.html">Liên hệ</a>
-        </div>
-      </div>
-
-      <div class="lc-footer-bottom">
-        <div class="lc-container lc-footer-bottom-row">
-          <p>
-            © Life Code OS · Mật Mã Đời Người · IAI.one. Bản quyền sở hữu trí tuệ thuộc ông Trần Hà Tâm trên nền tảng IAI.one.
-          </p>
-          <div class="lc-footer-domains">
-            <a href="https://lifecode.iai.one" target="_blank" rel="noopener noreferrer">lifecode.iai.one</a>
-          </div>
-        </div>
+        <div class="lc-footer-brand"><div class="lc-footer-logo">LC</div><div><strong>Life Code</strong><p data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</p></div></div>
+        <div class="lc-footer-col"><h3 data-en="Product">Sản phẩm</h3><a href="/bat-dau.html" data-en="Start">Bắt đầu</a><a href="/bao-cao-life-code.html" data-en="L1 report">Báo cáo L1</a><a href="/timeline-cuoc-doi.html" data-en="Life timeline">Timeline cuộc đời</a></div>
+        <div class="lc-footer-col"><h3 data-en="Trust">Tin cậy</h3><a href="/dashboard.html" data-en="Dashboard">Bảng điều khiển</a><a href="/account.html" data-en="Account & privacy">Tài khoản &amp; quyền riêng tư</a><a href="/chinh-sach-bao-mat.html" data-en="Privacy">Bảo mật</a></div>
+        <div class="lc-footer-col"><h3 data-en="Learn">Tìm hiểu</h3><a href="/gioi-thieu.html" data-en="About">Giới thiệu</a><a href="/he-thong-life-code.html" data-en="Life Code system">Hệ thống Life Code</a><a href="/9-levels-life-code.html" data-en="Nine levels">9 tầng Life Code</a></div>
       </div>
     </footer>
   </div>
 
   <script src="./app.js"></script>
   <script src="./site.js"></script>
+  <script src="./lc-v2.js"></script>
   <script>
-    (function() {
-      const API_BASE = 'https://life-code-api.tranhatam.workers.dev';
-      const noData = document.getElementById('lcDashboardNoData');
-      const withData = document.getElementById('lcDashboardWithData');
-      const reportLevelEl = document.getElementById('lcReportLevel');
-      const reportPreviewEl = document.getElementById('lcReportPreview');
-      const reportGenBtn = document.getElementById('lcGenerateReport');
-      const reportMdBtn = document.getElementById('lcDownloadReportMd');
-      const reportPdfBtn = document.getElementById('lcDownloadReportPdf');
+    (function () {
+      "use strict";
+      const V2 = window.LIFE_CODE_V2;
+      V2.initLocale();
 
-      let currentReportMarkdown = '';
-      let currentProfile = null;
-      let currentResult = null;
-      let resultsPage = { offset: 0, limit: 10, total: 0 };
+      const statusEl = document.getElementById("dashboardStatus");
+      const errorEl = document.getElementById("dashboardError");
+      const subjectListEl = document.getElementById("subjectList");
+      const subjectCountEl = document.getElementById("subjectCount");
+      const detailCard = document.getElementById("subjectDetailCard");
+      const detailEl = document.getElementById("subjectDetail");
+      const refreshButton = document.getElementById("refreshDashboard");
 
-      function authHeaders() {
-        const sessionToken = localStorage.getItem('lc_session_token');
-        if (!sessionToken) return { 'Content-Type': 'application/json' };
-        return {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${sessionToken}`
-        };
-      }
+      const state = { subjects: [], summaries: new Map(), selectedId: "", loading: false };
+      const text = {
+        loading: { vi: "Đang tải chủ thể và trạng thái dữ liệu từ API v2…", en: "Loading subjects and data status from API v2…" },
+        empty: { vi: "Chưa có chủ thể nào trong phiên hiện tại. Hãy bắt đầu Level 1 để tạo hồ sơ có đồng thuận.", en: "No subject exists in the current session yet. Start Level 1 to create a consented profile." },
+        signedOut: { vi: "Chưa có phiên Life Code trong trình duyệt này. Hãy bắt đầu Level 1 trước; bảng điều khiển sẽ không tự tạo phiên ngầm.", en: "There is no Life Code session in this browser. Start Level 1 first; the dashboard will not silently create a hidden session." },
+        subjects: { vi: "chủ thể", en: "subjects" },
+        select: { vi: "Xem chi tiết", en: "View details" },
+        selected: { vi: "Đang chọn", en: "Selected" },
+        active: { vi: "hoạt động", en: "active" },
+        created: { vi: "Tạo lúc", en: "Created" },
+        updated: { vi: "Cập nhật", en: "Updated" },
+        noProfile: { vi: "Chưa có phiên bản hồ sơ", en: "No profile version yet" },
+        version: { vi: "Phiên bản", en: "Version" },
+        versionsTotal: { vi: "Tổng số phiên bản hồ sơ", en: "Profile versions total" },
+        runsTotal: { vi: "Tổng số phiên phân tích", en: "Analysis runs total" },
+        missingBirthTime: { vi: "partial · thiếu giờ sinh", en: "partial · missing birth time" },
+        sufficientBirthTime: { vi: "strong · có giờ sinh", en: "strong · birth time present" },
+        noData: { vi: "insufficient · chưa có hồ sơ", en: "insufficient · no profile" },
+        coverage: { vi: "Độ phủ 12 lớp", en: "12-layer coverage" },
+        coverageMissing: { vi: "Thiếu giờ sinh: các lớp Trụ Giờ, Tử Vi 12 cung, cung mọc và Lagna giữ trạng thái chưa đủ dữ kiện.", en: "Missing birth time: hour pillar, Zi Wei houses, rising sign and Lagna remain insufficient-data states." },
+        latestReport: { vi: "Báo cáo gần nhất", en: "Latest report" },
+        noReport: { vi: "Chưa có báo cáo", en: "No report yet" },
+        openReport: { vi: "Mở báo cáo", en: "Open report" },
+        openTimeline: { vi: "Mở timeline", en: "Open timeline" },
+        useSubject: { vi: "Dùng chủ thể này", en: "Use this subject" },
+        birthTimeUnknown: { vi: "Chưa khai giờ sinh", en: "Birth time not declared" },
+        ready: { vi: "Đã tải xong dữ liệu bảng điều khiển.", en: "Dashboard data loaded." },
+      };
+      const say = (key) => (text[key] || { vi: key, en: key })[V2.getLocale()] || key;
+      const fmtDate = (iso) => {
+        if (!iso) return "—";
+        const dt = new Date(iso);
+        if (Number.isNaN(dt.getTime())) return "—";
+        return new Intl.DateTimeFormat(V2.getLocale() === "en" ? "en-US" : "vi-VN", { dateStyle: "medium", timeStyle: "short" }).format(dt);
+      };
+      const esc = V2.escapeHtml;
 
-      function mdDownload(name, text) {
-        const blob = new Blob([text + '\n'], { type: 'text/markdown;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = name;
-        a.click();
-        URL.revokeObjectURL(a.href);
-      }
-
-      function reportToHtml(md) {
-        const escaped = md
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-        return escaped
-          .replace(/^#\s+(.+)$/gm, '<h1>$1</h1>')
-          .replace(/^##\s+(.+)$/gm, '<h2>$1</h2>')
-          .replace(/^###\s+(.+)$/gm, '<h3>$1</h3>')
-          .replace(/^\-\s+(.+)$/gm, '<li>$1</li>')
-          .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
-          .replace(/\n\n/g, '<br/><br/>');
-      }
-
-      function renderDashboard(profile, result, completeness) {
-        noData.style.display = 'none';
-        withData.style.display = 'block';
-        currentProfile = profile;
-        currentResult = result;
-
-        const welcome = document.getElementById('lcDashWelcome');
-        welcome.textContent = `Chào ${profile.name || 'bạn'} — Life Code Index: ${result.life_code_index ?? 'N/A'}`;
-
-        const metrics = document.getElementById('lcDashMetrics');
-        const items = [
-          { label: 'Life Code Index', value: result.life_code_index ?? 'N/A' },
-          { label: 'Adjusted LCI', value: result.adjusted_life_code_index ?? 'N/A' },
-          { label: 'Data Coverage', value: result.data_coverage ?? 'N/A' },
-          { label: 'Risk Score', value: result.risk_score ?? 'N/A' },
-          { label: 'Wealth Score', value: result.wealth_score ?? 'N/A' },
-          { label: 'Mission Signal', value: result.mission_signal ?? 'N/A' }
-        ];
-        metrics.innerHTML = items.map(i =>
-          `<article class="lc-card" style="text-align:center;"><div style="font-size:0.85rem;opacity:0.7;">${i.label}</div><div style="font-size:1.8rem;font-weight:700;margin:8px 0;">${i.value}</div></article>`
-        ).join('');
-
-        // Completeness widget
-        if (completeness) {
-          const compCard = document.getElementById('lcDashCompleteness');
-          compCard.style.display = '';
-          document.getElementById('lcCompletenessBarFill').style.width = `${completeness.score}%`;
-          const missingText = completeness.missing.length
-            ? `Còn thiếu: ${completeness.missing.join(', ')}`
-            : 'Hồ sơ đã hoàn thiện!';
-          document.getElementById('lcCompletenessInfo').innerHTML =
-            `<strong>${completeness.score}%</strong> hoàn thiện (${completeness.filled}/${completeness.total} trường) — ${missingText}`;
-        }
-
-        const profileCard = document.getElementById('lcDashProfile');
-        profileCard.innerHTML = `<h3>Hồ sơ cá nhân</h3><ul>
-          <li><strong>Họ tên:</strong> ${profile.full_name || profile.name || 'N/A'}</li>
-          <li><strong>Nơi sinh:</strong> ${profile.birth_place || 'N/A'}</li>
-          <li><strong>Giới tính:</strong> ${profile.gender || 'N/A'}</li>
-          <li><strong>Nơi ở:</strong> ${profile.current_location || 'N/A'}</li>
-          <li><strong>Created:</strong> ${profile.created_at || profile.updated_at || 'N/A'}</li>
-        </ul>`;
-
-        const statusCard = document.getElementById('lcDashStatus');
-        const statusLabels = { insufficient: 'Dữ liệu chưa đủ', partial: 'Dữ liệu một phần', strong: 'Dữ liệu mạnh', full: 'Dữ liệu đầy đủ' };
-        statusCard.innerHTML = `<h3>Trạng thái hồ sơ</h3><ul>
-          <li><strong>Trạng thái:</strong> ${statusLabels[result.status] || result.status || 'N/A'}</li>
-          <li><strong>Raw LCI:</strong> ${result.raw_lci ?? 'N/A'}</li>
-          <li><strong>Normalized LCI:</strong> ${result.normalized_lci ?? 'N/A'}</li>
-          <li><strong>Adjusted LCI:</strong> ${result.adjusted_lci ?? 'N/A'}</li>
-          <li><strong>Coverage:</strong> ${result.data_coverage ?? 'N/A'}</li>
-        </ul>`;
-
-        const timelineCard = document.getElementById('lcDashTimeline');
-        const oppWindows = (result.opportunity_windows || []).slice(0, 6).join(', ') || 'N/A';
-        const transWindows = (result.transformation_windows || []).slice(0, 4).join(', ') || 'N/A';
-        const riskYears = (result.risk_years || []).slice(0, 6).join(', ') || 'N/A';
-        timelineCard.innerHTML = `<h3>Timeline & Windows</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:12px;">
-            <div><strong>Cửa sổ cơ hội:</strong> ${oppWindows}</div>
-          <div><strong>Vùng chuyển hóa:</strong> ${transWindows}</div>
-          <div><strong>Vùng rủi ro:</strong> ${riskYears}</div>
-        </div>`;
-      }
-
-      async function generateReport() {
+      async function fetchSummary(subject, includeCoverage = false) {
+        const id = subject.id;
+        const summary = { subject, overview: null, profile: null, reports: [], coverage: null, error: null };
         try {
-          const level = Number(reportLevelEl.value || 1);
-          const response = await fetch(`${API_BASE}/api/v1/report`, {
-            method: 'POST',
-            headers: authHeaders(),
-            body: JSON.stringify({
-              user_id: currentProfile?.user_id,
-              level
-            })
-          });
-          const text = await response.text();
-          if (!response.ok) {
-            throw new Error(text || `Report API error: ${response.status}`);
+          const [overviewRes, reportsRes] = await Promise.all([
+            V2.apiFetch(`/api/v2/subjects/${id}/overview`, { operation: "dashboard-overview" }),
+            V2.apiFetch(`/api/v2/subjects/${id}/reports`, { operation: "dashboard-reports" }),
+          ]);
+          summary.overview = overviewRes.data;
+          summary.reports = Array.isArray(reportsRes.data.reports) ? reportsRes.data.reports : [];
+          if (subject.head_version_id) {
+            try {
+              const profileRes = await V2.apiFetch(`/api/v2/subjects/${id}/profile-versions/${subject.head_version_id}`, { operation: "dashboard-profile" });
+              summary.profile = profileRes.data;
+              if (includeCoverage) try {
+                const syn = await V2.apiFetch("/api/v2/synthesis/full", {
+                  method: "POST",
+                  body: {
+                    full_name: summary.profile.full_name,
+                    birth_date: summary.profile.birth_date,
+                    birth_time: summary.profile.birth_time || null,
+                    timezone: summary.profile.timezone || "Asia/Ho_Chi_Minh",
+                    gender: summary.profile.gender || "unspecified",
+                  },
+                  operation: "dashboard-coverage",
+                });
+                summary.coverage = { ratio: syn.data.data_coverage, status: syn.data.coverage_status };
+              } catch {
+                summary.coverage = null;
+              }
+            } catch (err) {
+              summary.error = err;
+            }
           }
-          currentReportMarkdown = text;
-          reportPreviewEl.style.display = 'block';
-          reportPreviewEl.textContent = text;
-          reportMdBtn.disabled = false;
-          reportPdfBtn.disabled = false;
-        } catch (e) {
-          reportPreviewEl.style.display = 'block';
-          reportPreviewEl.textContent = `Lỗi tạo report: ${e.message}`;
-          reportMdBtn.disabled = true;
-          reportPdfBtn.disabled = true;
+        } catch (err) {
+          summary.error = err;
+        }
+        state.summaries.set(id, summary);
+        return summary;
+      }
+
+      function coverageLabel(summary) {
+        if (!summary.profile) return { label: say("noData"), cls: "flow-pill-red" };
+        if (!summary.profile.birth_time) return { label: say("missingBirthTime"), cls: "flow-pill" };
+        return { label: say("sufficientBirthTime"), cls: "flow-pill-green" };
+      }
+
+      function renderSubjects() {
+        const locale = V2.getLocale();
+        subjectCountEl.textContent = `${state.subjects.length} ${say("subjects")}`;
+        if (!state.subjects.length) {
+          subjectListEl.innerHTML = `<div class="flow-empty">${esc(say("empty"))}</div>`;
+          detailCard.hidden = true;
+          return;
+        }
+        subjectListEl.innerHTML = state.subjects.map((subject) => {
+          const summary = state.summaries.get(subject.id);
+          const selected = subject.id === state.selectedId;
+          const name = summary?.profile?.full_name || (locale === "en" ? "Unnamed subject" : "Chủ thể chưa đặt tên");
+          const coverage = summary ? coverageLabel(summary) : { label: "…", cls: "flow-pill-blue" };
+          const report = summary?.reports?.[0];
+          return `<article class="flow-item" data-subject-row="${esc(subject.id)}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+              <div style="min-width:0;">
+                <h3>${esc(name)}</h3>
+                <p class="flow-small flow-break">ID: ${esc(subject.id)}</p>
+                <p class="flow-small">${esc(say("created"))}: ${esc(fmtDate(subject.created_at))}</p>
+              </div>
+              <div class="flow-meta">
+                <span class="flow-pill ${selected ? "flow-pill-green" : "flow-pill-blue"}">${esc(selected ? say("selected") : say("active"))}</span>
+                <span class="flow-pill ${coverage.cls}">${esc(coverage.label)}</span>
+                ${report ? `<span class="flow-pill flow-pill-blue">${esc(say("latestReport"))}: ${esc(fmtDate(report.created_at))}</span>` : `<span class="flow-pill">${esc(say("noReport"))}</span>`}
+              </div>
+            </div>
+            <div class="flow-actions-inline" style="margin-top:12px;">
+              <button class="lc-btn lc-btn-secondary" type="button" data-action="select" data-subject-id="${esc(subject.id)}">${esc(say("select"))}</button>
+            </div>
+          </article>`;
+        }).join("");
+      }
+
+      function renderDetail() {
+        const summary = state.summaries.get(state.selectedId);
+        if (!summary) {
+          detailCard.hidden = true;
+          return;
+        }
+        detailCard.hidden = false;
+        const profile = summary.profile;
+        const overview = summary.overview || {};
+        const latest = summary.reports[0] || null;
+        const coverage = coverageLabel(summary);
+        const coveragePct = summary.coverage && typeof summary.coverage.ratio === "number" ? Math.round(summary.coverage.ratio * 100) + "%" : "—";
+        detailEl.innerHTML = `<article class="flow-item">
+          <h3>${esc(profile?.full_name || (V2.getLocale() === "en" ? "Unnamed subject" : "Chủ thể chưa đặt tên"))}</h3>
+          <div class="flow-meta">
+            <span class="flow-pill ${coverage.cls}">${esc(coverage.label)}</span>
+            <span class="flow-pill flow-pill-blue">${esc(say("coverage"))}: ${esc(coveragePct)}${summary.coverage?.status ? ` · ${esc(summary.coverage.status)}` : ""}</span>
+          </div>
+          ${profile && !profile.birth_time ? `<p class="flow-warning" style="margin-top:10px;">${esc(say("coverageMissing"))}</p>` : ""}
+          <div class="flow-grid" style="margin-top:14px;">
+            <div class="flow-item"><h4>${esc(say("version"))}</h4><p>${profile ? `#${esc(profile.version_num)} · ${esc(fmtDate(profile.created_at))}` : esc(say("noProfile"))}</p><p class="flow-small flow-break">${profile ? `ID: ${esc(profile.id)}` : ""}</p></div>
+            <div class="flow-item"><h4>${esc(say("versionsTotal"))}</h4><p>${esc(overview.profile_versions ?? "—")}</p><p class="flow-small">${esc(say("runsTotal"))}: ${esc(overview.analysis_runs ?? "—")}</p></div>
+            <div class="flow-item"><h4>${esc(say("latestReport"))}</h4><p>${latest ? `${esc(fmtDate(latest.created_at))} · ${esc(latest.status || "draft")}` : esc(say("noReport"))}</p><p class="flow-small flow-break">${latest ? `ID: ${esc(latest.id)}` : ""}</p></div>
+            <div class="flow-item"><h4>${esc(V2.getLocale() === "en" ? "Birth facts" : "Dữ kiện sinh")}</h4><p>${profile ? `${esc(profile.birth_date || "—")} · ${esc(profile.birth_time || say("birthTimeUnknown"))}` : "—"}</p><p class="flow-small">${profile?.timezone ? esc(profile.timezone) : ""}</p></div>
+          </div>
+          <div class="flow-actions-inline" style="margin-top:16px;">
+            <button class="lc-btn lc-btn-primary" type="button" data-action="use" data-subject-id="${esc(summary.subject.id)}" ${latest ? `data-report-id="${esc(latest.id)}"` : ""}>${esc(say("useSubject"))}</button>
+            ${latest ? `<button class="lc-btn lc-btn-secondary" type="button" data-action="open-report" data-subject-id="${esc(summary.subject.id)}" data-report-id="${esc(latest.id)}">${esc(say("openReport"))}</button>` : ""}
+            <button class="lc-btn lc-btn-secondary" type="button" data-action="open-timeline" data-subject-id="${esc(summary.subject.id)}">${esc(say("openTimeline"))}</button>
+          </div>
+          ${summary.error ? `<p class="flow-warning" style="margin-top:12px;">${esc(V2.describeError(summary.error))}</p>` : ""}
+        </article>`;
+      }
+
+      function renderAll() {
+        renderSubjects();
+        renderDetail();
+      }
+
+      async function activateSubject(subjectId, reportId) {
+        try {
+          const subject = await V2.refreshSubjectCas(subjectId);
+          localStorage.setItem(V2.STORAGE_KEYS.subjectId, subjectId);
+          if (reportId) localStorage.setItem(V2.STORAGE_KEYS.lastReportId, reportId);
+          const summary = state.summaries.get(subjectId);
+          if (summary?.profile) {
+            V2.saveProfileSnapshot({
+              fullName: summary.profile.full_name,
+              birthDate: summary.profile.birth_date,
+              birthTime: summary.profile.birth_time,
+              birthPlace: summary.profile.birth_place,
+              timezone: summary.profile.timezone,
+              gender: summary.profile.gender,
+              userGoals: summary.profile.metadata?.goals ? [summary.profile.metadata.goals] : [],
+            });
+          }
+          return subject;
+        } catch (err) {
+          errorEl.textContent = V2.describeError(err);
+          return null;
         }
       }
 
-      reportGenBtn.addEventListener('click', generateReport);
-      reportMdBtn.addEventListener('click', () => {
-        if (!currentReportMarkdown) return;
-        const level = reportLevelEl.value || '1';
-        mdDownload(`life-code-level-${level}.md`, currentReportMarkdown);
-      });
-      reportPdfBtn.addEventListener('click', () => {
-        if (!currentReportMarkdown) return;
-        const container = document.createElement('div');
-        container.style.padding = '20px';
-        container.style.background = '#fff';
-        container.style.color = '#111';
-        container.innerHTML = reportToHtml(currentReportMarkdown);
-        html2pdf().set({
-          margin: 10,
-          filename: `life-code-level-${reportLevelEl.value || '1'}.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).from(container).save();
+      subjectListEl.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action='select']");
+        if (!button) return;
+        state.selectedId = button.dataset.subjectId;
+        renderAll();
       });
 
-      async function loadResultsHistory(offset) {
-        const section = document.getElementById('lcDashResultsSection');
-        const container = document.getElementById('lcResultsHistory');
-        const pagination = document.getElementById('lcResultsPagination');
-        section.removeAttribute('style');
-        section.style.display = '';
+      detailEl.addEventListener("click", async (event) => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+        const action = button.dataset.action;
+        const subjectId = button.dataset.subjectId;
+        const reportId = button.dataset.reportId || "";
+        if (action === "use") {
+          const ok = await activateSubject(subjectId, reportId);
+          if (ok) {
+            statusEl.textContent = V2.getLocale() === "en" ? "This subject is now the active local context." : "Chủ thể này đã được chọn làm ngữ cảnh cục bộ hiện tại.";
+          }
+        } else if (action === "open-report") {
+          const ok = await activateSubject(subjectId, reportId);
+          if (ok) window.location.assign("/bao-cao-life-code.html");
+        } else if (action === "open-timeline") {
+          const ok = await activateSubject(subjectId, reportId);
+          if (ok) window.location.assign("/timeline-cuoc-doi.html");
+        }
+      });
+
+      async function loadDashboard() {
+        if (state.loading) return;
+        state.loading = true;
+        refreshButton.disabled = true;
+        errorEl.textContent = "";
+        statusEl.textContent = say("loading");
         try {
-          const res = await fetch(`${API_BASE}/api/v1/results?limit=${resultsPage.limit}&offset=${offset}`, {
-            headers: authHeaders()
-          });
-          if (!res.ok) { section.style.display = 'none'; return; }
-          const data = await res.json();
-          resultsPage.offset = offset;
-          resultsPage.total = data.total || 0;
-          if (!data.results || data.results.length === 0) {
-            container.innerHTML = '<span style="opacity:0.5;font-size:0.9rem;">Chưa có kết quả nào.</span>';
-            pagination.innerHTML = '';
+          if (!V2.getToken()) {
+            state.subjects = [];
+            state.summaries.clear();
+            state.selectedId = "";
+            renderAll();
+            subjectListEl.innerHTML = `<div class="flow-empty">${esc(say("signedOut"))}</div>`;
+            detailCard.hidden = true;
+            statusEl.textContent = "";
             return;
           }
-          const statusLabels = { insufficient: 'Chưa đủ', partial: 'Một phần', strong: 'Mạnh', full: 'Đầy đủ' };
-          container.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
-            <thead><tr style="border-bottom:1px solid var(--lc-border,#2a2f3a);text-align:left;opacity:0.65;">
-              <th style="padding:6px 8px;">Ngày tạo</th>
-              <th style="padding:6px 8px;">LCI</th>
-              <th style="padding:6px 8px;">Adjusted</th>
-              <th style="padding:6px 8px;">Coverage</th>
-              <th style="padding:6px 8px;">Risk</th>
-              <th style="padding:6px 8px;">Wealth</th>
-              <th style="padding:6px 8px;">Trạng thái</th>
-            </tr></thead>
-            <tbody>${data.results.map((r, i) => `
-              <tr style="border-bottom:1px solid var(--lc-border,#1e222a);${i === 0 && offset === 0 ? 'font-weight:600;' : ''}">
-                <td style="padding:6px 8px;">${(r.generated_at || '').replace('T',' ').slice(0,19)}</td>
-                <td style="padding:6px 8px;">${r.life_code_index ?? 'N/A'}</td>
-                <td style="padding:6px 8px;">${r.adjusted_life_code_index ?? 'N/A'}</td>
-                <td style="padding:6px 8px;">${r.data_coverage ?? 'N/A'}</td>
-                <td style="padding:6px 8px;">${r.risk_score ?? 'N/A'}</td>
-                <td style="padding:6px 8px;">${r.wealth_score ?? 'N/A'}</td>
-                <td style="padding:6px 8px;">${statusLabels[r.status] || r.status || 'N/A'}</td>
-              </tr>`).join('')}
-            </tbody>
-          </table>`;
-          // pagination
-          const hasPrev = offset > 0;
-          const hasNext = offset + resultsPage.limit < resultsPage.total;
-          pagination.innerHTML = [
-            hasPrev ? `<button class="lc-btn lc-btn-secondary" id="lcResPrev" type="button" style="padding:6px 16px;font-size:0.85rem;">Trước</button>` : '',
-            `<span style="font-size:0.85rem;opacity:0.65;">${offset + 1}–${Math.min(offset + data.results.length, resultsPage.total)} / ${resultsPage.total}</span>`,
-            hasNext ? `<button class="lc-btn lc-btn-secondary" id="lcResNext" type="button" style="padding:6px 16px;font-size:0.85rem;">Tiếp</button>` : '',
-          ].join('');
-          if (hasPrev) document.getElementById('lcResPrev').onclick = () => loadResultsHistory(offset - resultsPage.limit);
-          if (hasNext) document.getElementById('lcResNext').onclick = () => loadResultsHistory(offset + resultsPage.limit);
-        } catch (e) {
-          section.style.display = 'none';
-        }
-      }
-
-      async function loadFromApi() {
-        try {
-          const res = await fetch(`${API_BASE}/api/v1/me`, {
-            method: 'GET',
-            headers: authHeaders()
-          });
-          if (!res.ok) throw new Error('Session/profile not found');
-          const data = await res.json();
-          if (data.profile && data.latest_result) {
-            const profile = {
-              user_id: data.profile.id,
-              name: data.profile.full_name,
-              full_name: data.profile.full_name,
-              birth_place: data.profile.birth_place,
-              gender: data.profile.gender,
-              current_location: data.profile.current_location,
-              created_at: data.profile.created_at,
-              updated_at: data.profile.updated_at
-            };
-            const result = typeof data.latest_result.raw_json === 'string'
-              ? JSON.parse(data.latest_result.raw_json)
-              : data.latest_result;
-            localStorage.setItem('lc_user_id', profile.user_id);
-            localStorage.setItem('lc_profile', JSON.stringify(profile));
-            localStorage.setItem('lc_result', JSON.stringify(result));
-            renderDashboard(profile, result, data.completeness || null);
-            await loadResultsHistory(0);
+          await V2.ensureSession("Life Code User");
+          const res = await V2.apiFetch("/api/v2/subjects", { operation: "dashboard-subjects" });
+          state.subjects = Array.isArray(res.data.subjects) ? res.data.subjects : [];
+          state.summaries.clear();
+          const stored = localStorage.getItem(V2.STORAGE_KEYS.subjectId);
+          state.selectedId = state.subjects.some((s) => s.id === stored) ? stored : (state.subjects[0]?.id || "");
+          renderSubjects();
+          await Promise.all(state.subjects.slice(0, 10).map((subject) => fetchSummary(subject, subject.id === state.selectedId)));
+          renderAll();
+          statusEl.textContent = say("ready");
+        } catch (err) {
+          if (err.status === 401) {
+            V2.invalidateSession();
+            state.loading = false;
+            refreshButton.disabled = false;
+            return loadDashboard();
           }
-        } catch (e) {
-          console.warn('Session API failed, falling back to localStorage:', e.message);
+          errorEl.textContent = err.userMessage || V2.describeError(err);
+          statusEl.textContent = "";
+        } finally {
+          state.loading = false;
+          refreshButton.disabled = false;
         }
       }
 
-      loadFromApi().then(() => {
-        if (withData.style.display !== 'block') {
-        const profile = JSON.parse(localStorage.getItem('lc_profile') || 'null');
-        const result = JSON.parse(localStorage.getItem('lc_result') || 'null');
-        if (profile && result) renderDashboard(profile, result, null);
-        }
-      });
+      refreshButton.addEventListener("click", loadDashboard);
+      document.addEventListener("lc:localechange", renderAll);
+      loadDashboard();
     })();
   </script>
 </body>

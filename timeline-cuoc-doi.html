@@ -3,86 +3,155 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f14" />
-  <title>Timeline cuộc đời | IAI.one</title>
-  <meta name="description" content="Bản đồ thời gian cuộc đời 0–99, các giai đoạn, risk windows, peak windows, transformation years và mission activation." />
+  <meta name="theme-color" content="#071018" />
+  <title>Timeline cuộc đời 0–99 | Life Code OS · IAI.one</title>
+  <meta name="description" content="Biểu đồ tương tác 0–99 tuổi từ API v2: cơ hội, áp lực, chuyển hóa, cửa sổ đồng quy và hiệu chuẩn biến cố quá khứ." />
   <link rel="canonical" href="https://lifecode.iai.one/timeline-cuoc-doi.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071018'/%3E%3Ctext x='32' y='41' font-family='system-ui,sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='%23d7b56d'%3ELC%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <a class="lc-skip-link" href="#main" data-en="Skip to content">Đến nội dung</a>
   <div class="lc-page">
     <div class="lc-noise"></div>
+    <div class="lc-orb lc-orb-1"></div>
+    <div class="lc-orb lc-orb-2"></div>
+
     <header class="lc-header">
       <div class="lc-container lc-header-row">
-        <a class="lc-brand" href="/"><span class="lc-brand-mark">LC</span><span class="lc-brand-text"><strong>Life Code</strong><small>Mật Mã Đời Người · IAI.one</small></span></a>
-        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav"><span></span><span></span><span></span></button>
-        <nav class="lc-nav" id="lcNav">
-          <a href="/">Trang chủ</a>
-          <a href="/gioi-thieu.html">Giới thiệu</a>
-          <a href="/he-thong-life-code.html">Hệ thống Life Code</a>
-          <a href="/9-levels-life-code.html">9 tầng Life Code</a>
-          <a href="/life-code-index.html">Life Code Index</a>
-          <a href="/timeline-cuoc-doi.html">Timeline cuộc đời</a>
-          <a href="/bao-cao-life-code.html">Báo cáo</a>
-          <a href="/dashboard.html">Bảng điều khiển</a>
-          <a href="/cau-hoi-thuong-gap.html">Hỏi đáp</a>
-          <a href="/ban-quyen-so-huu-tri-tue.html">Bản quyền</a>
+        <a class="lc-brand" href="/">
+          <span class="lc-brand-mark">LC</span>
+          <span class="lc-brand-text"><strong>Life Code</strong><small data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</small></span>
+        </a>
+        <button class="lc-menu-toggle" id="lcMenuToggle" type="button" aria-expanded="false" aria-controls="lcNav" aria-label="Mở menu" data-en-aria-label="Open menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+        <nav class="lc-nav" id="lcNav" aria-label="Life Code">
+          <a href="/" data-en="Home">Trang chủ</a>
+          <a href="/bat-dau.html" data-en="Start">Bắt đầu</a>
+          <a href="/bao-cao-life-code.html" data-en="L1 report">Báo cáo L1</a>
+          <a href="/timeline-cuoc-doi.html" aria-current="page" data-en="Life timeline">Timeline cuộc đời</a>
+          <a href="/dashboard.html" data-en="Dashboard">Bảng điều khiển</a>
+          <a href="/account.html" data-en="Account">Tài khoản</a>
+          <button class="lc-language-toggle" type="button" data-locale-toggle>EN</button>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="lc-hero">
         <div class="lc-container">
           <div class="lc-section-head">
-            <span class="lc-kicker">Life Timeline</span>
-            <h1 class="lc-hero-title" style="max-width:15ch">Bản đồ thời gian của một đời người<span>Từ gốc sinh ra đến 99 tuổi</span></h1>
-            <p class="lc-hero-text">
-              Timeline cuộc đời là tầng đọc rất lớn của Life Code. Nó cho thấy một người đang ở đâu trên trục thời gian, sắp vào vùng nào, năm nào là năm rủi ro, năm nào là năm cơ hội, năm nào là cửa lớn của sự chuyển hóa.
-            </p>
+            <span class="lc-kicker" data-en="REAL MULTI-SYSTEM TIMELINE · NO LEGACY FORMULA">BẢN ĐỒ ĐA HỆ THỰC · KHÔNG CÔNG THỨC LEGACY</span>
+            <h1 class="lc-hero-title" style="max-width:16ch">
+              <span data-en="A 0–99 year map you can inspect.">Bản đồ 0–99 tuổi bạn có thể kiểm tra.</span>
+              <span data-en="BaZi, Zi Wei, NUM23, astrology transits, and Jyotish dasha in one view.">Bát Tự, Tử Vi, NUM23, transit Chiêm Tinh và dasha Jyotish trong một góc nhìn.</span>
+            </h1>
+            <p class="lc-hero-text" data-en="The chart is calculated by POST /api/v2/timeline/0-99. It shows reflection windows, not fixed fate. Add past events only if you want to self-calibrate the fit.">Biểu đồ được tính qua POST /api/v2/timeline/0-99. Đây là cửa sổ tự quan sát, không phải số phận cố định. Chỉ thêm biến cố quá khứ nếu bạn muốn tự hiệu chuẩn độ khớp.</p>
           </div>
         </div>
       </section>
 
-      <section class="lc-section">
-        <div class="lc-container">
-          <div class="lc-card-grid lc-card-grid-3">
-            <article class="lc-card"><h3>0–9</h3><p>Gốc gia đình, nền an toàn, dấu ấn nuôi dưỡng và cấu trúc tâm lý ban đầu.</p></article>
-            <article class="lc-card"><h3>10–19</h3><p>Hình thành bản sắc, thử vai trò, va chạm đầu tiên với thế giới và hệ gia đình.</p></article>
-            <article class="lc-card"><h3>20–29</h3><p>Va chạm thực tế, tự lập, sai lầm đầu đời và định hình hướng đi.</p></article>
-            <article class="lc-card"><h3>30–39</h3><p>Tạo vai, tạo nghiệp, tạo hệ sống và chọn điều thực sự muốn giữ.</p></article>
-            <article class="lc-card"><h3>40–49</h3><p>Tái định vị, thanh lọc, bật lên hoặc gãy nếu sống lệch nhịp quá lâu.</p></article>
-            <article class="lc-card"><h3>50–59</h3><p>Quyền lực thực, thu hoạch tầng đầu và bắt đầu hình thành legacy.</p></article>
-            <article class="lc-card"><h3>60–69</h3><p>Kết tinh trí tuệ và chọn điều gì đáng để truyền lại.</p></article>
-            <article class="lc-card"><h3>70–79</h3><p>Thu hoạch chậm, tháo bớt vai nặng và sống sâu hơn sống nhanh.</p></article>
-            <article class="lc-card lc-level-card-featured"><h3>80–99</h3><p>Khép chu kỳ, tinh lọc, truyền thừa, buông dần nhưng sáng hơn.</p></article>
-          </div>
-        </div>
-      </section>
+      <section class="lc-section" style="padding-top:0;" aria-labelledby="timeline-input-title">
+        <div class="lc-container flow-narrow">
+          <div class="flow-card">
+            <span class="flow-pill" data-en="Interactive vanilla SVG · no new dependency">SVG tương tác thuần · không thêm thư viện</span>
+            <h2 id="timeline-input-title" style="margin:12px 0 8px;" data-en="Timeline inputs">Dữ kiện đầu vào timeline</h2>
+            <p class="flow-muted" data-en="If you already completed Level 1, saved profile facts are prefilled locally. Nothing is stored by this stateless timeline calculation.">Nếu bạn đã hoàn tất Level 1, dữ kiện hồ sơ đã lưu cục bộ sẽ được điền sẵn. Phép tính timeline stateless này không lưu thêm dữ liệu.</p>
 
-      <section class="lc-section lc-section-alt">
-        <div class="lc-container">
-          <div class="lc-section-head">
-            <span class="lc-kicker">Các cửa quan trọng</span>
-            <h2>Timeline không phải đường thẳng</h2>
+            <form id="timelineForm" novalidate style="margin-top:20px;">
+              <div class="flow-grid">
+                <div class="flow-field">
+                  <label for="timelineName" data-en="Full name *">Họ và tên *</label>
+                  <input id="timelineName" type="text" required maxlength="200" placeholder="Ví dụ: Nguyễn Văn An" data-en-placeholder="Example: Nguyen Van An" />
+                </div>
+                <div class="flow-field">
+                  <label for="timelineBirthDate" data-en="Solar birth date *">Ngày sinh Dương lịch *</label>
+                  <input id="timelineBirthDate" type="date" required />
+                </div>
+                <div class="flow-field">
+                  <label for="timelineBirthTime" data-en="Birth time (optional)">Giờ sinh (tùy chọn)</label>
+                  <input id="timelineBirthTime" type="time" />
+                </div>
+                <div class="flow-field">
+                  <label for="timelineGender" data-en="Gender for cycle direction">Giới tính cho chiều chu kỳ</label>
+                  <select id="timelineGender">
+                    <option value="unspecified" data-en="Prefer not to say">Không khai báo</option>
+                    <option value="male" data-en="Male">Nam</option>
+                    <option value="female" data-en="Female">Nữ</option>
+                    <option value="other" data-en="Other">Khác</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flow-actions">
+                <button id="timelineSubmit" class="lc-btn lc-btn-primary" type="submit" data-en="Calculate real 0–99 timeline">Tính bản đồ 0–99 thực</button>
+                <button id="timelineSample" class="lc-btn lc-btn-secondary" type="button" data-en="Fill fictional sample A">Điền mẫu giả lập A</button>
+              </div>
+              <div id="timelineStatus" class="flow-status" role="status" aria-live="polite"></div>
+              <div id="timelineError" class="flow-alert" role="alert" aria-live="polite"></div>
+            </form>
           </div>
-          <div class="lc-card-grid lc-card-grid-2">
-            <article class="lc-card">
-              <h3>Risk Windows</h3>
-              <p>Những giai đoạn pressure tăng, instability tăng, resilience giảm và hành vi dễ lệch khỏi quỹ đạo tốt.</p>
-            </article>
-            <article class="lc-card">
-              <h3>Peak Windows</h3>
-              <p>Những giai đoạn cơ hội nổi bật khi năng lượng, cơ hội và mức hội tụ đủ mạnh để bứt lên.</p>
-            </article>
-            <article class="lc-card">
-              <h3>Transformation Windows</h3>
-              <p>Những năm không thể sống như cũ, khi áp lực và cơ hội cùng xuất hiện buộc một người phải đổi.</p>
-            </article>
-            <article class="lc-card">
-              <h3>Mission Activation</h3>
-              <p>Những năm tín hiệu nhiệm vụ, vai trò thật và giá trị cốt lõi hội tụ đủ mạnh để bước sang hướng sống mới.</p>
-            </article>
+
+          <div id="timelineResults" class="flow-card" hidden>
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;">
+              <div>
+                <span class="flow-pill flow-pill-green" data-en="Real convergence windows">Cửa sổ đồng quy thực</span>
+                <h2 style="margin:10px 0 6px;" data-en="Opportunity, pressure, and transformation">Cơ hội, áp lực và chuyển hóa</h2>
+                <p class="flow-muted" data-en="Click a year in the chart, use the slider, or use arrow keys while the chart is focused.">Bấm vào một năm trên biểu đồ, dùng thanh trượt, hoặc dùng phím mũi tên khi biểu đồ đang được focus.</p>
+              </div>
+              <span id="timelineHash" class="flow-pill flow-pill-blue flow-break"></span>
+            </div>
+
+            <div class="timeline-chart-wrap">
+              <svg id="timelineChart" class="timeline-chart" viewBox="0 0 1000 330" role="slider" aria-roledescription="interactive chart" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="99" aria-valuenow="30" tabindex="0" aria-label="Biểu đồ cơ hội, áp lực và chuyển hóa 0 đến 99 tuổi" data-en-aria-label="Opportunity, pressure and transformation chart from age 0 to 99"></svg>
+              <div class="timeline-legend">
+                <span><i class="timeline-swatch" style="background:#76d0b7;"></i><span data-en="Opportunity">Cơ hội</span></span>
+                <span><i class="timeline-swatch" style="background:#ff9078;"></i><span data-en="Pressure">Áp lực</span></span>
+                <span><i class="timeline-swatch" style="background:#d7b56d;"></i><span data-en="Transformation">Chuyển hóa</span></span>
+              </div>
+              <label class="flow-label" for="yearSlider" style="margin-top:12px;" data-en="Selected age">Tuổi đang chọn</label>
+              <input id="yearSlider" type="range" min="0" max="99" step="1" value="30" style="width:100%;accent-color:var(--gold);" />
+            </div>
+
+            <div id="yearDetail" class="timeline-detail-grid" aria-live="polite"></div>
+
+            <h3 style="margin-top:24px;color:var(--gold);" data-en="Highlighted convergence windows">Các cửa sổ đồng quy nổi bật</h3>
+            <div id="windowGrid" class="timeline-window-grid"></div>
+          </div>
+
+          <div class="flow-card" style="margin-top:18px;">
+            <span class="flow-pill flow-pill-blue" data-en="Optional self-calibration">Tự hiệu chuẩn tùy chọn</span>
+            <h2 style="margin:12px 0 8px;" data-en="Check the map against real past events">Đối chiếu bản đồ với biến cố thực trong quá khứ</h2>
+            <p class="flow-muted" data-en="Add up to five events in memory only, then recalculate. The API returns an alignment ratio and per-event comparison; nothing is persisted by this form.">Thêm tối đa 5 biến cố chỉ trong bộ nhớ rồi tính lại. API trả về tỷ lệ khớp và so sánh từng biến cố; biểu mẫu này không lưu trữ.</p>
+            <form id="eventForm" novalidate style="margin-top:18px;">
+              <div class="flow-grid-3">
+                <div class="flow-field">
+                  <label for="eventYear" data-en="Event year">Năm biến cố</label>
+                  <input id="eventYear" type="number" min="1900" max="2100" step="1" />
+                </div>
+                <div class="flow-field">
+                  <label for="eventCategory" data-en="Category">Nhóm biến cố</label>
+                  <select id="eventCategory">
+                    <option value="change" data-en="Change">Thay đổi</option>
+                    <option value="career_peak" data-en="Career peak">Đỉnh sự nghiệp</option>
+                    <option value="opportunity" data-en="Opportunity">Cơ hội</option>
+                    <option value="crisis" data-en="Crisis">Khủng hoảng</option>
+                    <option value="loss" data-en="Loss">Mất mát</option>
+                    <option value="marriage" data-en="Marriage/partnership">Hôn nhân/đối tác</option>
+                  </select>
+                </div>
+                <div class="flow-field">
+                  <label for="eventLabel" data-en="Short label">Nhãn ngắn</label>
+                  <input id="eventLabel" type="text" maxlength="80" placeholder="Ví dụ: Đổi việc" data-en-placeholder="Example: Changed jobs" />
+                </div>
+              </div>
+              <div class="flow-actions-inline" style="margin-top:14px;">
+                <button id="addEvent" class="lc-btn lc-btn-secondary" type="submit" data-en="Add event in memory">Thêm biến cố vào bộ nhớ</button>
+                <button id="recalculateWithEvents" class="lc-btn lc-btn-primary" type="button" data-en="Recalculate with events">Tính lại có biến cố</button>
+              </div>
+              <div id="eventChips" class="event-chip-list"></div>
+              <div id="eventStatus" class="flow-status" role="status" aria-live="polite"></div>
+            </form>
+            <div id="calibrationResult" class="flow-card-list"></div>
           </div>
         </div>
       </section>
@@ -90,14 +159,291 @@
 
     <footer class="lc-footer">
       <div class="lc-container lc-footer-grid">
-        <div class="lc-footer-brand"><div class="lc-footer-logo">LC</div><div><strong>Life Code</strong><p>Mật Mã Đời Người · IAI.one</p></div></div>
-        <div class="lc-footer-col"><h3>Khám phá</h3><a href="/gioi-thieu.html">Giới thiệu</a><a href="/he-thong-life-code.html">Hệ thống Life Code</a><a href="/9-levels-life-code.html">9 tầng Life Code</a><a href="/bao-cao-life-code.html">Báo cáo</a></div>
-        <div class="lc-footer-col"><h3>Sản phẩm</h3><a href="/bat-dau.html">Bắt đầu</a><a href="/dashboard.html">Bảng điều khiển</a><a href="/timeline-cuoc-doi.html">Timeline cuộc đời</a><a href="/life-code-index.html">Life Code Index</a></div>
-        <div class="lc-footer-col"><h3>Pháp lý</h3><a href="/ban-quyen-so-huu-tri-tue.html">Bản quyền</a><a href="/dieu-khoan-su-dung.html">Điều khoản sử dụng</a><a href="/chinh-sach-bao-mat.html">Chính sách bảo mật</a><a href="/lien-he.html">Liên hệ</a></div>
+        <div class="lc-footer-brand"><div class="lc-footer-logo">LC</div><div><strong>Life Code</strong><p data-en="Human Life Intelligence · IAI.one">Mật Mã Đời Người · IAI.one</p></div></div>
+        <div class="lc-footer-col"><h3 data-en="Product">Sản phẩm</h3><a href="/bat-dau.html" data-en="Start">Bắt đầu</a><a href="/bao-cao-life-code.html" data-en="L1 report">Báo cáo L1</a><a href="/timeline-cuoc-doi.html" data-en="Life timeline">Timeline cuộc đời</a></div>
+        <div class="lc-footer-col"><h3 data-en="Trust">Tin cậy</h3><a href="/dashboard.html" data-en="Dashboard">Bảng điều khiển</a><a href="/account.html" data-en="Account & privacy">Tài khoản &amp; quyền riêng tư</a><a href="/chinh-sach-bao-mat.html" data-en="Privacy">Bảo mật</a></div>
+        <div class="lc-footer-col"><h3 data-en="Learn">Tìm hiểu</h3><a href="/gioi-thieu.html" data-en="About">Giới thiệu</a><a href="/he-thong-life-code.html" data-en="Life Code system">Hệ thống Life Code</a><a href="/9-levels-life-code.html" data-en="Nine levels">9 tầng Life Code</a></div>
       </div>
     </footer>
   </div>
+
   <script src="./app.js"></script>
   <script src="./site.js"></script>
+  <script src="./lc-v2.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const V2 = window.LIFE_CODE_V2;
+      V2.initLocale();
+
+      const form = document.getElementById("timelineForm");
+      const eventForm = document.getElementById("eventForm");
+      const statusEl = document.getElementById("timelineStatus");
+      const errorEl = document.getElementById("timelineError");
+      const eventStatusEl = document.getElementById("eventStatus");
+      const resultsEl = document.getElementById("timelineResults");
+      const chartEl = document.getElementById("timelineChart");
+      const slider = document.getElementById("yearSlider");
+      const detailEl = document.getElementById("yearDetail");
+      const windowsEl = document.getElementById("windowGrid");
+      const hashEl = document.getElementById("timelineHash");
+      const chipsEl = document.getElementById("eventChips");
+      const calibrationEl = document.getElementById("calibrationResult");
+      const recalcButton = document.getElementById("recalculateWithEvents");
+
+      const state = { timeline: null, calibration: null, selectedAge: 30, pastEvents: [], busy: false };
+      const text = {
+        calculating: { vi: "Đang tính bản đồ 0–99 bằng API v2…", en: "Calculating the real 0–99 timeline through API v2…" },
+        ready: { vi: "Đã tải bản đồ thời gian. Bấm vào một năm để xem chi tiết đa hệ.", en: "Timeline loaded. Click a year to inspect multi-system detail." },
+        required: { vi: "Vui lòng nhập họ tên và ngày sinh hợp lệ.", en: "Please enter a valid name and birth date." },
+        age: { vi: "tuổi", en: "age" },
+        year: { vi: "Năm", en: "Year" },
+        personalYear: { vi: "NUM23 năm cá nhân", en: "NUM23 personal year" },
+        bazi: { vi: "Bát Tự Đại Vận", en: "BaZi luck pillar" },
+        ziwei: { vi: "Tử Vi Đại Hạn", en: "Zi Wei major cycle" },
+        dasha: { vi: "Jyotish Mahadasha", en: "Jyotish Mahadasha" },
+        astrology: { vi: "Transit Chiêm Tinh", en: "Astrology transits" },
+        convergence: { vi: "Mức đồng quy", en: "Convergence level" },
+        systems: { vi: "Hệ đóng góp", en: "Contributing systems" },
+        unavailable: { vi: "Chưa đủ dữ kiện", en: "Insufficient data" },
+        opportunity: { vi: "Cơ hội", en: "Opportunity" },
+        pressure: { vi: "Áp lực", en: "Pressure" },
+        transformation: { vi: "Chuyển hóa", en: "Transformation" },
+        noWindows: { vi: "Chưa có cửa sổ đồng quy đa hệ rõ rệt.", en: "No clear multi-system convergence window yet." },
+        eventAdded: { vi: "Đã thêm biến cố vào bộ nhớ phiên hiện tại.", en: "Event added to the current in-memory session." },
+        eventInvalid: { vi: "Năm biến cố phải nằm trong khoảng 0–99 tuổi của hồ sơ.", en: "The event year must be within the profile's age 0–99 range." },
+        noEvents: { vi: "Chưa có biến cố nào trong bộ nhớ.", en: "No events are currently in memory." },
+        calibration: { vi: "Kết quả tự hiệu chuẩn", en: "Self-calibration result" },
+        removeEvent: { vi: "Xóa biến cố", en: "Remove event" },
+        aligned: { vi: "khớp ±1 năm", en: "aligned within ±1 year" },
+        notAligned: { vi: "chưa khớp rõ", en: "not clearly aligned" },
+      };
+      const say = (key) => (text[key] || { vi: key, en: key })[V2.getLocale()] || key;
+      const esc = V2.escapeHtml;
+
+      function inputValues() {
+        return {
+          fullName: document.getElementById("timelineName").value.trim(),
+          birthDate: document.getElementById("timelineBirthDate").value,
+          birthTime: document.getElementById("timelineBirthTime").value || null,
+          gender: document.getElementById("timelineGender").value,
+        };
+      }
+
+      function scale(age) {
+        return 48 + (age / 99) * (1000 - 48 - 24);
+      }
+      function yScore(score) {
+        const max = 4;
+        return 276 - (Math.min(max, Number(score) || 0) / max) * (276 - 28);
+      }
+      function linePath(years, key) {
+        return years.map((row, index) => `${index === 0 ? "M" : "L"}${scale(row.age).toFixed(2)},${yScore(row[key]).toFixed(2)}`).join(" ");
+      }
+
+      function renderChart() {
+        const years = state.timeline?.years || [];
+        if (!years.length) return;
+        const selected = years[state.selectedAge] || years[0];
+        const xTicks = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 99].map((age) => {
+          const x = scale(age);
+          const year = years[age]?.gregorian_year ?? "";
+          return `<g><line x1="${x}" y1="276" x2="${x}" y2="283" stroke="#60758a"/><text x="${x}" y="308" text-anchor="middle" fill="#9fb0c3" font-size="12">${age}</text><text x="${x}" y="323" text-anchor="middle" fill="#65788d" font-size="9">${esc(year)}</text></g>`;
+        }).join("");
+        const yTicks = [0, 1, 2, 3, 4].map((score) => {
+          const y = yScore(score);
+          return `<g><line x1="48" x2="976" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="36" y="${y + 4}" text-anchor="end" fill="#9fb0c3" font-size="12">${score}</text></g>`;
+        }).join("");
+        const circles = years.filter((row) => row.age % 5 === 0 || row.age === state.selectedAge).map((row) => `<circle cx="${scale(row.age)}" cy="${yScore(row.transformation_score)}" r="${row.age === state.selectedAge ? 4 : 2}" fill="#d7b56d" opacity="${row.age === state.selectedAge ? "1" : ".45"}"/>`).join("");
+        const selX = scale(selected.age);
+        chartEl.innerHTML = `${yTicks}${xTicks}
+          <line x1="48" x2="48" y1="28" y2="276" stroke="#60758a"/><line x1="48" x2="976" y1="276" y2="276" stroke="#60758a"/>
+          <path d="${linePath(years, "opportunity_score")}" fill="none" stroke="#76d0b7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="${linePath(years, "pressure_score")}" fill="none" stroke="#ff9078" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="${linePath(years, "transformation_score")}" fill="none" stroke="#d7b56d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          ${circles}
+          <line x1="${selX}" x2="${selX}" y1="24" y2="276" stroke="#eef4fb" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <circle cx="${selX}" cy="${yScore(selected.transformation_score)}" r="7" fill="none" stroke="#eef4fb" stroke-width="2"/>
+          <rect x="48" y="20" width="928" height="260" fill="transparent" pointer-events="all" data-hit-area="1"/>`;
+        slider.value = String(state.selectedAge);
+        chartEl.setAttribute("aria-valuenow", String(state.selectedAge));
+        chartEl.setAttribute("aria-valuetext", `${selected.gregorian_year} · ${selected.age}`);
+      }
+
+      function signalLines(row, system) {
+        return (row.signals || []).filter((signal) => signal.system === system).map((signal) => signal.detail).filter(Boolean);
+      }
+
+      function renderYearDetail() {
+        const row = state.timeline?.years?.[state.selectedAge];
+        if (!row) return;
+        const astroSignals = signalLines(row, "ASTROLOGY");
+        const cards = [
+          [say("year"), `${row.gregorian_year} · ${row.age} ${say("age")}`, `Personal Year ${row.personal_year}`],
+          [say("bazi"), row.bazi_luck_pillar || say("unavailable"), signalLines(row, "BAZI").join(" · ")],
+          [say("ziwei"), row.zi_wei_major_palace || say("unavailable"), signalLines(row, "ZI_WEI").join(" · ")],
+          [say("dasha"), row.jyotish_mahadasha || say("unavailable"), signalLines(row, "JYOTISH").join(" · ")],
+          [say("astrology"), astroSignals.length ? astroSignals.join(" · ") : say("unavailable"), `O ${row.opportunity_score} · P ${row.pressure_score} · T ${row.transformation_score}`],
+          [say("convergence"), row.convergence_level || "single_system", `${say("systems")}: ${(row.contributing_systems || []).join(" + ") || "—"}`],
+        ];
+        detailEl.innerHTML = cards.map(([title, main, sub]) => `<article class="flow-item"><h3>${esc(title)}</h3><p style="color:var(--text);font-weight:750;">${esc(main || "—")}</p><p class="flow-small">${esc(sub || "")}</p></article>`).join("");
+      }
+
+      function renderWindowColumn(kind, title, items) {
+        const rows = (items || []).slice(0, 9);
+        return `<section class="flow-item" style="margin:0;"><h3>${esc(title)}</h3><ul class="timeline-window-list">${rows.length ? rows.map((w) => `<li><strong style="color:var(--text);">${esc(w.year)} · ${esc(w.age)} ${esc(say("age"))}</strong><br>${esc((w.systems || []).join(" + "))}</li>`).join("") : `<li>${esc(say("noWindows"))}</li>`}</ul></section>`;
+      }
+
+      function renderWindows() {
+        const tl = state.timeline;
+        windowsEl.innerHTML = [
+          renderWindowColumn("peak", say("opportunity"), tl.peak_windows),
+          renderWindowColumn("pressure", say("pressure"), tl.pressure_windows),
+          renderWindowColumn("transformation", say("transformation"), tl.transformation_windows),
+        ].join("");
+      }
+
+      function renderEvents() {
+        if (!state.pastEvents.length) {
+          chipsEl.innerHTML = `<span class="flow-muted flow-small">${esc(say("noEvents"))}</span>`;
+          return;
+        }
+        chipsEl.innerHTML = state.pastEvents.map((ev, index) => `<span class="event-chip">${esc(ev.year)} · ${esc(ev.category)} · ${esc(ev.label || "")}<button type="button" data-remove-event="${index}" aria-label="${esc(say("removeEvent"))}">×</button></span>`).join("");
+      }
+
+      function renderCalibration() {
+        const cal = state.calibration;
+        if (!cal || !cal.comparisons || !cal.comparisons.length) {
+          calibrationEl.innerHTML = "";
+          return;
+        }
+        const ratio = cal.alignment_ratio == null ? "—" : `${Math.round(cal.alignment_ratio * 100)}%`;
+        calibrationEl.innerHTML = `<article class="flow-item"><h3>${esc(say("calibration"))}</h3><p><strong style="color:var(--gold);">${esc(ratio)}</strong> · ${esc(cal.matched_count)}/${esc(cal.event_count)}</p>${cal.comparisons.map((item) => `<p class="flow-small"><span class="flow-pill ${item.aligned_within_1y ? "flow-pill-green" : "flow-pill-red"}">${esc(item.aligned_within_1y ? say("aligned") : say("notAligned"))}</span> ${esc(item.year)} · ${esc(item.label || item.category)} · PY ${esc(item.timeline_snapshot?.personal_year ?? "—")}</p>`).join("")}</article>`;
+      }
+
+      function renderAll() {
+        renderChart();
+        renderYearDetail();
+        renderWindows();
+        renderEvents();
+        renderCalibration();
+      }
+
+      async function calculateTimeline() {
+        if (state.busy) return;
+        const input = inputValues();
+        errorEl.textContent = "";
+        if (!input.fullName || !input.birthDate) {
+          errorEl.textContent = say("required");
+          return;
+        }
+        state.busy = true;
+        document.getElementById("timelineSubmit").disabled = true;
+        recalcButton.disabled = true;
+        statusEl.textContent = say("calculating");
+        try {
+          await V2.ensureSession(input.fullName || "Life Code User");
+          const data = await V2.fetchTimeline099({ ...input, pastEvents: state.pastEvents });
+          state.timeline = data.timeline_0_99;
+          state.calibration = data.event_calibration;
+          const currentYear = new Date().getFullYear();
+          const birthYear = Number(input.birthDate.slice(0, 4));
+          state.selectedAge = Math.max(0, Math.min(99, currentYear - birthYear));
+          hashEl.textContent = `SHA-256: ${String(data.provenance_hash || "").slice(0, 20)}…`;
+          resultsEl.hidden = false;
+          renderAll();
+          statusEl.textContent = say("ready");
+        } catch (err) {
+          errorEl.textContent = err.userMessage || V2.describeError(err);
+          statusEl.textContent = "";
+        } finally {
+          state.busy = false;
+          document.getElementById("timelineSubmit").disabled = false;
+          recalcButton.disabled = false;
+        }
+      }
+
+      function selectAge(age) {
+        state.selectedAge = Math.max(0, Math.min(99, Number(age) || 0));
+        renderChart();
+        renderYearDetail();
+      }
+
+      chartEl.addEventListener("click", (event) => {
+        const rect = chartEl.getBoundingClientRect();
+        const viewX = ((event.clientX - rect.left) / rect.width) * 1000;
+        const age = Math.round(((viewX - 48) / (976 - 48)) * 99);
+        selectAge(age);
+      });
+      chartEl.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+          event.preventDefault();
+          selectAge(state.selectedAge - 1);
+        } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+          event.preventDefault();
+          selectAge(state.selectedAge + 1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          selectAge(0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          selectAge(99);
+        }
+      });
+      slider.addEventListener("input", () => selectAge(slider.value));
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        calculateTimeline();
+      });
+
+      document.getElementById("timelineSample").addEventListener("click", () => {
+        document.getElementById("timelineName").value = "AN BINH";
+        document.getElementById("timelineBirthDate").value = "1990-01-02";
+        document.getElementById("timelineBirthTime").value = "08:30";
+        document.getElementById("timelineGender").value = "male";
+        errorEl.textContent = "";
+      });
+
+      eventForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = inputValues();
+        const birthYear = Number((input.birthDate || "").slice(0, 4));
+        const year = Number(document.getElementById("eventYear").value);
+        const category = document.getElementById("eventCategory").value;
+        const label = document.getElementById("eventLabel").value.trim();
+        eventStatusEl.textContent = "";
+        if (!birthYear || !year || year < birthYear || year > birthYear + 99 || state.pastEvents.length >= 5) {
+          eventStatusEl.textContent = say("eventInvalid");
+          return;
+        }
+        state.pastEvents.push({ year, category, label });
+        document.getElementById("eventYear").value = "";
+        document.getElementById("eventLabel").value = "";
+        renderEvents();
+        eventStatusEl.textContent = say("eventAdded");
+      });
+      chipsEl.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-remove-event]");
+        if (!button) return;
+        state.pastEvents.splice(Number(button.dataset.removeEvent), 1);
+        renderEvents();
+      });
+      recalcButton.addEventListener("click", calculateTimeline);
+      document.addEventListener("lc:localechange", () => {
+        renderEvents();
+        if (state.timeline) renderAll();
+      });
+
+      const snapshot = V2.readProfileSnapshot();
+      if (snapshot) {
+        document.getElementById("timelineName").value = snapshot.full_name || "";
+        document.getElementById("timelineBirthDate").value = snapshot.birth_date || "";
+        document.getElementById("timelineBirthTime").value = snapshot.birth_time || "";
+        document.getElementById("timelineGender").value = snapshot.gender || "unspecified";
+      }
+      renderEvents();
+    })();
+  </script>
 </body>
 </html>

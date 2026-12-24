@@ -1,0 +1,17 @@
+{
+  "bat-dau": {
+    "htmlLang": "en",
+    "toggle": "VI",
+    "error": "Please enter your name, birth date, and explicitly consent before continuing.",
+    "expectedPresent": true,
+    "backToVi": "vi"
+  },
+  "report": {
+    "htmlLang": "en",
+    "toggle": "VI",
+    "error": "Please enter name, birth date, and explicit consent.",
+    "expectedPresent": true,
+    "backToVi": "vi"
+  },
+  "pageErrors": []
+}
