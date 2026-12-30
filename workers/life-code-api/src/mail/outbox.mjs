@@ -1,12 +1,15 @@
-// Queue a mail once, send it from the cron, never twice.
+// Queue each event once and send it from the cron. The send binding has no
+// idempotency key: a mail can go out twice only if the Worker dies, or D1 stays
+// down, after Cloudflare took it and before the row says so.
 import { readMailConfig } from "./config.mjs";
-import { createResendSender } from "./resend.mjs";
+import { createCloudflareSender } from "./cloudflare.mjs";
 import { BUYER_EVENTS, OWNER_EVENTS, renderMail } from "./templates.mjs";
 import { MailInputError, email, locale as mailLocale } from "./validate.mjs";
 
-const RETRY_DELAYS = [60, 300, 1800, 7200, 21600];
-// The provider forgets an idempotency key after 24 hours; stop before that.
-const IDEMPOTENCY_WINDOW = 23 * 3600;
+// Spread over more than a day, so a used-up daily sending quota has time to reset.
+const RETRY_DELAYS = [60, 300, 1800, 7200, 21600, 43200, 43200];
+// A mail first tried longer ago than this is stale: a person decides.
+const RETRY_WINDOW = 36 * 3600;
 const LEASE_SECONDS = 120;
 // Placeholder identity, used only to prove at enqueue time that the data renders.
 const PROBE = { seller: "probe", sellerAddress: "probe", sellerTaxId: "probe", support: "probe@example.com" };
@@ -83,10 +86,21 @@ async function finish(db, id, workerId, sql, ...params) {
     .run();
 }
 
+// Losing this write would send the mail again, so it is tried three times.
+async function persist(write) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await write();
+    } catch (error) {
+      if (attempt >= 3) throw error;
+    }
+  }
+}
+
 export async function dispatchSaleMail(db, env, { sender, now = Math.floor(Date.now() / 1000), limit = 10, workerId = crypto.randomUUID() } = {}) {
   const config = readMailConfig(env);
   if (!config.ready) return { skipped: config.reason, sent: 0, retried: 0, failed: 0 };
-  const send = sender || createResendSender({ apiKey: config.apiKey });
+  const send = sender || createCloudflareSender(config.binding);
   const result = { sent: 0, retried: 0, failed: 0 };
 
   const due = await db
@@ -119,9 +133,8 @@ export async function dispatchSaleMail(db, env, { sender, now = Math.floor(Date.
       await fail("not_in_allowlist");
       continue;
     }
-    if (row.first_attempt_at !== null && now - row.first_attempt_at > IDEMPOTENCY_WINDOW) {
-      // An earlier attempt may have reached the provider; sending again could duplicate it.
-      await fail("idempotency_window_expired");
+    if (row.first_attempt_at !== null && now - row.first_attempt_at > RETRY_WINDOW) {
+      await fail("retry_window_expired");
       continue;
     }
 
@@ -153,7 +166,6 @@ export async function dispatchSaleMail(db, env, { sender, now = Math.floor(Date.
         to: row.to_address,
         replyTo: row.reply_to || config.support,
         ...message,
-        idempotencyKey: `lifecode/${row.dedupe_key}`,
       });
     } catch {
       outcome = { ok: false, retryable: true, error: "sender_threw" };
@@ -161,7 +173,9 @@ export async function dispatchSaleMail(db, env, { sender, now = Math.floor(Date.
 
     const attempts = row.attempts + 1;
     if (outcome.ok) {
-      await finish(db, id, workerId, "status = 'sent', provider_id = ?, sent_at = ?, last_error = NULL, payload_json = '{}'", outcome.id, new Date(now * 1000).toISOString());
+      await persist(() =>
+        finish(db, id, workerId, "status = 'sent', provider_id = ?, sent_at = ?, last_error = NULL, payload_json = '{}'", outcome.id, new Date(now * 1000).toISOString())
+      );
       result.sent += 1;
     } else if (outcome.retryable && attempts <= RETRY_DELAYS.length) {
       await finish(db, id, workerId, "next_attempt_at = ?, last_error = ?", now + RETRY_DELAYS[attempts - 1], outcome.error);

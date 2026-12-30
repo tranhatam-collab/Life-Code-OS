@@ -3,7 +3,6 @@ import { email, line } from "./validate.mjs";
 
 // The seller block (name, address, tax ID, support address) goes on every buyer mail.
 const REQUIRED = [
-  "RESEND_API_KEY",
   "SALE_MAIL_FROM",
   "SALE_MAIL_SELLER_NAME",
   "SALE_MAIL_SELLER_ADDRESS",
@@ -15,6 +14,8 @@ const REQUIRED = [
 export function readMailConfig(env) {
   if (env?.SALE_MAIL_ENABLED !== "1") return { ready: false, reason: "disabled" };
   const missing = REQUIRED.filter((name) => typeof env[name] !== "string" || !env[name].trim());
+  // The Cloudflare send_email binding replaces an API key.
+  if (typeof env.SALE_EMAIL?.send !== "function") missing.push("SALE_EMAIL");
   if (missing.length) return { ready: false, reason: "missing", missing };
   try {
     const allow = String(env.SALE_MAIL_ALLOWLIST || "")
@@ -23,7 +24,7 @@ export function readMailConfig(env) {
       .filter(Boolean);
     return {
       ready: true,
-      apiKey: env.RESEND_API_KEY.trim(),
+      binding: env.SALE_EMAIL,
       from: email(env.SALE_MAIL_FROM.trim(), "SALE_MAIL_FROM"),
       seller: line(env.SALE_MAIL_SELLER_NAME, "SALE_MAIL_SELLER_NAME", 160),
       sellerAddress: line(env.SALE_MAIL_SELLER_ADDRESS, "SALE_MAIL_SELLER_ADDRESS", 240),

@@ -7,7 +7,6 @@ import { enqueueSaleMail } from "../src/mail/outbox.mjs";
 
 const SETTINGS = {
   SALE_MAIL_ENABLED: "1",
-  RESEND_API_KEY: "test-key-not-real",
   SALE_MAIL_FROM: "no-reply@lifecode.iai.one",
   SALE_MAIL_SELLER_NAME: "Bên bán thử nghiệm",
   SALE_MAIL_SELLER_ADDRESS: "Địa chỉ thử nghiệm",
@@ -36,23 +35,16 @@ async function cron(env) {
   await worker.scheduled({ scheduledTime: Date.now() }, env, { waitUntil: (p) => waiting.push(p) });
   await Promise.all(waiting);
 }
-async function withProvider(run) {
-  const original = globalThis.fetch;
+// Stands in for the Cloudflare send_email binding.
+function mailbox() {
   const sent = [];
-  globalThis.fetch = async (url, init) => {
-    sent.push({ url: String(url), key: init.headers["Idempotency-Key"], ...JSON.parse(init.body) });
-    return new Response(JSON.stringify({ id: `p-${sent.length}` }), { status: 200 });
-  };
-  try {
-    await run(sent);
-  } finally {
-    globalThis.fetch = original;
-  }
+  return { sent, send: async (message) => ({ messageId: `p-${sent.push(message)}` }) };
 }
 
 test("E2E: a contact message reaches the owner and the sender gets a fixed receipt", async () => {
   const { db, sqlite } = database();
-  const env = { LIFE_CODE_DB: db, ...SETTINGS };
+  const provider = mailbox();
+  const env = { LIFE_CODE_DB: db, SALE_EMAIL: provider, ...SETTINGS };
   assert.equal((await (await call(env, { method: "GET" })).json()).available, true);
 
   const response = await call(env);
@@ -61,40 +53,40 @@ test("E2E: a contact message reaches the owner and the sender gets a fixed recei
   const { ticket } = await response.json();
   assert.match(ticket, /^LC-[A-Z2-9]{10}$/);
 
-  await withProvider(async (sent) => {
-    await cron(env);
-    await cron(env);
-    assert.equal(sent.length, 2);
-    const owner = sent.find((m) => m.to[0] === "owner@example.com");
-    const ack = sent.find((m) => m.to[0] === "visitor@example.com");
-    assert.equal(owner.reply_to, "visitor@example.com");
-    assert.ok(owner.text.includes("Dòng hai"));
-    assert.ok(owner.text.includes(ticket));
-    assert.ok(ack.subject.includes(ticket));
-    assert.match(ack.text, /^Hello,/);
-    for (const own of ["Người Thử", "Dòng một", "evil.example"]) {
-      assert.ok(!ack.text.includes(own) && !ack.html.includes(own) && !ack.subject.includes(own), own);
-    }
-  });
+  await cron(env);
+  await cron(env);
+  const { sent } = provider;
+  assert.equal(sent.length, 2);
+  const owner = sent.find((m) => m.to === "owner@example.com");
+  const ack = sent.find((m) => m.to === "visitor@example.com");
+  assert.equal(owner.replyTo, "visitor@example.com");
+  assert.deepEqual(ack.from, { email: "no-reply@lifecode.iai.one", name: "Life Code" });
+  assert.ok(owner.text.includes("Dòng hai"));
+  assert.ok(owner.text.includes(ticket));
+  assert.ok(ack.subject.includes(ticket));
+  assert.match(ack.text, /^Hello,/);
+  for (const own of ["Người Thử", "Dòng một", "evil.example"]) {
+    assert.ok(!ack.text.includes(own) && !ack.html.includes(own) && !ack.subject.includes(own), own);
+  }
   assert.deepEqual(rows(sqlite).map((r) => [r.status, r.payload_json]), [["sent", "{}"], ["sent", "{}"]]);
 });
 
 test("E2E: not configured means no form, no stored message and no provider call", async () => {
   const { db, sqlite } = database();
-  const env = { LIFE_CODE_DB: db };
+  // The binding alone, without the settings, must not send.
+  const provider = mailbox();
+  const env = { LIFE_CODE_DB: db, SALE_EMAIL: provider };
   assert.equal((await (await call(env, { method: "GET" })).json()).available, false);
   assert.equal((await call(env)).status, 503);
   await enqueueSaleMail(db, { event: "order_received", orderId: "ord_1", to: "buyer@example.com", data: ORDER });
-  await withProvider(async (sent) => {
-    await cron(env);
-    assert.equal(sent.length, 0);
-  });
+  await cron(env);
+  assert.equal(provider.sent.length, 0);
   assert.deepEqual(rows(sqlite).map((r) => r.status), ["queued"]);
 });
 
 test("E2E: the form refuses bad, automated and repeated input", async () => {
   const { db, sqlite } = database();
-  const env = { LIFE_CODE_DB: db, ...SETTINGS };
+  const env = { LIFE_CODE_DB: db, SALE_EMAIL: mailbox(), ...SETTINGS };
   for (const [name, options, status] of [
     ["foreign origin", { origin: "https://evil.example" }, 403],
     ["wrong type", { type: "text/plain", ip: "203.0.113.10" }, 415],
@@ -123,7 +115,7 @@ test("E2E: the form refuses bad, automated and repeated input", async () => {
 
 test("E2E: all visitors together cannot send more than thirty messages an hour", async () => {
   const { db, sqlite } = database();
-  const env = { LIFE_CODE_DB: db, ...SETTINGS };
+  const env = { LIFE_CODE_DB: db, SALE_EMAIL: mailbox(), ...SETTINGS };
   let accepted = 0;
   for (let i = 0; i < 33; i += 1) {
     const response = await call(env, { body: { ...FORM, email: `all${i}@example.com` }, ip: `198.18.0.${i}` });

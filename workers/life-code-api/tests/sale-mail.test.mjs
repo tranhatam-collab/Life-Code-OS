@@ -4,13 +4,13 @@ import assert from "node:assert/strict";
 import { createEmptyMigratedDatabase } from "../src/test-harness.mjs";
 import { readMailConfig } from "../src/mail/config.mjs";
 import { dispatchSaleMail, enqueueOwnerMail, enqueueSaleMail } from "../src/mail/outbox.mjs";
-import { createResendSender } from "../src/mail/resend.mjs";
+import { createCloudflareSender } from "../src/mail/cloudflare.mjs";
 import { BUYER_EVENTS, renderMail } from "../src/mail/templates.mjs";
 
 const NOW = 1_800_000_000;
 const SETTINGS = {
   SALE_MAIL_ENABLED: "1",
-  RESEND_API_KEY: "test-key-not-real",
+  SALE_EMAIL: { send: async () => ({ messageId: "unused" }) },
   SALE_MAIL_FROM: "no-reply@lifecode.iai.one",
   SALE_MAIL_SELLER_NAME: "Bên bán thử nghiệm",
   SALE_MAIL_SELLER_ADDRESS: "Địa chỉ thử nghiệm",
@@ -56,10 +56,14 @@ const queue = (db, over = {}) =>
 test("mail stays off unless every setting is present and well formed", () => {
   assert.equal(readMailConfig({}).reason, "disabled");
   assert.equal(readMailConfig({ ...SETTINGS, SALE_MAIL_ENABLED: "true" }).reason, "disabled");
-  for (const name of ["RESEND_API_KEY", "SALE_MAIL_FROM", "SALE_MAIL_SELLER_NAME", "SALE_MAIL_SELLER_ADDRESS", "SALE_MAIL_SELLER_TAX_ID", "SALE_MAIL_SUPPORT", "SALE_MAIL_OWNER"]) {
+  for (const name of ["SALE_MAIL_FROM", "SALE_MAIL_SELLER_NAME", "SALE_MAIL_SELLER_ADDRESS", "SALE_MAIL_SELLER_TAX_ID", "SALE_MAIL_SUPPORT", "SALE_MAIL_OWNER"]) {
     const config = readMailConfig({ ...SETTINGS, [name]: " " });
     assert.equal(config.ready, false, name);
     assert.deepEqual(config.missing, [name]);
+  }
+  for (const binding of [undefined, null, {}, { send: "yes" }, "SALE_EMAIL"]) {
+    const config = readMailConfig({ ...SETTINGS, SALE_EMAIL: binding });
+    assert.deepEqual([config.ready, config.missing], [false, ["SALE_EMAIL"]], String(binding));
   }
   assert.equal(readMailConfig({ ...SETTINGS, SALE_MAIL_FROM: "a@b.com\r\nBcc: x@y.com" }).reason, "invalid");
   assert.equal(readMailConfig(SETTINGS).ready, true);
@@ -176,7 +180,6 @@ test("a queued mail is sent once and its content is cleared afterwards", async (
   assert.equal(calls[0].to, "buyer@example.com");
   assert.equal(calls[0].from, "no-reply@lifecode.iai.one");
   assert.equal(calls[0].replyTo, "support@example.com");
-  assert.equal(calls[0].idempotencyKey, "lifecode/order_received/ord_1/1");
   const [row] = rows(sqlite);
   assert.deepEqual([row.status, row.payload_json, row.provider_id, row.lease_owner], ["sent", "{}", "id-1", null]);
   // The same event arriving again after sending is still the same mail.
@@ -184,7 +187,7 @@ test("a queued mail is sent once and its content is cleared afterwards", async (
   assert.equal(rows(sqlite).length, 1);
 });
 
-test("a temporary failure waits, then retries the same message under the same key", async () => {
+test("a temporary failure waits, then retries the same message", async () => {
   const { db, sqlite } = database();
   await queue(db);
   const { calls, send } = recorder([{ ok: false, retryable: true, error: "network" }]);
@@ -196,16 +199,16 @@ test("a temporary failure waits, then retries the same message under the same ke
   assert.equal(rows(sqlite)[0].attempts, 2);
 });
 
-test("permanent errors, too many attempts and an expired key window stop for a person to check", async () => {
+test("permanent errors, too many attempts and a stale mail stop for a person to check", async () => {
   const permanent = database();
   await queue(permanent.db);
-  await dispatchSaleMail(permanent.db, SETTINGS, { sender: recorder([{ ok: false, retryable: false, error: "http_422_validation_error" }]).send, now: NOW });
+  await dispatchSaleMail(permanent.db, SETTINGS, { sender: recorder([{ ok: false, retryable: false, error: "E_VALIDATION_ERROR" }]).send, now: NOW });
   assert.deepEqual([rows(permanent.sqlite)[0].status, rows(permanent.sqlite)[0].attempts], ["failed", 1]);
   assert.ok(rows(permanent.sqlite)[0].payload_json.includes("LC-TEST01"), "a failed mail keeps its content");
 
   const tired = database();
   await queue(tired.db);
-  const down = recorder(Array.from({ length: 10 }, () => ({ ok: false, retryable: true, error: "http_500_unknown" })));
+  const down = recorder(Array.from({ length: 10 }, () => ({ ok: false, retryable: true, error: "E_INTERNAL_SERVER_ERROR" })));
   let now = NOW;
   for (let i = 0; i < 10; i += 1) {
     await dispatchSaleMail(tired.db, SETTINGS, { sender: down.send, now });
@@ -213,8 +216,9 @@ test("permanent errors, too many attempts and an expired key window stop for a p
     if (rows(tired.sqlite)[0].status === "failed") break;
   }
   assert.equal(rows(tired.sqlite)[0].status, "failed");
-  // Attempts stop at the key window even before the attempt cap.
-  assert.ok(down.calls.length <= 6, String(down.calls.length));
+  // Attempts stop at the retry window even before the attempt cap.
+  assert.equal(down.calls.length, 6);
+  assert.equal(rows(tired.sqlite)[0].last_error, "retry_window_expired");
 
   const quick = database();
   await queue(quick.db);
@@ -224,16 +228,24 @@ test("permanent errors, too many attempts and an expired key window stop for a p
     await dispatchSaleMail(quick.db, SETTINGS, { sender: flaky.send, now });
     now = Math.max(rows(quick.sqlite)[0].next_attempt_at, now + 1);
   }
-  assert.equal(flaky.calls.length, 6);
+  assert.equal(flaky.calls.length, 8);
   assert.equal(rows(quick.sqlite)[0].status, "failed");
+  // The attempts reach past one whole day.
+  assert.ok(rows(quick.sqlite)[0].first_attempt_at === NOW && now - NOW > 24 * 3600, String(now - NOW));
+
+  const onTime = database();
+  await queue(onTime.db);
+  const later = recorder([{ ok: false, retryable: true, error: "network" }]);
+  await dispatchSaleMail(onTime.db, SETTINGS, { sender: later.send, now: NOW });
+  assert.equal((await dispatchSaleMail(onTime.db, SETTINGS, { sender: later.send, now: NOW + 36 * 3600 })).sent, 1);
 
   const stale = database();
   await queue(stale.db);
   const lost = recorder([{ ok: false, retryable: true, error: "network" }]);
   await dispatchSaleMail(stale.db, SETTINGS, { sender: lost.send, now: NOW });
-  await dispatchSaleMail(stale.db, SETTINGS, { sender: lost.send, now: NOW + 24 * 3600 });
+  await dispatchSaleMail(stale.db, SETTINGS, { sender: lost.send, now: NOW + 36 * 3600 + 1 });
   assert.equal(lost.calls.length, 1);
-  assert.equal(rows(stale.sqlite)[0].last_error, "idempotency_window_expired");
+  assert.equal(rows(stale.sqlite)[0].last_error, "retry_window_expired");
 });
 
 test("with a staging allow list, other addresses are never handed to the provider", async () => {
@@ -274,28 +286,63 @@ test("two cron runs at the same moment send one mail", async () => {
   assert.equal(results[0].sent + results[1].sent, 1);
 });
 
-test("the provider adapter sends the idempotency key and keeps only an error code", async () => {
+test("the Cloudflare adapter builds the message and keeps only an error code", async () => {
   const seen = [];
-  const reply = (status, body) => async (url, init) => {
-    seen.push({ url, init });
-    return new Response(body === undefined ? "not json" : JSON.stringify(body), { status });
+  const message = { from: "no-reply@lifecode.iai.one", fromName: "Life Code", to: "buyer@example.com", replyTo: "support@example.com", subject: "s", text: "t", html: "h" };
+  const taken = createCloudflareSender({ send: async (built) => (seen.push(built), { messageId: "abc" }) });
+  assert.deepEqual(await taken(message), { ok: true, id: "abc" });
+  assert.deepEqual(seen[0], { from: { email: "no-reply@lifecode.iai.one", name: "Life Code" }, to: "buyer@example.com", replyTo: "support@example.com", subject: "s", text: "t", html: "h" });
+  await taken({ ...message, replyTo: undefined });
+  assert.ok(!("replyTo" in seen[1]));
+  assert.deepEqual(await createCloudflareSender({ send: async () => undefined })(message), { ok: true, id: null });
+
+  const refusing = (code) =>
+    createCloudflareSender({
+      send: async () => {
+        throw Object.assign(new Error("buyer@example.com was refused"), code === undefined ? {} : { code });
+      },
+    })(message);
+  for (const code of ["E_VALIDATION_ERROR", "E_FIELD_MISSING", "E_TOO_MANY_RECIPIENTS", "E_TOO_MANY_ATTACHMENTS", "E_CONTENT_TOO_LARGE", "E_RECIPIENT_NOT_ALLOWED", "E_RECIPIENT_SUPPRESSED", "E_DELIVERY_FAILED", "E_HEADER_NOT_ALLOWED", "E_HEADERS_TOO_MANY"]) {
+    assert.deepEqual(await refusing(code), { ok: false, retryable: false, error: code }, code);
+  }
+  for (const code of ["E_RATE_LIMIT_EXCEEDED", "E_DAILY_LIMIT_EXCEEDED", "E_INTERNAL_SERVER_ERROR", "E_EMAIL_SENDING_NOT_READY", "E_SENDER_NOT_VERIFIED", "E_SENDER_DOMAIN_NOT_AVAILABLE", "E_SENDER_DOMAIN_NOT_CONFIGURED", "E_RECIPIENT_PLAN_RESTRICTED", "E_ACCOUNT_SUSPENDED"]) {
+    assert.deepEqual(await refusing(code), { ok: false, retryable: true, error: code }, code);
+  }
+  for (const code of [undefined, 500, "buyer@example.com", "E_x"]) {
+    assert.deepEqual(await refusing(code), { ok: false, retryable: true, error: "unknown" }, String(code));
+  }
+});
+
+test("a lost database write after sending is retried, not sent again", async () => {
+  const { db, sqlite } = database();
+  await queue(db);
+  const failing = (times) => {
+    let left = times;
+    return {
+      prepare(sql) {
+        const statement = db.prepare(sql);
+        if (!sql.includes("status = 'sent'")) return statement;
+        return {
+          bind: (...params) => ({
+            run: async () => {
+              if (left-- > 0) throw new Error("D1_ERROR");
+              return statement.bind(...params).run();
+            },
+          }),
+        };
+      },
+    };
   };
-  const message = { from: "no-reply@lifecode.iai.one", fromName: "Life Code", to: "buyer@example.com", replyTo: "support@example.com", subject: "s", text: "t", html: "h", idempotencyKey: "lifecode/x/1/1" };
-  const send = (status, body) => createResendSender({ apiKey: "test-key-not-real", fetchImpl: reply(status, body) })(message);
+  const { calls, send } = recorder();
+  assert.equal((await dispatchSaleMail(failing(2), SETTINGS, { sender: send, now: NOW })).sent, 1);
+  assert.equal(rows(sqlite)[0].status, "sent");
+  await dispatchSaleMail(db, SETTINGS, { sender: send, now: NOW + 3600 });
+  assert.equal(calls.length, 1);
 
-  assert.deepEqual(await send(200, { id: "abc" }), { ok: true, id: "abc" });
-  assert.equal(seen[0].url, "https://api.resend.com/emails");
-  assert.equal(seen[0].init.headers["Idempotency-Key"], "lifecode/x/1/1");
-  assert.equal(seen[0].init.headers.Authorization, "Bearer test-key-not-real");
-  assert.deepEqual(JSON.parse(seen[0].init.body), { from: "Life Code <no-reply@lifecode.iai.one>", to: ["buyer@example.com"], reply_to: "support@example.com", subject: "s", text: "t", html: "h" });
-
-  assert.equal((await send(200, undefined)).retryable, true);
-  assert.deepEqual(await send(422, { name: "validation_error", message: "buyer@example.com is bad" }), { ok: false, retryable: false, error: "http_422_validation_error" });
-  for (const status of [408, 429, 500, 503]) assert.equal((await send(status, { name: "x" })).retryable, true, String(status));
-  assert.equal((await send(409, { name: "concurrent_idempotent_requests" })).retryable, true);
-  assert.equal((await send(409, { name: "invalid_idempotent_request" })).retryable, false);
-  const down = createResendSender({ apiKey: "k", fetchImpl: async () => { throw new Error("secret detail"); } });
-  assert.deepEqual(await down(message), { ok: false, retryable: true, error: "network" });
+  // If the write never succeeds, the run fails loudly and the row is still due.
+  await queue(db, { orderId: "ord_2" });
+  await assert.rejects(dispatchSaleMail(failing(3), SETTINGS, { sender: send, now: NOW }));
+  assert.equal(rows(sqlite)[1].status, "queued");
 });
 
 test("owner mail goes only to the configured owner", async () => {

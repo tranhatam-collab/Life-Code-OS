@@ -9,6 +9,13 @@ database_name = "life-code-db"
 database_id = "6bbddd07-a644-486b-bc66-a6e35b46b68d"
 migrations_dir = "migrations"
 
+# Sale and contact mail (Cloudflare Email Sending). Nothing is sent until
+# SALE_MAIL_ENABLED and every SALE_MAIL_* setting exist: see docs/mail/.
+# Once the sending address is chosen, restrict the binding to it:
+#   allowed_sender_addresses = ["<address>"]
+[[send_email]]
+name = "SALE_EMAIL"
+
 [vars]
 ENABLE_EXPERIMENTAL_LEGACY = "false"
 ALLOW_MOCK_IDP = "0"
@@ -48,6 +55,9 @@ OIDC_TOKEN_URL = ""
 OIDC_JWKS_URL = ""
 # OIDC_CLIENT_ID and OIDC_CLIENT_SECRET are Cloudflare Worker secrets, never vars.
 # Set them with the wrangler secret commands documented above.
+
+[[env.staging.send_email]]
+name = "SALE_EMAIL"
 
 [env.staging.triggers]
 crons = ["*/5 * * * *"]
