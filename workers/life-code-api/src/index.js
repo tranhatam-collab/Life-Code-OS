@@ -1,6 +1,8 @@
 import { buildLifeCodeData, buildTimeline, computeLci } from "./engine.mjs";
 import { getSupportedReportLevels, renderLevelReport } from "./report.mjs";
 import { handleV2Request } from "./v2-router.mjs";
+import { handleContact } from "./mail/contact.mjs";
+import { dispatchSaleMail } from "./mail/outbox.mjs";
 import { drainAnalysisOutbox, advanceDeletionJob } from "./jobs.mjs";
 import { isOriginAllowed, corsHeaders, buildJsonHeaders, STANDARD_SECURITY_HEADERS } from "./gateway/http-headers.mjs";
 
@@ -2500,6 +2502,15 @@ export default {
       }
     }
 
+    if (url.pathname === "/api/v1/contact") {
+      const reply = await handleContact(request, env, {
+        db,
+        rateLimit: (key, limit, windowSeconds) => rateLimitHit(db, key, limit, windowSeconds),
+        ip: requestIp(request),
+      });
+      return jsonResponse(request, reply.status, reply.body);
+    }
+
     // Mount API v2 Complete Level 1 Vertical Slice (AF-13, closes NEW-AUD-02 & V2-AUD-03)
     if (url.pathname.startsWith("/api/v2") || url.pathname === "/methods") {
       const auth = await authenticateRequest(request, db);
@@ -3503,6 +3514,19 @@ export default {
       }
     })();
     ctx.waitUntil(deletionSweep);
+
+    // Queued sale and contact mail. Does nothing until the mail settings are complete.
+    ctx.waitUntil(
+      dispatchSaleMail(db, env, { workerId })
+        .then((mail) => {
+          if (mail.sent || mail.retried || mail.failed) {
+            console.log(JSON.stringify({ event: "sale_mail_dispatch", workerId, sent: mail.sent, retried: mail.retried, failed: mail.failed }));
+          }
+        })
+        .catch(() => {
+          console.log(JSON.stringify({ event: "sale_mail_dispatch_error", workerId }));
+        })
+    );
 
     ctx.waitUntil(
       drainAnalysisOutbox(db, { limit, workerId })

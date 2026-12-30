@@ -78,6 +78,42 @@
         </div>
       </section>
 
+      <section class="lc-section" id="lcContactSection" hidden>
+        <style>
+          #lcContactForm label { display: grid; gap: 6px; }
+          #lcContactForm label input, #lcContactForm select, #lcContactForm textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; font: inherit; }
+        </style>
+        <div class="lc-container">
+          <div class="lc-legal-box">
+            <h2 data-vi="Gửi lời nhắn" data-en="Send a message">Gửi lời nhắn</h2>
+            <p data-vi="Bạn sẽ nhận một thư xác nhận kèm mã tiếp nhận." data-en="You will receive a confirmation email with a reference code.">Bạn sẽ nhận một thư xác nhận kèm mã tiếp nhận.</p>
+            <form id="lcContactForm" style="display:grid;gap:10px;max-width:680px;" novalidate>
+              <label><span data-vi="Họ tên" data-en="Name">Họ tên</span>
+                <input name="name" type="text" required maxlength="80" autocomplete="name"></label>
+              <label><span data-vi="Email" data-en="Email">Email</span>
+                <input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+              <label><span data-vi="Chủ đề" data-en="Topic">Chủ đề</span>
+                <select name="topic" required>
+                  <option value="support" data-vi="Hỗ trợ" data-en="Support">Hỗ trợ</option>
+                  <option value="order" data-vi="Đơn hàng" data-en="Order">Đơn hàng</option>
+                  <option value="refund" data-vi="Hoàn tiền" data-en="Refund">Hoàn tiền</option>
+                  <option value="privacy" data-vi="Dữ liệu và quyền riêng tư" data-en="Data and privacy">Dữ liệu và quyền riêng tư</option>
+                  <option value="partnership" data-vi="Hợp tác" data-en="Partnership">Hợp tác</option>
+                  <option value="licensing" data-vi="Cấp phép" data-en="Licensing">Cấp phép</option>
+                  <option value="other" data-vi="Khác" data-en="Other">Khác</option>
+                </select></label>
+              <label><span data-vi="Nội dung" data-en="Message">Nội dung</span>
+                <textarea name="message" rows="6" required maxlength="4000"></textarea></label>
+              <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
+              <div class="lc-cta-row">
+                <button class="lc-btn lc-btn-primary" type="submit" data-vi="Gửi" data-en="Send">Gửi</button>
+              </div>
+              <p id="lcContactStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <section class="lc-section lc-section-alt">
         <div class="lc-container">
           <div class="lc-legal-box">
@@ -159,5 +195,46 @@
 
   <script src="./app.js"></script>
   <script src="./site.js"></script>
+  <script>
+    (function () {
+      var section = document.getElementById("lcContactSection");
+      var form = document.getElementById("lcContactForm");
+      var status = document.getElementById("lcContactStatus");
+      var api = (window.LIFE_CODE_APP && window.LIFE_CODE_APP.apiBase) || "";
+      var lang = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "vi";
+      var say = {
+        vi: { sending: "Đang gửi…", ok: "Đã nhận. Mã tiếp nhận: ", invalid: "Vui lòng kiểm tra họ tên, email và nội dung.", limited: "Bạn đã gửi nhiều lần. Vui lòng thử lại sau một giờ.", failed: "Chưa gửi được. Vui lòng thử lại sau." },
+        en: { sending: "Sending…", ok: "Received. Reference: ", invalid: "Please check your name, email and message.", limited: "Too many messages. Please try again in an hour.", failed: "Your message was not sent. Please try again later." }
+      }[lang];
+      if (lang === "en") {
+        section.querySelectorAll("[data-en]").forEach(function (node) { node.textContent = node.getAttribute("data-en"); });
+      }
+      fetch(api + "/api/v1/contact")
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) { if (data && data.available === true) section.hidden = false; })
+        .catch(function () {});
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        // Check here first so a slip does not use up one of the hourly attempts.
+        if (!form.checkValidity()) { status.textContent = say.invalid; return; }
+        var button = form.querySelector("button");
+        var values = Object.fromEntries(new FormData(form).entries());
+        values.lang = lang;
+        button.disabled = true;
+        status.textContent = say.sending;
+        fetch(api + "/api/v1/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              if (res.status === 202 && data.ticket) { status.textContent = say.ok + data.ticket; form.reset(); }
+              else if (res.status === 400) status.textContent = say.invalid;
+              else if (res.status === 429) status.textContent = say.limited;
+              else status.textContent = say.failed;
+            });
+          })
+          .catch(function () { status.textContent = say.failed; })
+          .finally(function () { button.disabled = false; });
+      });
+    })();
+  </script>
 </body>
 </html>
