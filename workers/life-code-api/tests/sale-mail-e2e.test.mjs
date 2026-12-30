@@ -10,6 +10,8 @@ const SETTINGS = {
   RESEND_API_KEY: "test-key-not-real",
   SALE_MAIL_FROM: "no-reply@lifecode.iai.one",
   SALE_MAIL_SELLER_NAME: "Bên bán thử nghiệm",
+  SALE_MAIL_SELLER_ADDRESS: "Địa chỉ thử nghiệm",
+  SALE_MAIL_SELLER_TAX_ID: "MST-THU-01",
   SALE_MAIL_SUPPORT: "support@example.com",
   SALE_MAIL_OWNER: "owner@example.com",
 };

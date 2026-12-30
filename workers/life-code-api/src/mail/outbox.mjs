@@ -9,7 +9,7 @@ const RETRY_DELAYS = [60, 300, 1800, 7200, 21600];
 const IDEMPOTENCY_WINDOW = 23 * 3600;
 const LEASE_SECONDS = 120;
 // Placeholder identity, used only to prove at enqueue time that the data renders.
-const PROBE = { seller: "probe", support: "probe@example.com" };
+const PROBE = { seller: "probe", sellerAddress: "probe", sellerTaxId: "probe", support: "probe@example.com" };
 
 function canonical(value) {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
@@ -127,7 +127,14 @@ export async function dispatchSaleMail(db, env, { sender, now = Math.floor(Date.
 
     let message;
     try {
-      message = renderMail(row.event, { locale: row.locale, data: JSON.parse(row.payload_json), seller: config.seller, support: config.support });
+      message = renderMail(row.event, {
+        locale: row.locale,
+        data: JSON.parse(row.payload_json),
+        seller: config.seller,
+        sellerAddress: config.sellerAddress,
+        sellerTaxId: config.sellerTaxId,
+        support: config.support,
+      });
     } catch {
       await fail("render_failed");
       continue;

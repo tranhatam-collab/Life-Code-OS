@@ -190,7 +190,7 @@ function toHtml(lines, linkLine) {
 }
 
 /** @returns {{subject: string, text: string, html: string}} */
-export function renderMail(event, { locale: lang = "vi", data, seller, support }) {
+export function renderMail(event, { locale: lang = "vi", data, seller, sellerAddress, sellerTaxId, support }) {
   const buyer = Object.hasOwn(BUYER, event) ? BUYER[event] : null;
   const owner = Object.hasOwn(OWNER, event) ? OWNER[event] : null;
   const template = buyer || owner;
@@ -212,6 +212,8 @@ export function renderMail(event, { locale: lang = "vi", data, seller, support }
     "",
     ...(event === "contact_ack" || event === "data_deletion_completed" ? [] : [DISCLAIMER[language], ""]),
     line(seller, "seller", 160),
+    line(sellerAddress, "sellerAddress", 240),
+    `${language === "vi" ? "Mã số thuế" : "Tax ID"}: ${line(sellerTaxId, "sellerTaxId", 40)}`,
     `${language === "vi" ? "Hỗ trợ" : "Support"}: ${email(support, "support")}`,
   ];
   const link = data.reportUrl ? siteUrl(data.reportUrl, "reportUrl") : undefined;

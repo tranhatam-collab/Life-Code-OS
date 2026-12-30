@@ -13,6 +13,8 @@ const SETTINGS = {
   RESEND_API_KEY: "test-key-not-real",
   SALE_MAIL_FROM: "no-reply@lifecode.iai.one",
   SALE_MAIL_SELLER_NAME: "Bên bán thử nghiệm",
+  SALE_MAIL_SELLER_ADDRESS: "Địa chỉ thử nghiệm",
+  SALE_MAIL_SELLER_TAX_ID: "MST-THU-01",
   SALE_MAIL_SUPPORT: "support@example.com",
   SALE_MAIL_OWNER: "owner@example.com",
 };
@@ -33,7 +35,7 @@ const DATA = {
   data_deletion_completed: { requestCode: "DEL-TEST01" },
   contact_ack: { ticketCode: "LC-ABCDEFGH23" },
 };
-const WHO = { seller: "Bên bán thử nghiệm", support: "support@example.com" };
+const WHO = { seller: "Bên bán thử nghiệm", sellerAddress: "Địa chỉ thử nghiệm", sellerTaxId: "MST-THU-01", support: "support@example.com" };
 
 function database() {
   const harness = createEmptyMigratedDatabase();
@@ -54,7 +56,7 @@ const queue = (db, over = {}) =>
 test("mail stays off unless every setting is present and well formed", () => {
   assert.equal(readMailConfig({}).reason, "disabled");
   assert.equal(readMailConfig({ ...SETTINGS, SALE_MAIL_ENABLED: "true" }).reason, "disabled");
-  for (const name of ["RESEND_API_KEY", "SALE_MAIL_FROM", "SALE_MAIL_SELLER_NAME", "SALE_MAIL_SUPPORT", "SALE_MAIL_OWNER"]) {
+  for (const name of ["RESEND_API_KEY", "SALE_MAIL_FROM", "SALE_MAIL_SELLER_NAME", "SALE_MAIL_SELLER_ADDRESS", "SALE_MAIL_SELLER_TAX_ID", "SALE_MAIL_SUPPORT", "SALE_MAIL_OWNER"]) {
     const config = readMailConfig({ ...SETTINGS, [name]: " " });
     assert.equal(config.ready, false, name);
     assert.deepEqual(config.missing, [name]);
@@ -72,6 +74,8 @@ test("every buyer mail renders in Vietnamese and English with the seller and sup
     for (const mail of [vi, en]) {
       assert.ok(mail.text.includes("support@example.com"), event);
       assert.ok(mail.text.includes("Bên bán thử nghiệm"), event);
+      assert.ok(mail.text.includes("Địa chỉ thử nghiệm"), event);
+      assert.ok(mail.text.includes("MST-THU-01"), event);
       assert.ok(mail.html.startsWith("<!doctype html>"), event);
     }
     assert.match(vi.text, /^Chào bạn,/);
@@ -96,6 +100,13 @@ test("seller-only templates cannot be queued to an address chosen by the caller"
   await assert.rejects(queue(db, { event: "owner_order_notice", data: { orderCode: "LC-TEST01", kind: "payment_received" } }));
   await assert.rejects(queue(db, { event: "owner_contact_message", data: { ticketCode: "LC-ABCDEFGH23", name: "a", fromEmail: "a@example.com", topic: "support", message: "m" } }));
   assert.equal(rows(sqlite).length, 0);
+});
+
+test("a buyer mail cannot be rendered with part of the seller block missing", () => {
+  for (const part of Object.keys(WHO)) {
+    const { [part]: removed, ...rest } = WHO;
+    for (const event of BUYER_EVENTS) assert.throws(() => renderMail(event, { data: DATA[event], ...rest }), `${event} without ${part}`);
+  }
 });
 
 test("an order mail gives no money instructions unless they name an approval", () => {

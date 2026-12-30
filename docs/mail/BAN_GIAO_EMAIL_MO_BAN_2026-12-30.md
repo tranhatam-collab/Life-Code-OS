@@ -13,6 +13,7 @@
 | Nền | `c3f91339` (PR 7) |
 | Commit 1 | `ddb051f`: mô-đun thư, tự đứng được |
 | Commit 2 | `629f4c4`: nối vào Worker, cron và trang Liên hệ |
+| Commit sau | Bắt buộc đủ khối người bán: tên, địa chỉ, mã số thuế, hỗ trợ |
 | Đang chạy | Trang tĩnh và Worker v1 bản cũ; không có đơn hàng, không gửi thư |
 
 **Chặn triển khai:** đội Payment đo bằng `cf` (chỉ đọc) thấy bản Pages đang chạy được dựng từ cây chưa commit (`4df9b6ef`, dirty). Trang live có `i18n.js` không có trong nhánh nào. Triển khai từ repo lúc này sẽ làm mất phần đó.
@@ -49,11 +50,11 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 - Kết quả: `queued` hoặc `conflict` (cùng khóa, khác nội dung; bản đầu được giữ). Dữ liệu sai thì ném `MailInputError` ngay.
 - Muốn cố ý gửi lần hai thì tăng `sequence`.
 - Người gọi chịu trách nhiệm: chỉ gọi `payment_confirmed` sau khi thanh toán đã được xác minh; địa chỉ nhận lấy từ tài khoản đã xác minh; không đưa dữ liệu sinh hay hồ sơ vào `data`.
-- Phần này dùng bảng riêng `sale_mail_outbox` (migration `025`), không dùng `analysis_jobs_outbox`.
+- Phần này dùng bảng riêng `sale_mail_outbox` (migration `025`), không dùng `analysis_jobs_outbox`. Số `025` có thể đổi khi rebase chung với migration đơn hàng.
 
 ## Cấu hình (chỉ tên biến)
 
-`SALE_MAIL_ENABLED` (phải đúng `"1"`), `RESEND_API_KEY` (secret), `SALE_MAIL_FROM`, `SALE_MAIL_SELLER_NAME`, `SALE_MAIL_SUPPORT`, `SALE_MAIL_OWNER`, và `SALE_MAIL_ALLOWLIST` (dùng ở staging: địa chỉ ngoài danh sách không bao giờ được gửi). Thiếu một biến là không gửi, biểu mẫu tự ẩn, thư vẫn nằm trong hàng đợi.
+`SALE_MAIL_ENABLED` (phải đúng `"1"`), `RESEND_API_KEY` (secret), `SALE_MAIL_FROM`, `SALE_MAIL_SELLER_NAME`, `SALE_MAIL_SELLER_ADDRESS`, `SALE_MAIL_SELLER_TAX_ID`, `SALE_MAIL_SUPPORT`, `SALE_MAIL_OWNER`, và `SALE_MAIL_ALLOWLIST` (dùng ở staging: địa chỉ ngoài danh sách không bao giờ được gửi). Thiếu một biến là không gửi, biểu mẫu tự ẩn, thư vẫn nằm trong hàng đợi.
 
 ## Hành vi gửi
 
@@ -71,7 +72,7 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 
 | Kiểm | Kết quả |
 |---|---|
-| Toàn bộ test Worker | 235/235 (mốc trước khi sửa 215/215) |
+| Toàn bộ test Worker | 236/236 (mốc trước khi sửa 215/215) |
 | Commit 1 đứng riêng | 231/231 |
 | Cài 32 lỗi có chủ ý | 32/32 bị bắt |
 | workerd + D1 cục bộ, nơi nhận giả | biểu mẫu → hàng đợi → cron → 2 thư, chạy cron lại không gửi thêm |
@@ -82,7 +83,7 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 
 ## Việc cần chủ dự án quyết hoặc làm, theo thứ tự
 
-1. Tên bên bán hiển thị trong thư (D1/Q14).
+1. Khối người bán trong thư (D1/Q14): tên, địa chỉ, mã số thuế.
 2. Nhà cung cấp gửi thư và tên miền gửi. Mã đang viết cho Resend; cần thêm bản ghi DNS xác minh cho tên miền gửi.
 3. Địa chỉ hỗ trợ và địa chỉ nhận thông báo; bật nhận thư cho địa chỉ hỗ trợ.
 4. Đối chiếu nguồn đang chạy với repo trước mọi lần triển khai.
