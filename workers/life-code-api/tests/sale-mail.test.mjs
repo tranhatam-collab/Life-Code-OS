@@ -1,6 +1,7 @@
 // Sale and contact mail: fake data, in-memory D1, no network.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createEmptyMigratedDatabase } from "../src/test-harness.mjs";
 import { readMailConfig } from "../src/mail/config.mjs";
 import { dispatchSaleMail, enqueueOwnerMail, enqueueSaleMail } from "../src/mail/outbox.mjs";
@@ -351,4 +352,14 @@ test("owner mail goes only to the configured owner", async () => {
   assert.equal(rows(sqlite)[0].to_address, "owner@example.com");
   await assert.rejects(enqueueOwnerMail(db, {}, { event: "owner_order_notice", refId: "ord_2", data: { orderCode: "LC-TEST01", kind: "x" } }));
   await assert.rejects(enqueueOwnerMail(db, SETTINGS, { event: "contact_ack", refId: "ord_2", data: DATA.contact_ack }));
+});
+
+test("wrangler.toml sends from the one address the binding allows, in both environments", () => {
+  const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  const all = (pattern) => [...toml.matchAll(pattern)].map((m) => m[1]);
+  const allowed = all(/^allowed_sender_addresses = \["([^"]+)"\]$/gm);
+  assert.deepEqual(allowed, ["no-reply@lifecode.iai.one", "no-reply@lifecode.iai.one"]);
+  assert.deepEqual(all(/^SALE_MAIL_FROM = "([^"]+)"$/gm), allowed);
+  // Nothing in the repo switches sending on.
+  assert.deepEqual(all(/^(SALE_MAIL_ENABLED) *=/gm), []);
 });

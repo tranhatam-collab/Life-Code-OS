@@ -11,14 +11,15 @@ migrations_dir = "migrations"
 
 # Sale and contact mail (Cloudflare Email Sending). Nothing is sent until
 # SALE_MAIL_ENABLED and every SALE_MAIL_* setting exist: see docs/mail/.
-# Once the sending address is chosen, restrict the binding to it:
-#   allowed_sender_addresses = ["<address>"]
+# The binding may send from this one address only; keep it equal to SALE_MAIL_FROM.
 [[send_email]]
 name = "SALE_EMAIL"
+allowed_sender_addresses = ["no-reply@lifecode.iai.one"]
 
 [vars]
 ENABLE_EXPERIMENTAL_LEGACY = "false"
 ALLOW_MOCK_IDP = "0"
+SALE_MAIL_FROM = "no-reply@lifecode.iai.one"
 
 # BE-06 consumer trigger — local/staging only until release gate clears HOLD
 [triggers]
@@ -43,6 +44,7 @@ name = "life-code-api-staging"
 [env.staging.vars]
 ENABLE_EXPERIMENTAL_LEGACY = "false"
 ALLOW_MOCK_IDP = "0"
+SALE_MAIL_FROM = "no-reply@lifecode.iai.one"
 IDP_MODE = "oidc"
 # OIDC endpoint configuration for the real federated IdP adapter (T1-03).
 # Fill these with the provider's exact issuer and HTTPS endpoints before staging verification.
@@ -58,6 +60,7 @@ OIDC_JWKS_URL = ""
 
 [[env.staging.send_email]]
 name = "SALE_EMAIL"
+allowed_sender_addresses = ["no-reply@lifecode.iai.one"]
 
 [env.staging.triggers]
 crons = ["*/5 * * * *"]
