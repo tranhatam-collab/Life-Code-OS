@@ -2,9 +2,9 @@
 
 ## Phán quyết
 
-**HOLD.** Mã thư đã xong và chạy được trên máy. Chưa thư thật nào gửi được: tên miền gửi chưa bật Cloudflare Email Sending, chưa có tên bên bán, chưa đặt cấu hình, và phần đơn hàng chưa tồn tại.
+**HOLD.** Mã thư đã xong và chạy được trên máy. Miền gửi đã bật Cloudflare Email Sending (31/12). Chưa thư thật nào được gửi: chưa có tên bên bán, chưa đặt cấu hình, chưa triển khai, và phần đơn hàng chưa tồn tại.
 
-31/12: Founder chọn **Cloudflare Email Sending** làm nơi gửi. Bộ gửi Resend đã được gỡ (thay thế phần liên quan trong bản 30/12).
+31/12: Founder chọn **Cloudflare Email Sending** làm nơi gửi và `lifecode.iai.one` làm miền gửi. Bộ gửi Resend đã được gỡ (thay thế phần liên quan trong bản 30/12). Địa chỉ gửi: `no-reply@lifecode.iai.one` (làn thư đề xuất, đổi được); thư trả lời đi về địa chỉ hỗ trợ.
 
 ## Nguồn
 
@@ -18,11 +18,31 @@
 | `4108a90` | bàn giao bản đầu |
 | `f159fe4` | bắt buộc đủ khối người bán: tên, địa chỉ, mã số thuế, hỗ trợ |
 | `ec099f9` | đổi nơi gửi sang Cloudflare |
+| `320c742` | khóa địa chỉ gửi `no-reply@lifecode.iai.one` |
 | Đang chạy | Trang tĩnh và Worker v1 bản cũ; không có đơn hàng, không gửi thư |
 
 **Chặn triển khai:** đội Payment đo bằng `cf` (chỉ đọc) thấy bản Pages đang chạy được dựng từ cây chưa commit (`4df9b6ef`, dirty). Trang live có `i18n.js` không có trong nhánh nào. Triển khai trang từ repo lúc này sẽ làm mất phần đó.
 
 **Lưu ý khi gộp:** `.github/workflows/deploy-worker.yml` tự triển khai Worker lên production khi push `main` đụng `workers/life-code-api/**`, và không chạy migration. Khi chưa đặt cấu hình thư, mã không đọc ghi bảng mới. Phải chạy migration `025` trước khi có chỗ nào gọi `enqueueSaleMail`.
+
+## Miền gửi đã bật — 31/12/2026
+
+Chủ dự án duyệt. Chạy `wrangler email sending enable lifecode.iai.one` lúc 03:13:45Z; Cloudflare tạo miền gửi (selector `cf-bounce`).
+
+Đọc từ máy chủ DNS chính thức trước và sau (03:13:30Z và 03:14:42Z), chỉ thêm:
+
+| Tên | Loại | Nội dung |
+|---|---|---|
+| `cf-bounce.lifecode.iai.one` | MX (3 bản ghi) | `route1/2/3.mx.cloudflare.net` |
+| `cf-bounce.lifecode.iai.one` | TXT | `v=spf1 include:_spf.mx.cloudflare.net ~all` |
+| `cf-bounce._domainkey.lifecode.iai.one` | TXT | khóa DKIM |
+| `_dmarc.lifecode.iai.one` | TXT | `v=DMARC1; p=reject;` |
+
+Không đổi trong các bản ghi đã đo: bản ghi A của `lifecode.iai.one`, MX/SPF/DMARC của `iai.one`, bản ghi của `tranuniverse.iai.one`. Trang `lifecode.iai.one` và `iai.one` trả 200 với nội dung y như trước.
+
+Đường lui: `wrangler email sending disable lifecode.iai.one` (chưa thử).
+
+`lifecode.iai.one` vẫn **chưa nhận thư**: không có MX ở tên chính.
 
 ## Thư đã có (tiếng Việt và tiếng Anh)
 
@@ -60,8 +80,8 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 
 ## Cấu hình (chỉ tên)
 
-- Ràng buộc `[[send_email]] name = "SALE_EMAIL"` đã có trong `wrangler.toml` cho cả production và staging. Không cần khóa API.
-- Biến: `SALE_MAIL_ENABLED` (phải đúng `"1"`), `SALE_MAIL_FROM`, `SALE_MAIL_SELLER_NAME`, `SALE_MAIL_SELLER_ADDRESS`, `SALE_MAIL_SELLER_TAX_ID`, `SALE_MAIL_SUPPORT`, `SALE_MAIL_OWNER`, và `SALE_MAIL_ALLOWLIST` (dùng ở staging: địa chỉ ngoài danh sách không bao giờ được gửi).
+- Ràng buộc `[[send_email]] name = "SALE_EMAIL"` đã có trong `wrangler.toml` cho cả production và staging, chỉ được gửi từ `no-reply@lifecode.iai.one`. `SALE_MAIL_FROM` đã đặt đúng địa chỉ đó trong `[vars]`. Không cần khóa API.
+- Biến còn phải đặt: `SALE_MAIL_ENABLED` (phải đúng `"1"`), `SALE_MAIL_SELLER_NAME`, `SALE_MAIL_SELLER_ADDRESS`, `SALE_MAIL_SELLER_TAX_ID`, `SALE_MAIL_SUPPORT`, `SALE_MAIL_OWNER`, và `SALE_MAIL_ALLOWLIST` (dùng ở staging: địa chỉ ngoài danh sách không bao giờ được gửi).
 - Thiếu một biến bắt buộc hoặc thiếu ràng buộc là không gửi, biểu mẫu tự ẩn, thư vẫn nằm trong hàng đợi.
 
 ## Hành vi gửi
@@ -78,30 +98,28 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 
 `POST /api/v1/contact`, mỗi giờ tối đa 5 lần một IP, 3 lần một địa chỉ nhận, 30 lần tổng; có ô bẫy bot. **Nên thêm Turnstile trước khi công khai**, vì người lạ có thể khiến hệ thống gửi thư xác nhận tới địa chỉ của người khác.
 
-## Đã kiểm (dữ liệu giả, không gọi ra ngoài), tại `ec099f9`
+## Đã kiểm (dữ liệu giả, không gọi ra ngoài), tại `320c742`
 
 | Kiểm | Kết quả |
 |---|---|
-| Test Worker (`tests/*.test.mjs`) | 237/237 |
+| Test Worker (`tests/*.test.mjs`) | 238/238 |
 | `npm run test:all` trên bản xuất sạch | exit 0 |
-| Cài 41 lỗi có chủ ý vào mã thư | 41/41 bị bắt |
+| Cài 41 lỗi có chủ ý vào mã thư (tại `ec099f9`) | 41/41 bị bắt |
 | Thiếu, rỗng, toàn khoảng trắng hoặc xuống dòng ở từng trường người bán (tại `f159fe4`) | 16/16 trường hợp không gửi gì, thư vẫn chờ, biểu mẫu ẩn |
-| `wrangler deploy --dry-run`, hai môi trường | có `SALE_EMAIL` |
+| `wrangler deploy --dry-run`, hai môi trường | `SALE_EMAIL` chỉ gửi từ `no-reply@lifecode.iai.one` |
 | workerd + D1 cục bộ, binding gửi thư giả lập | biểu mẫu → hàng đợi → cron → 2 thư, chạy cron lại không gửi thêm, không có kết nối ra ngoài |
 | Chromium ẩn (30/12, giao diện không đổi từ đó) | tiếng Việt khổ máy tính, tiếng Anh khổ điện thoại, ẩn khi chưa cấu hình |
 | Semgrep, Gitleaks | không có phát hiện |
 
-**Chưa kiểm:** Cloudflare thật (gửi, hạn mức, gói tài khoản), mã lỗi do binding thật trả về (bộ giả lập không trả mã; ở `compatibility_date` `2024-11-12` chưa rõ mã có tới được Worker, nếu không thì mọi lỗi được thử lại có giới hạn), DNS, staging, hộp thư nhận thật, thư bị trả lại, HawkScan.
+**Chưa kiểm:** gửi thật qua Cloudflare (giao tới hộp thư, SPF/DKIM/DMARC ở người nhận, hạn mức, gói tài khoản), mã lỗi do binding thật trả về (bộ giả lập không trả mã; ở `compatibility_date` `2024-11-12` chưa rõ mã có tới được Worker, nếu không thì mọi lỗi được thử lại có giới hạn), staging, thư bị trả lại, HawkScan.
 
 ## Việc cần chủ dự án quyết hoặc làm, theo thứ tự
 
 1. Khối người bán trong thư (D1/Q14): tên, địa chỉ, mã số thuế.
-2. Chọn địa chỉ gửi, rồi bật Cloudflare Email Sending cho miền đó (thêm bản ghi DNS `cf-bounce`). Trước khi bật:
-   - Kiểm tài khoản chứa Worker đang ở gói Workers Paid; gói Free chỉ gửi được tới địa chỉ đã xác minh.
-   - Kiểm ai đang giữ token quyền Email Sending cấp tài khoản: token đó gửi được cho mọi miền đã bật trong tài khoản, kể cả miền bật sau.
-   - Sau khi chọn địa chỉ, giới hạn binding bằng `allowed_sender_addresses`.
-3. Địa chỉ hỗ trợ và địa chỉ nhận thông báo; bật nhận thư cho địa chỉ hỗ trợ.
+2. Cho phép gửi một thư thử thật từ `no-reply@lifecode.iai.one` tới một hộp thư của chủ dự án, rồi đọc SPF/DKIM/DMARC ở người nhận. Chưa gửi.
+   - Trước khi mở bán: rà lại các token Email Sending cấp tài khoản. Giới hạn địa chỉ gửi của binding không áp cho token.
+3. Địa chỉ hỗ trợ và địa chỉ nhận thông báo; bật nhận thư cho địa chỉ hỗ trợ. `iai.one` đã có Email Routing. Địa chỉ dạng `@lifecode.iai.one` có thể vướng bản ghi CNAME của trang (chưa thử).
 4. Đối chiếu nguồn đang chạy với repo trước mọi lần triển khai.
 5. Staging: chạy migration `025`, đặt biến, đặt `SALE_MAIL_ALLOWLIST`, triển khai, gửi thử, đọc `last_error` để xác nhận mã lỗi.
 
-Chưa push, chưa triển khai, chưa đổi DNS hay secret, chưa gửi thư thật.
+Chưa push, chưa triển khai, chưa đổi secret, chưa gửi thư thật. Thay đổi DNS duy nhất là phần bật gửi ở trên.
