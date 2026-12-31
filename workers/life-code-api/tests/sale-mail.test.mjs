@@ -367,3 +367,13 @@ test("wrangler.toml sends from the one address the binding allows, in both envir
   // Nothing in the repo switches sending on.
   assert.deepEqual(all(/^(SALE_MAIL_ENABLED) *=/gm), []);
 });
+
+test("wrangler.toml keeps the code on Email Sending errors at this compatibility date", () => {
+  // Without the flag (default only from 2026-04-21) `error.code` never reaches the Worker,
+  // so every refusal is filed as "unknown" and retried.
+  const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
+  const top = toml.split(/^\[/m)[0];
+  assert.match(top, /^compatibility_flags = \[[^\]]*"enhanced_error_serialization"[^\]]*\]$/m);
+  // env.staging inherits it only while it sets no list of its own.
+  assert.equal([...toml.matchAll(/^compatibility_flags/gm)].length, 1);
+});

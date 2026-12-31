@@ -1,6 +1,8 @@
 name = "life-code-api"
 main = "src/index.js"
 compatibility_date = "2024-11-12"
+# Email Sending errors carry their reason in `error.code`; this keeps it at the date above.
+compatibility_flags = ["enhanced_error_serialization"]
 account_id = "f3f9e76222dcb488d5e303e29e8ba192"
 
 [[d1_databases]]
