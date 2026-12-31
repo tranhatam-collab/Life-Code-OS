@@ -20,6 +20,7 @@ allowed_sender_addresses = ["no-reply@lifecode.iai.one"]
 ENABLE_EXPERIMENTAL_LEGACY = "false"
 ALLOW_MOCK_IDP = "0"
 SALE_MAIL_FROM = "no-reply@lifecode.iai.one"
+SALE_MAIL_SUPPORT = "lifecode@iai.one"
 
 # BE-06 consumer trigger — local/staging only until release gate clears HOLD
 [triggers]
@@ -45,6 +46,7 @@ name = "life-code-api-staging"
 ENABLE_EXPERIMENTAL_LEGACY = "false"
 ALLOW_MOCK_IDP = "0"
 SALE_MAIL_FROM = "no-reply@lifecode.iai.one"
+SALE_MAIL_SUPPORT = "lifecode@iai.one"
 IDP_MODE = "oidc"
 # OIDC endpoint configuration for the real federated IdP adapter (T1-03).
 # Fill these with the provider's exact issuer and HTTPS endpoints before staging verification.

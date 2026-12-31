@@ -360,6 +360,8 @@ test("wrangler.toml sends from the one address the binding allows, in both envir
   const allowed = all(/^allowed_sender_addresses = \["([^"]+)"\]$/gm);
   assert.deepEqual(allowed, ["no-reply@lifecode.iai.one", "no-reply@lifecode.iai.one"]);
   assert.deepEqual(all(/^SALE_MAIL_FROM = "([^"]+)"$/gm), allowed);
+  // Buyers reply to this address; the sender has no mailbox.
+  assert.deepEqual(all(/^SALE_MAIL_SUPPORT = "([^"]+)"$/gm), ["lifecode@iai.one", "lifecode@iai.one"]);
   // Nothing in the repo switches sending on.
   assert.deepEqual(all(/^(SALE_MAIL_ENABLED) *=/gm), []);
 });
