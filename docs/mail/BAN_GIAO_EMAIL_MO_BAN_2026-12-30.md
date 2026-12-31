@@ -131,7 +131,7 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 
 1. Khối người bán trong thư (D1/Q14): tên, địa chỉ, mã số thuế.
 2. Trước khi mở bán: rà lại các token Email Sending cấp tài khoản. Giới hạn địa chỉ gửi của binding không áp cho token.
-3. Gửi thử một thư tới `lifecode@iai.one` (hỗ trợ và thông báo nội bộ) để xác nhận nhận được. `iai.one` đang nhận mọi địa chỉ qua Email Routing; **chưa thử** địa chỉ này.
+3. Xác nhận hộp nhận của `lifecode@iai.one` (hỗ trợ và thông báo nội bộ). 31/12 04:05Z đã gửi một thư thử (mẫu thông báo liên hệ, dữ liệu giả), Cloudflare báo `Queued`; **chưa xác nhận tới hộp đích**.
 4. Đối chiếu nguồn đang chạy với repo trước mọi lần triển khai.
 5. Staging: chạy migration `025`, đặt biến, đặt `SALE_MAIL_ALLOWLIST`, triển khai, gửi thử, đọc `last_error` để xác nhận mã lỗi.
 
