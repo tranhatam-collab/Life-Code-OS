@@ -94,8 +94,8 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 
 ## Cấu hình (chỉ tên)
 
-- Ràng buộc `[[send_email]] name = "SALE_EMAIL"` đã có trong `wrangler.toml` cho cả production và staging, chỉ được gửi từ `no-reply@lifecode.iai.one`. `SALE_MAIL_FROM` đã đặt đúng địa chỉ đó trong `[vars]`. `SALE_MAIL_SUPPORT` = `lifecode@iai.one` (chủ dự án chọn 31/12), là nơi nhận thư trả lời của khách. Không cần khóa API.
-- Biến còn phải đặt: `SALE_MAIL_ENABLED` (phải đúng `"1"`), `SALE_MAIL_SELLER_NAME`, `SALE_MAIL_SELLER_ADDRESS`, `SALE_MAIL_SELLER_TAX_ID`, `SALE_MAIL_OWNER`, và `SALE_MAIL_ALLOWLIST` (dùng ở staging: địa chỉ ngoài danh sách không bao giờ được gửi).
+- Ràng buộc `[[send_email]] name = "SALE_EMAIL"` đã có trong `wrangler.toml` cho cả production và staging, chỉ được gửi từ `no-reply@lifecode.iai.one`. `SALE_MAIL_FROM` đã đặt đúng địa chỉ đó trong `[vars]`. `SALE_MAIL_SUPPORT` = `lifecode@iai.one` (chủ dự án chọn 31/12), là nơi nhận thư trả lời của khách. `SALE_MAIL_OWNER` cũng là `lifecode@iai.one` (đơn mới, liên hệ). Không cần khóa API.
+- Biến còn phải đặt: `SALE_MAIL_ENABLED` (phải đúng `"1"`), `SALE_MAIL_SELLER_NAME`, `SALE_MAIL_SELLER_ADDRESS`, `SALE_MAIL_SELLER_TAX_ID`, và `SALE_MAIL_ALLOWLIST` (dùng ở staging: địa chỉ ngoài danh sách không bao giờ được gửi).
 - Thiếu một biến bắt buộc hoặc thiếu ràng buộc là không gửi, biểu mẫu tự ẩn, thư vẫn nằm trong hàng đợi.
 
 ## Hành vi gửi
@@ -131,7 +131,7 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 
 1. Khối người bán trong thư (D1/Q14): tên, địa chỉ, mã số thuế.
 2. Trước khi mở bán: rà lại các token Email Sending cấp tài khoản. Giới hạn địa chỉ gửi của binding không áp cho token.
-3. Địa chỉ nhận thông báo nội bộ (`SALE_MAIL_OWNER`). Địa chỉ hỗ trợ đã chọn: `lifecode@iai.one`; `iai.one` đang nhận mọi địa chỉ qua Email Routing, **chưa gửi thử** tới địa chỉ này.
+3. Gửi thử một thư tới `lifecode@iai.one` (hỗ trợ và thông báo nội bộ) để xác nhận nhận được. `iai.one` đang nhận mọi địa chỉ qua Email Routing; **chưa thử** địa chỉ này.
 4. Đối chiếu nguồn đang chạy với repo trước mọi lần triển khai.
 5. Staging: chạy migration `025`, đặt biến, đặt `SALE_MAIL_ALLOWLIST`, triển khai, gửi thử, đọc `last_error` để xác nhận mã lỗi.
 
