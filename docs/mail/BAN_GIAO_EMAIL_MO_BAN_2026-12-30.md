@@ -11,7 +11,7 @@
 | Mục | Giá trị |
 |---|---|
 | Repo | `tranhatam-collab/Life-Code-OS` (công khai) |
-| Nhánh | `mail/lifecode-sale-email-20261230`, cục bộ, **chưa đẩy** |
+| Nhánh | `mail/lifecode-sale-email-20261230`, đẩy lên GitHub 31/12, **chưa có PR** |
 | Nền | `c3f91339` (PR 7) |
 | `ddb051f` | mô-đun thư |
 | `629f4c4` | nối vào Worker, cron và trang Liên hệ |
@@ -19,6 +19,8 @@
 | `f159fe4` | bắt buộc đủ khối người bán: tên, địa chỉ, mã số thuế, hỗ trợ |
 | `ec099f9` | đổi nơi gửi sang Cloudflare |
 | `320c742` | khóa địa chỉ gửi `no-reply@lifecode.iai.one` |
+| `e8b5aa1`, `5f59ae3` | địa chỉ hỗ trợ và thông báo nội bộ |
+| `8afba31` | giữ mã lỗi gửi thư (cờ `enhanced_error_serialization`) |
 | Đang chạy | Trang tĩnh và Worker v1 bản cũ; không có đơn hàng, không gửi thư |
 
 **Chặn triển khai:** đội Payment đo bằng `cf` (chỉ đọc) thấy bản Pages đang chạy được dựng từ cây chưa commit (`4df9b6ef`, dirty). Trang live có `i18n.js` không có trong nhánh nào. Triển khai trang từ repo lúc này sẽ làm mất phần đó.
@@ -70,6 +72,8 @@ Chạy đúng `src/mail/cloudflare.mjs` trong một Worker tạm trên máy (`wr
 | Tên miền người gửi không thuộc tài khoản, có cờ | `E_SENDER_DOMAIN_NOT_AVAILABLE` |
 
 **Đã sửa** (`8afba31`): thêm `compatibility_flags = ["enhanced_error_serialization"]` vào `wrangler.toml` (staging kế thừa). Nếu không có cờ, lỗi vĩnh viễn (địa chỉ bị chặn, giao thất bại...) cũng bị thử lại đến hết hạn và `last_error` không cho biết lý do. Cờ này áp cho cả Worker API, không chỉ phần thư; mới chạy test và dry-run, chưa chạy cả Worker với cờ trên nền tảng thật.
+
+**Repo đang nối Cloudflare Pages** (project `life-code-os`, tên miền `lifecode.iai.one`): push một nhánh sẽ tự dựng bản xem trước, trừ khi commit đầu nhánh có tiền tố `[CF-Pages-Skip]`. Gộp vào `main` có thể tự triển khai cả trang lẫn Worker; đối chiếu nguồn đang chạy trước.
 
 ## Thư đã có (tiếng Việt và tiếng Anh)
 
@@ -150,4 +154,4 @@ Test, `test:all` và dry-run chạy lại tại `8afba31`; các dòng khác đo 
 4. Đối chiếu nguồn đang chạy với repo trước mọi lần triển khai.
 5. Staging: chạy migration `025`, đặt biến, đặt `SALE_MAIL_ALLOWLIST`, triển khai, gửi thử, đọc `last_error`.
 
-Chưa push, chưa triển khai, chưa đổi secret. Thư thật đã gửi: ba thư thử ở trên (hai bằng dòng lệnh, một từ mã gửi thư chạy trên máy). Thay đổi DNS duy nhất là phần bật gửi ở trên.
+Nhánh đã đẩy, không mở PR. Chưa triển khai, chưa đổi secret. Thư thật đã gửi: ba thư thử ở trên (hai bằng dòng lệnh, một từ mã gửi thư chạy trên máy). Thay đổi DNS duy nhất là phần bật gửi ở trên.
