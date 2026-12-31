@@ -2,7 +2,7 @@
 
 ## Phán quyết
 
-**HOLD.** Mã thư đã xong và chạy được trên máy. Miền gửi đã bật Cloudflare Email Sending và một thư thử đã tới Gmail (31/12). Worker chưa gửi được thư thật nào: chưa có tên bên bán, chưa đặt cấu hình, chưa triển khai, và phần đơn hàng chưa tồn tại.
+**HOLD.** Mã thư đã xong và chạy được trên máy. Miền gửi đã bật Cloudflare Email Sending và một thư thử đã tới Gmail (31/12). Đoạn mã gửi thư đã gửi được qua Cloudflare thật khi chạy trên máy. Worker triển khai chưa gửi được thư nào: chưa có tên bên bán, chưa đặt cấu hình, chưa triển khai, và phần đơn hàng chưa tồn tại.
 
 31/12: Founder chọn **Cloudflare Email Sending** làm nơi gửi và `lifecode.iai.one` làm miền gửi. Bộ gửi Resend đã được gỡ (thay thế phần liên quan trong bản 30/12). Địa chỉ gửi: `no-reply@lifecode.iai.one` (làn thư đề xuất, đổi được); thư trả lời đi về địa chỉ hỗ trợ.
 
@@ -58,6 +58,19 @@ Chủ dự án duyệt gửi một thư. Nội dung là mẫu `contact_ack`, th�
 
 Thư này **không** chứng minh: gửi qua binding `SALE_EMAIL` của Worker (chưa triển khai), gửi tới địa chỉ bất kỳ (hộp nhận là địa chỉ đã xác minh trong tài khoản), hay giao tới nhà cung cấp thư khác.
 
+## Thử binding thật từ máy — 31/12/2026
+
+Chạy đúng `src/mail/cloudflare.mjs` trong một Worker tạm trên máy (`wrangler dev`, binding `remote = true`), không triển khai.
+
+| Ca | Kết quả |
+|---|---|
+| Gửi từ `no-reply@lifecode.iai.one` tới `lifecode@iai.one` | `ok`, có `messageId` (Cloudflare nhận, chưa phải bằng chứng đã tới hộp) |
+| Người gửi không được phép, `compatibility_date` `2024-11-12` | lỗi **không có** `code`, bị ghi `unknown` |
+| Như trên, thêm cờ `enhanced_error_serialization` | `E_SENDER_NOT_VERIFIED` |
+| Tên miền người gửi không thuộc tài khoản, có cờ | `E_SENDER_DOMAIN_NOT_AVAILABLE` |
+
+**Đã sửa** (`8afba31`): thêm `compatibility_flags = ["enhanced_error_serialization"]` vào `wrangler.toml` (staging kế thừa). Nếu không có cờ, lỗi vĩnh viễn (địa chỉ bị chặn, giao thất bại...) cũng bị thử lại đến hết hạn và `last_error` không cho biết lý do. Cờ này áp cho cả Worker API, không chỉ phần thư; mới chạy test và dry-run, chưa chạy cả Worker với cờ trên nền tảng thật.
+
 ## Thư đã có (tiếng Việt và tiếng Anh)
 
 | Sự kiện | Ai gọi | Ghi chú |
@@ -112,11 +125,13 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 
 `POST /api/v1/contact`, mỗi giờ tối đa 5 lần một IP, 3 lần một địa chỉ nhận, 30 lần tổng; có ô bẫy bot. **Nên thêm Turnstile trước khi công khai**, vì người lạ có thể khiến hệ thống gửi thư xác nhận tới địa chỉ của người khác.
 
-## Đã kiểm (dữ liệu giả, không gọi ra ngoài), tại `320c742`
+## Đã kiểm (dữ liệu giả, không gọi ra ngoài)
+
+Test, `test:all` và dry-run chạy lại tại `8afba31`; các dòng khác đo ở commit trước.
 
 | Kiểm | Kết quả |
 |---|---|
-| Test Worker (`tests/*.test.mjs`) | 238/238 |
+| Test Worker (`tests/*.test.mjs`) | 239/239 |
 | `npm run test:all` trên bản xuất sạch | exit 0 |
 | Cài 41 lỗi có chủ ý vào mã thư (tại `ec099f9`) | 41/41 bị bắt |
 | Thiếu, rỗng, toàn khoảng trắng hoặc xuống dòng ở từng trường người bán (tại `f159fe4`) | 16/16 trường hợp không gửi gì, thư vẫn chờ, biểu mẫu ẩn |
@@ -125,7 +140,7 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 | Chromium ẩn (30/12, giao diện không đổi từ đó) | tiếng Việt khổ máy tính, tiếng Anh khổ điện thoại, ẩn khi chưa cấu hình |
 | Semgrep, Gitleaks | không có phát hiện |
 
-**Chưa kiểm:** gửi qua binding của Worker, gửi tới địa chỉ chưa xác minh, hạn mức và gói tài khoản, Outlook/Yahoo, mã lỗi do binding thật trả về (bộ giả lập không trả mã; ở `compatibility_date` `2024-11-12` chưa rõ mã có tới được Worker, nếu không thì mọi lỗi được thử lại có giới hạn), staging, thư bị trả lại, HawkScan.
+**Chưa kiểm:** Worker đã triển khai (mới thử trên máy), gửi tới địa chỉ chưa xác minh, hạn mức và gói tài khoản, Outlook/Yahoo, mã lỗi của các ca người nhận (bị chặn, giao thất bại; chưa gây ra), staging, thư bị trả lại, HawkScan.
 
 ## Việc cần chủ dự án quyết hoặc làm, theo thứ tự
 
@@ -133,6 +148,6 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 2. Trước khi mở bán: rà lại các token Email Sending cấp tài khoản. Giới hạn địa chỉ gửi của binding không áp cho token.
 3. Đã xong: `lifecode@iai.one` (hỗ trợ và thông báo nội bộ) nhận được thư. Thư thử gửi 31/12 04:05Z; chủ dự án báo đã tới hộp đích (làn thư không tự đọc hộp đó).
 4. Đối chiếu nguồn đang chạy với repo trước mọi lần triển khai.
-5. Staging: chạy migration `025`, đặt biến, đặt `SALE_MAIL_ALLOWLIST`, triển khai, gửi thử, đọc `last_error` để xác nhận mã lỗi.
+5. Staging: chạy migration `025`, đặt biến, đặt `SALE_MAIL_ALLOWLIST`, triển khai, gửi thử, đọc `last_error`.
 
-Chưa push, chưa triển khai, chưa đổi secret. Thư thật duy nhất đã gửi là thư thử ở trên. Thay đổi DNS duy nhất là phần bật gửi ở trên.
+Chưa push, chưa triển khai, chưa đổi secret. Thư thật đã gửi: ba thư thử ở trên (hai bằng dòng lệnh, một từ mã gửi thư chạy trên máy). Thay đổi DNS duy nhất là phần bật gửi ở trên.
