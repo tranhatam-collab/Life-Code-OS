@@ -2,7 +2,7 @@
 
 ## Phán quyết
 
-**HOLD.** Mã thư đã xong và chạy được trên máy. Miền gửi đã bật Cloudflare Email Sending (31/12). Chưa thư thật nào được gửi: chưa có tên bên bán, chưa đặt cấu hình, chưa triển khai, và phần đơn hàng chưa tồn tại.
+**HOLD.** Mã thư đã xong và chạy được trên máy. Miền gửi đã bật Cloudflare Email Sending và một thư thử đã tới Gmail (31/12). Worker chưa gửi được thư thật nào: chưa có tên bên bán, chưa đặt cấu hình, chưa triển khai, và phần đơn hàng chưa tồn tại.
 
 31/12: Founder chọn **Cloudflare Email Sending** làm nơi gửi và `lifecode.iai.one` làm miền gửi. Bộ gửi Resend đã được gỡ (thay thế phần liên quan trong bản 30/12). Địa chỉ gửi: `no-reply@lifecode.iai.one` (làn thư đề xuất, đổi được); thư trả lời đi về địa chỉ hỗ trợ.
 
@@ -43,6 +43,20 @@ Không đổi trong các bản ghi đã đo: bản ghi A của `lifecode.iai.one
 Đường lui: `wrangler email sending disable lifecode.iai.one` (chưa thử).
 
 `lifecode.iai.one` vẫn **chưa nhận thư**: không có MX ở tên chính.
+
+## Gửi thử — 31/12/2026
+
+Chủ dự án duyệt gửi một thư. Nội dung là mẫu `contact_ack`, thêm nhãn "[Thư thử]", các dòng bên bán để trống. Gửi bằng `wrangler email sending send` lúc 03:41:22Z tới một hộp Gmail của chủ dự án.
+
+| Kiểm ở người nhận | Kết quả |
+|---|---|
+| Vị trí | Hộp thư đến (mục Cập nhật), tới sau khoảng 8 giây |
+| SPF | pass, `cf-bounce.lifecode.iai.one` |
+| DKIM | pass, `lifecode.iai.one` và `cloudflare-email.net` |
+| DMARC | pass, `p=REJECT` |
+| TLS | 1.3 |
+
+Thư này **không** chứng minh: gửi qua binding `SALE_EMAIL` của Worker (chưa triển khai), gửi tới địa chỉ bất kỳ (hộp nhận là địa chỉ đã xác minh trong tài khoản), hay giao tới nhà cung cấp thư khác.
 
 ## Thư đã có (tiếng Việt và tiếng Anh)
 
@@ -111,15 +125,14 @@ await enqueueSaleMail(env.LIFE_CODE_DB, {
 | Chromium ẩn (30/12, giao diện không đổi từ đó) | tiếng Việt khổ máy tính, tiếng Anh khổ điện thoại, ẩn khi chưa cấu hình |
 | Semgrep, Gitleaks | không có phát hiện |
 
-**Chưa kiểm:** gửi thật qua Cloudflare (giao tới hộp thư, SPF/DKIM/DMARC ở người nhận, hạn mức, gói tài khoản), mã lỗi do binding thật trả về (bộ giả lập không trả mã; ở `compatibility_date` `2024-11-12` chưa rõ mã có tới được Worker, nếu không thì mọi lỗi được thử lại có giới hạn), staging, thư bị trả lại, HawkScan.
+**Chưa kiểm:** gửi qua binding của Worker, gửi tới địa chỉ chưa xác minh, hạn mức và gói tài khoản, Outlook/Yahoo, mã lỗi do binding thật trả về (bộ giả lập không trả mã; ở `compatibility_date` `2024-11-12` chưa rõ mã có tới được Worker, nếu không thì mọi lỗi được thử lại có giới hạn), staging, thư bị trả lại, HawkScan.
 
 ## Việc cần chủ dự án quyết hoặc làm, theo thứ tự
 
 1. Khối người bán trong thư (D1/Q14): tên, địa chỉ, mã số thuế.
-2. Cho phép gửi một thư thử thật từ `no-reply@lifecode.iai.one` tới một hộp thư của chủ dự án, rồi đọc SPF/DKIM/DMARC ở người nhận. Chưa gửi.
-   - Trước khi mở bán: rà lại các token Email Sending cấp tài khoản. Giới hạn địa chỉ gửi của binding không áp cho token.
+2. Trước khi mở bán: rà lại các token Email Sending cấp tài khoản. Giới hạn địa chỉ gửi của binding không áp cho token.
 3. Địa chỉ hỗ trợ và địa chỉ nhận thông báo; bật nhận thư cho địa chỉ hỗ trợ. `iai.one` đã có Email Routing. Địa chỉ dạng `@lifecode.iai.one` có thể vướng bản ghi CNAME của trang (chưa thử).
 4. Đối chiếu nguồn đang chạy với repo trước mọi lần triển khai.
 5. Staging: chạy migration `025`, đặt biến, đặt `SALE_MAIL_ALLOWLIST`, triển khai, gửi thử, đọc `last_error` để xác nhận mã lỗi.
 
-Chưa push, chưa triển khai, chưa đổi secret, chưa gửi thư thật. Thay đổi DNS duy nhất là phần bật gửi ở trên.
+Chưa push, chưa triển khai, chưa đổi secret. Thư thật duy nhất đã gửi là thư thử ở trên. Thay đổi DNS duy nhất là phần bật gửi ở trên.
