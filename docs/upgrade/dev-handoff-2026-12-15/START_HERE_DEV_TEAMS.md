@@ -14,6 +14,7 @@
 | **Production (`main`)** | Remote `origin/main` | `99b402764437f81859fa0cd3a3af860125f7bd52` | **Đóng băng (`HOLD`)**. Chỉ merge sau khi qua đầy đủ Staging + `DEC15-06` + `G01–G12` + `RG0–RG13` và Founder ký duyệt. |
 
 ### Bộ Bằng Chứng Gốc & Bản Cập Nhật (Không Mất Dữ Liệu)
+- **Cập nhật đối chiếu đa nhánh `01/01/2027` (D9 = `c3f91339`, Mail = `bd92047`, Draft PR #8 `05aa123` & Draft PR #9 `c877c15`, `HOLD/L0`):** [evidence/MAIL_AND_DEPFIX_AUDIT_2027-01-01.md](evidence/MAIL_AND_DEPFIX_AUDIT_2027-01-01.md) · [evidence/mail-and-depfix-audit-2027-01-01.json](evidence/mail-and-depfix-audit-2027-01-01.json).
 - Biên bản kiểm duyệt nền `15/12`: [README.md](README.md) · [evidence/RECEIPT.json](evidence/RECEIPT.json) · [DELIVERY_MATRIX.json](DELIVERY_MATRIX.json) *(giữ nguyên byte lịch sử)*.
 - Báo cáo hoàn thiện cục bộ `DEC15-01..05`: [COMPLETION_AND_VERIFICATION_2026-12-15.md](COMPLETION_AND_VERIFICATION_2026-12-15.md) · [evidence/RECEIPT_AFTER_COMPLETION.json](evidence/RECEIPT_AFTER_COMPLETION.json).
 - Biên nhận Turnkey Ready `19/12` (commit `94e750f`): [evidence/RECEIPT_2026-12-19_TURNKEY_READY.json](evidence/RECEIPT_2026-12-19_TURNKEY_READY.json) · [DELIVERY_MATRIX_STATUS_OVERLAY_2026-12-19.json](DELIVERY_MATRIX_STATUS_OVERLAY_2026-12-19.json).

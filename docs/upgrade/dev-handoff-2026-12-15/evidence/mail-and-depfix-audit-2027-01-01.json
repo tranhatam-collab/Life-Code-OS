@@ -1,0 +1,82 @@
+{
+  "date": "2027-01-01",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "repo": "tranhatam-collab/Life-Code-OS",
+  "release_status": "HOLD/L0",
+  "d9_candidate_sha": "c3f91339fdaa0097ec14eb38d59a46f50bac614b",
+  "main_sha_untouched": "99b402764437f81859fa0cd3a3af860125f7bd52",
+  "node_version": "v22.22.3",
+  "local_depfix_dir_preserved": "~/Dev/lifecode-depfix-20261231",
+  "dependabot_open_on_main_before_merge": {
+    "count": 27,
+    "packages": ["esbuild", "sharp", "undici", "ws"]
+  },
+  "verified_candidates": {
+    "mail_branch": {
+      "branch": "mail/lifecode-sale-email-20261230",
+      "sha": "bd9204795da23f0e2be049459722876b8e9dddcc",
+      "base_sha": "c3f91339fdaa0097ec14eb38d59a46f50bac614b",
+      "commits_over_base": 16,
+      "changed_files": 13,
+      "pr": null,
+      "cf_pages_skip_prefix": true,
+      "included_in_d9": false,
+      "isolated_verification": {
+        "sale_mail_tests": { "total": 24, "pass": 24, "fail": 0, "skip": 0, "exit": 0 },
+        "npm_run_test_all": { "total": 239, "pass": 239, "fail": 0, "skip": 0, "exit": 0 },
+        "pages_allowlist_files": 27,
+        "wrangler_toml_valid": true,
+        "compatibility_flags": ["enhanced_error_serialization"],
+        "gitleaks_leaks": 0
+      },
+      "integration_notes": [
+        "Migration 025_sale_mail_outbox.sql does not collide with 018 (c3f91339) or 019 (runtime WIP)",
+        "compatibility_flags enhanced_error_serialization affects entire Worker API and requires full staging regression before adoption",
+        "data_deletion_completed mail event is not yet wired into deletion sweep",
+        "Mail remains fail-closed until SALE_MAIL_ENABLED and full seller block are configured"
+      ]
+    },
+    "depfix_on_c3f91339": {
+      "branch": "deps/ws-override-c3f91339-20261231",
+      "sha": "c877c15864431673ffe1b6c6645c44386bfa3754",
+      "base_branch": "feat/runtime-trust-core-l1",
+      "base_sha": "c3f91339fdaa0097ec14eb38d59a46f50bac614b",
+      "pushed_to_origin": true,
+      "draft_pr_number": 9,
+      "draft_pr_url": "https://github.com/tranhatam-collab/Life-Code-OS/pull/9",
+      "merged": false,
+      "cf_pages_skip_prefix": true,
+      "isolated_verification": {
+        "npm_ci_ignore_scripts_exit": 0,
+        "resolved_wrangler": "4.176.0",
+        "resolved_ws": "8.23.4",
+        "npm_audit_vulnerabilities_total": 0,
+        "npm_run_test_all": { "total": 215, "pass": 215, "fail": 0, "skip": 0, "exit": 0 },
+        "pages_allowlist_files": 27,
+        "gitleaks_leaks": 0
+      }
+    },
+    "depfix_on_main": {
+      "branch": "deps/dependabot-wrangler-20261231",
+      "sha": "05aa123cdfd6d3031b05b3ebcec52c66f972b70e",
+      "base_branch": "main",
+      "base_sha": "99b402764437f81859fa0cd3a3af860125f7bd52",
+      "pushed_to_origin": true,
+      "draft_pr_number": 8,
+      "draft_pr_url": "https://github.com/tranhatam-collab/Life-Code-OS/pull/8",
+      "merged": false,
+      "cf_pages_skip_prefix": true,
+      "auto_deploy_warning": "Merging into main triggers Cloudflare Pages and Worker deploy workflows; kept Draft HOLD",
+      "isolated_verification": {
+        "npm_ci_ignore_scripts_exit": 0,
+        "resolved_wrangler": "4.176.0",
+        "resolved_ws": "8.23.4",
+        "npm_audit_vulnerabilities_total": 0,
+        "engine_test_exit": 0,
+        "report_test_exit": 0,
+        "build_pages_exit": 0,
+        "gitleaks_leaks": 0
+      }
+    }
+  }
+}
