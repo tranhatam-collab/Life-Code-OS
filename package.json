@@ -21,6 +21,9 @@
     "api:test": "node scripts/test-api-v1.cjs"
   },
   "devDependencies": {
-    "wrangler": "^4.77.0"
+    "wrangler": "^4.176.0"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
   }
 }
