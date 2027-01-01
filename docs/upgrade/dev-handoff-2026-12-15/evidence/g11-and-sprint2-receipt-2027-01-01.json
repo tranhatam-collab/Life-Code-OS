@@ -1,0 +1,78 @@
+{
+  "date": "2027-01-01",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "repo": "tranhatam-collab/Life-Code-OS",
+  "release_status": "HOLD/L0",
+  "d9_candidate": {
+    "branch": "feat/runtime-trust-core-l1",
+    "sha": "c3f91339fdaa0097ec14eb38d59a46f50bac614b",
+    "worktree": ".worktree/runtime",
+    "worktree_clean": true,
+    "g11_scans": {
+      "semgrep": {
+        "configs": ["p/javascript", "p/security-audit"],
+        "rules_run": 84,
+        "targets_scanned": 73,
+        "findings": 0,
+        "errors": 0,
+        "exit": 0
+      },
+      "trivy_prod_deps": {
+        "scanners": ["vuln", "secret", "misconfig"],
+        "vulns": 0,
+        "secrets": 0,
+        "misconfigs": 0,
+        "exit": 0
+      },
+      "trivy_with_dev_deps": {
+        "workers_lockfile_vulns": 0,
+        "root_lockfile_vulns": 4,
+        "package": "ws@8.23.1",
+        "cves": ["CVE-2026-162250", "CVE-2026-162251", "CVE-2026-162252", "CVE-2026-162253"],
+        "remediation_ready_in": ["Draft PR #9 (c877c15)", "feat/sprint2-3-portfolio (7050749)"]
+      },
+      "gitleaks": {
+        "scope": "99b4027..c3f91339 and working snapshot",
+        "raw_alerts": 3,
+        "verified_real_secrets": 0,
+        "verified_false_positives": [
+          "workers/life-code-api/tests/wave2-l1-slice.test.mjs:280 (synthetic idemp-key-test-1234567890)",
+          "workers/life-code-api/tests/be-p0-security.test.mjs:6964 (synthetic mon-tick91-key)",
+          "workers/life-code-api/tests/be-p0-security.test.mjs:13699 (RFC 6455 example Sec-WebSocket-Key)"
+        ]
+      }
+    }
+  },
+  "sprint2_3_branch": {
+    "branch": "feat/sprint2-3-portfolio",
+    "base_sha": "c3f91339fdaa0097ec14eb38d59a46f50bac614b",
+    "sha": "70507493af78cf9e76b897f100c4408e6e2485cf",
+    "worktree": ".worktree/sprint2",
+    "pushed_to_origin": false,
+    "cf_pages_skip_prefix": true,
+    "tickets_included": ["T1-09 (Commerce Sandbox + Demo D12)", "T1-13 (Method Admission Gate)", "T2-12 (IPIP Mini-20 UI)", "T1-15 (Staging Ops Script)", "ws@8.23.4 override"],
+    "verification": {
+      "npm_run_test_all": {
+        "exit": 0,
+        "total": 226,
+        "pass": 226,
+        "fail": 0,
+        "skipped": 0,
+        "migrations": 19,
+        "tables_empty": 46,
+        "tables_upgrade": 46,
+        "l1_routes_present": 25,
+        "pages_allowlist_files": 28
+      },
+      "npm_run_e2e_browser": {
+        "exit": 0,
+        "chrome": { "status": "PASS", "ipipPartialHonestOk": true, "apiCallsCount": 59, "errors": 0 },
+        "webkit": { "status": "PASS", "ipipPartialHonestOk": true, "apiCallsCount": 59, "errors": 0 },
+        "firefox": { "status": "PASS", "ipipPartialHonestOk": true, "apiCallsCount": 59, "errors": 0 }
+      },
+      "trivy_with_dev_deps": { "vulns": 0, "secrets": 0, "misconfigs": 0 },
+      "semgrep": { "rules_run": 83, "targets_scanned": 6, "findings": 0, "errors": 0 },
+      "gitleaks_diff": { "range": "c3f91339..7050749", "leaks": 0 }
+    }
+  }
+}

@@ -1,5 +1,10 @@
 # Life Code OS — Trạng thái tổng hợp & tỷ lệ hoàn thành
 
+**Cập nhật tối 01/01/2027 — Hoàn tất quét bảo mật `G11` trên D9 (`c3f91339`) & Tách/hoàn thiện nhánh Sprint 2–3 (`feat/sprint2-3-portfolio` @ `7050749`) · Phát hành giữ `HOLD/L0`.**
+- **Bảo toàn D9 sạch 100%:** `.worktree/runtime` (`feat/runtime-trust-core-l1@c3f91339`, PR #7) đã được dọn sạch WIP sang nhánh riêng; quét `G11` trên `c3f91339` xác nhận Semgrep `0` findings (`84` rules), Trivy prod `0` vulns (4 HIGH dev dep `ws@8.23.1` đã có bản vá ở Draft PR #9 `c877c15`), Gitleaks `0` bí mật thật (3 cảnh báo đều là chuỗi test tổng hợp).
+- **Nhánh Sprint 2–3 cô lập `.worktree/sprint2` (`feat/sprint2-3-portfolio` @ `7050749`, local-only):** hoàn tất `T1-09` Commerce Sandbox 6 API + Migration `019` + Demo `D12` (mặc định fail-closed `503 WAITING_PROVIDER`), `T1-13` Method Admission Gate (`7/7`), `T2-12` `trac-nghiem-ipip.html` (sửa link 404, vào allowlist `28` tệp), `T1-15` ops script và vá `ws@8.23.4`. Đạt **226/226 tests PASS**, **46/46 bảng D1**, **3/3 trình duyệt Chrome/WebKit/Firefox PASS** (`59` API v2 calls, `0` lỗi), Trivy `--include-dev-deps` **`0` vulns**, Semgrep `0`, Gitleaks `0`.
+- Xem biên nhận: [G11_AND_SPRINT2_RECEIPT_2027-01-01.md](docs/upgrade/dev-handoff-2026-12-15/evidence/G11_AND_SPRINT2_RECEIPT_2027-01-01.md) · [g11-and-sprint2-receipt-2027-01-01.json](docs/upgrade/dev-handoff-2026-12-15/evidence/g11-and-sprint2-receipt-2027-01-01.json).
+
 **Cập nhật ngày 01/01/2027 — Đối chiếu nhánh Mail (`bd92047`) & Đẩy 2 Draft PR sửa 27 cảnh báo Dependabot (`#8`, `#9`) · Phát hành giữ `HOLD/L0`, D9 giữ `c3f91339`.**
 - **Ứng viên D9 (`feat/runtime-trust-core-l1` @ `c3f91339`, PR #7):** không thay đổi; `main` (`99b4027`) giữ nguyên không merge/deploy.
 - **Kiểm định cô lập nhánh mail `mail/lifecode-sale-email-20261230` (`bd92047`, 13 tệp trên `c3f91339`, chưa có PR):** **24/24** test mail PASS, **239/239** `npm run test:all` PASS, `27` tệp allowlist Pages, Gitleaks `0 leaks`. Chưa thuộc SHA D9; lưu ý cờ `compatibility_flags = ["enhanced_error_serialization"]` cần chạy full staging regression trước khi tích hợp.
