@@ -1,0 +1,71 @@
+## GET https://lifecode.iai.one/
+HTTP/2 200 
+x-frame-options: SAMEORIGIN
+content-type: text/html; charset=utf-8
+access-control-allow-origin: *
+cache-control: public, max-age=0, must-revalidate
+x-content-type-options: nosniff
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+cf-cache-status: DYNAMIC
+
+## GET https://lifecode.iai.one/style.css
+HTTP/2 200 
+x-frame-options: SAMEORIGIN
+content-type: text/css; charset=utf-8
+access-control-allow-origin: *
+cache-control: public, max-age=14400, must-revalidate
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+cf-cache-status: REVALIDATED
+accept-ranges: bytes
+content-length: 23242
+
+## GET https://lifecode.iai.one/site.js
+HTTP/2 200 
+x-frame-options: SAMEORIGIN
+content-type: application/javascript; charset=utf-8
+access-control-allow-origin: *
+cache-control: public, max-age=14400, must-revalidate
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+cf-cache-status: REVALIDATED
+accept-ranges: bytes
+content-length: 4679
+
+## GET https://lifecode.iai.one/sitemap.xml
+HTTP/2 200 
+x-frame-options: SAMEORIGIN
+content-type: application/xml; charset=utf-8
+access-control-allow-origin: *
+cache-control: public, max-age=0, must-revalidate
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+cf-cache-status: DYNAMIC
+content-length: 2433
+
+## GET https://lifecode.iai.one/robots.txt
+HTTP/2 200 
+x-frame-options: SAMEORIGIN
+content-type: text/plain; charset=utf-8
+access-control-allow-origin: *
+cache-control: public, max-age=14400, must-revalidate
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+cf-cache-status: REVALIDATED
+content-length: 2746
+
