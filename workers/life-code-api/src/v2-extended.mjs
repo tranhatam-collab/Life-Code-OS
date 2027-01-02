@@ -3199,14 +3199,45 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
 
   // ============================================================================
   // Unified Life Code Synthesis, Real Timeline 0–99, Synastry & Universe.iai.one Federation
+  // QA-BE-03, QA-BE-07, QA-BE-08 hardened: rate limits, strict key allowlists,
+  // owner-bound federated identity, and fail-closed MCP consent checks.
   // ============================================================================
   if (method === "POST" && path === "/synthesis/full") {
+    const { rateLimitHit: synRate } = helpers;
+    if (typeof synRate === "function") {
+      const hit = await synRate(db, `v2_synthesis_full:${callerUserId}`, 20, 60);
+      if (hit) return rateLimitedProblem(request, hit, "synthesis rate limit exceeded", corsHeaders);
+    }
     let body;
     try {
       body = await readJsonBody(request);
     } catch (e) {
       return problem(request, e?.status || 400, "Bad Request", jsonBodyErrorDetail(e, "invalid JSON"), corsHeaders);
     }
+    const unknownSyn = rejectUnknownKeys(
+      body,
+      new Set([
+        "full_name",
+        "fullName",
+        "birth_date",
+        "birthDate",
+        "birth_time",
+        "birthTime",
+        "timezone",
+        "latitude",
+        "longitude",
+        "gender",
+        "digits",
+        "y_policy",
+        "yPolicy",
+        "life_path_variant",
+        "lifePathVariant",
+        "ipip_responses",
+        "resonance_scores",
+        "past_events",
+      ])
+    );
+    if (unknownSyn) return problem(request, 400, "Bad Request", unknownSyn, corsHeaders);
     const fn = body.full_name || body.fullName;
     const bd = body.birth_date || body.birthDate;
     const errMsg = requireNameDate(fn, bd);
@@ -3215,15 +3246,18 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
       const synthesis = await synthesizeFullLifeCode({
         fullName: fn.trim(),
         birthDate: bd,
-        birthTime: body.birth_time ?? null,
+        birthTime: body.birth_time ?? body.birthTime ?? null,
         timezone: typeof body.timezone === "string" ? body.timezone : "Asia/Ho_Chi_Minh",
         latitude: Number.isFinite(body.latitude) ? body.latitude : 21.0285,
         longitude: Number.isFinite(body.longitude) ? body.longitude : 105.8542,
         coordsProvided: Number.isFinite(body.latitude) && Number.isFinite(body.longitude),
         gender: typeof body.gender === "string" ? body.gender : "male",
         digits: typeof body.digits === "string" ? body.digits : null,
-        yPolicy: typeof body.y_policy === "string" ? body.y_policy : "auto",
-        lifePathVariant: typeof body.life_path_variant === "string" ? body.life_path_variant : "all_digits",
+        yPolicy: typeof (body.y_policy || body.yPolicy) === "string" ? (body.y_policy || body.yPolicy) : "auto",
+        lifePathVariant:
+          typeof (body.life_path_variant || body.lifePathVariant) === "string"
+            ? (body.life_path_variant || body.lifePathVariant)
+            : "all_digits",
         ipipResponses: body.ipip_responses && typeof body.ipip_responses === "object" ? body.ipip_responses : null,
         resonanceScores: body.resonance_scores && typeof body.resonance_scores === "object" ? body.resonance_scores : null,
         pastEvents: Array.isArray(body.past_events) ? body.past_events.slice(0, 30) : [],
@@ -3235,12 +3269,34 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
   }
 
   if (method === "POST" && path === "/timeline/0-99") {
+    const { rateLimitHit: tlRate } = helpers;
+    if (typeof tlRate === "function") {
+      const hit = await tlRate(db, `v2_timeline_0_99:${callerUserId}`, 20, 60);
+      if (hit) return rateLimitedProblem(request, hit, "timeline rate limit exceeded", corsHeaders);
+    }
     let body;
     try {
       body = await readJsonBody(request);
     } catch (e) {
       return problem(request, e?.status || 400, "Bad Request", jsonBodyErrorDetail(e, "invalid JSON"), corsHeaders);
     }
+    const unknownTl = rejectUnknownKeys(
+      body,
+      new Set([
+        "subject_id",
+        "subjectId",
+        "full_name",
+        "fullName",
+        "birth_date",
+        "birthDate",
+        "birth_time",
+        "birthTime",
+        "timezone",
+        "gender",
+        "past_events",
+      ])
+    );
+    if (unknownTl) return problem(request, 400, "Bad Request", unknownTl, corsHeaders);
     const requestedSubjectId = body.subject_id || body.subjectId || null;
     let subjectProfile = null;
     if (requestedSubjectId != null) {
@@ -3296,7 +3352,7 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
       const synthesis = await synthesizeFullLifeCode({
         fullName: fn.trim(),
         birthDate: bd,
-        birthTime: body.birth_time ?? subjectProfile?.birth_time ?? null,
+        birthTime: body.birth_time ?? body.birthTime ?? subjectProfile?.birth_time ?? null,
         timezone:
           typeof body.timezone === "string"
             ? body.timezone
@@ -3329,27 +3385,34 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
   }
 
   if (method === "POST" && path === "/synastry/compare") {
+    const { rateLimitHit: synaRate } = helpers;
+    if (typeof synaRate === "function") {
+      const hit = await synaRate(db, `v2_synastry:${callerUserId}`, 20, 60);
+      if (hit) return rateLimitedProblem(request, hit, "synastry rate limit exceeded", corsHeaders);
+    }
     let body;
     try {
       body = await readJsonBody(request);
     } catch (e) {
       return problem(request, e?.status || 400, "Bad Request", jsonBodyErrorDetail(e, "invalid JSON"), corsHeaders);
     }
-    if (!body.subject_a || !body.subject_b) {
-      return problem(request, 400, "Bad Request", "subject_a and subject_b are required", corsHeaders);
+    const unknownSyna = rejectUnknownKeys(body, new Set(["subject_a", "subject_b"]));
+    if (unknownSyna) return problem(request, 400, "Bad Request", unknownSyna, corsHeaders);
+    if (!body.subject_a || !body.subject_b || typeof body.subject_a !== "object" || typeof body.subject_b !== "object") {
+      return problem(request, 400, "Bad Request", "subject_a and subject_b are required objects", corsHeaders);
     }
     try {
       const synastry = await computeMultiSubjectSynastry({
         subjectA: {
           fullName: body.subject_a.full_name || body.subject_a.fullName,
           birthDate: body.subject_a.birth_date || body.subject_a.birthDate,
-          birthTime: body.subject_a.birth_time ?? null,
+          birthTime: body.subject_a.birth_time ?? body.subject_a.birthTime ?? null,
           gender: body.subject_a.gender || "male",
         },
         subjectB: {
           fullName: body.subject_b.full_name || body.subject_b.fullName,
           birthDate: body.subject_b.birth_date || body.subject_b.birthDate,
-          birthTime: body.subject_b.birth_time ?? null,
+          birthTime: body.subject_b.birth_time ?? body.subject_b.birthTime ?? null,
           gender: body.subject_b.gender || "female",
         },
       });
@@ -3362,6 +3425,11 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
   // Universe.iai.one Federation — Consent-gated Blueprint & CycleVector endpoints
   const uniBp = path.match(/^\/universe\/blueprint\/([^/]+)$/);
   if (method === "GET" && uniBp) {
+    const { rateLimitHit: uniRate } = helpers;
+    if (typeof uniRate === "function") {
+      const hit = await uniRate(db, `v2_universe_blueprint:${callerUserId}`, 20, 60);
+      if (hit) return rateLimitedProblem(request, hit, "universe blueprint rate limit exceeded", corsHeaders);
+    }
     const subjectId = uniBp[1];
     if (!isPathId(subjectId)) return problem(request, 400, "Bad Request", "subject_id invalid", corsHeaders);
     const acc = await assertSubjectAccess(db, { callerUserId, subjectId, resource: "subject", action: "read" });
@@ -3373,7 +3441,11 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
       .bind(subjectId)
       .first();
     if (!pv) return problem(request, 404, "Profile Missing", "Subject has no profile version", corsHeaders);
-    const fed = await db.prepare("SELECT iai_account_id FROM iai_federated_identities WHERE local_user_id = ? AND revoked_at IS NULL LIMIT 1").bind(callerUserId).first();
+    // QA-BE-08: Always resolve iai_account_id from the subject OWNER, never a delegated grantee
+    const fed = await db
+      .prepare("SELECT iai_account_id FROM iai_federated_identities WHERE local_user_id = ? AND revoked_at IS NULL LIMIT 1")
+      .bind(acc.subject.owner_user_id)
+      .first();
     const synthesis = await synthesizeFullLifeCode({
       fullName: pv.full_name,
       birthDate: pv.birth_date,
@@ -3388,6 +3460,11 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
 
   const uniCv = path.match(/^\/universe\/cycle-vector\/([^/]+)$/);
   if (method === "GET" && uniCv) {
+    const { rateLimitHit: uniCvRate } = helpers;
+    if (typeof uniCvRate === "function") {
+      const hit = await uniCvRate(db, `v2_universe_cycle_vector:${callerUserId}`, 20, 60);
+      if (hit) return rateLimitedProblem(request, hit, "universe cycle-vector rate limit exceeded", corsHeaders);
+    }
     const subjectId = uniCv[1];
     if (!isPathId(subjectId)) return problem(request, 400, "Bad Request", "subject_id invalid", corsHeaders);
     const acc = await assertSubjectAccess(db, { callerUserId, subjectId, resource: "subject", action: "read" });
@@ -3418,23 +3495,67 @@ export async function handleExtendedV2(request, env, authResult, helpers) {
   }
 
   if (method === "POST" && path === "/mcp/call") {
+    const { rateLimitHit: mcpRate } = helpers;
+    if (typeof mcpRate === "function") {
+      const hit = await mcpRate(db, `v2_mcp_call:${callerUserId}`, 20, 60);
+      if (hit) return rateLimitedProblem(request, hit, "mcp call rate limit exceeded", corsHeaders);
+    }
     let body;
     try {
       body = await readJsonBody(request);
     } catch (e) {
       return problem(request, e?.status || 400, "Bad Request", jsonBodyErrorDetail(e, "invalid JSON"), corsHeaders);
     }
+    const unknownMcp = rejectUnknownKeys(body, new Set(["tool", "arguments"]));
+    if (unknownMcp) return problem(request, 400, "Bad Request", unknownMcp, corsHeaders);
     const toolDef = MCP_TOOLS_CATALOG.find((t) => t.name === body.tool);
     if (!toolDef) return problem(request, 404, "Unknown Tool", `MCP tool "${body.tool}" not registered`, corsHeaders);
-    const args = body.arguments && typeof body.arguments === "object" ? body.arguments : {};
-    if (toolDef.requires_subject_consent && args.subject_id) {
-      const acc = await assertSubjectAccess(db, { callerUserId, subjectId: args.subject_id, resource: "subject", action: "read" });
-      if (!acc.ok) return problem(request, acc.status, acc.title, acc.detail, corsHeaders);
-      const consent = await latestAnalysisConsent(db, args.subject_id);
-      if (!consent) return problem(request, 403, "Consent Required", "Subject consent required before AI tool access", corsHeaders);
+    const args = body.arguments && typeof body.arguments === "object" && !Array.isArray(body.arguments) ? body.arguments : {};
+
+    // QA-BE-03: Fail-closed subject access & active consent enforcement for EVERY consent-gated MCP tool
+    let resolvedIaiAccountId = null;
+    if (toolDef.requires_subject_consent) {
+      if (toolDef.name === "lifecode.compare_subjects") {
+        const subAId = args.subject_a?.subject_id;
+        const subBId = args.subject_b?.subject_id;
+        if (!isPathId(subAId) || !isPathId(subBId)) {
+          return problem(
+            request,
+            400,
+            "Subject Consent Required",
+            "subject_a.subject_id and subject_b.subject_id are required for lifecode.compare_subjects",
+            corsHeaders
+          );
+        }
+        for (const sid of [subAId, subBId]) {
+          const acc = await assertSubjectAccess(db, { callerUserId, subjectId: sid, resource: "subject", action: "read" });
+          if (!acc.ok) return problem(request, acc.status, acc.title, acc.detail, corsHeaders);
+          const consent = await latestAnalysisConsent(db, sid);
+          if (!consent) return problem(request, 403, "Consent Required", "Both subjects require active analysis consent for synastry comparison", corsHeaders);
+        }
+      } else {
+        if (!isPathId(args.subject_id)) {
+          return problem(
+            request,
+            400,
+            "Subject Consent Required",
+            `valid subject_id is required for consent-gated MCP tool "${toolDef.name}"`,
+            corsHeaders
+          );
+        }
+        const acc = await assertSubjectAccess(db, { callerUserId, subjectId: args.subject_id, resource: "subject", action: "read" });
+        if (!acc.ok) return problem(request, acc.status, acc.title, acc.detail, corsHeaders);
+        const consent = await latestAnalysisConsent(db, args.subject_id);
+        if (!consent) return problem(request, 403, "Consent Required", "Subject consent required before AI tool access", corsHeaders);
+        const fed = await db
+          .prepare("SELECT iai_account_id FROM iai_federated_identities WHERE local_user_id = ? AND revoked_at IS NULL LIMIT 1")
+          .bind(acc.subject.owner_user_id)
+          .first();
+        resolvedIaiAccountId = fed?.iai_account_id || null;
+      }
     }
     try {
-      const result = await dispatchMcpTool({ toolName: toolDef.name, args });
+      const result = await dispatchMcpTool({ toolName: toolDef.name, args, iaiAccountId: resolvedIaiAccountId });
       return json(request, 200, result, corsHeaders);
     } catch (e) {
       return problem(request, 400, "Tool Execution Error", e?.message || "MCP call failed", corsHeaders);

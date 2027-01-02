@@ -261,10 +261,12 @@ async function fetchOidcJwks(env, { refresh = false } = {}) {
   const cached = oidcJwksCache.get(cacheKey);
   if (!refresh && cached && cached.expires_at > now) return cached.keys;
 
-  const response = await fetch(env.OIDC_JWKS_URL, {
+  const fetchOpts = {
     method: "GET",
     headers: { accept: "application/json, application/jwk-set+json" },
-  });
+  };
+  if (typeof AbortSignal?.timeout === "function") fetchOpts.signal = AbortSignal.timeout(8000);
+  const response = await fetch(env.OIDC_JWKS_URL, fetchOpts);
   if (!response.ok) throw new Error("jwks_fetch_failed");
   const contentType = response.headers.get("content-type") || "";
   if (!/json/i.test(contentType)) throw new Error("jwks_content_type_invalid");
@@ -274,6 +276,10 @@ async function fetchOidcJwks(env, { refresh = false } = {}) {
   }
   const keys = body.keys.filter((key) => key && typeof key === "object" && !Array.isArray(key)).slice(0, 100);
   if (!keys.length) throw new Error("jwks_empty");
+  if (oidcJwksCache.size >= 32) {
+    const oldest = oidcJwksCache.keys().next().value;
+    if (oldest !== undefined) oidcJwksCache.delete(oldest);
+  }
   oidcJwksCache.set(cacheKey, { keys, expires_at: now + OIDC_JWKS_CACHE_TTL_MS });
   return keys;
 }
@@ -297,7 +303,9 @@ async function exchangeOidcAuthorizationCode(env, { code, codeVerifier, redirect
 
   let response;
   try {
-    response = await fetch(env.OIDC_TOKEN_URL, { method: "POST", headers, body });
+    const tokenFetchOpts = { method: "POST", headers, body };
+    if (typeof AbortSignal?.timeout === "function") tokenFetchOpts.signal = AbortSignal.timeout(8000);
+    response = await fetch(env.OIDC_TOKEN_URL, tokenFetchOpts);
   } catch {
     return null;
   }
@@ -334,11 +342,20 @@ async function verifyOidcIdToken(env, idToken, expectedNonce) {
     const claims = verified.claims;
     const nowSeconds = Math.floor(Date.now() / 1000);
     if (claims.iss !== env.OIDC_ISSUER) return { ok: false };
-    if (claims.aud !== env.OIDC_CLIENT_ID) return { ok: false };
+    // QA-BE-04: Support both scalar string `aud` and OIDC Core §3.1.3.7 string-array `aud` (+ `azp` check)
+    const audOk =
+      claims.aud === env.OIDC_CLIENT_ID ||
+      (Array.isArray(claims.aud) &&
+        claims.aud.includes(env.OIDC_CLIENT_ID) &&
+        (claims.aud.length === 1 || claims.azp === env.OIDC_CLIENT_ID));
+    if (!audOk) return { ok: false };
     if (!Number.isFinite(claims.exp) || !Number.isFinite(claims.iat)) return { ok: false };
     if (claims.exp < 0 || claims.iat < 0) return { ok: false };
     if (claims.exp + 60 < nowSeconds) return { ok: false };
     if (claims.iat - 60 > nowSeconds) return { ok: false };
+    if (claims.nbf !== undefined) {
+      if (!Number.isFinite(claims.nbf) || claims.nbf < 0 || claims.nbf - 60 > nowSeconds) return { ok: false };
+    }
     if (claims.iat > claims.exp) return { ok: false };
     if (typeof claims.nonce !== "string" || claims.nonce !== expectedNonce) return { ok: false };
     if (!validOidcSubject(claims.sub)) return { ok: false };
@@ -1071,11 +1088,12 @@ export async function handleV2Request(request, env, authResult, helpers) {
     if (!state || !code) {
       return problemResponse(request, 401, "Invalid Callback", "state and code are required", corsHeaders);
     }
+    // QA-BE-04: Allow RFC 6749 provider authorization codes (Google `4/0A...`, Entra ID/Auth0 ~500-2048 chars with /, ~, +, =, %)
     if (
       typeof state !== "string" ||
       typeof code !== "string" ||
       !/^[a-zA-Z0-9._:-]{8,256}$/.test(state) ||
-      !/^[a-zA-Z0-9._:-]{8,256}$/.test(code)
+      !/^[a-zA-Z0-9._:~+\/=%-]{8,2048}$/.test(code)
     ) {
       return problemResponse(request, 401, "Invalid Callback", "state/code format invalid", corsHeaders);
     }
@@ -1506,17 +1524,25 @@ export async function handleV2Request(request, env, authResult, helpers) {
         )
         .bind(consentId, subjectId, purpose, granted, now, evidenceRef);
       if (granted === 0) {
-        // A denial is a revocation: atomically tombstone every active grant for this
-        // purpose or the analysis gate keeps honoring the original grant row (privacy-critical).
-        await db.batch([
-          db
-            .prepare(
-              `UPDATE subject_consents SET revoked_at = ?
-               WHERE subject_id = ? AND purpose = ? AND granted = 1 AND revoked_at IS NULL`
-            )
-            .bind(now, subjectId, purpose),
-          insertStmt,
-        ]);
+        // QA-BE-02: Revoking ANY analysis consent alias atomically revokes ALL analysis aliases in ANALYSIS_CONSENT_PURPOSES.
+        const revokeStmt = ANALYSIS_CONSENT_PURPOSES.has(purpose)
+          ? (() => {
+              const allPurposes = [...ANALYSIS_CONSENT_PURPOSES];
+              const placeholders = allPurposes.map(() => "?").join(",");
+              return db
+                .prepare(
+                  `UPDATE subject_consents SET revoked_at = ?
+                   WHERE subject_id = ? AND purpose IN (${placeholders}) AND granted = 1 AND revoked_at IS NULL`
+                )
+                .bind(now, subjectId, ...allPurposes);
+            })()
+          : db
+              .prepare(
+                `UPDATE subject_consents SET revoked_at = ?
+                 WHERE subject_id = ? AND purpose = ? AND granted = 1 AND revoked_at IS NULL`
+              )
+              .bind(now, subjectId, purpose);
+        await db.batch([revokeStmt, insertStmt]);
       } else {
         await insertStmt.run();
       }
@@ -2183,6 +2209,8 @@ export async function handleV2Request(request, env, authResult, helpers) {
             "backup_subject_mismatch",
             "no_deletion_job",
             "job_already_completed",
+            "subject_not_deleted",
+            "backup_head_version_not_found",
           ].includes(result.reason)
             ? result.reason
             : "restore_denied";

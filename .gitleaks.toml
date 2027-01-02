@@ -1,0 +1,17 @@
+# Scoped Gitleaks allowlist for 3 verified synthetic unit-test fixtures (QA-BE-10)
+# Extends Gitleaks default rules; real credentials anywhere in the repo remain blocked.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Verified synthetic test fixture strings in Worker unit tests (non-secret)"
+paths = [
+  '''workers/life-code-api/tests/wave2-l1-slice\.test\.mjs''',
+  '''workers/life-code-api/tests/be-p0-security\.test\.mjs''',
+]
+regexes = [
+  '''idemp-key-test-1234567890''',
+  '''mon-tick91-key''',
+  '''dGhlIHNhbXBsZSBub25jZQ==''',
+]
