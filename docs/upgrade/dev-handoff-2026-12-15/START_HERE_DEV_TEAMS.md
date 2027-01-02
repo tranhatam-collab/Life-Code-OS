@@ -14,6 +14,8 @@
 | **Production (`main`)** | Remote `origin/main` | `99b402764437f81859fa0cd3a3af860125f7bd52` | **Đóng băng (`HOLD`)**. Chỉ merge sau khi qua đầy đủ Staging + `DEC15-06` + `G01–G12` + `RG0–RG13` và Founder ký duyệt. |
 
 ### Bộ Bằng Chứng Gốc & Bản Cập Nhật (Không Mất Dữ Liệu)
+- **Cập nhật QA Audit Backend & Release-Prep `03/01/2027` (Draft PR #10 `60d02b0`, Sprint 2–3 `28229cb`, đóng `QA-BE-01..04, 06..10`, `HOLD/L0`):** [evidence/QA_AUDIT_BE_AND_REMEDIATION_2027-01-03.md](evidence/QA_AUDIT_BE_AND_REMEDIATION_2027-01-03.md) · [evidence/qa-audit-be-remediation-2027-01-03.json](evidence/qa-audit-be-remediation-2027-01-03.json).
+- **Cập nhật quét `G11` & Sprint 2–3 `01/01/2027`:** [evidence/G11_AND_SPRINT2_RECEIPT_2027-01-01.md](evidence/G11_AND_SPRINT2_RECEIPT_2027-01-01.md) · [evidence/g11-and-sprint2-receipt-2027-01-01.json](evidence/g11-and-sprint2-receipt-2027-01-01.json).
 - **Cập nhật đối chiếu đa nhánh `01/01/2027` (D9 = `c3f91339`, Mail = `bd92047`, Draft PR #8 `05aa123` & Draft PR #9 `c877c15`, `HOLD/L0`):** [evidence/MAIL_AND_DEPFIX_AUDIT_2027-01-01.md](evidence/MAIL_AND_DEPFIX_AUDIT_2027-01-01.md) · [evidence/mail-and-depfix-audit-2027-01-01.json](evidence/mail-and-depfix-audit-2027-01-01.json).
 - Biên bản kiểm duyệt nền `15/12`: [README.md](README.md) · [evidence/RECEIPT.json](evidence/RECEIPT.json) · [DELIVERY_MATRIX.json](DELIVERY_MATRIX.json) *(giữ nguyên byte lịch sử)*.
 - Báo cáo hoàn thiện cục bộ `DEC15-01..05`: [COMPLETION_AND_VERIFICATION_2026-12-15.md](COMPLETION_AND_VERIFICATION_2026-12-15.md) · [evidence/RECEIPT_AFTER_COMPLETION.json](evidence/RECEIPT_AFTER_COMPLETION.json).

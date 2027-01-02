@@ -1,0 +1,76 @@
+{
+  "receipt_id": "qa-audit-be-remediation-2027-01-03",
+  "generated_at": "2027-01-03T00:24:00+07:00",
+  "release_status": "HOLD",
+  "release_level": "L0",
+  "repository": "tranhatam-collab/Life-Code-OS",
+  "branches": {
+    "main_untouched": "99b402764437f81859fa0cd3a3af860125f7bd52",
+    "d9_runtime_rc_untouched": {
+      "branch": "feat/runtime-trust-core-l1",
+      "sha": "c3f91339fdaa0097ec14eb38d59a46f50bac614b",
+      "pr": "https://github.com/tranhatam-collab/Life-Code-OS/pull/7"
+    },
+    "release_prep_hardening": {
+      "branch": "fix/qa-be-release-prep-20270103",
+      "base_sha": "c3f91339fdaa0097ec14eb38d59a46f50bac614b",
+      "head_sha": "60d02b0ef771b9c0ac8ec32c0e4eea579f96c0b3",
+      "pr": "https://github.com/tranhatam-collab/Life-Code-OS/pull/10",
+      "pr_state": "DRAFT_HOLD",
+      "target_branch": "feat/runtime-trust-core-l1"
+    },
+    "sprint2_3_portfolio_local": {
+      "branch": "feat/sprint2-3-portfolio",
+      "head_sha": "28229cb2590ff1abb48f38dbb3db479cf498db6a",
+      "remote_pushed": false
+    }
+  },
+  "findings": [
+    { "id": "QA-BE-01", "severity": "HIGH", "status": "FIXED_AND_VERIFIED", "commits": ["60d02b0", "28229cb"], "summary": "Unconditional purge-receipt check across all deletion jobs, deleted-only guard, profile_versions FK check, atomic cancellation in restoreFromBackupSnapshot." },
+    { "id": "QA-BE-02", "severity": "HIGH", "status": "FIXED_AND_VERIFIED", "commits": ["60d02b0", "28229cb"], "summary": "Revoking any ANALYSIS_CONSENT_PURPOSES alias atomically revokes all equivalent analysis consent aliases." },
+    { "id": "QA-BE-03", "severity": "HIGH", "status": "FIXED_AND_VERIFIED", "commits": ["60d02b0", "28229cb"], "summary": "Fail-closed subject access & consent enforcement on POST /api/v2/mcp/call for all consent-gated tools including dual-subject lifecode.compare_subjects." },
+    { "id": "QA-BE-04", "severity": "HIGH", "status": "FIXED_AND_VERIFIED", "commits": ["60d02b0", "28229cb"], "summary": "OIDC callback code regex [a-zA-Z0-9._:~+/=%-]{8,2048}, RFC 7519 aud array + azp & nbf validation, 8s AbortSignal fetch timeouts, bounded 32-issuer JWKS cache." },
+    { "id": "QA-BE-05", "severity": "HIGH", "status": "OPEN_FOUNDER_DEPLOY_GATE", "commits": [], "summary": "Live production worker (life-code-api.tranhatam.workers.dev) remains on legacy main until Founder approves SHA promotion after staging verification." },
+    { "id": "QA-BE-06", "severity": "MEDIUM", "status": "FIXED_AND_VERIFIED", "commits": ["28229cb"], "summary": "Commerce sandbox D1 concurrency hardening: UNIQUE conflict replay, single-owner commerce_entitlements WHERE EXISTS ledger guards, refund status precondition, deleted-subject 409 block." },
+    { "id": "QA-BE-07", "severity": "MEDIUM", "status": "FIXED_AND_VERIFIED", "commits": ["60d02b0", "28229cb"], "summary": "Per-user 20/60s rate limits and strict rejectUnknownKeys allowlists on /synthesis/full, /timeline/0-99, /synastry/compare, /universe/blueprint/:id, /universe/cycle-vector/:id, and /mcp/call." },
+    { "id": "QA-BE-08", "severity": "MEDIUM", "status": "FIXED_AND_VERIFIED", "commits": ["60d02b0", "28229cb"], "summary": "Universe blueprint and MCP blueprint dispatch resolve iai_account_id from acc.subject.owner_user_id instead of delegated callerUserId." },
+    { "id": "QA-BE-09", "severity": "MEDIUM", "status": "FIXED_AND_VERIFIED", "commits": ["60d02b0", "28229cb"], "summary": "verifySubjectInventoryEmpty covers all child tables (+6 missing tables); advanceDeletionJob uses atomic per-store claim and WHERE NOT EXISTS receipt insert." },
+    { "id": "QA-BE-10", "severity": "LOW", "status": "CODE_FIXED_SECRET_PENDING_DEPLOY", "commits": ["60d02b0", "28229cb"], "summary": "ws@^8.23.4 applied (0 Trivy dev+prod CVEs) and scoped .gitleaks.toml added (0 leaks); dedicated REPORT_EXPORT_SIGNING_SECRET required before staging/prod deploy." }
+  ],
+  "verification": {
+    "release_prep_60d02b0": {
+      "node_version": "v22.22.3",
+      "test_all_pass": 221,
+      "test_all_fail": 0,
+      "test_all_skipped": 0,
+      "d1_tables_rehearsed": 40,
+      "l1_routes_matched": "25/25",
+      "pages_allowlist_files": 27,
+      "e2e_browsers": { "chromium": "PASS", "webkit": "PASS", "firefox": "PASS", "errors": 0, "viewport_overflow": 0, "api_calls": 55 },
+      "trivy_include_dev_deps": { "vulnerabilities": 0, "secrets": 0, "misconfigurations": 0 },
+      "semgrep": { "rulesets": ["p/javascript", "p/security-audit"], "findings": 0 },
+      "gitleaks": { "config": ".gitleaks.toml", "leaks": 0 }
+    },
+    "sprint2_28229cb": {
+      "node_version": "v22.22.3",
+      "test_all_pass": 233,
+      "test_all_fail": 0,
+      "test_all_skipped": 0,
+      "d1_tables_rehearsed": 46,
+      "l1_routes_matched": "25/25",
+      "pages_allowlist_files": 28,
+      "e2e_browsers": { "chromium": "PASS", "webkit": "PASS", "firefox": "PASS", "errors": 0, "viewport_overflow": 0, "api_calls": 59, "ipip_partial_honest_ok": true },
+      "trivy_include_dev_deps": { "vulnerabilities": 0, "secrets": 0, "misconfigurations": 0 },
+      "semgrep": { "rulesets": ["p/javascript", "p/security-audit"], "findings": 0 },
+      "gitleaks": { "config": ".gitleaks.toml", "leaks": 0 }
+    }
+  },
+  "remaining_hold_gates": [
+    "Merge Draft PR #10 (60d02b0) into feat/runtime-trust-core-l1 after review",
+    "Resolve G01 GitHub Actions billing to run remote CI green",
+    "Select real OIDC provider (Q15) and configure OIDC_* + dedicated REPORT_EXPORT_SIGNING_SECRET",
+    "Confirm legal entity & privacy terms (Q14)",
+    "Deploy fixed RC to staging Worker/D1, verify real OIDC & D1 Time Travel restore rehearsal (DEC15-06)",
+    "Founder explicit SHA sign-off (RG10/RG13) before promoting PR #7 to main / production (closes QA-BE-05)"
+  ]
+}
