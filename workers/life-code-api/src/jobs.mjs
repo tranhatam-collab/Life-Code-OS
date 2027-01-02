@@ -330,8 +330,34 @@ export async function verifySubjectInventoryEmpty(db, subjectId) {
     plans: await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_action_plans WHERE subject_id = ?", subjectId),
     checkins: await countForSubject(db, "SELECT COUNT(*) AS c FROM action_checkins WHERE subject_id = ?", subjectId),
     observations: await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_observations WHERE subject_id = ?", subjectId),
+    questionnaire_responses: await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_questionnaire_responses WHERE subject_id = ?", subjectId),
     analysis_runs: await countForSubject(db, "SELECT COUNT(*) AS c FROM analysis_runs WHERE subject_id = ?", subjectId),
+    analysis_jobs_outbox: await countForSubject(
+      db,
+      "SELECT COUNT(*) AS c FROM analysis_jobs_outbox WHERE run_id IN (SELECT id FROM analysis_runs WHERE subject_id = ?)",
+      subjectId
+    ),
+    claim_graph_entries: await countForSubject(
+      db,
+      "SELECT COUNT(*) AS c FROM claim_graph_entries WHERE run_id IN (SELECT id FROM analysis_runs WHERE subject_id = ?)",
+      subjectId
+    ),
+    analysis_job_locks: await countForSubject(
+      db,
+      "SELECT COUNT(*) AS c FROM analysis_job_locks WHERE run_id IN (SELECT id FROM analysis_runs WHERE subject_id = ?)",
+      subjectId
+    ),
     reports: await countForSubject(db, "SELECT COUNT(*) AS c FROM l1_reports WHERE subject_id = ?", subjectId),
+    report_exports: await countForSubject(
+      db,
+      "SELECT COUNT(*) AS c FROM report_exports WHERE report_id IN (SELECT id FROM l1_reports WHERE subject_id = ?)",
+      subjectId
+    ),
+    report_reviews: await countForSubject(
+      db,
+      "SELECT COUNT(*) AS c FROM report_reviews WHERE report_id IN (SELECT id FROM l1_reports WHERE subject_id = ?)",
+      subjectId
+    ),
     artifacts: await countForSubject(db, "SELECT COUNT(*) AS c FROM artifacts WHERE subject_id = ?", subjectId),
     grants: await countForSubject(db, "SELECT COUNT(*) AS c FROM user_grants WHERE subject_id = ?", subjectId),
     offline_batches: await countForSubject(db, "SELECT COUNT(*) AS c FROM offline_batches WHERE subject_id = ?", subjectId),
@@ -364,7 +390,11 @@ export async function purgeStore(db, { jobId, subjectId, storeName }) {
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM profile_versions WHERE subject_id = ?", subjectId)) +
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_hypotheses WHERE subject_id = ?", subjectId)) +
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_consents WHERE subject_id = ?", subjectId)) +
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_action_plans WHERE subject_id = ?", subjectId)) +
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM action_checkins WHERE subject_id = ?", subjectId)) +
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_observations WHERE subject_id = ?", subjectId)) +
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM subject_questionnaire_responses WHERE subject_id = ?", subjectId)) +
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM offline_batches WHERE subject_id = ?", subjectId)) +
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM life_events_calibration WHERE subject_id = ?", subjectId)) +
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM psychometric_assessments WHERE subject_id = ?", subjectId));
     actions = ["deleted_primary_subject_tables"];
@@ -387,6 +417,7 @@ export async function purgeStore(db, { jobId, subjectId, storeName }) {
     await db.prepare("DELETE FROM universe_federation_events WHERE subject_id = ?").bind(subjectId).run();
     residual =
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM analysis_runs WHERE subject_id = ?", subjectId)) +
+      (await countForSubject(db, "SELECT COUNT(*) AS c FROM analysis_bundles WHERE subject_id = ?", subjectId)) +
       (await countForSubject(db, "SELECT COUNT(*) AS c FROM universe_federation_events WHERE subject_id = ?", subjectId));
     actions = ["deleted_outbox_runs_claims_locks_bundles_universe_events"];
   } else if (storeName === "artifacts" || storeName === "reports") {
@@ -425,10 +456,12 @@ export async function purgeStore(db, { jobId, subjectId, storeName }) {
 export async function advanceDeletionJob(db, jobId) {
   const job = await db.prepare("SELECT * FROM deletion_jobs WHERE id = ?").bind(jobId).first();
   if (!job) return null;
-  if (job.status === "completed") return job;
+  if (job.status === "completed" || job.status === "cancelled") return job;
 
-  const now = new Date().toISOString();
-  await db.prepare(`UPDATE deletion_jobs SET status = 'running' WHERE id = ?`).bind(jobId).run();
+  const nowMs = Date.now();
+  const now = new Date(nowMs).toISOString();
+  const staleCutoff = new Date(nowMs - 5 * 60 * 1000).toISOString();
+  await db.prepare(`UPDATE deletion_jobs SET status = 'running' WHERE id = ? AND status = 'pending'`).bind(jobId).run();
 
   const stores = await db
     .prepare("SELECT * FROM deletion_job_stores WHERE job_id = ? ORDER BY store_name LIMIT 100")
@@ -440,6 +473,20 @@ export async function advanceDeletionJob(db, jobId) {
   for (const store of list) {
     if (store.status === "completed") {
       storeResults.push({ store_name: store.store_name, status: "already_completed" });
+      continue;
+    }
+
+    // QA-BE-09: Atomic per-store claim prevents overlapping cron/ops runs from writing duplicate purge receipts
+    const claim = await db
+      .prepare(
+        `UPDATE deletion_job_stores
+         SET status = 'running', updated_at = ?
+         WHERE id = ? AND (status IN ('pending', 'failed') OR (status = 'running' AND updated_at < ?))`
+      )
+      .bind(now, store.id, staleCutoff)
+      .run();
+    if (!claim?.meta?.changes) {
+      storeResults.push({ store_name: store.store_name, status: "claimed_by_other_worker" });
       continue;
     }
 
@@ -455,18 +502,18 @@ export async function advanceDeletionJob(db, jobId) {
       return { ...(await db.prepare("SELECT * FROM deletion_jobs WHERE id = ?").bind(jobId).first()), store_results: storeResults };
     }
 
-    await db
-      .prepare(`UPDATE deletion_job_stores SET status = 'completed', updated_at = ?, completed_at = ? WHERE id = ?`)
-      .bind(now, now, store.id)
-      .run();
-
-    await db
-      .prepare(
-        `INSERT INTO deletion_purge_receipts (id, job_id, store_name, purged_at, irreversible)
-         VALUES (?, ?, ?, ?, 1)`
-      )
-      .bind(generateId(), jobId, store.store_name, now)
-      .run();
+    await db.batch([
+      db
+        .prepare(`UPDATE deletion_job_stores SET status = 'completed', updated_at = ?, completed_at = ? WHERE id = ? AND status = 'running'`)
+        .bind(now, now, store.id),
+      db
+        .prepare(
+          `INSERT INTO deletion_purge_receipts (id, job_id, store_name, purged_at, irreversible)
+           SELECT ?, ?, ?, ?, 1
+           WHERE NOT EXISTS (SELECT 1 FROM deletion_purge_receipts WHERE job_id = ? AND store_name = ?)`
+        )
+        .bind(generateId(), jobId, store.store_name, now, jobId, store.store_name),
+    ]);
   }
 
   const remaining = await db
@@ -500,8 +547,11 @@ export async function restoreSubjectIfAllowed(db, subjectId) {
   }
 
   const receipts = await db
-    .prepare(`SELECT COUNT(*) AS c FROM deletion_purge_receipts WHERE job_id = ?`)
-    .bind(job.id)
+    .prepare(
+      `SELECT COUNT(*) AS c FROM deletion_purge_receipts
+       WHERE job_id IN (SELECT id FROM deletion_jobs WHERE subject_id = ?)`
+    )
+    .bind(subjectId)
     .first();
   if ((receipts?.c || 0) > 0) {
     return { ok: false, reason: "irreversible_purge_receipts_present", receipts: receipts.c };
@@ -512,27 +562,81 @@ export async function restoreSubjectIfAllowed(db, subjectId) {
   }
 
   const now = new Date().toISOString();
-  await db.prepare(`UPDATE subjects SET status = 'active', updated_at = ? WHERE id = ?`).bind(now, subjectId).run();
-  await db.prepare(`UPDATE deletion_jobs SET status = 'cancelled', completed_at = ? WHERE id = ?`).bind(now, job.id).run();
-  await db.prepare(`UPDATE deletion_job_stores SET status = 'cancelled', updated_at = ? WHERE job_id = ?`).bind(now, job.id).run();
+  await db.batch([
+    db.prepare(`UPDATE subjects SET status = 'active', updated_at = ? WHERE id = ?`).bind(now, subjectId),
+    db.prepare(`UPDATE deletion_jobs SET status = 'cancelled', completed_at = ? WHERE subject_id = ? AND status IN ('pending', 'running')`).bind(now, subjectId),
+    db
+      .prepare(
+        `UPDATE deletion_job_stores SET status = 'cancelled', updated_at = ?
+         WHERE job_id IN (SELECT id FROM deletion_jobs WHERE subject_id = ?) AND status != 'completed'`
+      )
+      .bind(now, subjectId),
+  ]);
   return { ok: true, subject_id: subjectId, restored_at: now };
 }
 
 /** Restore subject from an offline backup snapshot JSON (pre-tombstone). Never rehydrates purged stores after receipts. */
 export async function restoreFromBackupSnapshot(db, { subjectId, backup, jobId }) {
+  // QA-BE-01: Unconditionally enforce irreversible purge receipts across ALL deletion jobs for this subject
+  const anyReceipts = await db
+    .prepare(
+      `SELECT COUNT(*) AS c FROM deletion_purge_receipts
+       WHERE job_id IN (SELECT id FROM deletion_jobs WHERE subject_id = ?)`
+    )
+    .bind(subjectId)
+    .first();
+  if ((anyReceipts?.c || 0) > 0) {
+    return { ok: false, reason: "irreversible_purge_receipts_present" };
+  }
   if (jobId) {
-    const receipts = await db.prepare(`SELECT COUNT(*) AS c FROM deletion_purge_receipts WHERE job_id = ?`).bind(jobId).first();
-    if ((receipts?.c || 0) > 0) {
+    const specificReceipts = await db
+      .prepare(`SELECT COUNT(*) AS c FROM deletion_purge_receipts WHERE job_id = ?`)
+      .bind(jobId)
+      .first();
+    if ((specificReceipts?.c || 0) > 0) {
       return { ok: false, reason: "irreversible_purge_receipts_present" };
     }
+  }
+  const completedJobs = await db
+    .prepare(`SELECT COUNT(*) AS c FROM deletion_jobs WHERE subject_id = ? AND status = 'completed'`)
+    .bind(subjectId)
+    .first();
+  if ((completedJobs?.c || 0) > 0) {
+    return { ok: false, reason: "job_already_completed" };
+  }
+
+  const subject = await db.prepare(`SELECT id, status FROM subjects WHERE id = ? LIMIT 1`).bind(subjectId).first();
+  if (!subject || subject.status !== "deleted") {
+    return { ok: false, reason: "subject_not_deleted" };
   }
   if (!backup?.subject || backup.subject.id !== subjectId) {
     return { ok: false, reason: "backup_subject_mismatch" };
   }
+  const targetHead = backup.subject.head_version_id || null;
+  if (targetHead) {
+    const ver = await db
+      .prepare(`SELECT id FROM profile_versions WHERE id = ? AND subject_id = ? LIMIT 1`)
+      .bind(targetHead, subjectId)
+      .first();
+    if (!ver) {
+      return { ok: false, reason: "backup_head_version_not_found" };
+    }
+  }
+
   const now = new Date().toISOString();
-  await db
-    .prepare(`UPDATE subjects SET status = 'active', head_version_id = ?, updated_at = ? WHERE id = ?`)
-    .bind(backup.subject.head_version_id || null, now, subjectId)
-    .run();
+  await db.batch([
+    db
+      .prepare(`UPDATE subjects SET status = 'active', head_version_id = ?, updated_at = ? WHERE id = ? AND status = 'deleted'`)
+      .bind(targetHead, now, subjectId),
+    db
+      .prepare(`UPDATE deletion_jobs SET status = 'cancelled', completed_at = ? WHERE subject_id = ? AND status IN ('pending', 'running')`)
+      .bind(now, subjectId),
+    db
+      .prepare(
+        `UPDATE deletion_job_stores SET status = 'cancelled', updated_at = ?
+         WHERE job_id IN (SELECT id FROM deletion_jobs WHERE subject_id = ?) AND status != 'completed'`
+      )
+      .bind(now, subjectId),
+  ]);
   return { ok: true, subject_id: subjectId, restored_at: now, from_backup: true };
 }
